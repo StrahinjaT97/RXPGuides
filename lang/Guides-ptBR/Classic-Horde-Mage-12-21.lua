@@ -31,7 +31,7 @@ step
 >>Fale com |cRXP_FRIENDLY_Sergra Espinhonegro|r
     .turnin 842 >>Entregue Recrutamento na Encruzilhada
 .target Sergra Darkthorn
-    .accept 844 >>Aceite A Ameaça Pinote
+    .accept 844 >>Aceite A ameaça pinote
 step << Troll Mage
     .goto The Barrens,52.5,29.8
 .target Zargh
@@ -399,7 +399,7 @@ step
 >>Fale com |cRXP_FRIENDLY_Retalhador do Manivela|r
     .turnin 858 >>Entregue Ignição
 .target Wizzlecrank's Shredder
-    .accept 863 >>Aceite A Fuga
+    .accept 863 >>Aceite A fuga
 step
     #label Slugs
     >>2 inimigos aparecerão em algum momento. Mate-os e aguarde a cena dele no final
@@ -437,7 +437,7 @@ step
     .accept 1061 >>Aceite Os espíritos das Torres de Pedra
 step
     #completewith next
-    .hs >>Use sua Pedra de Retorno para ir à Encruzilhada
+    .hs >>Use sua Pedra de Regresso para ir à Encruzilhada
 step << Troll Mage
     .goto The Barrens,52.6,29.9
 .target Zargh
@@ -529,7 +529,7 @@ step
     .complete 3281,1 --Stolen Silver (1)
 step
     #completewith Verog
-    >>Colete |cRXP_LOOT_Laden Mushrooms|r ao redor do Oásis Estagnado
+    >>Pegue |cRXP_LOOT_Cogumelos Carregados|r ao redor do Oásis Estagnado
     .complete 848,1 --Collect Fungal Spores (x4)
 step
     >>Clique na Rachadura Borbulhante debaixo d'água
@@ -557,7 +557,7 @@ step
 	.goto The Barrens,56.15,43.28,25,0
 	.goto The Barrens,56.08,42.58,25,0
 	.goto The Barrens,55.72,42.14,25,0
-    >>Colete |cRXP_LOOT_Cogumelos Carregados|r ao redor de O Oásis Estagnado
+    >>Pegue |cRXP_LOOT_Cogumelos Carregados|r ao redor do Oásis Estagnado
     .complete 848,1 --Collect Fungal Spores (x4)
 step
     >>Clique no ovo. Você precisa das Penas Helióscamas dos raptores
@@ -589,7 +589,7 @@ step
     .complete 4921,1 --Find Mankrik's Wife (1)
 step
     .goto The Barrens,45.6,59.0
-    .home >>Defina sua Pedra de Retorno em Camp Taurajo
+    .home >>Defina sua Pedra de Regresso ao Acampamento Taurajo
 step
     .goto The Barrens,44.5,59.2
 .target Mangletooth
@@ -931,7 +931,7 @@ step
     .accept 853 >>Aceite Boticária Zaqueia
 step
     .goto The Barrens,51.5,30.3
-    .fly Camp Taurajo >>Voe para Camp Taurajo
+    .fly Camp Taurajo >>Voe para o Acampamento Taurajo
 step
     .goto The Barrens,53.0,52.1
     >>Mate Javatuscos para pegar Estilhaço de Sangue
@@ -1019,7 +1019,7 @@ step
     >>Entregue seus Estilhaços de Sangue a Denterroto para receber o bônus Espírito do Vento. Se vendeu algum por engano, pule esta etapa
 .target Mangletooth
 >>Fale com |cRXP_FRIENDLY_Denterroto|r
-    .turnin 889 >> Entregue Espírito do Vento
+    .turnin 889 >> Entregue Espírito do vento
 step
     .goto Thunder Bluff,32.0,66.9,60 >>Vá até o elevador e suba para o Penhasco do Trovão
 step
@@ -1036,8 +1036,8 @@ step
 	.goto Thunder Bluff,30.1,30.0,30,0
 	.goto Thunder Bluff,23.00,21.00
 .target Apothecary Zamah
->>Fale com o |cRXP_FRIENDLY_Boticário Zaqueu|r
-    .turnin 853 >> Entregue Boticário Zaqueu
+>>Fale com |cRXP_FRIENDLY_Boticário Zaqueu|r
+    .turnin 853 >> Entregue Boticária Zaqueia
 step
     .goto Thunder Bluff,25.16,20.95
     .trainer >> Treine suas magias de classe
@@ -1107,7 +1107,7 @@ step
     .turnin 1490 >> Entregue Nara Juba Agreste
 step
     .goto Thunder Bluff,23.00,21.0
->>Fale com o |cRXP_FRIENDLY_Boticário Zaqueu|r
+>>Fale com |cRXP_FRIENDLY_Boticário Zaqueu|r
     .turnin 1064 >> Entregue Ajuda Renegada
 .target Apothecary Zamah
     .accept 1065 >> Aceite A jornada para Serraria Tarren

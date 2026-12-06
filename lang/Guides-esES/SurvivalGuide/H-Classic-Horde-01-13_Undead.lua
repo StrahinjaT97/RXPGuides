@@ -2293,14 +2293,14 @@ step << Rogue
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<6.3
 step << Troll Priest
     .goto Orgrimmar,35.59,87.80
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ur'kyo|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Ur'kyo|r
     .turnin 5654 >> Entrega la misión Maleficio de Debilidad
     .trainer >> Aprende tus hechizos de clase
     .target Ur'kyo
     .isOnQuest 5654
 step << Troll Priest
     .goto Orgrimmar,35.59,87.80
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ur'kyo|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Ur'kyo|r
     .turnin 5652 >> Entrega la misión Maleficio de Debilidad
     .trainer >> Aprende tus hechizos de clase
     .target Ur'kyo
@@ -2776,7 +2776,7 @@ step
     .goto Tirisfal Glades,55.84,32.28,15,0
     .goto Tirisfal Glades,56.55,32.43,40,0
     .goto Tirisfal Glades,57.77,31.69,50 >> Baja por las colinas
-    >>|cRXP_WARN_Ten cuidado. No tomes demasiado daño de caída. Sigue la ruta marcada por seguridad|r
+    >>|cRXP_WARN_Ten cuidado. No sufras demasiado daño de caída. Sigue la ruta marcada por seguridad|r
 step
     #requires MillsOverun
     #completewith next

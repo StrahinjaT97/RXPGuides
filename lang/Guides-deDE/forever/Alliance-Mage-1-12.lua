@@ -8,9 +8,9 @@ RXPGuides.RegisterGuide([[
 << Human Mage
 #name 1-10 Wald von Elwynn Magier AoE
 #version 1
-#group RestedXP Forever Dungeonführer (A)
-#subgroup Speedrun Guide Magier
-#defaultfor Human
+#group RestedXP Allianz Magier
+
+#defaultfor none Human
 #next 10-12 Loch Modan Magier AoE Guide
 step
     #sticky
@@ -310,7 +310,7 @@ step
 .target "Auntie" Bernice Stonefield
     .accept 84 >> Zurück zu Billy annehmen
 step
-    .goto 1429,34.945,83.855
+    .goto 1429/0,322.53,-9880.48--c:1429,34.945,83.855
 >>Sprecht mit |cRXP_FRIENDLY_Oma Stonefield|r
     .turnin 111 >> Gebt die Quest Gespräch mit Oma ab
 .target Gramma Stonefield
@@ -816,9 +816,9 @@ RXPGuides.RegisterGuide([[
 << Gnome Mage
 #name 1-10 Dun Morogh Magier AoE
 #version 1
-#group RestedXP Forever Dungeonführer (A)
-#subgroup Speedrun Guide Magier
-#defaultfor Dwarf/Gnome
+#group RestedXP Allianz Magier
+
+#defaultfor none Gnome
 #next 10-12 Loch Modan Magier AoE Guide
 step
     #era/som
@@ -1467,9 +1467,9 @@ RXPGuides.RegisterGuide([[
 << Alliance Mage
 #name 10-12 Loch Modan Magier AoE Guide
 #version 1
-#group RestedXP Forever Dungeonführer (A)
-#subgroup Speedrun Guide Magier
-#defaultfor Human Mage/Gnome Mage
+#group RestedXP Allianz Magier
+
+#defaultfor none Mage
 #next 12-18 Dunkelküste Magier AoE
 step
     #era/som
@@ -1872,7 +1872,7 @@ step
     .goto 1437/0,-819.67,-3691.42,15,0
     .goto 1437/0,-807.26,-3716.22,15,0
     .goto 1437/0,-827.94,-3724.49,15,0
-    .goto 1437,10.760,56.721
+    .goto 1437/0,-834.55,-3711.29--c:1437,10.760,56.721
     .vendor >> Falls ihr 8s habt, überprüft bei Neal Allen auf Bronzeröhre und kauft sie, falls sie vorhanden ist
 step
     .money <0.04

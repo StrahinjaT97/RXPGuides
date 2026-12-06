@@ -2,7 +2,7 @@ if GetLocale() ~= "deDE" then return end
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Heimsuchung - 3 (Wald von Elwynn)
 #title Heimsuchung
@@ -10,13 +10,13 @@ RXPGuides.RegisterGuide([[
 step << Warlock
     #season 2
     .goto Elwynn Forest,52.544,51.922
-    >>Öffnet |cRXP_PICK_Defias Stashbox|r auf dem Boden. Plündert es für die |T134419:0|t[|cRXP_FRIENDLY_Rune der Heimsuchung|r]
+    >>Öffnet die|cRXP_PICK_Lagertruhe der Defias|r auf dem Boden. Plündert sie für die |T134419:0|t[|cRXP_FRIENDLY_Rune der Heimsuchung|r]
     .collect 205230,1 -- Rune of Haunting (1)
     .train 403919,1
 step << Warlock
     #season 2
     #label RoH
-    .cast 402265 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Heimsuchung|r] |cRXP_WARN_um zu erlernen|r |T133816:0|t[Handschuhe prägen - Heimsuchung]
+    .cast 402265 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Heimsuchung|r] |cRXP_WARN_um|r |T133816:0|t[Handschuhe prägen - Heimsuchung] zu erlernen
     .use 205230
     .itemcount 205230,1
     .train 403919,1
@@ -25,7 +25,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Heimsuchung - 1 (Dun Morogh)
 #title Heimsuchung
@@ -46,7 +46,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Heimsuchung - 2 (Durotar)
 #title Heimsuchung
@@ -84,7 +84,7 @@ step << Orc
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Heimsuchung - 2 (Tirisfal)
 #title Heimsuchung
@@ -122,7 +122,7 @@ step << Undead
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Seelenentzug - 13 (Durotar)
 #title Seelenentzug
@@ -157,7 +157,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Seelenentzug - 9 (Tirisfal)
 #title Seelenentzug
@@ -177,7 +177,7 @@ step
     .mob Maggot Eye
 step
     .train 403920,1
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Denton Bleichpfad <Seelenhändler>|r in Unterstadt
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Denton Bleichpfad|r in Undercity
     .goto Undercity,84.2,25.8
     .collect 205022,1
     .skipgossip 208682,1
@@ -191,7 +191,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Dämonische Taktiken - 4 (Tirisfal)
 #title Dämonische Taktiken
@@ -217,13 +217,13 @@ step
     .target Rupert Boch
 step
     .train 416009,1
-    >>Benutzt |T133447:0|t[Machtloses Artefakt] neben dem Runenstein. |cRXP_WARN_Danach habt ihr 10 Minuten Zeit, um nach Unterstadt zu gelangen (schaut auf den Debuff von Euch)|r
+    >>Benutzt |T133447:0|t[Machtloses Artefakt] neben dem Runenstein. |cRXP_WARN_Danach habt ihr 10 Minuten Zeit, um nach Undercity zu gelangen (schaut auf euren Debuff)|r
     .goto Tirisfal Glades,76.61,44.87
     .use 205182
     .collect 205183,1
 step
     .train 416009,1
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Carentin Halgar|r in Unterstadt
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Carentin Halgar|r in Undercity
     .goto Undercity,85.0,25.6
     .collect 205215,1
     .skipgossip 5675,1
@@ -237,7 +237,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Dämonische Anmut - 8 (Durotar)
 #title Dämonische Anmut
@@ -291,7 +291,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Dämonische Anmut - 8 (Tirisfal)
 #title Dämonische Anmut
@@ -353,7 +353,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 -- #subgroup Chest << Mage
 #subgroup Handschuhe << Warlock
 -- #name Burnout - 8 (Tirisfal Glades) << Mage
@@ -390,15 +390,15 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
-#name See des Feuers - 25 (Vorgebirge des Hügellands)
+#name See des Feuers - 25 (Vorgebirge von Hillsbrad)
 #title See des Feuers
 
 step
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach Vorgebirge des Hügellands (z.B. von Unterstadt durch Silberwald) << Horde
-    .zone Hillsbrad Foothills >>Reist nach Vorgebirge des Hügellands (z.B. nördlich von Sumpfland) << Alliance
+    .zone Hillsbrad Foothills >>Reist zum Vorgebirge von Hillsbrad (z.B. von Undercity durch Silberwald) << Horde
+    .zone Hillsbrad Foothills >>Reist zum Vorgebirge von Hillsbrad (z.B. nördlich von Sumpfland) << Alliance
 step
     .train 403937,1
     #loop
@@ -422,7 +422,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #name Verbrennen - 22 (Rotkammgebirge)
 #title Verbrennen
@@ -447,7 +447,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Meisterkanalisierer - 12 (Das Brachland)
 #title Meisterkanalisierer
@@ -472,7 +472,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Meisterkanalisierer - 14 (Silberwald)
 #title Meisterkanalisierer
@@ -495,7 +495,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Schattenblitzsalve - 16 (Das Brachland)
 #title Schattenblitzsalve
@@ -525,7 +525,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Schattenblitzsalve - 18 (Silberwald)
 #title Schattenblitzsalve
@@ -558,7 +558,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Metamorphose - 25 (Azeroth)
 #title Metamorphose
@@ -568,7 +568,7 @@ step
     +|cRXP_WARN_Es wird empfohlen, alle diese Schritte in einer Gruppe zu absolvieren. Einige Schritte können allein absolviert werden.|r
 step
     #completewith next
-    .zone Redridge Mountains >>Reist zum Rotkammgebirge (z.B. nehmt das Boot von Ratschet nach Beutebucht, dann lauft nach Norden) << Horde
+    .zone Redridge Mountains >>Reist zum Rotkammgebirge (z.B. nehmt das Boot von Ratchet nach Booty Bay, dann lauft nach Norden) << Horde
     .zone Redridge Mountains >>Reist zum Rotkammgebirge << Alliance
 step
     #label WarlockRuneMetamorphosisA
@@ -679,7 +679,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Grimoire der Synergie - 40 (Azeroth)
 #title Grimoire der Synergie
@@ -713,7 +713,7 @@ step << Alliance
     .isOnQuest 78994
     .goto The Barrens,62.05,39.41
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Wiley|r
-    .home >> Setzt euren Ruhestein in Ratschet
+    .home >> Setzt euren Ruhestein in Ratchet
     .target Innkeeper Wiley
 step << Horde
     .train 426445,1
@@ -762,7 +762,7 @@ step
     #completewith next
     .train 426445,1
     .isOnQuest 78994
-    .hs >> Ruhestein nach Ratschet << Alliance
+    .hs >> Ruhestein nach Ratchet << Alliance
     .hs >> Ruhestein nach Camp Taurajo << Horde
     .zoneskip The Barrens
 step
@@ -822,7 +822,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Meisterkanalisierer - 10 (Loch Modan)
 #title Meisterkanalisierer
@@ -866,7 +866,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Meisterkanalisierer - 15 (Dunkelküste)
 #title Meisterkanalisierer
@@ -890,7 +890,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #name Seelenentzug - 10 (Dun Morogh)
 #title Seelenentzug
@@ -928,7 +928,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Seelenentzug - 10 (Wald von Elwynn)
 #title Seelenentzug
@@ -977,7 +977,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Dämonische Taktiken - 1 (Wald von Elwynn)
 #title Dämonische Taktiken
@@ -1032,7 +1032,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Dämonische Anmut - 10 (Wald von Elwynn)
 #title Dämonische Anmut
@@ -1105,7 +1105,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Dämonische Anmut - 10 (Dun Morogh)
 #title Dämonische Anmut
@@ -1161,7 +1161,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Schattenblitzsalve - 16 (Dunkelküste)
 #title Schattenblitzsalve
@@ -1182,7 +1182,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Chaosschadenblitz - 8 (Dun Morogh)
 #title Chaosblitz
@@ -1204,7 +1204,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Chaosschadenblitz - 8 (Wald von Elwynn)
 #title Chaosblitz
@@ -1226,7 +1226,7 @@ step << Warlock
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Anrufung - 35 (Arathihochland)
 #title Anrufung
@@ -1281,7 +1281,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #name Tanz des Tückischen - 35 (Desolace)
 #title Tanz des Tückischen
@@ -1312,7 +1312,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #name Tanz des Tückischen - 35 (Stranglethorn)
 #title Tanz des Tückischen
@@ -1343,7 +1343,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #name Schattenfeuerschaden - 40 (Desolace)
 #title Schattenfeuerschaden
@@ -1379,7 +1379,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #title Feuerbrandaura
 #name Feuerbrandaura - 40 (Eschental)
@@ -1412,7 +1412,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #title Teufelswache beschwören
 #name Teufelswache beschwören - 10 (Azeroth)
@@ -1604,7 +1604,7 @@ step
     .unitscan Fel Scar
     .unitscan Fel Rift
 step
-    .train 431756 >>Benutzt die |T134419:0|t[|cRXP_WARN_Rune der Teufelswache|r] |cRXP_FRIENDLY_um|r |T136216:0|t[Teufelswache beschwören] |cRXP_WARN_zu erlernen|r
+    .train 431756 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Teufelswache|r] |cRXP_WARN_um |r |T136216:0|t[Teufelswache beschwören] zu erlernen
     .use 221499
 
 ]])
@@ -1612,7 +1612,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #title Pandemie
 #name Pandemie - 40 (Feralas)
@@ -1657,7 +1657,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #title Dezimierung
 #name Dezimierung - 55 (Azeroth)
@@ -1724,7 +1724,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #title Mal des Chaosschaden
 #name Mal des Chaosschaden - 50 (Westliche Pestländer)
@@ -1756,7 +1756,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #title Höllische Rüstung
 #name Höllische Rüstung - 55 (Verwüstete Lande)

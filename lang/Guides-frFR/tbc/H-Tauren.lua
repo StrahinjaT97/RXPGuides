@@ -1072,7 +1072,7 @@ step << !Shaman
 	.goto Mulgore,57.77,30.48,60,0
 	.goto Mulgore,58.79,28.52,60,0
 	.goto Mulgore,60.56,25.88,60,0
-    .xp 9+3485 >> Montez jusqu'à 3485+ / 6500 XP
+    .xp 9+3485 >> Grind to 3485+/6500xp
 step
     #xprate <1.5 << !Shaman
     #softcore
@@ -2280,7 +2280,7 @@ step << Warrior
     .isOnQuest 1498
 step << Warrior
     .goto Tirisfal Glades,61.85,52.55
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à  |cRXP_FRIENDLY_Austil|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Austil|r
     .trainer >> Apprenez vos sorts de classe
     .accept 1818 >> Acceptez la quête Parler à Dillinger
     .target Austil de Mon

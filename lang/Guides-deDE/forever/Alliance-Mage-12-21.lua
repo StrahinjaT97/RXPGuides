@@ -8,9 +8,9 @@ RXPGuides.RegisterGuide([[
 << Alliance Mage
 #name 12-18 Dunkelküste Magier AoE
 #version 1
-#group RestedXP Forever Dungeonführer (A)
-#subgroup Speedrun Guide Magier
-#defaultfor Alliance Mage
+#group RestedXP Allianz Magier
+
+#defaultfor none Alliance Mage
 #next 18-21 Rotkamm Magier AoE
 
 step
@@ -652,7 +652,7 @@ step
 step
     .isOnQuest 5321
     .goto 1440/1,152.23,3260.72
-    >>Lauft nach Süden ins Eschental. Bindet das Horn der Erweckung in euren Aktionsleisten und benutzt es bei Kerlonian, wenn er anfängt auf der Stelle zu gehen und einschläft
+    >>Lauft nach Ashenvale im Süden. Bindet das Horn der Erweckung in euren Aktionsleisten und benutzt es bei Kerlonian, wenn er anfängt auf der Stelle zu gehen und einschläft
     .complete 5321,1 --Escort Kerlonian Evershade to Maestra's Post (1)
 step
     .isOnQuest 5321
@@ -752,7 +752,7 @@ step
     .goto 1437/0,-819.67,-3691.42,15,0
     .goto 1437/0,-807.26,-3716.22,15,0
     .goto 1437/0,-827.94,-3724.49,15,0
-    .goto 1437,10.760,56.721
+    .goto 1437/0,-834.55,-3711.29--c:1437,10.760,56.721
     >> Falls ihr 8s habt, überprüft ob Neal Allen eine Bronzeröhre hat und kauft sie, falls sie vorhanden ist. Anderenfalls überspringt diesen Schritt
     .collect 4371,1,175,1
 step
@@ -804,9 +804,9 @@ RXPGuides.RegisterGuide([[
 << Alliance Mage
 #name 18-21 Rotkamm Magier AoE
 #version 1
-#group RestedXP Forever Dungeonführer (A)
-#subgroup Speedrun Guide Magier
-#defaultfor Alliance Mage
+#group RestedXP Allianz Magier
+
+#defaultfor none Alliance Mage
 #next 21-22 Dämmerwald Mage AoE
 
 step

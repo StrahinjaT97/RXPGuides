@@ -7,11 +7,11 @@ RXPGuides.RegisterGuide([[
 #disabledungeons
 #season 0,1
 << Alliance
-#name 1-6 Laubschattental
-#displayname 1-7 Laubschattental << sod
+#name 1-6 Shadowglen
+#displayname 1-7 Shadowglen << sod
 #version 1
-#group RestedXP Forever Dungeonführer (A)
-#subgroup Speedrun Dungeonführer 1-20
+#group RestedXP Forever Route (A)
+#subgroup Schnellste Route 1-20
 --#groupid RXP-SRGCE-A1
 #defaultfor NightElf
 #next 6-11 Teldrassil
@@ -46,7 +46,7 @@ step << Druid
     .mob +Young Thistle Boar
 step << Druid
     #completewith next
-    +|cRXP_WARN_Stellt sicher, dass ihr mindestens 96 Kupfer an Handelskram habt|r, ihr könnt euren Stab mitzählen, der beim Verkäufer 9 Kupfer bringt
+    +|cRXP_WARN_Stellt sicher, dass ihr mindestens 1 Silber 2 Kupfer an trash habt|r, ihr könnt eure Gegenstände zählen, die 9 Kupfer wert sind
 step << !sod/Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Dirania Silvershine|r und |cRXP_FRIENDLY_Melithar Staghelm|r
     #label GoodProtector
@@ -91,7 +91,7 @@ step << Hunter/Warrior
     .accept 3519 >> Akzeptiert die Quest Ein Freund in der Not
 step << Hunter/Warrior
     #completewith next
-    .hs >> Benutzt euren Ruhestein zum Laubschattental
+    .hs >> Ruhestein nach Shadowglen
 step << Hunter/Warrior
     .goto 1438/1,866.51,10300.67
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Tarindrella|r
@@ -121,7 +121,7 @@ step << !Priest !Rogue
 	.accept 3120 >> Akzeptiert die Quest Tiefgrünes Siegelzeichen << Druid
 step << !Hunter !Druid !Warrior
     #completewith next
-    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu Iverron
+    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu Iverron. Ihr müsst das nicht jetzt Abschließen.
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step << !Hunter !Druid !Warrior
@@ -132,7 +132,7 @@ step << !Hunter !Druid !Warrior
     .accept 3519 >> Akzeptiert die Quest Ein Freund in der Not
 step << !Hunter !Druid !Warrior
     #completewith next
-    .hs >> Benutzt euren Ruhestein zum Laubschattental
+    .hs >> Ruhestein nach Shadowglen
 step << !Hunter !Warrior
     .goto 1438/1,866.51,10300.67
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Tarindrella|r
@@ -146,6 +146,7 @@ step << Priest/Rogue
 	.goto 1438/1,826.03,10328.97
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Konservator Ilthalaine|r
     .turnin 456 >> Gebt die Quest Das Gleichgewicht der Natur ab
+    .accept 457 >> Akzeptiert die Quest Das Gleichgewicht der Natur
     .target Conservator Ilthalaine
 	.accept 3119 >> Akzeptiert die Quest Geheiligtes Siegelzeichen << Priest
 step << Druid
@@ -162,7 +163,7 @@ step << Druid
     .mob Grellkin
 step << Druid
     #completewith next
-    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu Iverron
+    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu Iverron. Ihr müsst das nicht jetzt Abschließen.
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step << Druid
@@ -173,7 +174,7 @@ step << Druid
     .accept 3519 >> Akzeptiert die Quest Ein Freund in der Not
 step << Druid
     #completewith next
-    .hs >> Benutzt euren Ruhestein zum Laubschattental
+    .hs >> Ruhestein nach Shadowglen
 step << Druid
     .goto 1438/1,871.60,10300.67
     .target Tarindrella
@@ -257,7 +258,7 @@ step
     .mob Webwood Spider
 step
     #completewith next
-    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu den Grells
+    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu den Grells. Ihr müsst das jetzt nicht abschließen.
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step << !Druid
@@ -284,7 +285,7 @@ step
     .turnin 97977 >>Gebt die Quest Ruf der Natur ab
 step
     #completewith next
-    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu Iverron
+    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu Iverron. Ihr müsst das nicht jetzt Abschließen.
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step
@@ -320,7 +321,7 @@ step << Hunter/Rogue
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<2.05
 step
     #completewith next
-    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu Iverron
+    >>Tötet |cRXP_ENEMY_Disteleber|r auf dem Weg zu Iverron. Ihr müsst das nicht jetzt Abschließen.
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step
@@ -450,8 +451,8 @@ RXPGuides.RegisterGuide([[
 #name 6-11 Teldrassil
 #displayname 7-13 Teldrassil << SoD
 #version 1
-#group RestedXP Forever Dungeonführer (A)
-#subgroup Speedrun Dungeonführer 1-20
+#group RestedXP Forever Route (A)
+#subgroup Schnellste Route 1-20
 --#groupid RXP-SRGCE-A1
 #defaultfor NightElf
 #next 14-16 Dunkelküste
@@ -491,6 +492,8 @@ step
 step
     .goto 1438/1,882.300,9909.101
     >>Benutzt das |cRXP_WARN_/sitzen|r Emote neben dem Lagerfeuer und |cRXP_WARN_bleibt 1 Minute lang sitzen|r um das Ziel zu abzuschließen
+    >>|cRXP_WARN_Falls das Sitzen nicht für die Quest zählt, brecht sie ab und nehmt sie erneut an!|r
+    .complete 96606,1 --Sit
     .complete 96606,2 --Gain the Boosted Rest buff
 step
     .goto 1438/1,879.700,9907.601
@@ -599,7 +602,7 @@ step << Rogue
 step << Druid
     .goto 1438/1,947.57,9812.38
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Shalomon|r
-    >>|cRXP_BUY_Kauft und rüstet einen|r |T135145:0|t[Wanderstecken] |cRXP_BUY_wenn ihr es euch leisten könnt (4s 79c), falls nicht überspringt den Schritt|r
+    >>|cRXP_BUY_kaufe und equipt ein|r |T135145:0|t[Wanderstecken] |cRXP_BUY_wenn du es dir leisten kannst (5s 4c), falls nicht skip den Schritt|r
     .collect 2495,1 --Walking Stick (1)
     .target Shalomon
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<4.20
@@ -1406,7 +1409,7 @@ step << Druid/Priest
     .accept 940 >> Akzeptiert die Quest Teldrassil
 step << Druid/Priest
     #label xp10
-    .xp 10-900 >> Farmt, bis ihr 900 XP vor Stufe 10 seid (5600/6500)
+    .xp 10-870 >> Farmt, bis ihr 870 XP vor Stufe 10 seid (5630/6500)
 step << Hunter
     #completewith xp10
     #label mist1
@@ -1608,7 +1611,7 @@ step << !Rogue
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Priesterin A'moora|r oben
     .accept 2518 >> Akzeptiert die Quest Tränen des Mondes
 step << Priest
-    .goto Darnassus,40.0,80.0
+    .goto 1457/1,2515.0296,9673.7323
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Priesterin Alathea|r oben
     .accept 5627 >>Akzeptiert die Quest Sterne von Elune
     .turnin 5627 >>Gebt die Quest Sterne von Elune ab
@@ -2040,9 +2043,6 @@ step
     #loop
     .goto 1438/1,1828.600,10964.800
     >>Tötet |cRXP_ENEMY_Lady Sathrah|r. Plündert sie für ihre |cRXP_LOOT_Spinndrüsen|r
-    >>|cRXP_ENEMY_Lady Sathrah|r |cRXP_WARN_kann an 3 verschiedenen Orten erscheinen, prüft die Karte für einen empfohlenen Weg|r
-    >>|cRXP_WARN_Geh am Fluss entlang nach Norden und überprüfe zuerst den östlichsten Spawn-Punkt. Arbeitet an der|r |T134339:0|t[Tumoren] |cRXP_WARN_Quest im Vorbeigehen|r
-    >>|cRXP_WARN_Falls Sie sich nicht östlich des Flusses befinden, vervollständige die|r |T134339:0|t[Tumore] |cRXP_WARN_Quest, bevor du dich nach Westen begibst|r
     .complete 2518,1 --Collect Silvery Spinnerets (x1)
     .mob Lady Sathrah
 step
@@ -2126,22 +2126,20 @@ step
     >>Geht zum |cRXP_FRIENDLY_Orakelbaumrinde|r
     .turnin 98398 >> Gebt die Quest Der Orakelbaum ab
     .accept 940 >> Akzeptiert die Quest Teldrassil
-step
+step << !Warrior --remove warrior tag if they fix the ress sickness
     #softcore
 	#completewith darn << era
     #completewith darnSoD << sod
     .deathskip >>Sterbt absichtlich und respawnt beim Darnassus-Friedhof
     >>|cRXP_WARN_Achtet darauf, dass ihr auf der Westseite des Flusses seid, sonst könnt ihr auf dem falschen Friedhof landen|r << sod
     .target Geistheiler
-step
-    #hardcore
+step << Warrior --remove warrior tag if they fix the ress sickness
     #completewith next
     .goto 1457/1,2070.42,9979.310
     .zone Darnassus >> Reist nach Darnassus
-step
+step << !Warrior --remove warrior tag if they fix the ress sickness 
     #hardcore
     #completewith next
-    #season 2
     .goto 1457/1,2070.42,9979.310
     .zone Darnassus >> Reist nach Darnassus
 step << !Warrior
@@ -2318,14 +2316,12 @@ step << Hunter
     >>|cRXP_WARN_Ihr werdet es brauchen um die Eule von Euch zu füttern, sie essen nur Fleisch und es gibt keinen Fleischhändler in der Dunkelküste|r
     .collect 117,15
     .target Jaeana
-step << Hunter/Warrior/Priest/Sod Rogue
+step << Hunter/Warrior/Priest
     .goto 1457/1,2329.19,9908.53
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Ilyenia Mondfeuer|r
     .skipgossipid 96881
     .train 227 >>Erlernt Stäbe << Hunter/Warrior/Priest
-    .train 265 >>Erlernen Bogen << Sod Rogue
     >>Falls ihr einen Stab in der Tasche habt, rüstet ihn aus << Hunter
-    >>Falls ihr einen Bogen der Tasche habt, rüstet ihn aus << Rogue
     .target Ilyenia Moonfire
 step << Hunter
     #optional

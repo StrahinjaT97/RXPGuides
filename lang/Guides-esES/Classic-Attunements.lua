@@ -2,12 +2,14 @@ if GetLocale() ~= "esES" and GetLocale() ~= "esMX" then return end
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 << Alliance
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Requisitos de Acceso (Attunements)
 #name Requisitos de acceso a Onyxia (A) (Onyxia Attunement)
-
+#guideKind attunement
+#guideIcon rxp-icon-ony
 
 step
     #completewith next
@@ -336,6 +338,7 @@ step
     .target Haleh
 
 ]])
+
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
@@ -343,7 +346,10 @@ RXPGuides.RegisterGuide([[
 << Horde
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Requisitos de Acceso (Attunements)
+#forever
 #name Requisitos de acceso a Onyxia (H) (Onyxia Attunement)
+#guideKind attunement
+#guideIcon rxp-icon-ony
 
 step
     #completewith next
@@ -785,8 +791,6 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
@@ -794,6 +798,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Requisitos de Acceso (Attunements)
 #group RestedXP Guías de Contenido de Nivel Máximo
 #name Requisitos de acceso a Núcleo de Magma (Molten Core Attunement)
+#guideKind attunement
+#guideIcon rxp-icon-mc
 
 step
     #completewith next
@@ -831,8 +837,6 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
@@ -840,6 +844,8 @@ RXPGuides.RegisterGuide([[
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Requisitos de Acceso (Attunements)
 #name Requisitos de acceso a Guarida de Alanegra (Blackwing Lair Attunement)
+#guideKind attunement
+#guideIcon rxp-icon-bwl
 
 step
     #completewith next
@@ -876,15 +882,16 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Llaves
 #name Llave de Cumbre de Roca Negra Superior
+#guideKind key
+#guideIcon rxp-icon-ring
 
 step
     #completewith next
@@ -967,16 +974,17 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 << Alliance
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Llaves
 #name Llave de Scholomance (A)
+#guideKind key
+#guideIcon rxp-icon-key-2
 
 step
     #sticky
@@ -1226,17 +1234,17 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 << Horde
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Llaves
 #name Llave de Scholomance (H)
-
+#guideKind key
+#guideIcon rxp-icon-key-2
 
 step
     #sticky
@@ -1488,11 +1496,13 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Llaves
 #name Llave de Profundidades de Roca Negra
-
+#guideKind key
+#guideIcon rxp-icon-key-3
 
 step
     #completewith next
@@ -1546,16 +1556,17 @@ step
     .turnin 3802 >> Entrega la misión El legado de Hierro Negro
     .isQuestComplete 3802
 
-    ]])
-
+]])
 
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Llaves
 #name Llave de La Masacre
+#guideKind key
 
 step
     #completewith next
@@ -1584,6 +1595,7 @@ RXPGuides.RegisterGuide([[
 
 #group RestedXP Guías de Contenido de Nivel Máximo
 #name Requisitos de acceso a Naxxramas (Naxxramas Attunement)
+#guideKind attunement
 #subgroup Requisitos de Acceso (Attunements)
 
 step
@@ -1650,13 +1662,13 @@ step
 
 ]])
 
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
 
 #group RestedXP Guías de Contenido de Nivel Máximo
 #name Requisitos de acceso a Barranco del Demonio (Demon Fall Canyon Attunement)
+#guideKind attunement
 #subgroup Requisitos de Acceso (Attunements)
 <<sod
 

@@ -8,11 +8,11 @@ RXPGuides.RegisterGuide([[
 #name Guide Sésame 58-60
 #subgroup RestedXP Alliance Sésame 58-60
 #subweight -1
-#title Personnage boosté 58-60
+#title Boosted Character 58-60
 #next 59-61 Péninsule des Flammes infernales
 
 step
-+Dès que vous vous connectez pour la première fois, terminez la petite section tutorielle devant votre formateur de classe pour accéder à tout l'équipement amélioré
++As soon as you log in for the first time, finish the little tutorial section in front of your class trainer to get access to all of the boosted gear
 .use 185964
 .use 186051
 .use 186052
@@ -29,7 +29,7 @@ step
     .goto Stormwind City,66.277,62.137
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dungar Longdrink|r
     .complete 64038,1 --Speak to Dungar Longdrink, the Gryphon Master (1)
-    .fly Morgan's Vigil >> Fly to Veille de Morgan
+    .fly Morgan's Vigil >> Volez à la Veille de Morgan
     .target Dungar Longdrink
 step
     .goto Burning Steppes,85.820,68.948

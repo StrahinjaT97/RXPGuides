@@ -45,14 +45,14 @@ step
     .target Proenitus
 step << Priest/Mage
     .goto Azuremyst Isle,79.253,50.884
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ryosh|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Ryosh|r
     .vendor >> Vendez tout ce dont nous n'avez pas besoin
     >>|cRXP_BUY_Achetez 10|r [Eau de source]
     .collect 159,10 --Collect Refreshing Spring Water (x10)
     .target Ryosh
 step
     .goto Azuremyst Isle,79.139,46.536
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Botanist Taerix|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Botaniste Taerix|r
     .accept 10302 >> Acceptez la quête Mutations volatiles
     .target Botanist Taerix
 step
@@ -80,7 +80,7 @@ step
     .accept 9409 >> Acceptez la quête Livraison urgente
     .target Proenitus
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Botanist Taerix|r et les |cRXP_FRIENDLY_Apprentice Vishael|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Botaniste Ferrah|r et à l' |cRXP_FRIENDLY_Apprentie Vishael|r
     .turnin 10302 >> Rendez la quête Mutations volatiles
     .accept 9293 >> Acceptez la quête Ce qui doit être fait...
     .target +Botanist Taerix
@@ -164,7 +164,7 @@ step
     .mob Volatile Mutation
     .mob Vale Moth
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Botanist Taerix|r et les |cRXP_FRIENDLY_Apprentice Vishael|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Botaniste Ferrah|r et à l' |cRXP_FRIENDLY_Apprentie Vishael|r
     .turnin 9293 >> Rendez la quête Ce qui doit être fait...
     .accept 9294 >> Acceptez la quête Guérir le lac
     .target +Botanist Taerix
@@ -187,8 +187,8 @@ step
 step << Mage
 	.goto Azuremyst Isle,79.582,48.762
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Valaatu|r
-	.accept 9290 >> Acceptez Mirages Training
-	.turnin 9290 >> Rendez Mirages Training
+	.accept 9290 >> Acceptez la quête La formation de mage
+	.turnin 9290 >> Rendez la quête La formation de mage
     .train 1459 >> Apprenez [Intelligence des Arcanes]
     .train 116 >> Apprenez [Eclair de givre]
     .target Valaatu
@@ -198,8 +198,8 @@ step << Paladin
     .goto Azuremyst Isle,80.12,49.13,7,0
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Aurelon|r
     >>|cRXP_FRIENDLY_Aurelon|r peut patrouiller aux alentours
-	.accept 9287 >> Acceptez Paladin Training
-	.turnin 9287 >> Rendez Paladin Training
+	.accept 9287 >> Acceptez la quête La formation du paladin
+	.turnin 9287 >> Rendez la quête La formation du paladin
     .train 465 >>Apprenez [Aura de dévotion]
     .train 19740 >> Apprenez [Bénédiction de puissance]
     .train 20271 >> Apprenez [Jugement]
@@ -212,8 +212,8 @@ step
     >>|cRXP_FRIENDLY_Zalduun|r patrouille aux alentours
     .turnin 9409 >> Rendez la quête Livraison urgente
     .accept 9283 >> Acceptez la quête Sauvez les rescapés !
-    .accept 9291 >> Acceptez Priest Training << Priest
-    .turnin 9291 >> Rendez Priest Training << Priest
+    .accept 9291 >> Acceptez la quête La formation du prêtre << Priest
+    .turnin 9291 >> Rendez la quête La formation du prêtre << Priest
     .train 1243 >> Apprenez [Mot de pouvoir : Robustesse] << Priest
     .train 2052 >> Apprenez [Soins inférieurs] << Priest
     .train 589 >> Apprenez [Mot de l'ombre : Douleur] << Priest
@@ -221,8 +221,8 @@ step
 step << Shaman
     .goto Azuremyst Isle,79.278,49.126
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Firmanvaar|r
-    .accept 9421 >> Acceptez Shaman Training
-	.turnin 9421 >> Rendez Shaman Training
+    .accept 9421 >> Accept Shaman Training
+	.turnin 9421 >> Turn in Shaman Training
     .accept 9449 >> Acceptez la quête L'appel de la terre
 	.train 8042 >> Apprenez [Horion de terre]
     .target Firmanvaar
@@ -233,7 +233,7 @@ step << Shaman
     .unitscan Draenei Survivor
 step << Shaman
     .goto Azuremyst Isle,71.788,40.241
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Spirit of the Vale|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to the |cRXP_FRIENDLY_Spirit of the Vale|r
     .turnin 9449 >> Rendez la quête L'appel de la terre
     .accept 9450 >> Acceptez la quête L'appel de la terre
     .target Spirit of the Vale
@@ -247,7 +247,7 @@ step << Shaman
     .mob Restless Spirit of Earth
 step << Shaman
     .goto Azuremyst Isle,71.788,40.241
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Spirit of the Vale|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to the |cRXP_FRIENDLY_Spirit of the Vale|r
     .turnin 9450 >> Rendez la quête L'appel de la terre
     .accept 9451 >> Acceptez la quête L'appel de la terre
     .target Spirit of the Vale
@@ -274,16 +274,16 @@ step << Shaman
 step << Warrior
     .goto Azuremyst Isle,79.587,49.446
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Kore|r
-    .accept 9289 >> Acceptez Warrior Training
-	.turnin 9289 >> Rendez Warrior Training
+    .accept 9289 >> Acceptez la quête La formation du guerrier
+	.turnin 9289 >> Rendre la quête La formation du guerrier
     .train 100 >> Apprenez [Charge]
     .train 772 >> Apprenez [Pourfendre]
     .target Kore
 step << Hunter
 	.goto Azuremyst Isle,79.886,49.711
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Keilnei|r
-	.accept 9288 >> Acceptez Hunter Training
-	.turnin 9288 >> Rendez Hunter Training
+	.accept 9288 >> Acceptez la quête La formation de chasseur
+	.turnin 9288 >> Rendez la quête La formation de chasseur
     .train 1978 >>Apprenez [Morsure de serpent]
     .target Keilnei
 
@@ -292,7 +292,7 @@ step << Hunter
 
 step << Priest
 	.goto Azuremyst Isle,79.254,50.887
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ryosh|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Ryosh|r
     >>|cRXP_BUY_Achetez 10|r [Refreshing Spring Water] |cRXP_BUY_à Brother Danil|r
     .collect 159,10 --Collect Refreshing Spring Water (x15)
     .target Ryosh
@@ -311,12 +311,12 @@ step << Shaman/Hunter
     .target Mura
 step
     .goto Azuremyst Isle,79.419,51.235
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Technician Zhanaa|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Technicienne Zhanaa|r
     .accept 9305 >> Acceptez la quête Pièces de rechange
     .target Technician Zhanaa
 step
     .goto Azuremyst Isle,79.486,51.620
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Vindicator Aldar|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Redresseur de torts Aldar|r
     .accept 9303 >> Acceptez la quête Inoculation
     .target Vindicator Aldar
 step
@@ -357,18 +357,18 @@ step
     .subzone 3527 >> Retournez sur le Site du Crash
 step
     .goto 1943/1,3865.399,6144.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Vindicator Aldar|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Redresseur de torts Aldar|r
     .target Vindicator Aldar
     .turnin 9303 >>Rendez la quête Inoculation
     .accept 9309 >>Acceptez la quête L'éclaireur disparu
 step
     .goto 1943/1,3865.000,6157.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Technician Zhanaa|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Technicienne Zhanaa|r
     .target Technician Zhanaa
     .turnin 9305 >>Rendez la quête Pièces de rechange
 step
     .goto 1943/1,3877.000,6284.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Botanist Taerix|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Botaniste Taerix|r
     .target Botanist Taerix
     .turnin 9294 >>Rendez la quête Guérir le lac
 step
@@ -394,7 +394,7 @@ step
     .target Aurok
 step
     .goto Azuremyst Isle,79.139,46.536
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Botanist Taerix|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Botaniste Taerix|r
     .turnin 9294 >> Rendez la quête Guérir le lac
     .target Botanist Taerix
 step
@@ -459,14 +459,14 @@ step
 step
     #label BloodElfSpy
     .goto Azuremyst Isle,79.488,51.622
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Vindicator Aldar|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Redresseur de torts Aldar|r
     .turnin 9311 >> Rendez la quête L'espionne elfe de sang
     .turnin 9798 >> Rendez la quête Les plans des Elfes de sang
     .accept 9312 >> Acceptez la quête L'émetteur
     .target Vindicator Aldar
 step
     .goto Azuremyst Isle,79.422,51.234
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Technician Zhanaa|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Technicienne Zhanaa|r
     .turnin 9312 >> Rendez la quête L'émetteur
     .accept 9313 >> Acceptez la quête En route pour le Guet d'azur
     .target Technician Zhanaa
@@ -500,7 +500,7 @@ step
 	#completewith next
     >>Gardez un œil pour un |cRXP_FRIENDLY_Draenei Youngling|r
     >>Lorsqu'ils sont en combat, lancez [Don des Naaru] sur eux, puis acceptez la quête
-	.accept 9612 >> Acceptez A Hearty Thanks!
+	.accept 9612 >> Acceptez la quête Merci du fond du cœur !
 	.unitscan Draenei Youngling
 step
     .goto Azuremyst Isle,53.9,34.4
@@ -517,14 +517,14 @@ step
     .subzone 3576 >> Voyagez vers le guet d'Azur. Suivez la flèche pour y arriver en sécurité
 step
     .goto Azuremyst Isle,48.391,51.771
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Anchorite Fateema|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Anachorète Fateema|r
     .accept 9463 >> Acceptez la quête Usage médical
     .target Anchorite Fateema
 step
 	.isOnQuest 9612
     .goto Azuremyst Isle,47.110,50.603
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Exarque Menelaous|r
-	.turnin 9612 >> Rendez A Hearty Thanks!
+	.turnin 9612 >> Rendez la quête Merci du fond du cœur !
     .turnin 9455 >> Rendez la quête Une étrange trouvaille
     .accept 9456 >> Acceptez la quête Nettoyage des traquenuits, île n°2
     .target Exarch Menelaous
@@ -537,7 +537,7 @@ step
     .target Exarch Menelaous
 step
     .goto Azuremyst Isle,48.7,50.2
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Technician Dyvuun|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Technicien Dyvuun|r
     .turnin 9313 >> Rendez la quête En route pour le Guet d'azur
     .target Technician Dyvuun
 step
@@ -548,14 +548,14 @@ step
 step
 	.goto Azuremyst Isle,48.336,49.144
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Hôtesse Chellan|r.
-    .home >> Liez votre Pierre de Foyer à Southshore Watch
+    .home >> Liez votre Pierre de foyer au Guet d'azur
     .target Caregiver Chellan
     .bindlocation 3576
     .subzoneskip 3576,1
 step << Priest
     .goto Azuremyst Isle,48.603,49.285
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Guvan|r
-    .accept 9586 >> Acceptez Help Tavara
+    .accept 9586 >> Acceptez la quête Aider Tavara
     .train 591 >>Apprenez [Châtiment]
     .train 17 >>Apprenez [Mot de pouvoir : Bouclier]
     .target Guvan
@@ -600,7 +600,7 @@ step << Paladin
 step << Warrior
     .goto Azuremyst Isle,49.579,53.107
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Nabek|r
-    >>|cRXP_BUY_Achetez un|r |T135321:0|t[Gladius] |cRXP_BUY_si vous pouvez vous le permettre|r
+    >>|cRXP_BUY_Buy a|r |T135321:0|t[Gladius] |cRXP_BUY_if you can afford it|r
     .collect 2488,1 --Collect Gladius (1)
     .target Nabek
     .money <0.0536
@@ -632,7 +632,7 @@ step
 	#completewith level8
     >>Gardez un œil pour un |cRXP_FRIENDLY_Draenei Youngling|r
     >>Lorsqu'ils sont en combat, lancez [Don des Naaru] sur eux, puis acceptez la quête
-	.accept 9612 >> Acceptez A Hearty Thanks!
+	.accept 9612 >> Acceptez la quête Merci du fond du cœur !
 	.unitscan Draenei Youngling
 step
     #completewith LeavesTree
@@ -660,7 +660,7 @@ step
     .target "Cookie" McWeaksauce
 step << Warrior/Paladin
     .goto Azuremyst Isle,46.355,71.192
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Blacksmith Calypso|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Forgeron Calypso|r
     >>Ceci vous permettra de fabriquer des [Pierre à aiguiser brute] et des [Caillou brut] qui augmenteront vos dégâts en mêlée de 2
     .train 2018 >> Apprenez [Forge]
     .target Blacksmith Calypso
@@ -690,7 +690,7 @@ step
     .turnin 9512 >> Rendez la quête Jumbo gumbo du cuistot
     .target "Cookie" McWeaksauce
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Admiral Odesyus|r et les |cRXP_FRIENDLY_Priestess Kyleen Il'dinare|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Amiral Odesyus|r et à la |cRXP_FRIENDLY_Prêtresse Kyleen Il'dinare|r
     .turnin 9506 >> Rendez la quête Il faut bien commencer quelque part
     .accept 9530 >> Acceptez la quête Un plan bourgeonne
     .target +Admiral Odesyus
@@ -700,7 +700,7 @@ step
     .goto Azuremyst Isle,47.131,70.289
 step
     .goto Azuremyst Isle,47.243,69.998
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Archaeologist Adamant Ironheart|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Archéologue Adamant Cœur-de-Fer|r
     .accept 9523 >> Acceptez la quête Fragile et précieux - à manipuler avec précaution
     .target Archaeologist Adamant Ironheart
 step
@@ -756,7 +756,7 @@ step << Hunter
     .train 14260 >> Apprenez [Attaque du raptor]
     .target Acteon
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Anchorite Fateema|r et les |cRXP_FRIENDLY_Daedal|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Anachorète Fateema|r et à |cRXP_FRIENDLY_Daedal|r
     .turnin 9463 >> Rendez la quête Usage médical
     .target +Anchorite Fateema
     .goto Azuremyst Isle,48.390,51.770
@@ -768,7 +768,7 @@ step
     .isOnQuest 9612
     .goto Azuremyst Isle,47.110,50.603
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Exarque Menelaous|r
-    .turnin 9612 >> Rendez A Hearty Thanks!
+    .turnin 9612 >> Rendez la quête Merci du fond du cœur !
     .target Exarch Menelaous
 step << Shaman
     .goto Azuremyst Isle,48.053,50.419
@@ -784,22 +784,22 @@ step
 step
     #label TenderloinRecipe
     .goto Azuremyst Isle,49.365,51.086
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Cryptographer Aurren|r
-    .accept 9538 >> Acceptez Learning the Language
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Cryptographe Aurren|r
+    .accept 9538 >> Acceptez la quête Apprendre la langue
     .target Cryptographer Aurren
 step
 	.use 23818 >>Utilisez le [Manuel de langue furbolg calmepin]
     .complete 9538,1 --Stillpine Furbolg Language Primer Read
 step
     .goto Azuremyst Isle,49.439,50.977
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem of Akida|r
-    .turnin 9538 >> Rendez Learning the Language
-    .accept 9539 >> Acceptez Totem of Coo
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem d'Akida|r
+    .turnin 9538 >> Rendez la quête Apprendre la langue
+    .accept 9539 >> Acceptez la quête Le totem de Coo
     .target Totem of Akida
 step << Priest
     .goto Azuremyst Isle,48.603,49.285
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Guvan|r
-    .turnin 9586 >> Rendez Help Tavara
+    .turnin 9586 >> Rendez la quête Aider Tavara
     .trainer >> Apprenez vos sorts de classe
     .target Guvan
 step << Paladin
@@ -824,7 +824,7 @@ step
 	#completewith AncientRelics
     >>Gardez un œil pour un |cRXP_FRIENDLY_Draenei Youngling|r
     >>Lorsqu'ils sont en combat, lancez [Don des Naaru] sur eux, puis acceptez la quête
-	.accept 9612 >> Acceptez A Hearty Thanks!
+	.accept 9612 >> Acceptez la quête Merci du fond du cœur !
 	.unitscan Draenei Youngling
 step
 	#completewith TotemofTikti
@@ -837,9 +837,9 @@ step
 step
 	.goto Azuremyst Isle,49.9,45.9,100,0
     .goto Azuremyst Isle,55.233,41.643
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem of Coo|r
-    .turnin 9539 >> Rendez Totem of Coo
-    .accept 9540 >> Acceptez Totem of Tikti
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem de Coo|r
+    .turnin 9539 >> Rendez la quête Le totem de Coo
+    .accept 9540 >> Acceptez la quête Le totem de Tikti
     .target Totem of Coo
 step
     #loop
@@ -853,9 +853,9 @@ step
 step
     #label TotemofTikti
     .goto Azuremyst Isle,64.475,39.772
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem of Tikti|r
-    .turnin 9540 >> Rendez Totem of Tikti
-    .accept 9541 >> Accept Le Totem de Yor RP
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem de Tikti|r
+    .turnin 9540 >> Rendez la quête Totem de Tikti
+    .accept 9541 >> Acceptez la quête Le totem de Yor
     .timer 30,Le Totem de Yor RP
     .target Totem of Tikti
 step
@@ -875,9 +875,9 @@ step
     .target Diktynna
 step
     .goto Azuremyst Isle,63.116,67.880
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem of Yor|r sous l'eau
-    .turnin 9541 >> Turn in Le Totem de Yor RP
-    .accept 9542 >> Accept Le Totem de Vark RP
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem de Yor|r sous l'eau
+    .turnin 9541 >> Rendez la quête Le totem de Yor
+    .accept 9542 >> Acceptez la quête Le totem de Vark
     .timer 71,Le Totem de Vark RP
     .target Totem of Yor
 step
@@ -889,9 +889,9 @@ step
     .goto Azuremyst Isle,28.115,62.391,30 >> Voyagez vers l'ouest de l'Île de Brume-Azur
 step
     .goto Azuremyst Isle,28.115,62.391
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem of Vark|r
-    .turnin 9542 >> Turn in Le Totem de Vark RP
-    .accept 9544 >> Accept Les Prophecy of Akida
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Totem de Vark|r
+    .turnin 9542 >> Rendez la quête Le totem de Vark
+    .accept 9544 >> Acceptez la quête La prophétie d'Akida
     .target Totem of Vark
 step
     .aura -30448
@@ -990,7 +990,7 @@ step
     .target Cowlen
 step
     #completewith next
-	.hs >> Hearth to Guet d'azur
+	.hs >> Utilisez votre Pierre de foyer pour revenir au Guet d'azur
     .bindlocation 3576,1
 step
     .goto 1943/1,5182.200,6172.300
@@ -1004,10 +1004,10 @@ step
     .turnin 9473 >>Rendez la quête Une tentative alternative
 step
     .goto 1943/1,5090.399,6159.300
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Arugoo of the Stillpine|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Arugoo des Calmepins|r
     .target Arugoo of the Stillpine
-    .turnin 9544 >>Turn in Les Prophecy of Akida
-    .accept 9559 >>Acceptez Stillpine Hold
+    .turnin 9544 >>Rendez la quête La prophétie d'Akida
+    .accept 9559 >>Accept Stillpine Hold
 step
     .goto 1943/1,5073.300,6136.100
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Actéon|r.
@@ -1016,14 +1016,14 @@ step
     .turnin 10324 >>Rendez la quête La grande chasse aux frôle-lune
 step
     .goto Azuremyst Isle,47.243,69.998
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Archaeologist Adamant Ironheart|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Archéologue Adamant Cœur-de-Fer|r
     .turnin 9523 >> Rendez la quête Fragile et précieux - à manipuler avec précaution
     .target Archaeologist Adamant Ironheart
 step
     .goto Azuremyst Isle,47.038,70.206
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Admiral Odesyus|r
     .turnin 9531 >> Rendez la quête L'art du camouflage ne se perd pas
-    .accept 9537 >> Acceptez Show Gnomercy
+    .accept 9537 >> Acceptez la quête Le gnominé est...
     .target Admiral Odesyus
 step
     .goto Azuremyst Isle,47.131,70.289
@@ -1038,7 +1038,7 @@ step -- to avoid long RP incase turned in in above step
 step
     #completewith next
     .goto Azuremyst Isle,46.219,70.983
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Logan Daniel|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Logan Daniel|r
     .vendor >> Vendez ce dont vous n'avez pas besoin au marchand en attendant la fin du RP << !Hunter
     >>|cRXP_BUY_Achetez des|r [Flèches grossières] |cRXP_BUY_au marchand en attendant la fin du RP|r << Hunter
     .collect 2512,1000 << Hunter --Rough Arrow (1000)
@@ -1046,7 +1046,7 @@ step
 step
     .goto Azuremyst Isle,47.131,70.289
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Prêtresse Kyleen Il'dinare|r
-    .accept 9515 >> Acceptez Warlord Sriss'tiz
+    .accept 9515 >> Accept Warlord Sriss'tiz
     .target Priestess Kyleen Il'dinare
 step
     .goto Azuremyst Isle,50.2,70.6,40,0
@@ -1061,13 +1061,13 @@ step
 step
     .goto Azuremyst Isle,47.038,70.206
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Admiral Odesyus|r
-    .turnin 9537 >> Rendez Show Gnomercy
-    .accept 9602 >> Acceptez Deliver Them From Evil...
+    .turnin 9537 >> Rendez la quête Le gnominé est...
+    .accept 9602 >> Acceptez la quête Délivrez-les du mal...
     .target Admiral Odesyus
 step << !Hunter
     .isOnQuest 9515
     .goto Azuremyst Isle,26.75,75.84
-    .subzone 3569 >> Entrez dans la grotte du Creux de la marée
+    .subzone 3569 >> Enter the Tides' Hollow cave
 step << !Hunter
     #completewith next
     .goto Azuremyst Isle,26.33,73.79,15 >> Descendez à l'étage inférieur
@@ -1081,18 +1081,18 @@ step << !Hunter
 step << !Hunter
     #optional
     .isOnQuest 9515
-    .goto Azuremyst Isle,26.75,75.84,10 >> Quittez la grotte du Creux de la marée
+    .goto Azuremyst Isle,26.75,75.84,10 >> Exit the Tides' Hollow cave
     .subzoneskip 3569,1
 step << !Hunter
 	#completewith next
     >>Gardez un œil pour un |cRXP_FRIENDLY_Draenei Youngling|r
     >>Lorsqu'ils sont en combat, lancez [Don des Naaru] sur eux, puis acceptez la quête
-	.accept 9612 >> Acceptez A Hearty Thanks!
+	.accept 9612 >> Acceptez la quête Merci du fond du cœur !
 	.unitscan Draenei Youngling
 step << !Hunter
     .goto Azuremyst Isle,47.131,70.289
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Prêtresse Kyleen Il'dinare|r
-    .turnin 9515 >> Rendez Warlord Sriss'tiz
+    .turnin 9515 >> Turn in Warlord Sriss'tiz
     .target Priestess Kyleen Il'dinare
 step << !Hunter
     .goto Azuremyst Isle,46.681,70.540
@@ -1107,14 +1107,14 @@ step << !Hunter
 step
     .goto Azuremyst Isle,47.110,50.603
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Exarque Menelaous|r
-    .turnin 9602 >> Rendez Deliver Them From Evil...
+    .turnin 9602 >> Rendez la quête Délivrez-les du mal...
     .accept 9623 >> Acceptez la quête Il est temps de grandir
     .target Exarch Menelaous
 step
     .isOnQuest 9612
     .goto Azuremyst Isle,47.110,50.603
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Exarque Menelaous|r
-    .turnin 9612 >> Rendez A Hearty Thanks!
+    .turnin 9612 >> Rendez la quête Merci du fond du cœur !
     .target Exarch Menelaous
 step << Shaman
     .goto Azuremyst Isle,48.053,50.419
@@ -1126,7 +1126,7 @@ step << Shaman
 step << Hunter
     .goto Azuremyst Isle,49.780,51.938
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Actéon|r.
-    .accept 9757 >> Acceptez Seek Huntress Kella Nightbow
+    .accept 9757 >> Accept Seek Huntress Kella Nightbow
     .trainer >> Apprenez vos sorts de classe
     .target Acteon
 step << Priest
@@ -1151,12 +1151,12 @@ step << Warrior
     .goto Azuremyst Isle,50.023,50.515
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ruada|r
     .trainer >> Apprenez vos sorts de classe
-    .accept 9582 >> Acceptez Strength of One
+    .accept 9582 >> Accept Strength of One
     .target Ruada
 step << Hunter
     .goto Azuremyst Isle,24.183,54.341
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Huntress Kella Nightbow|r
-    .turnin 9757 >> Rendez Seek Huntress Kella Nightbow
+    .turnin 9757 >> Turn in Seek Huntress Kella Nightbow
     .accept 9591 >> Acceptez la quête Dompter la bête
     .target Huntress Kella Nightbow
 step << Hunter
@@ -1167,7 +1167,7 @@ step << Hunter
 step << Hunter
     .isOnQuest 9515
     .goto Azuremyst Isle,26.75,75.84
-    .subzone 3569 >> Entrez dans la grotte du Creux de la marée
+    .subzone 3569 >> Enter the Tides' Hollow cave
 step << Hunter
     #completewith next
     .goto Azuremyst Isle,26.33,73.79,15 >> Descendez à l'étage inférieur
@@ -1178,12 +1178,12 @@ step << Hunter
     .mob Warlord Sriss'tiz
 step << Hunter
     .isOnQuest 9515
-    .goto Azuremyst Isle,26.75,75.84,10 >> Quittez la grotte du Creux de la marée
+    .goto Azuremyst Isle,26.75,75.84,10 >> Exit the Tides' Hollow cave
     .subzoneskip 3569,1
 step << Hunter
     .goto Azuremyst Isle,47.131,70.289
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Prêtresse Kyleen Il'dinare|r
-    .turnin 9515 >> Rendez Warlord Sriss'tiz
+    .turnin 9515 >> Turn in Warlord Sriss'tiz
     .target Priestess Kyleen Il'dinare
 step << Hunter
     .goto Azuremyst Isle,46.681,70.540
@@ -1203,9 +1203,9 @@ step << Hunter
     .target Huntress Kella Nightbow
 step
     .goto The Exodar,81.488,51.449
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Torallius the Pack Handler|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Torallius the Pack Handler|r
     .turnin 9623 >> Rendez la quête Il est temps de grandir
-    .accept 9625 >> Acceptez Elekks Are Serious Business
+    .accept 9625 >> Accept Elekks Are Serious Business
     .target Torallius the Pack Handler
 step << Hunter
     .goto Azuremyst Isle,34.56,34.04,60,0
@@ -1230,7 +1230,7 @@ step << Hunter
     .goto Azuremyst Isle,24.183,54.341
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Huntress Kella Nightbow|r
     .turnin 9593 >> Rendez la quête Dompter la bête
-    .accept 9675 >> Acceptez Beast Training
+    .accept 9675 >> Accept Beast Training
     .target Huntress Kella Nightbow
 step << Hunter
     .isOnQuest 9675
@@ -1239,7 +1239,7 @@ step << Hunter
 	.goto The Exodar,53.79,86.11,30,0
     .goto The Exodar,44.240,86.612
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ganaar|r
-    .turnin 9675 >> Rendez Beast Training
+    .turnin 9675 >> Turn in Beast Training
 	.trainer >> Apprenez les compétences de votre familier
     .target Ganaar
 step << Hunter
@@ -1271,19 +1271,19 @@ step << Hunter
 	--.link https://www.youtube.com/watch?v=WUWNGyQWJw8 >> |cRXP_WARN_Click here for video reference|r
 step
     .goto Azuremyst Isle,44.762,23.906
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Moordo|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Moordo|r
     .target Moordo
-    .accept 9560 >> Acceptez Beasts of the Apocalypse!
+    .accept 9560 >> Accept Beasts of the Apocalypse!
 step
     .goto Azuremyst Isle,44.627,23.481
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gurf|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Gurf|r
     .target Gurf
-    .accept 9562 >> Acceptez Murdaloc... Why Here? Why Now?
+    .accept 9562 >> Accept Murlocs... Why Here? Why Now?
 step
     .goto Azuremyst Isle,46.685,20.617
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_High Chief Stillpine|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_High Chief Stillpine|r
     .target High Chief Stillpine
-    .turnin 9559 >> Rendez Stillpine Hold
+    .turnin 9559 >> Turn in Stillpine Hold
 step << Hunter
     .goto Azuremyst Isle,54.7,18.4
 	.cast 1515 >> Lancez [Approvisionner la bête] sur un |cRXP_ENEMY_Ravager Specimen|r pour le dompter
@@ -1295,7 +1295,7 @@ step << Shaman
     .mob Ravager Specimen
 step << Shaman
     .goto Azuremyst Isle,59.534,17.951
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Temper|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Temper|r
     .turnin 9464 >> Rendez la quête L'appel du feu
     .accept 9465 >> Acceptez la quête L'appel du feu
     .target Temper
@@ -1321,19 +1321,19 @@ step << Warrior
     .mob Death Ravager
 step
     .goto Azuremyst Isle,44.762,23.906
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Moordo|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Moordo|r
     .target Moordo
-    .turnin 9560 >> Rendez Beasts of the Apocalypse!
+    .turnin 9560 >> Turn in Beasts of the Apocalypse!
 step
     .goto Azuremyst Isle,46.904,21.160
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Stillpine the Younger|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Stillpine the Younger|r
     .target Stillpine the Younger
-    .accept 9573 >> Acceptez Chieftain Oomooroo
+    .accept 9573 >> Accept Chieftain Oomooroo
 step
     .goto Azuremyst Isle,46.685,20.617
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_High Chief Stillpine|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_High Chief Stillpine|r
     .target High Chief Stillpine
-    .accept 9565 >> Acceptez Search Stillpine Hold
+    .accept 9565 >> Accept Search Stillpine Hold
 step
     .isOnQuest 9573,9565
     .goto Azuremyst Isle,45.391,18.194,20 >> Entrez dans la grotte du repaire des Calmepins
@@ -1369,13 +1369,13 @@ step
     .goto Azuremyst Isle,50.632,11.544
     >>Cliquez sur le |cRXP_PICK_Blood Crystal|r
     >>|cRXP_WARN_Évitez de tuer |cRXP_ENEMY_The Kurken|r si possible car vous aurez besoin de le tuer bientôt|r
-    .turnin 9565 >> Rendez Search Stillpine Hold
-    .accept 9566 >> Acceptez Blood Crystals
+    .turnin 9565 >> Turn in Search Stillpine Hold
+    .accept 9566 >> Accept Blood Crystals
 step
     #completewith next
     >>Tuez les |cRXP_ENEMY_Crazed Wildkins|r << !Shaman
     >>Tuez les |cRXP_ENEMY_Crazed Wildkins|r. Dépouillez-les pour leur |cRXP_LOOT_Ritual Torch|r << Shaman
-    >>|cRXP_WARN_Vous terminerez ceci sous peu si vous ne l'avez pas encore fait|r
+    >>|cRXP_WARN_You will finish this shortly if you haven't yet|r
     .complete 9573,2 --Kill Crazed Wildkin (x9)
     .complete 9465,1 << Shaman --Collect Ritual Torch (x1)
     .mob Crazed Wildkin
@@ -1384,24 +1384,24 @@ step
     .goto Azuremyst Isle,45.391,18.194,12 >> Quittez la grotte
 step
     .goto Azuremyst Isle,46.685,20.617
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_High Chief Stillpine|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_High Chief Stillpine|r
     .target High Chief Stillpine
-    .turnin 9566 >> Rendez Blood Crystals
+    .turnin 9566 >> Turn in Blood Crystals
 step
     #optional
     .isQuestComplete 9573
     .goto Azuremyst Isle,46.904,21.160
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Stillpine the Younger|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Stillpine the Younger|r
     .target Stillpine the Younger
-    .turnin 9573 >> Rendez Chieftain Oomooroo
+    .turnin 9573 >> Turn in Chieftain Oomooroo
 step
     .goto Azuremyst Isle,46.972,22.266
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Kurz the Revelator|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Kurz the Revelator|r
     .target Kurz the Revelator
-    .accept 9570 >> Accept Les Kurken is Lurkin'
+    .accept 9570 >> Accept The Kurken is Lurkin'
 step
 	.goto Azuremyst Isle,46.964,22.011
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Parkat Steelfur|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Parkat Steelfur|r
     .vendor >> |cRXP_BUY_Achetez une|r [Petite sacoche marron]
     .target Parkat Steelfur
     .subzoneskip 3572,1
@@ -1431,36 +1431,36 @@ step
 step
     .isQuestComplete 9573
     .goto Azuremyst Isle,46.904,21.160
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Stillpine the Younger|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Stillpine the Younger|r
     .target Stillpine the Younger
-    .turnin 9573 >> Rendez Chieftain Oomooroo
+    .turnin 9573 >> Turn in Chieftain Oomooroo
 step
     .goto Azuremyst Isle,46.972,22.266
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Kurz the Revelator|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Kurz the Revelator|r
     .target Kurz the Revelator
-    .turnin 9570 >> Turn in Les Kurken is Lurkin'
-    .accept 9571 >> Accept Les Kurken's Hide
+    .turnin 9570 >> Turn in The Kurken is Lurkin'
+    .accept 9571 >> Accept The Kurken's Hide
 step << Shaman
     .goto Azuremyst Isle,46.685,20.617
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_High Chief Stillpine|r
-    .accept 9622 >> Acceptez Warn Your People
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_High Chief Stillpine|r
+    .accept 9622 >> Accept Warn Your People
     .target High Chief Stillpine
 step
 	#label end
     .goto Azuremyst Isle,44.762,23.906
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Moordo|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Moordo|r
     .target Moordo
-    .turnin 9571 >> Turn in Les Kurken's Hide
+    .turnin 9571 >> Turn in The Kurken's Hide
 step << Shaman
     .goto Azuremyst Isle,59.534,17.951
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Temper|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Temper|r
     .turnin 9465 >> Rendez la quête L'appel du feu
     .accept 9467 >> Acceptez la quête L'appel du feu
     .target Temper
 step << Shaman
     .goto Azuremyst Isle,47.110,50.603
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Exarque Menelaous|r
-    .turnin 9622 >> Rendez Warn Your People
+    .turnin 9622 >> Turn in Warn Your People
     .target Exarch Menelaous
 step << Shaman
     #completewith Wickerman
@@ -1485,7 +1485,7 @@ step << Shaman
     .use 24335
 step << Shaman
     .goto Azuremyst Isle,59.534,17.951
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Temper|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Temper|r
     .turnin 9467 >> Rendez la quête L'appel du feu
     .accept 9468 >> Acceptez la quête L'appel du feu
     .target Temper
@@ -1510,7 +1510,7 @@ step
     .use 23850 >> Utilisez la [|cRXP_LOOT_Gurf's Dignity|r] pour commencer la quête
     >>|cRXP_ENEMY_Murgurgula|r patrouille le long de la côte
 	.collect 23850,1,9564,1 --Gurf's Dignity (1)
-    .accept 9564 >> Acceptez Gurf's Dignity
+    .accept 9564 >> Accept Gurf's Dignity
 	.unitscan Murgurgula
 step
     #loop
@@ -1529,30 +1529,30 @@ step
     .mob Siltfin Hunter
 step
     .goto Azuremyst Isle,44.627,23.481
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gurf|r
-    .turnin 9564 >> Rendez Gurf's Dignity
-    .turnin 9562 >> Rendez Murdaloc Why Here? Why Now?
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Gurf|r
+    .turnin 9564 >> Turn in Gurf's Dignity
+    .turnin 9562 >> Turn in Murlocs... Why Here? Why Now?
     .target Gurf
 step
     .goto Bloodmyst Isle,63.5,88.8
 	.zone Bloodmyst Isle >> Voyagez vers l'Île de Brume-Sang
 step
     .goto Bloodmyst Isle,63.426,88.787
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Aonar|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Aonar|r
     .target Aonar
-    .accept 9624 >> Acceptez A Favorite Treat
+    .accept 9624 >> Accept A Favorite Treat
 step
     .isOnQuest 9625
     .goto Bloodmyst Isle,63.036,87.905
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Vorkhan the Elekk Herder|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Vorkhan the Elekk Herder|r
     .target Vorkhan the Elekk Herder
-    .turnin 9625 >> Rendez Elekks Are Serious Business
-    .accept 9634 >> Acceptez Alien Predators
+    .turnin 9625 >> Turn in Elekks Are Serious Business
+    .accept 9634 >> Accept Alien Predators
 step
     .goto Bloodmyst Isle,63.036,87.905
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Vorkhan the Elekk Herder|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Vorkhan the Elekk Herder|r
     .target Vorkhan the Elekk Herder
-    .accept 9634 >> Acceptez Alien Predators
+    .accept 9634 >> Accept Alien Predators
 step
     #completewith next
 	>>Ramassez les |cRXP_LOOT_Sand Pears|r sur le sol
@@ -1588,18 +1588,18 @@ step
     .complete 9624,1 --Collect Sand Pear (x10)
 step
     .goto Bloodmyst Isle,63.426,88.787
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Aonar|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Aonar|r
     .target Aonar
-    .turnin 9624 >> Rendez A Favorite Treat
+    .turnin 9624 >> Turn in A Favorite Treat
 step
     .goto Bloodmyst Isle,63.036,87.905
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Vorkhan the Elekk Herder|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Vorkhan the Elekk Herder|r
     .target Vorkhan the Elekk Herder
-    .turnin 9634 >> Rendez Alien Predators
+    .turnin 9634 >> Turn in Alien Predators
 step
     .goto Bloodmyst Isle,68.257,80.999
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Princess Stillpine|r
-    .accept 9667 >> Acceptez Saving Princess Stillpine
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Princess Stillpine|r
+    .accept 9667 >> Accept Saving Princess Stillpine
     .target Princess Stillpine
 step
     .goto Bloodmyst Isle,64.2,76.8
@@ -1617,7 +1617,7 @@ step
 step
     .goto Bloodmyst Isle,62.998,87.541
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Kessel|r
-    .accept 9663 >> Accept Les Kessel Run
+    .accept 9663 >> Accept The Kessel Run
     .target Kessel
 step
     .isOnQuest 9663
@@ -1638,14 +1638,14 @@ step
     .accept 9603 >> Acceptez la quête Des lits, des bandages, etc.
 step
     .goto Bloodmyst Isle,55.156,55.953
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Stillpine Ambassador Olorg|r
-    .turnin 9667 >> Rendez Saving Princess Stillpine
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Stillpine Ambassador Olorg|r
+    .turnin 9667 >> Turn in Saving Princess Stillpine
     .target Stillpine Ambassador Olorg
 step
     .goto Bloodmyst Isle,56.428,56.817
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Maatparm|r
     .target Maatparm
-    .accept 9648 >> Acceptez Maatparm Mushroom Menagerie
+    .accept 9648 >> Accept Maatparm Mushroom Menagerie
 step
     #completewith next
     .goto Bloodmyst Isle,57.680,53.876
@@ -1656,7 +1656,7 @@ step
     .goto Bloodmyst Isle,57.680,53.876
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Laando|r
     .target Laando
-    .fp Blood Watch>> Allez au maître des gryphons à Baie-du-Butin
+    .fp Blood Watch>> Get the Blood Watch flight path
     .subzoneskip 3584,1
 step
     #optional
@@ -1667,26 +1667,26 @@ step
 step
     .goto Bloodmyst Isle,52.684,53.214
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Exarch Admetius|r
-    .accept 9693 >> Acceptez What Argus Means to Me
+    .accept 9693 >> Accept What Argus Means to Me
     .target Exarch Admetius
 step
     .goto Bloodmyst Isle,52.588,53.207
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Harbinger Mikolaas|r
-    .accept 9581 >> Acceptez Learning from the Crystals
+    .accept 9581 >> Accept Learning from the Crystals
     .target Harbinger Mikolaas
 step
     .solo
     .goto Bloodmyst Isle,55.429,55.266
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Redresseur de torts Boros|r
     .target Vindicator Boros
-    .turnin 9693 >> Rendez What Argus Means to Me
+    .turnin 9693 >> Turn in What Argus Means to Me
 step
     .group
     .goto Bloodmyst Isle,55.429,55.266
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Redresseur de torts Boros|r
     .target Vindicator Boros
-    .turnin 9693 >> Rendez What Argus Means to Me
-    .accept 9694 >> Acceptez Blood Watch
+    .turnin 9693 >> Turn in What Argus Means to Me
+    .accept 9694 >> Accept Blood Watch
 step
     #optional
     #sticky
@@ -1710,7 +1710,7 @@ step
     .goto Bloodmyst Isle,55.429,55.266
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Redresseur de torts Boros|r
     .target Vindicator Boros
-    .turnin 9694 >> Rendez Blood Watch
+    .turnin 9694 >> Turn in Blood Watch
 step
     #completewith ImpactSiteCrystalSample
     .xp 12
@@ -1755,7 +1755,7 @@ step
 step
     .goto Bloodmyst Isle,62.998,87.541
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Kessel|r
-    .accept 9663 >> Accept Les Kessel Run
+    .accept 9663 >> Accept The Kessel Run
     .target Kessel
 step
     #completewith next
@@ -1768,8 +1768,8 @@ step
     *Suivez la route vers le sud
 step << !Shaman
     .goto Azuremyst Isle,46.685,20.617
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_High Chief Stillpine|r
-    .accept 9622 >> Acceptez Warn Your People
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_High Chief Stillpine|r
+    .accept 9622 >> Accept Warn Your People
     .target High Chief Stillpine
 step
     .goto Azuremyst Isle,49.25,49.53
@@ -1785,8 +1785,8 @@ step << Mage
 step << Warrior
     .goto Azuremyst Isle,50.023,50.515
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ruada|r
-    .turnin 9582 >> Rendez Strength of One
-    .accept 10350 >> Acceptez Behomat
+    .turnin 9582 >> Turn in Strength of One
+    .accept 10350 >> Accept Behomat
     .target Ruada
     .subzoneskip 3576,1
 step << Warrior
@@ -1834,7 +1834,7 @@ step << Shaman
 step
     #optional
     .use 23910 >> Utilisez la [Communication des Elfes de sang] pour commencer la quête
-    .accept 9616 >> Acceptez Bandits!
+    .accept 9616 >> Accept Bandits!
     .itemcount 23910,1
 step
     #optional
@@ -1848,11 +1848,11 @@ step
     .isOnQuest 9612
     .goto Azuremyst Isle,47.110,50.603
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Exarque Menelaous|r
-    .turnin 9612 >> Rendez A Hearty Thanks!
+    .turnin 9612 >> Rendez la quête Merci du fond du cœur !
     .target Exarch Menelaous
 step
     .goto Azuremyst Isle,48.391,51.771
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Anchorite Fateema|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Anachorète Fateema|r
     .train 3273 >> Apprenez [Premiers soins]
     .target Anchorite Fateema
 step
@@ -1867,7 +1867,7 @@ step
 step << !Shaman
     .goto Azuremyst Isle,47.110,50.603
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à l' |cRXP_FRIENDLY_Exarque Menelaous|r
-    .turnin 9622 >> Rendez Warn Your People
+    .turnin 9622 >> Turn in Warn Your People
     .target Exarch Menelaous
 step
     #completewith next
@@ -1876,7 +1876,7 @@ step
     .goto 1947/1,5903.899,6593.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Caregiver Breel|r
     .target Caregiver Breel
-    .home >> Set your Hearthstone to Les Exodar
+    .home >> Set your Hearthstone to The Exodar
     .bindlocation 3557
 step
     #ah
@@ -1997,7 +1997,7 @@ step << Warrior
 step << Warrior
     .goto The Exodar,55.580,82.290
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Behomat|r
-    .turnin 10350 >> Rendez Behomat
+    .turnin 10350 >> Turn in Behomat
     .target Behomat
 step << Shaman
     .goto The Exodar,32.844,54.484

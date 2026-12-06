@@ -67,8 +67,8 @@ step
     .goto The Barrens,51.5,30.1
 .target 药剂师赫布瑞姆
 >>与 |cRXP_FRIENDLY_药剂师赫布瑞姆|r 对话
-    .accept 848 >>接受任务菌类孢子
-    .accept 1492 >>接受任务码头管理员迪兹维格
+    .accept 848 >>接受任务 菌类孢子
+    .accept 1492 >>接受任务 码头主管迪兹维格
 step
     #sticky
     #completewith next
@@ -197,7 +197,7 @@ step
 step
     .goto The Barrens,62.3,38.4
 >>与 |cRXP_FRIENDLY_酿酒师德罗恩|r 对话
-    .turnin 819 >>交任务 老陈的空酒桶
+    .turnin 819 >>交任务  老陈的空酒桶
 .target 酿酒师德罗恩
     .accept 821 >>接受任务 老陈的空酒桶
 step
@@ -470,7 +470,7 @@ step
 >>与 |cRXP_FRIENDLY_图加·符文图腾|r 对话
     .turnin 870 >> 交任务  遗忘之池
 .target 图加·符文图腾
-    .accept 877 >> 接受任务死水绿洲
+    .accept 877 >> 接受任务 死水绿洲
 step
     .goto The Barrens,52.00,31.60
 .target 曼科里克
@@ -594,7 +594,7 @@ step
     .goto The Barrens,44.5,59.2
 .target 碎牙
 >>与 |cRXP_FRIENDLY_碎牙|r 对话
-    .accept 878 >>接受任务野猪人的内战
+    .accept 878 >>接受任务 野猪人的内战
 step
     .goto The Barrens,44.5,59.2
     .fp Camp Taurajo >> 获得陶拉祖营地的飞行点
@@ -609,7 +609,7 @@ step
 >>与 |cRXP_FRIENDLY_瑟格拉·黑棘|r 对话
     .turnin 905 >>交任务  在迅猛龙的巢穴里
 .target 瑟格拉·黑棘
-    .accept 3261 >>接受任务 乔恩·星眼
+    .accept 3261 >>接受任务 [DEPRECATED in 4.x] 乔恩·星眼
 step
     .goto The Barrens,52.2,31.9
 >>与 |cRXP_FRIENDLY_图加·符文图腾|r 对话
@@ -697,7 +697,7 @@ step
 step
     .goto The Barrens,35.3,27.9
 >>与 |cRXP_FRIENDLY_希雷斯·碎石|r 对话
-    .turnin 1061 >> 交任务  石爪之灵
+    .turnin 1061 >> 交任务石爪之灵
 .target 希雷斯·碎石
     .accept 1062 >> 接受任务地精侵略者
 .target 玛卡巴·扁蹄
@@ -732,7 +732,7 @@ step
 >>与 |cRXP_FRIENDLY_玛卡巴·扁蹄|r 对话
     .turnin 6548 >> 交任务  为我的村庄复仇
 .target 玛卡巴·扁蹄
-    .accept 6629 >> 接受任务杀死格鲁迪格·黑云
+    .accept 6629 >> 接受任务 杀死格鲁迪格·黑云
 step
     >>从西侧的小路进入村庄。在开始里面的任务之前，确保先击杀全部6个蛮兵。击杀主帐篷前的格鲁迪格
     .goto Stonetalon Mountains,71.7,86.7,60,0
@@ -753,7 +753,7 @@ step
     .goto Stonetalon Mountains,71.4,95.1
 .target 辛吉拉
 >>与 |cRXP_FRIENDLY_辛吉拉|r 对话
-    .accept 6461 >> 接受任务盗窃的蜘蛛
+    .accept 6461 >> 接受任务 盗窃的蜘蛛
 step
     #sticky
     #label deepmossegg
@@ -776,7 +776,7 @@ step
 step
     .goto Stonetalon Mountains,58.989,62.599
 >>与 |cRXP_FRIENDLY_菲兹克斯|r 对话
-    .turnin 1483 >> 交任务  菲兹克斯
+    .turnin 1483 >> 交任务菲兹克斯
 .target 菲兹克斯
     .accept 1093 >> 接受任务超级收割机6000
 step
@@ -817,7 +817,7 @@ step
 step
     .goto The Barrens,44.9,59.1
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 3261 >>交任务  乔恩·星眼
+    .turnin 3261 >>交任务  [DEPRECATED in 4.x] 乔恩·星眼
 .target 乔恩·星眼
     .accept 882 >>接受任务 伊沙姆哈尔
 step
@@ -899,7 +899,7 @@ step
     .goto The Barrens,62.3,38.4
 .target 酿酒师德罗恩
 >>与 |cRXP_FRIENDLY_酿酒师德罗恩|r 对话
-    .turnin 821 >>交任务 老陈的空酒桶
+    .turnin 821 >>交任务  老陈的空酒桶
 step
     .goto The Barrens,63.1,37.1
     .fly Crossroads >>飞往十字路口
@@ -908,13 +908,13 @@ step
 >>与 |cRXP_FRIENDLY_图加·符文图腾|r 对话
     .turnin 880 >>交任务  变异的生物
 .target 图加·符文图腾
-    .accept 1489 >>接受任务哈缪尔·符文图腾
-    .accept 3301 >>接受任务茉拉·符文图腾
+    .accept 1489 >>接受任务 哈缪尔·符文图腾
+    .accept 3301 >>接受任务 茉拉·符文图腾
 step
     .goto The Barrens,52.0,31.6
 .target 曼科里克
 >>与 |cRXP_FRIENDLY_曼科里克|r 对话
-    .turnin 899 >>交任务  复仇的怒火
+    .turnin 899 >>交任务复仇的怒火
 step
     >>塔顶
     .goto The Barrens,51.60,30.90
@@ -939,7 +939,7 @@ step
 step
     .goto The Barrens,44.6,59.2
 >>与 |cRXP_FRIENDLY_碎牙|r 对话
-    .turnin 878 >>交任务  野猪人的内战
+    .turnin 878 >>交任务野猪人的内战
 .target 碎牙
     .accept 5052 >>接受任务 阿迦玛甘的血岩碎片
     .turnin 5052 >>交任务  阿迦玛甘的血岩碎片
@@ -956,7 +956,7 @@ step
     .isOnQuest 883
 .target 乔恩·星眼
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 883 >>交任务  拉克塔曼尼
+    .turnin 883 >>交任务拉克塔曼尼
 step
     .goto The Barrens,44.8,59.1
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
@@ -1030,7 +1030,7 @@ step
 >>与 |cRXP_FRIENDLY_梅洛·石蹄|r 对话
     .turnin 1130 >>交任务 梅洛的关注
 .target 梅洛·石蹄
-    .accept 1131 >>接受任务钢齿土狼
+    .accept 1131 >>接受任务 钢齿土狼
 step
  	>>进入幻象之池
 	.goto Thunder Bluff,30.1,30.0,30,0
@@ -1065,13 +1065,13 @@ step
 .target 玛卡巴·扁蹄
     .accept 6401 >>接受任务卡雅还活着
 .target 希雷斯·碎石
-    .accept 1063 >>接受任务 巫婆长老
+    .accept 1063 >>接受任务巫婆长老
 --    .accept 1068 >> Accept Shredding Machines
 step
     .goto Stonetalon Mountains,71.3,95.1
 .target 辛吉拉
 >>与 |cRXP_FRIENDLY_辛吉拉|r 对话
-    .turnin 6461 >>交任务盗窃的蜘蛛
+    .turnin 6461 >>交任务  盗窃的蜘蛛
 step
     .goto Stonetalon Mountains,58.989,62.599
 .target 菲兹克斯
@@ -1093,11 +1093,11 @@ step
 >>与 |cRXP_FRIENDLY_玛加萨·恐怖图腾|r 对话
     .turnin 1063 >> 交任务巫婆长老
 .target 玛加萨·恐怖图腾
-    .accept 1064 >> 接受任务 被遗忘者的援助
+    .accept 1064 >> 接受任务被遗忘者的援助
 step
     .goto Thunder Bluff,78.62,28.56
 >>与 |cRXP_FRIENDLY_大德鲁伊哈缪尔·符文图腾|r 对话
-    .turnin 1489 >> 交任务  哈缪尔·符文图腾
+    .turnin 1489 >> 交任务哈缪尔·符文图腾
 .target 大德鲁伊哈缪尔·符文图腾
     .accept 1490 >> 接受任务 纳拉·蛮鬃
 step

@@ -2,6 +2,7 @@ if GetLocale() ~= "esES" and GetLocale() ~= "esMX" then return end
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Guía del conjunto Cuoroferal << Druid
 #subgroup Guía del conjunto Maestro de bestias << Hunter
@@ -13,6 +14,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Guía del conjunto Heroísmo << Warrior
 #subgroup Guía del conjunto Virtuoso << Priest
 #name Parte 1: Brazales
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next Parte 2: Cinturón y Guantes
 
 
@@ -218,6 +221,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Guía del conjunto Cuoroferal << Druid
 #subgroup Guía del conjunto Maestro de bestias << Hunter
@@ -229,6 +233,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Guía del conjunto Heroísmo << Warrior
 #subgroup Guía del conjunto Virtuoso << Priest
 #name Parte 2: Cinturón y Guantes
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next Parte 3: Pantalones, Hombreras y Botas
 
 
@@ -662,6 +668,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Guía del conjunto Cuoroferal << Druid
 #subgroup Guía del conjunto Maestro de bestias << Hunter
@@ -673,6 +680,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Guía del conjunto Heroísmo << Warrior
 #subgroup Guía del conjunto Virtuoso << Priest
 #name Parte 3: Pantalones, Hombreras y Botas
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next Parte 4: Casco y Pechera
 
 step
@@ -1144,6 +1153,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP Guías de Contenido de Nivel Máximo
 #subgroup Guía del conjunto Cuoroferal << Druid
 #subgroup Guía del conjunto Maestro de bestias << Hunter
@@ -1155,6 +1165,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Guía del conjunto Heroísmo << Warrior
 #subgroup Guía del conjunto Virtuoso << Priest
 #name Parte 4: Casco y Pechera
+#guideKind gearset
+#guideIcon rxp-icon-quest
 
 
 step

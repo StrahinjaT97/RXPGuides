@@ -928,7 +928,7 @@ step << Horde
 step << Alliance
     .goto Ironforge,55.501,47.742
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Trovino|r
-    .fly Southshore >> Voe para Costa Sul
+    .fly Southshore >> Voe até Costa Sul
     .target Gryth Thurden
     .zoneskip Silverpine Forest
     .train 400080,1
@@ -1584,7 +1584,7 @@ step << Horde
 step << Alliance
     .goto Ironforge,55.501,47.742
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Trovino|r
-    .fly Southshore >> Voe para Costa Sul
+    .fly Southshore >> Voe até Costa Sul
     .target Gryth Thurden
     .zoneskip Silverpine Forest
     .train 400101,1
@@ -1617,7 +1617,7 @@ step
     .collect 5060,1 >>|cRXP_WARN_Você também precisa|r |T134065:0|t[Ferramentas de Ladrões]
 step
     #completewith next
-    .zone Swamp of Sorrows >>Vá para Pântano das Mágoas
+    .zone Swamp of Sorrows >>Vá ao Pântano das Mágoas
 step
     .goto Swamp of Sorrows,41.48,29.97
     .train 400096,1
@@ -1646,11 +1646,11 @@ step
 step
     .train 425103,1
     #completewith next
-    .zone Stranglethorn Vale >>Viagem para Stranglethorn Vale
+    .zone Stranglethorn Vale >>Vá para Vale do Espinho
 step
     .train 425103,1
     #completewith Uniform
-    .goto Stranglethorn Vale,46.30,7.61,30 >> Entre em The Stockpile (Kurzen's Cave)
+    .goto Stranglethorn Vale,46.30,7.61,30 >> Entre na Reserva (Caverna de Kurzen)
 step
     .train 425103,1
     #completewith next
@@ -1662,7 +1662,7 @@ step
     #label Uniform
     .train 425103,1
     .goto Stranglethorn Vale,49.616,7.743
-    >>Abra o |cRXP_PICK_Caixote de Suprimentos de Kurzen|r. Pegue o |cRXP_LOOT_Uniforme do Combatente de Kurzen|r
+    >>Abra o |cRXP_PICK_Caixote de Suprimentos de Kurzen|r. Saque-o pelo |cRXP_LOOT_Uniforme do Combatente de Kurzen|r
     .collect 216617,1
 step
     .train 425103,1
@@ -1689,7 +1689,7 @@ step
 step
     .train 425103,1
     #completewith next
-    .subzone 35 >>Viaje para Booty Bay
+    .subzone 35 >>Vá para Angra do Butim
 step
     .train 425103,1
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com a |cRXP_FRIENDLY_Capitã Aransas|r
@@ -1783,7 +1783,7 @@ step
     .train 432291,1
 step
     #completewith next
-    .zone The Hinterlands >>Vá para |cFFfa9602Terras Agrestes|r
+    .zone The Hinterlands >>Vá às |cFFfa9602Terras Agrestes|r
 step
     .goto The Hinterlands,72.76,52.91
     >>Use |T136175:0|t[Cegar] na |cRXP_ENEMY_Máscara Ramatorpe|r, depois pegue o baú |cRXP_PICK_Tesouro do Morcego|r para |T134419:0|t[|cRXP_FRIENDLY_Runa da Concentração|r]
@@ -1812,7 +1812,7 @@ step
     .zone Tanaris >>|cRXP_WARN_Viagem para|r |cFFfa9602Tanaris|r
 step
     #completewith next
-    .subzone 1336 >>Vá para a Enseada dos Riggers Perdidos
+    .subzone 1336 >>Vá até a Enseada do Armador Perdido
 step
     #label CoinPurse
 	.line Tanaris,70.94,42.85,72.22,44.35,72.58,45.30,71.07,46.03,71.25,47.98,72.39,48.23,72.59,47.10,73.27,47.99,74.25,47.27,73.68,45.89,72.58,45.30,72.22,44.35,70.94,42.85
@@ -2108,7 +2108,7 @@ step
 step
     .train 415918,1
     #completewith next
-    .subzone 190 >> Vá para Hearthglen
+    .subzone 190 >> Vá a Amparo
 step
     #label ToolboxKey
     .train 415918,1

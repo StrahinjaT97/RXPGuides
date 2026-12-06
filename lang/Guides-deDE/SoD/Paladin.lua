@@ -2,7 +2,7 @@ if GetLocale() ~= "deDE" then return end
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Kreuzfahrerstoß - 4 (Wald von Elwynn)
 #title Kreuzfahrerstoß
@@ -83,7 +83,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Kreuzfahrerstoß - 4 (Dun Morogh)
 #title Kreuzfahrerstoß
@@ -159,7 +159,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Hand der Abrechnung - 14 (Loch Modan)
 #title Hand der Abrechnung
@@ -329,7 +329,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Hand der Abrechnung - 20 (Westfall)
 #title Hand der Abrechnung
@@ -457,7 +457,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Geheiligter Boden - 4 (Loch Modan)
 #title Geheiligter Boden
@@ -543,7 +543,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Horn von Lordaeron - 12 (Westfall)
 #title Horn von Lordaeron
@@ -650,7 +650,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Aegis - 8 (Wald von Elwynn)
 #title Aegis
@@ -728,7 +728,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Aegis - 8 (Dun Morogh)
 #title Aegis
@@ -790,7 +790,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Göttliches Licht - 10 (Sturmwind)
 #title Göttliches Licht
@@ -881,7 +881,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Göttlicher Sturm - 25 (Dunkelküste)
 #title Göttlicher Sturm
@@ -1107,7 +1107,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Inspirationsvorbild - 6 (Wald von Elwynn)
 #title Inspirationsvorbild
@@ -1149,7 +1149,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Inspirationsvorbild - 6 (Dun Morogh)
 #title Inspirationsvorbild
@@ -1202,7 +1202,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Zurechtweisung - 10 (Eisenschmiede)
 #title Zurechtweisung
@@ -1273,7 +1273,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Zurechtweisung - 10 (Sturmwind)
 #title Zurechtweisung
@@ -1346,7 +1346,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Aurenmeisterschaft - 24 (Dämmerwald)
 #title Aurenmeisterschaft
@@ -1422,7 +1422,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Schild des Rächers - 25 (Rotkammgebirge)
 #title Schild des Rächers
@@ -1466,7 +1466,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #title Formbarer Schutz
 #name Formbarer Schutz - 34 (Arathihochland)
@@ -1631,7 +1631,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Ummantelung des Lichts - 40 (Azeroth)
 #title Ummantelung des Lichts
@@ -1765,7 +1765,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #name Vom Licht behütet - 30 (Alteracgebirge)
 #title Vom Licht behütet
@@ -1815,7 +1815,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #name Geheiligter Schild - 30 (Desolace)
 #title Geheiligter Schild
@@ -1891,7 +1891,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #name Fanatismus - 44 (Azeroth)
 
@@ -1959,7 +1959,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #name Anmut des Lichts - 40 (Feralas)
 
@@ -1970,7 +1970,7 @@ step
     #optional
     #completewith TeleporterTaken
     .isQuestTurnedIn 79984
-    .goto Stranglethorn Vale,27.6,77.4,8 >>Benutzt den Teleporter zu Feralas in Beutebucht
+    .goto Stranglethorn Vale,27.6,77.4,8 >>Benutzt den Teleporter nach Feralas in Booty Bay
     .train 429242,1
 step
     #optional
@@ -2001,7 +2001,7 @@ step
     .target Frix Xizzix
 step
     #completewith next
-    .zone Stranglethorn Vale >>Reist nach Schlingendorntal/Beutebucht
+    .zone Stranglethorn Vale >>Reist nach Schlingendorntal/Booty Bay
     .train 429242,1
 step
     .train 429242,1
@@ -2018,7 +2018,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #name Zorn - 43 (Das Hinterland)
 
@@ -2053,7 +2053,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #name Hammer der Rechtschaffenen - 50 (Azeroth)
 
@@ -2120,7 +2120,7 @@ step << Alliance
     .train 410013,1
 step << Alliance
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach Vorgebirge des Hügellands
+    .zone Hillsbrad Foothills >>Reist zum Vorgebirge von Hillsbrad
     .train 410013,1
 step << Alliance
     #loop
@@ -2133,7 +2133,7 @@ step << Alliance
     .complete 81970,4 --1/1 Symbol of Faith
 step << Horde
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach Vorgebirge des Hügellands
+    .zone Hillsbrad Foothills >>Reist zum Vorgebirge von Hillsbrad
     .train 410013,1
 step << Horde
     #loop
@@ -2187,7 +2187,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #name Schild der Rechtschaffenheit - 60 (Die Östlichen Pestländer)
 
@@ -2200,13 +2200,13 @@ step
 step
     .line Eastern Plaguelands,28.6,84.2,33.2,83.0,35.30,82.55,41.19,81.68,45.42,80.68,48.8,79.9,51.5,78.3,55.1,76.4
     >>Sucht nach einem |cRXP_ENEMY_Schlaffkiefrigen Ghul|r. Tötet ihn und |Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Orthas|r, einem Zwerggeist, der erscheinen wird. Akzeptiert seine Quest
-    >>|cRXP_WARN_Der|r |cRXP_ENEMY_Slack-Bissig Ghul|r |cRXP_WARN_patrouilliert den Bereich südlich der Straße zwischen Undercroft und Corrin's Crossing|r
+    >>|cRXP_WARN_Der|r |cRXP_ENEMY_Slack-Bissig Ghul|r |cRXP_WARN_patrouilliert das Gebiet südlich der Straße zwischen dem Undercroft und Corins Kreuzung|r
     .accept 84318 >> Akzeptiert die Quest Ey!
     .unitscan Slack-Jawed Ghoul
     .target Orthas
 step
     .goto Eastern Plaguelands,61.3,69.3 --Not sure if this is the house or the other one, need more info
-    >>BETRETET das Haus in Corrin's Crossing. Plündert den |T133040:0|t[|cRXP_PICK_Prunkvoller Kriegshammer|r] |cRXP_WARN_im zweiten Stock|r
+    >>Betretet das Haus in Corins Kreuzung. Plündert |T133040:0|t[|cRXP_PICK_Ornate Warhammer|r] |cRXP_WARN_im zweiten Stock|r
     .complete 84318,1
 step
     .goto Eastern Plaguelands,61.3,69.3
@@ -2243,7 +2243,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #name Rechtschaffene Vergeltung - 55 (Westliche Pestländer)
 #title Rechtschaffene Vergeltung
@@ -2315,7 +2315,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #name Schock und Awe - 60 (Western und Die Östlichen Pestländer)
 #title Schockierende Ehrfurcht & Zornige Vergeltung

@@ -3,8 +3,9 @@ RXPGuides.RegisterGuide([[
 #classic
 #season 2
 #group Guias de Fim de Jogo
-#subgroup Sintonias
+#subgroup Sintonizações
 #name Atunamento das Catacumbas de Karazhan
+#guideKind attunement
 
 step
     #completewith next
@@ -215,8 +216,9 @@ RXPGuides.RegisterGuide([[
 #classic
 #season 2
 #group Guias de Fim de Jogo
-#subgroup Sintonias
+#subgroup Sintonizações
 #name Introdução ao Enclave Escarlate
+#guideKind attunement
 
 step
    #completewith next
@@ -235,7 +237,7 @@ step
 step << Alliance
     .goto Eastern Plaguelands,81.64,59.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Khaelyn Asadaço|r lá fora
-    .fly Chillwind >> Voe para Terras Pestilentas Ocidentais
+    .fly Chillwind >> Voe para as Terras Pestilentas Ocidentais
     .target Khaelyn Steelwing
     .isOnQuest 87459
 step << Horde
@@ -245,7 +247,7 @@ step << Horde
     .fly Undercity >> Voe para Cidade Baixa
     .isOnQuest 87459
 step << Horde
-    .goto Tirisfal Glades,61.85,66.59,60 >> Saia de Undercity
+    .goto Tirisfal Glades,61.85,66.59,60 >> Saia de Cidade Baixa
     .isOnQuest 87459
 step << Alliance
    #completewith next

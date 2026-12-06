@@ -1334,7 +1334,7 @@ RXPGuides.RegisterGuide([[
 #groupid RXP-SRGCE-A1
 #name 6-11 Dun Morogh
 #displayname 6-12 Dun Morogh << sod !Warlock
-#next 11-12 Elwynn (Zwerge/Gnome);11-12 Leerwandler-Quest;12-14 Loch Modan (Zwerge/Gnome);11-13 Loch Modan (Jäger)
+#next 11-12 Elwynn (Zwerge/Gnome);11-12 Leerwandler-Quest;12-14 Loch Modan (Zwerg/Gnom);11-13 Loch Modan (Jäger)
 #defaultfor Dwarf/Gnome
 
 step
@@ -4203,7 +4203,7 @@ step << Dwarf Paladin
     .goto 1455,44.403,49.020,20,0
     .goto 1455,35.239,32.789,20,0
     .goto 1455,27.208,12.552,20,0
-    .goto Ironforge,23.131,6.143,12 >>Reist zu |cRXP_FRIENDLY_Brandur Ironhammer|r
+    .goto Ironforge,23.131,6.143,12 >>Reisen zu |cRXP_FRIENDLY_Brandur Ironhammer|r
 step << Dwarf Paladin
     #xprate >1.49
     .goto Ironforge,23.131,6.143
@@ -4842,7 +4842,7 @@ RXPGuides.RegisterGuide([[
 #groupid RXP-SRGCE-A1
 #name 11-12 Leerwandler-Quest
 #displayname 12-13 Leerwandler-Quest << SoD
-#next 12-14 Loch Modan (Zwerge/Gnome)
+#next 12-14 Loch Modan (Zwerg/Gnom)
 
 step
     #completewith next
@@ -5112,7 +5112,7 @@ RXPGuides.RegisterGuide([[
 #name 11-12 Elwynn (Zwerge/Gnome)
 #version 1
 #defaultfor Gnome/Dwarf
-#next 12-14 Loch Modan (Zwerge/Gnome)
+#next 12-14 Loch Modan (Zwerg/Gnom)
 --#era << !Warlock
 
 step << Warlock
@@ -5820,7 +5820,7 @@ RXPGuides.RegisterGuide([[
 << Alliance !Hunter
 #group RestedXP Allianz 1-20
 #groupid RXP-SRGCE-A1
-#name 12-14 Loch Modan (Zwerge/Gnome)
+#name 12-14 Loch Modan (Zwerg/Gnom)
 #displayname 12-15 Loch Modan << SoD !Warlock
 #displayname 13-15 Loch Modan << SoD Warlock
 #next 13-15 Westfall;14-16 Dunkelküste
@@ -6690,7 +6690,7 @@ step << Warrior
     #optional
     #completewith Deeprun
     .goto 1455,67.400,84.909,15,0
-    .goto Ironforge,65.905,88.405,12 >> Reise in Richtung |cRXP_FRIENDLY_Bilban Tosslespanner|r
+    .goto Ironforge,65.905,88.405,12 >> Reist in Richtung |cRXP_FRIENDLY_Bilban Tosslespanner|r
 step << Warrior
     #xprate <1.5
     .goto Ironforge,65.905,88.405
@@ -7174,7 +7174,7 @@ step << Warrior
     #optional
     #completewith Deeprun
     .goto 1455,67.400,84.909,15,0
-    .goto Ironforge,65.905,88.405,12 >> Reise in Richtung |cRXP_FRIENDLY_Bilban Tosslespanner|r
+    .goto Ironforge,65.905,88.405,12 >> Reist in Richtung |cRXP_FRIENDLY_Bilban Tosslespanner|r
 step << Warrior
     #xprate >1.49
     .goto Ironforge,65.905,88.405
@@ -8813,7 +8813,7 @@ step
 step
     .goto Wetlands,10.43,61.01,10,0
     .goto Wetlands,10.496,60.201
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich oben mit |cRXP_FRIENDLY_Samor Festivus|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Samor Festivus|r eine Etage drüber
     .vendor >> |cRXP_BUY_Kaufe alle|r |T134831:0|t[Heiltrank] |cRXP_BUY_die du kriegen kannst|r
     >>|cRXP_WARN_Dieses Item hat limitierte Verfügbarkeit. Überspringe den Schritt, wenn |cRXP_FRIENDLY_Samor Festivus|r keine hat|r
     .target Samor Festivus

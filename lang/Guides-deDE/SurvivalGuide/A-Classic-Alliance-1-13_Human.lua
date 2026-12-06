@@ -1380,7 +1380,7 @@ step << Warlock
     .accept 1688 >> Akzeptiert die Quest Surena Caledon
 step << Warlock
     #softcore
-    .deathskip >> Sterbt und respawnt beim Geistheiler, indem ihr Aderlass benutzt und auf dem Freudenfeuer neben euch steht
+    .deathskip >> Sterbt und respawnt beim Geistheiler, indem ihr Aderlass benutzt und euch auf das Lagerfeuer neben euch stellt
 step << Warlock
     .goto Elwynn Forest,42.105,65.927
     .zone Elwynn Forest >> Verlasst Sturmwind. Reist nach Goldhain
@@ -1641,7 +1641,7 @@ step << skip
     #som
     #completewith next
     .goto Dun Morogh,53.5,34.9,100 >>Lauft aus Eisenschmiede
-    >>Rüstet von Euch level 11 thrown aus << Warrior
+    >>Rüstet eure level 11 Wurfwaffe aus << Warrior
 step << skip
     #sticky
     #era
@@ -1834,7 +1834,7 @@ step
 step
     #som
     .goto Dun Morogh,83.892,39.188
-    >>Wählt den Dolch, benutzt ihn als euer Nebenhand-Slot, bis ihr ein Vendorschwert bekommt << Rogue
+    >>Wählt den Dolch, benutzt ihn als eure Nebenhand, bis ihr ein Schwert vom Händler bekommt << Rogue
     .target Pilot Hammerfoot
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Pilot Hammerfuß|r
     .turnin 417 >> Gebt die Quest Pilotenrache ab

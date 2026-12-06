@@ -605,7 +605,7 @@ step
     .target Doan Karhan
 step
     #completewith next
-    .zone Ashenvale >>Viaje para Vale Gris
+    .zone Ashenvale >>Vá até o Vale Gris
 step
     .train 403938,1
     >>Mate os |cRXP_ENEMY_Acólitos do Crepúsculo|r perto da entrada da incursão BFD. Saqueie-os para obter os |cRXP_LOOT_Fragmentos de Soran'ruk|r
@@ -632,7 +632,7 @@ step
     .target Doan Karhan
 step
     #completewith next
-    .zone Ashenvale >>Viaje para Vale Gris
+    .zone Ashenvale >>Vá até o Vale Gris
 step
     .train 403938,1
     .goto Ashenvale,83.07,70.56,40,0
@@ -713,14 +713,14 @@ step << Alliance
     .isOnQuest 78994
     .goto The Barrens,62.05,39.41
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Estalajadeiro Wiley|r
-    .home >> Defina sua Pedra de Retorno em Ratchet
+    .home >> Defina sua Pedra de Regresso em Vila Catraca
     .target Innkeeper Wiley
 step << Horde
     .train 426445,1
     .isOnQuest 78994
     .goto The Barrens,45.58,59.04
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Estalajadeira Byula|r
-    .home >> Defina sua Pedra de Regresso em Camp Taurajo
+    .home >> Defina sua Pedra de Regresso ao Acampamento Taurajo
     .target Innkeeper Byula
 step << Alliance
     .train 426445,1
@@ -734,7 +734,7 @@ step << Horde
     .isOnQuest 78994
     .goto The Barrens,44.45,59.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Omusa Chifre Troante|r
-    .fly Splintertree Post >>Voe para Posto Avançado de Machado
+    .fly Splintertree Post >>Voe até o Posto Machadada
     .target Omusa Thunderhorn
 step
     .train 426445,1
@@ -1239,11 +1239,11 @@ step
     +|cRXP_WARN_Recomenda-se que você encontre membros adicionais do grupo para adquirir o|r |T134419:0|t[|cRXP_LOOT_Runa de Invocação|r] |cRXP_WARN_conforme exige matar élites em Stromgarde Keep|r
 step
     .train 426443,1
-    .zone Arathi Highlands >> Vá para Planalto Arathi
+    .zone Arathi Highlands >> Vá ao Planalto Arathi
 step
     .train 426443,1
     #completewith next
-    .subzone 324 >> Vá para Stromgarde Keep
+    .subzone 324 >> Vá à Bastilha de Stromgarde
 step
     #label SyndicateConjuror
     .train 426443,1
@@ -1386,7 +1386,7 @@ RXPGuides.RegisterGuide([[
 
 step
     #completewith next
-    .zone Ashenvale >> Viaje para Vale Gris
+    .zone Ashenvale >> Vá até o Vale Gris
 step
     .goto Ashenvale,93.5,38.0,100 >> Dirija-se para a área de Incursão Pesadelo de Vale Gris marcada no seu mapa
     .train 431758,1

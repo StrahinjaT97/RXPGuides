@@ -14,7 +14,7 @@ RXPGuides.RegisterGuide([[
 
 step << Warrior
     #season 2
-    >>|cRXP_WARN_Sucht nach dem|r |cRXP_FRIENDLY_Wandernder Schwertkämpfer|r. |cRXP_WARN_Er kann überall in dem kleinen Bereich sein, der auf von Euch Karte markiert ist|r
+    >>|cRXP_WARN_Sucht nach dem|r |cRXP_FRIENDLY_Wandernder Schwertkämpfer|r. |cRXP_WARN_Er kann überall in dem kleinen Bereich sein, der auf eurer Karte markiert ist|r
     >>Findet ihn und fordert ihn zu einem Duell heraus. Nach dem Sieg wird er eine kleine Kiste spawnen, die euch die Rune der |T132334:0|t[|cRXP_FRIENDLY_Blutraserei|r] gewährt
     .goto Dun Morogh,52.6,45.0
     .goto Dun Morogh,52.4,47.4,0
@@ -111,7 +111,7 @@ step << !Hunter
 step << Human Warrior/Paladin/Rogue
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Dank Drizzlecut|r
     .goto Dun Morogh,69.3,55.5
-    .train 2581 >>Erlernen Bergbau, wirkt Mineraliensuche
+    .train 2581 >>Erlernt Bergbau, wirkt Mineraliensuche
     .target Dank Drizzlecut
     .skill mining,1
 step
@@ -541,7 +541,7 @@ step << Rogue !Human
     .goto 1455,59.236,14.974,30,0
     .goto 1455,52.941,12.466,12,0
     .goto 1455,51.919,14.468,12,0
-    .goto 1455,51.438,16.000,10 >>Reisen zu |cRXP_FRIENDLY_Hulfdan Blackbeard|r innerhalb unten
+    .goto 1455,51.438,16.000,10 >>Reist zu |cRXP_FRIENDLY_Hulfdan Blackbeard|r innerhalb unten
 step << Rogue !Human
     .goto Ironforge,51.958,14.838
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Hulfdan Blackbeard|r unten
@@ -599,7 +599,7 @@ step << Dwarf Paladin
     .goto 1455,44.403,49.020,20,0
     .goto 1455,35.239,32.789,20,0
     .goto 1455,27.208,12.552,20,0
-    .goto Ironforge,24.2,6.8,12 >>Reist zu |cRXP_FRIENDLY_Brandur Ironhammer|r
+    .goto Ironforge,24.2,6.8,12 >>Reisen zu |cRXP_FRIENDLY_Brandur Ironhammer|r
 step << Dwarf Paladin
     .goto Ironforge,23.131,6.143
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Brandur Ironhammer|r

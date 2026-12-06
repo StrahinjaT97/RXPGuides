@@ -296,7 +296,7 @@ local _G = _G
 
 local GetNumQuests = C_QuestLog.GetNumQuestLogEntries or
                          _G.GetNumQuestLogEntries
-local GetQuestLogTitle = _G.GetQuestLogTitle
+local GetQuestLogTitle = addon.game ~= "FOREVER" and _G.GetQuestLogTitle
 local GetNumDayEvents = _G.C_Calendar and _G.C_Calendar.GetNumDayEvents
 local GetDayEvent = _G.C_Calendar and _G.C_Calendar.GetDayEvent
 local GetCurrentCalendarTime = _G.C_DateAndTime.GetCurrentCalendarTime
@@ -314,6 +314,9 @@ addon.recentTurnIn = {}
 addon.recentAccept = {}
 
 function addon.ExpandQuestHeaders()
+    -- Forever exposes quests in collapsed headers through C_QuestLog.
+    if addon.game == "FOREVER" then return end
+
     for i = 1, GetNumQuests() do
         local isCollapsed
         if GetQuestLogTitle then
@@ -402,19 +405,24 @@ local IsQuestTurnedIn = function(id,accountWide)
 end
 --QT = IsQuestTurnedIn
 
-function addon.IsQuestComplete(id)
+function addon.IsQuestComplete(id, questLogIndex)
     if not id then return end
 
     if C_QuestLog.IsComplete then
         return C_QuestLog.IsComplete(id)
-    else
-        addon.ExpandQuestHeaders()
-        for i = 1, GetNumQuests() do
-            local _, _, _, _, _,
-                  isComplete, _, questID = GetQuestLogTitle(i);
-            if questID == id then
-                return isComplete
-            end
+    end
+
+    if not GetQuestLogTitle then return end
+    if questLogIndex then
+        local _, _, _, _, _, isComplete, _, questID = GetQuestLogTitle(questLogIndex)
+        if questID == id then return isComplete end
+    end
+
+    addon.ExpandQuestHeaders()
+    for index = 1, GetNumQuests() do
+        local _, _, _, _, _, isComplete, _, questID = GetQuestLogTitle(index)
+        if questID == id then
+            return isComplete
         end
     end
 end
@@ -535,21 +543,13 @@ function addon.ClearQuestCache()
 
     if not guideQuests then
         guideQuests = {}
-        local id
-
-        for _, step in pairs(guide.steps) do
-            for _, element in pairs(step.elements or {}) do
-                if element.tag == "complete" then
-                    id = element.questId
-
-                    guideQuests[id] = bit.bor(guideQuests[id] or 0,0x1)
-                elseif element.tag == "accept" then
-                    id = element.questId
-
-                    guideQuests[id] = bit.bor(guideQuests[id] or 0,0x2)
-                end
+        addon.ScanGuideQuests(guide, function(tag, id)
+            if tag == "complete" then
+                guideQuests[id] = bit.bor(guideQuests[id] or 0, 0x1)
+            elseif tag == "accept" then
+                guideQuests[id] = bit.bor(guideQuests[id] or 0, 0x2)
             end
-        end
+        end)
 
         guide.questCacheIndex = guideQuests
     end
@@ -888,6 +888,35 @@ function addon.GetQuestObjectives(id, step, useCache)
 end
 
 local NPCNames = {}
+local NPCScanTooltip
+function addon.RetrieveNPCName(id)
+    if type(id) ~= "number" then return end
+
+    local link = string.format("unit:Creature-0-0-0-0-%d", id)
+    local name
+    if _G.C_TooltipInfo and _G.C_TooltipInfo.GetHyperlink then
+        local data = _G.C_TooltipInfo.GetHyperlink(link)
+        local line = data and data.lines and data.lines[1]
+
+        name = line and line.leftText
+    else
+        if not NPCScanTooltip then
+            NPCScanTooltip = _G.CreateFrame("GameTooltip", "RXPGuidesNpcScanTooltip", UIParent, "GameTooltipTemplate")
+        end
+
+        NPCScanTooltip:SetOwner(WorldFrame, "ANCHOR_NONE")
+        NPCScanTooltip:ClearLines()
+        NPCScanTooltip:SetHyperlink(link)
+
+        name = NPCScanTooltip:IsShown() and _G.RXPGuidesNpcScanTooltipTextLeft1:GetText()
+        NPCScanTooltip:Hide()
+    end
+
+    if not name or addon.IsSecretValue(name) then return end
+
+    return name:match("^|c%x%x%x%x%x%x%x%x(.*)|") or name
+end
+
 function addon.GetNpcName(id)
     local npc = NPCNames[id]
 
@@ -896,18 +925,9 @@ function addon.GetNpcName(id)
     elseif type(npc) == "string" then
         return npc
     elseif not npc or GetTime()-npc > 1.5  then
-        GameTooltip:SetOwner(WorldFrame, "ANCHOR_BOTTOMRIGHT")
-        GameTooltip:ClearLines()
-        GameTooltip:SetHyperlink(string.format("unit:Creature-0-0-0-0-%d",id))
-        local name
-        if GameTooltip:IsShown() then
-            name = GameTooltipTextLeft1:GetText()
-            --DevTools_Dump(name)
-            name = name:match("^|c%x%x%x%x%x%x%x%x(.*)|") or name
-            NPCNames[id] = name
-        end
-        GameTooltip:Hide()
+        local name = addon.RetrieveNPCName(id)
         if name then
+            NPCNames[id] = name
             return name
         else
             NPCNames[id] = GetTime()
@@ -926,6 +946,7 @@ function addon.ReplaceNpcIds(textLine,element)
             return id
         end
     end)
+
     if element and not element.step.active then
         return textLine:gsub("::%d+","")
     end
@@ -934,8 +955,12 @@ function addon.ReplaceNpcIds(textLine,element)
         --if addon.player.lang ~= "en" then
             local newName = addon.GetNpcName(tonumber(npcId))
         --end
-        newName = newName or name
-        textLine = textLine:gsub(name.."::%d+",newName)
+
+        if newName then
+            textLine = textLine:gsub(name:gsub("([^%w])", "%%%1").."::%d+",newName)
+        else
+            textLine = textLine:gsub("::"..npcId,"")
+        end
     end
 
     return textLine
@@ -1309,15 +1334,17 @@ function addon.functions.daily(self, text, ...)
 
         local ids = {...}
         local err = #ids == 0
+        local questId
         for i, v in pairs(ids) do
-            local questId = tonumber(v)
-            if questId then
-                ids[i] = GetQuestId(questId)
-                addon.InsertQuestGuide(ids[i],addon.pickUpList)
-            else
+            questId = tonumber(v)
+            questId = questId and GetQuestId(questId)
+            if not questId then
                 err = true
                 break
             end
+
+            ids[i] = questId
+            addon.InsertQuestGuide(questId,addon.pickUpList)
         end
 
         if err then
@@ -1336,6 +1363,8 @@ function addon.functions.daily(self, text, ...)
         return element
     else
         local element = self.element
+        if not (element and element.ids) then return end
+
         if RXPCData.skipDailies and element.tag == "daily" then
             addon.SetElementComplete(self, true)
             return
@@ -1412,6 +1441,7 @@ function addon.functions.turnin(self, ...)
             return
         end
         local id = GetQuestId(element.questId,nil,true)
+        if not id then return end
         local isComplete = IsQuestTurnedIn(id)
 
         if step.active or element.retrieveText then
@@ -1527,15 +1557,17 @@ function addon.functions.dailyturnin(self, text, ...)
 
         local ids = {...}
         local err = #ids == 0
+        local questId
         for i, v in pairs(ids) do
-            local questId = tonumber(v)
-            if questId then
-                ids[i] = GetQuestId(questId)
-                addon.InsertQuestGuide(ids[i],addon.pickUpList)
-            else
+            questId = tonumber(v)
+            questId = questId and GetQuestId(questId)
+            if not questId then
                 err = true
                 break
             end
+
+            ids[i] = questId
+            addon.InsertQuestGuide(questId,addon.pickUpList)
         end
 
         if err then
@@ -1554,6 +1586,8 @@ function addon.functions.dailyturnin(self, text, ...)
     end
 
     local element = self.element
+    if not (element and element.ids) then return end
+
     if RXPCData.skipDailies and element.tag == "dailyturnin" then
         addon.SetElementComplete(self, true)
         return
@@ -1713,6 +1747,9 @@ function addon.UpdateQuestCompletionData(self)
                 element.icon = icon
                 element.tooltip = nil
             end
+        elseif addon.v2:IsEnabled() then
+            element.icon = icon
+            element.tooltip = nil
         end
     else
         element.icon = icon
@@ -3062,13 +3099,13 @@ if objFlags is omitted or set to 0, element will complete if you have the quest 
     local name = addon.GetItemName(id)
     local step = element.step
     local numRequired = element.qty
-    local event,msg = ...
+    local event,msg,arg2,arg3,arg4,arg5 = ...
     local isComplete
 
     if UNIT_QUEST_LOG_CHANGED and event == UNIT_QUEST_LOG_CHANGED and msg ~= "player" then
         return
     end
-    if event == "CHAT_MSG_LOOT" and C_Item and C_Item.GetItemInfo then
+    if event == "CHAT_MSG_LOOT" and C_Item and C_Item.GetItemInfo and arg5 == addon.player.name then
         local lootId = tonumber(msg:match("item:(%d+):"))
         if lootId == id then
             local itemType = select(6,C_Item.GetItemInfo(lootId))
@@ -3844,113 +3881,32 @@ end
 
 function addon.functions.next(skip, guide, arg1)
     local element
-    --local step
     if type(skip) == "string" then
-        element = {next = arg1, textOnly = true}
-        return element
+        return {next = arg1, textOnly = true}
     elseif type(skip) == "number" then
         return
     elseif type(skip) == "table" and skip.step and skip.element.next then
-        if not skip.step.active then
-            return
-        end
+        if not skip.step.active then return end
         element = skip.element
-        --step = skip.step
     end
 
-    local next
+    local links
     if type(guide) == "table" then
-        next = guide.next
+        links = guide.next
     elseif type(guide) == "string" then
-        next = element and element.next or guide
+        links = element and element.next or guide
         guide = addon.currentGuide
     else
         guide = addon.currentGuide
-        next = element and element.next or guide.next
+        links = element and element.next or (guide and guide.next)
     end
-    --print(guide,next)
 
-    if next then
-        local group
-        if guide then
-            group = guide.group
-        else
-            group = ""
-        end
-        local guideSkip
-        local nextGuide
-        --Different guides can be separated by a semicolon when using #next
-        local n = next
-        for guideName in string.gmatch(n,"%s*([^;]+)%s*") do
-            next = guideName:gsub("^%s*(.+)\\%s*", function(grp)
-                group = grp
-                return ""
-            end)
-            next = next:gsub("^(%d)-(%d%d?)", addon.affix)
-            --print(1,next,guideSkip)
-            guideSkip = addon.GetGuideTable(group, next)
-            if not guideSkip then
-                parentGroup = addon.condenseGroups[group]
-                if parentGroup then
-                    for currentGroup, displayName in pairs(addon.condenseGroups) do
-                        if displayName == parentGroup then
-                            guideSkip = addon.GetGuideTable(currentGroup, next)
-                            if guideSkip then
-                                group = currentGroup
-                                break
-                            end
-                        end
-                    end
-                end
-            end
-            --Iterates through every guide until it finds a valid one
-            --It uses the last one listed in case none of them are valid
-            if guideSkip and addon.IsGuideActive(guideSkip) then
-                nextGuide = guideSkip
-                break
-            end
-        end
-        --print(guideSkip)
-        if addon.game ~= "CLASSIC" then
-            local faction = next:match("Aldor") or next:match("Scryer")
-            if not addon.stepLogic.AldorScryerCheck(faction) then
-                if faction == "Aldor" then
-                    next = next:gsub("Scryer", "Aldor")
-                elseif faction == "Scryer" then
-                    next = next:gsub("Aldor", "Scryer")
-                end
-            end
-        else
-            local era = "(Era)"
-            local som = "(SoM)"
+    local nextGuide, group, name = addon.ResolveNextGuide(guide, links)
+    if not nextGuide then return end
+    if skip == false then return group, name end
 
-            if addon.settings.profile.season == 1 then
-                next = next:gsub(era, som)
-            else
-                next = next:gsub(som, era)
-            end
-        end
-
-        nextGuide = nextGuide or addon.GetGuideTable(group, next)
-        if nextGuide then
-            if (not addon.stepLogic.SeasonCheck(nextGuide)) or
-                (nextGuide.hardcore and not (addon.settings.profile.hardcore) or
-                    nextGuide.softcore and addon.settings.profile.hardcore) then
-                return addon.functions.next(nil, nextGuide)
-            else
-                if skip ~= false then
-                    addon:LoadGuide(nextGuide)
-                    return true
-                else
-                    return group,next
-                end
-            end
-        elseif guideSkip then
-            --Used in case it doesn't find a valid guide after the name substition
-            --Name substitution is deprecated, list multiple guides instead
-            return addon.functions.next(nil, guideSkip)
-        end
-    end
+    addon:LoadGuide(nextGuide)
+    return true
 end
 
 function addon.functions.train(self, ...)
@@ -4779,10 +4735,7 @@ end
 addon.separators.clicknext = addon.separators.link
 
 local function LinkOnClick(self)
-
-    addon.url = self.element.url
-    _G.StaticPopup_Show("RXP_Link")
-    addon.url = nil
+    addon.comms.OpenLink(self.element.url)
 end
 
 function addon.functions.link(self, ...)
@@ -4806,28 +4759,6 @@ function addon.functions.link(self, ...)
         self:SetScript("OnMouseDown", LinkOnClick)
     end
 end
-
-_G.StaticPopupDialogs["RXP_Link"] = {
-    text = L"Press Ctrl+C to copy the URL to your clipboard",
-    hasEditBox = 1,
-    button1 = _G.OKAY,
-    OnShow = function(self)
-        if addon.url then
-            local box = getglobal(self:GetName() .. "EditBox")
-            if box then
-                box:SetWidth(275)
-                box:SetText(addon.url)
-                box:HighlightText()
-                box:SetFocus()
-            end
-        end
-    end,
-
-    EditBoxOnEscapePressed = function(self) self:GetParent():Hide() end,
-    timeout = 0,
-    whileDead = 1,
-    hideOnEscape = 1
-}
 
 function addon.functions.cast(self, text, ...)
     if type(self) == "string" then -- on parse
@@ -5189,7 +5120,7 @@ function addon.functions.questitemcount(self,text,itemId,qty,...)
 end
 
 function addon.PutItemInBank(bagContents)
-    if not BANK_CONTAINER then return end
+    if not addon.settings.profile.enableBankAutomation or not BANK_CONTAINER then return end
 
     local _, isBankOpened = GetContainerNumFreeSlots(BANK_CONTAINER);
     if CursorHasItem() and isBankOpened then
@@ -5290,7 +5221,7 @@ function addon.GoThroughBags(itemList, func)
 end
 
 function addon.DepositItems(itemList)
-    if not BANK_CONTAINER then return end
+    if not addon.settings.profile.enableBankAutomation or not BANK_CONTAINER then return end
 
     local _, isBankOpened = GetContainerNumFreeSlots(BANK_CONTAINER);
     if itemList and isBankOpened then
@@ -5383,7 +5314,7 @@ function addon.GoThroughBank(itemList, func)
 end
 
 function addon.WithdrawItems(itemList)
-    if not BANK_CONTAINER then return end
+    if not addon.settings.profile.enableBankAutomation or not BANK_CONTAINER then return end
 
     local _, isBankOpened = GetContainerNumFreeSlots(BANK_CONTAINER);
     if itemList and isBankOpened then
@@ -5687,7 +5618,8 @@ function addon.functions.skipgossip(self, text, ...)
     local currentMap = C_Map.GetBestMapForUnit("player")
     local args = element.args or {}
     local nArgs = #args
-    if nArgs == 0 and addon.arrowFrame:IsShown() and addon.arrowFrame.element.zone ~= currentMap then
+    if nArgs == 0 and addon.arrowFrame:IsShown() and addon.arrowFrame.element and
+       addon.arrowFrame.element.zone ~= currentMap then
         return
     end
     local event = text
@@ -5704,7 +5636,9 @@ function addon.functions.skipgossip(self, text, ...)
         local trainerId,name = addon.SelectGossipType("trainer",true)
         local npcId = addon.GetNpcId()
 
-        if id ~= npcId and trainerId and (GossipGetNumOptions() >= 2 and name and strupper(name):find(strupper(localizedClass))) then
+        name = not addon.IsSecretValue(name) and name and strupper(name) or nil
+
+        if id ~= npcId and trainerId and GossipGetNumOptions() >= 2 and name and name:find(strupper(localizedClass)) then
             --Ignores respec/dualspec prompt
             return
         elseif nArgs == 0 or not id then
@@ -6383,7 +6317,8 @@ function addon.functions.cooldown(self, text, cooldownType, id, remaining,
     if class == "SHAMAN" and IsPlayerSpell(556) and id == 6948 and cooldownType ==
         "item" then
         local arStart, arDuration = GetSpellCooldown(556)
-        if not addon.IsSecretValue(arStart) and not addon.IsSecretValue(arDuration) then
+        if arStart and arDuration and not addon.IsSecretValue(arStart) and
+            not addon.IsSecretValue(arDuration) then
             endTime = math.min(endTime, arStart + arDuration)
         end
     end
@@ -7079,7 +7014,7 @@ function addon.functions.collecttoy(self, ...)
     local itemID, toyName, icon, isFavorite, hasFanfare = C_ToyBox.GetToyInfo(element.id)
     local isCollected = PlayerHasToy(element.id) and C_ToyBox.IsToyUsable(element.id)
 
-    element.itemName = toyName
+    element.itemName = toyName or addon.GetItemName(element.id) or _G.TOY or L("Toy")
     if not element.textOnly then
         local current = isCollected and "1" or "0"
         if element.rawtext then
@@ -7404,7 +7339,13 @@ function addon.functions.itemStat(self, ...)
                           GetItemStats(GetInventoryItemLink("player", element.slot) or "") or {}
             local stat
             if element.stat == "QUALITY" then
-                stat = GetInventoryItemQuality("player", element.slot)
+                stat = GetInventoryItemQuality and GetInventoryItemQuality("player", element.slot)
+                if not stat then
+                    local itemID = GetInventoryItemID("player", element.slot)
+                    if itemID then
+                        _, _, stat = GetItemInfo(itemID)
+                    end
+                end
             elseif element.stat == "LEVEL" then
                 local itemID = GetInventoryItemID("player", element.slot)
                 if itemID then
@@ -8259,7 +8200,7 @@ function addon.functions.isQuestOffered(self, text, npc, ...)
                 end
             end
             if not match then
-                element.tooltipText = not element.found andL"Step skipped: Quest is not being offered"
+                element.tooltipText = not element.found and L("Step skipped: Quest is not being offered")
                 step.completed = true
                 addon.updateSteps = true
             end
@@ -8418,6 +8359,63 @@ function addon.functions.chromietime(self,text,id)
             return
         end
     end
+end
+
+events.chromieon = {"PLAYER_ENTERING_WORLD", "QUEST_LOG_UPDATE"}
+events.chromieoff = events.chromieon
+
+function addon.functions.chromieon(self, ...)
+    if type(self) == "string" then
+        local element = {}
+
+        local text, skipTo = ...
+        element.text = text
+        element.skipTo = skipTo
+
+        return element
+    end
+
+    if not (C_PlayerInfo and C_PlayerInfo.IsPlayerInChromieTime) then
+        return
+    end
+
+    local element = self.element
+    local step = element.step
+
+    if not step.active then
+        return
+    end
+
+    local inChromieTime = C_PlayerInfo.IsPlayerInChromieTime()
+    if element.reverse then
+        inChromieTime = not inChromieTime
+    end
+
+    if not addon.settings.profile.disableAutoSkip and not inChromieTime and not addon.isHidden then
+        step.completed = true
+
+        addon.updateSteps = true
+        local ref = element.skipTo
+        local guide = addon.currentGuide
+        if ref and guide.labels[ref] then
+            addon.nextStep = guide.labels[ref]
+        end
+    end
+end
+
+function addon.functions.chromieoff(self, ...)
+    if type(self) == "string" then
+        local element = {}
+
+        local text, skipTo = ...
+        element.text = text
+        element.reverse = true
+        element.skipTo = skipTo
+
+        return element
+    end
+
+    return addon.functions.chromieon(self, ...)
 end
 
 

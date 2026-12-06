@@ -15,7 +15,7 @@ RXPGuides.RegisterGuide([[
 
 step
 .enabledungeon RFC
-#include RestedXP 永久指南 (H)\1-6级 提瑞斯法林地
+#include RestedXP 无限指南 (部落)\1-6级 提瑞斯法林地
 ]])
 
 RXPGuides.RegisterGuide([[
@@ -31,8 +31,9 @@ RXPGuides.RegisterGuide([[
 #next 12-14级 银松森林; 12-17级 贫瘠之地
 
 step
+.enabledungeon ROL
 .enabledungeon RFC
-#include RestedXP 永久指南 (H)\6-12级 提瑞斯法林地
+#include RestedXP 无限指南 (部落)\6-12级 提瑞斯法林地
 ]])
 
 
@@ -53,5 +54,5 @@ RXPGuides.RegisterGuide([[
 step
 .enabledungeon RFC
 .enabledungeon ROL
-#include RestedXP 永久指南 (H)\12-14级 银松森林
+#include RestedXP 无限指南 (部落)\12-14级 银松森林
 ]])

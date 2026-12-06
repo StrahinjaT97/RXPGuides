@@ -2,12 +2,14 @@ if GetLocale() ~= "deDE" then return end
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 << Alliance
 #group RestedXP Endgame Guides
 #subgroup Zutrittsvoraussetzungen
 #name Onyxias Zutrittsvoraussetzungen (A)
-
+#guideKind attunement
+#guideIcon rxp-icon-ony
 
 step
     #completewith next
@@ -148,7 +150,7 @@ step
     .isQuestTurnedIn 4182
     #completewith next
     .goto Eastern Kingdoms,48.07,62.42
-    .subzone 1584,2 >>Betretet Schwarzfelstiefen
+    .subzone 1584,2 >>Schwarzfelstiefen betreten
     >>|cRXP_WARN_Stellt sicher, dass ihr eine Gruppe parat habt|r
 step
     .isQuestTurnedIn 4182
@@ -174,7 +176,7 @@ step
     .isQuestTurnedIn 4242
     .goto Eastern Kingdoms,48.07,62.42
     #completewith next
-    .subzone 1584,2 >>Betretet Schwarzfelstiefen
+    .subzone 1584,2 >>Schwarzfelstiefen betreten
 step
     .isQuestTurnedIn 4242
     >>Tötet |cRXP_ENEMY_Zwerge|r in BRD. Plündert sie für |T134331:0|t[Eine zusammengeknüllte Notiz]
@@ -261,7 +263,7 @@ step
     .target Highlord Bolvar Fordragon
 step
     #completewith next
-    .zone Winterspring >>Reist nach |cFFfa9602Winterquell|r
+    .zone Winterspring >>Reist nach |cFFfa9602Winterspring|r
 step
     .isQuestTurnedIn 6403
     #completewith next
@@ -301,7 +303,7 @@ step
     .mob General Drakkisath
 step
     #completewith next
-    .zone Winterspring >>Reist nach |cFFfa9602Winterquell|r
+    .zone Winterspring >>Reist nach |cFFfa9602Winterspring|r
 step
     #completewith next
     .goto Winterspring,56.60,52.78,0
@@ -336,6 +338,7 @@ step
     .target Haleh
 
 ]])
+
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
@@ -343,7 +346,10 @@ RXPGuides.RegisterGuide([[
 << Horde
 #group RestedXP Endgame Guides
 #subgroup Zutrittsvoraussetzungen
+#forever
 #name Onyxias Zutrittsvoraussetzungen (H)
+#guideKind attunement
+#guideIcon rxp-icon-ony
 
 step
     #completewith next
@@ -545,7 +551,7 @@ step
 step
     #sticky
     #label SkullofDragons
-    >>Tötet |cRXP_ENEMY_Seher|r in |cFFfa9602Winterquell|r
+    >>Tötet |cRXP_ENEMY_Scryer|r in |cFFfa9602Winterspring|r
     >>Tötet |cRXP_ENEMY_Somnus|r in |cFFfa9602Sümpfe des Elends|r
     >>Tötet |cRXP_ENEMY_Chronalis|r in |cFFfa9602Tanaris|r
     >>Plündert sie für |cRXP_LOOT_Schädel|r
@@ -562,7 +568,7 @@ step
     .unitscan Chronalis
 step
     #completewith next
-    .zone Winterspring >>Reist nach |cFFfa9602Winterquell|r
+    .zone Winterspring >>Reist nach |cFFfa9602Winterspring|r
 step
     #completewith next
     .goto Winterspring,57.07,49.97
@@ -785,8 +791,6 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
@@ -794,6 +798,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Zutrittsvoraussetzungen
 #group RestedXP Endgame Guides
 #name Geschmolzener Kern Zutrittsvoraussetzung
+#guideKind attunement
+#guideIcon rxp-icon-mc
 
 step
     #completewith next
@@ -806,7 +812,7 @@ step
 step
     #completewith next
     .goto Eastern Kingdoms,48.07,62.42
-    .subzone 1584,2 >>Betretet Schwarzfelstiefen
+    .subzone 1584,2 >>Schwarzfelstiefen betreten
     >>|cRXP_WARN_Stellt sicher, dass ihr eine Gruppe parat habt|r
 step
     #softcore
@@ -831,8 +837,6 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
@@ -840,6 +844,8 @@ RXPGuides.RegisterGuide([[
 #group RestedXP Endgame Guides
 #subgroup Zutrittsvoraussetzungen
 #name Pechschwingenhort Zutrittsvorraussetzungen
+#guideKind attunement
+#guideIcon rxp-icon-bwl
 
 step
     #completewith next
@@ -876,15 +882,16 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 #group RestedXP Endgame Guides
 #subgroup Schlüssel
 #name Schlüssel der Obere Schwarzfelsspitze
+#guideKind key
+#guideIcon rxp-icon-ring
 
 step
     #completewith next
@@ -967,16 +974,17 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 << Alliance
 #group RestedXP Endgame Guides
 #subgroup Schlüssel
 #name Scholomance Schlüssel (A)
+#guideKind key
+#guideIcon rxp-icon-key-2
 
 step
     #sticky
@@ -1157,7 +1165,7 @@ step
     #completewith next
     .goto Tanaris,51.006,29.345
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bera Steinhammer|r
-    .fly Un'Goro >> Fliegt in den Krater von Un'Goro
+    .fly Un'Goro >> Fliegt in den Un'Goro-Krater
     .target Bera Stonehammer
     .zoneskip Un'Goro Crater
 step
@@ -1226,17 +1234,17 @@ step
 
 ]])
 
-
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 << Horde
 #group RestedXP Endgame Guides
 #subgroup Schlüssel
 #name Scholomance Schlüssel (H)
-
+#guideKind key
+#guideIcon rxp-icon-key-2
 
 step
     #sticky
@@ -1245,7 +1253,7 @@ step
     .collect 12359,2,5801,1 --Thorium Bar x2
 step
     #completewith next
-    .zone Undercity >>Reist nach |cFFfa9602Unterstadt|r
+    .zone Undercity >>Reist nach |cFFfa9602Undercity|r
 step
     #loop
     .goto Undercity,67.43,46.15,0
@@ -1261,7 +1269,7 @@ step
     .goto Undercity,70.81,51.49,50,0
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Künder Balthazad|r
     .acceptmultiple 5093,5094,5095 >>Der Ruf zu den Waffen: Die Pestländer! annehmen
-    >>|cRXP_WARN_Diese Quest kann auch in|r |cFFfa9602Orgrimmar|r |cRXP_WARN_oder|r |cFFfa9602Donnerfels|r angenommen werden
+    >>|cRXP_WARN_Diese Quest kann auch in|r |cFFfa9602Orgrimmar|r |cRXP_WARN_oder|r |cFFfa9602Thunder Bluff|r angenommen werden
     .unitscan Warcaller Gorlach --ORG
     .unitscan Harbinger Balthazadd --UC
     .unitscan Bluff Runner Windstrider --TB
@@ -1416,7 +1424,7 @@ step
     #completewith next
     .goto Silithus,48.69,36.67
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Runk|r
-    .fly Un'Goro >>Fliegt in den Krater von Un'Goro
+    .fly Un'Goro >>Fliegt in den Un'Goro-Krater
 	.target Runk Windtamer
 	.zoneskip Un'Goro Crater
 step
@@ -1488,11 +1496,13 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 #group RestedXP Endgame Guides
 #subgroup Schlüssel
 #name Schwarzfelstiefen Schlüssel
-
+#guideKind key
+#guideIcon rxp-icon-key-3
 
 step
     #completewith next
@@ -1532,7 +1542,7 @@ step
     #hardcoreserver
     #completewith next
     .goto Eastern Kingdoms,48.07,62.42
-    .subzone 1584,2 >>Betretet Schwarzfelstiefen
+    .subzone 1584,2 >>Schwarzfelstiefen betreten
     >>|cRXP_WARN_Stellt sicher, dass ihr eine Gruppe parat habt|r
 step
     >>Tötet |cRXP_ENEMY_Fineous Darkvire|r. Plündert ihn für |cRXP_LOOT_Ironfel|r
@@ -1546,16 +1556,17 @@ step
     .turnin 3802 >> Gebt die Quest Dunkeleisenerbe ab
     .isQuestComplete 3802
 
-    ]])
-
+]])
 
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 
 #group RestedXP Endgame Guides
 #subgroup Schlüssel
 #name Düsterbruch Schlüssel
+#guideKind key
 
 step
     #completewith next
@@ -1584,6 +1595,7 @@ RXPGuides.RegisterGuide([[
 
 #group RestedXP Endgame Guides
 #name Naxxramas-Zugangsberechtigung
+#guideKind attunement
 #subgroup Zutrittsvoraussetzungen
 
 step
@@ -1611,7 +1623,7 @@ step
     .isQuestAvailable 9122 --The Dread Citadel - Naxxramas
 step
     #completewith AttuneComplete
-    .zone Eastern Plaguelands >>Reist in die |cFFfa9602Östlichen Pestländer|r
+    .zone Eastern Plaguelands >>Reist in die |cFFfa9602Die Östlichen Pestländer|r
 step
     #optional
     .reputation 529,honored >>Erlangt einen Wohlwollenden Ruf bei der Argentumdämmerung
@@ -1650,13 +1662,13 @@ step
 
 ]])
 
-
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
 
 #group RestedXP Endgame Guides
 #name Demon Fall Canyon Zugangsberechtigung
+#guideKind attunement
 #subgroup Zutrittsvoraussetzungen
 <<sod
 
@@ -1672,7 +1684,7 @@ step
     .itemcount 228172,<1 --Only shows if you don't have the trinket
 step
     #completewith next
-    .zone Winterspring >> Reist nach |cFFfa9602Winterquell|r
+    .zone Winterspring >> Reist nach |cFFfa9602Winterspring|r
     .itemcount 228172,<1 --Only shows if you don't have the trinket
 step
 	.line Winterspring,64.0,22.6,65.6,23.2,67.6,22.6,65.6,19.6,63.6,16.2,65.6,19.6,64.0,20.8,64.0,22.6

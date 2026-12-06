@@ -438,7 +438,7 @@ step << !NightElf !Draenei
     .bindlocation 2104,1
 step << NightElf/Draenei
     .goto Loch Modan,25.11,8.99
-    .hs >> |cRXP_WARN_Utilisez votre Pierre de foyer pour vous téléporter à Menethil ou courez-y si vous souhaitez vous rendre à Forgefer en utilisant le service de dépannage du site|r
+    .hs >> |cRXP_WARN_Hearthstone back to Menethil or run there if you wish to travel to Ironforge via the website unstuck method|r
     >>Voyagez à travers le tunnel Dun Algaz vers le Loch Modan si vous voulez aller à Ironforge à la marche
     .zoneskip Loch Modan --Completes if you run to Loch
     .subzoneskip 150 --Completes if u hearth to Menethil
@@ -460,7 +460,7 @@ step << NightElf/Draenei
 	.goto Loch Modan,19.85,63.04,40,0
 	.goto Dun Morogh,86.2,47.0
     >>Commencez à retirer votre équipement en courant vers Dun Morogh
-    .deathskip >> Attirez l'attention du |cRXP_ENEMY_Scarred Crag Boars|r pour mourir et réapparaître au |cRXP_FRIENDLY_Esprit Gardien des âmes|r une fois que vous êtes à Dun Morogh
+    .deathskip >> aggro the |cRXP_ENEMY_Scarred Crag Boars|r to die and respawn at the |cRXP_FRIENDLY_Spirit Healer|r once you are in Dun Morogh
     .mob Scarred Crag Boar
     .subzoneskip 150 --Completes if u hearth to Menethil
 step << skip --logout skip NightElf/Draenei
@@ -768,7 +768,7 @@ RXPGuides.RegisterGuide([[
 << Alliance
 #name 24-27 Carmines/Bois de la Pénombre
 #subgroup RestedXP Alliance 20-32
-#next 27-30 Paluns/Contreforts d'Hillsbrad;28-30 Bois de la Pénombre
+#next 27-30 Paluns/Contreforts d'Hillsbrad;28-30 Duskwood
 
 step
     .goto Stormwind City,55.21,7.04
@@ -783,7 +783,7 @@ step << Draenei
 step << Draenei
     .goto Stormwind City,78.508,18.312
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Emissary Taluun|r
-    .accept 9429 >> Accept Voyagez vers Goldshire
+    .accept 9429 >> Accept Travel to Darkshire
     .target Emissary Taluun
 step << Rogue
     .goto StormwindClassic,74.65,52.83
@@ -882,7 +882,7 @@ step
     #optional
     .goto Stormwind City,64.201,60.575
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Felicia Gump|r
-    >>|cRXP_WARN_Si vous n'avez pas l'intention de monter votre |T133971:0|t[Cuisine] à au moins 50, sautez cette étape|r
+    >>|cRXP_WARN_If you do not plan on leveling your |T133971:0|t[Cooking] to at least 50, skip this step|r
     >>|cRXP_BUY_Achetez les|r [Herbes aromatiques de Stormwind]
     .collect 2665,1,90,1 --Stormwind Seasoning Herbs (1)
     .target Felicia Gump
@@ -1201,7 +1201,7 @@ step
 step << Draenei
     .goto Duskwood,71.815,46.373
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Anchorite Delan|r
-    .turnin 9429 >> Turn in Voyagez vers Goldshire
+    .turnin 9429 >> Turn in Travel to Darkshire
     .target Anchorite Delan
 step
     .goto Duskwood,75.302,48.046
@@ -2596,7 +2596,7 @@ step
 .dungeon Stockades
     #ah
     >>Ramassez les |cRXP_LOOT_Clara's Fresh Apples|r sur la table
-    >>Si vous avez toujours besoin d' [Etoffe de soie] vous pouvez en acheter à l'Hôtel des Ventes
+    >>Si vous avez besoin d'[Etoffe de soie] achetez-en à l'Hôtel des Ventes
     .complete 2746,2 -- Clara's Fresh Apple (2)
     .goto Elwynn Forest,33.952,57.162
     .complete 2746,1 -- Silk Cloth (3)
@@ -4310,7 +4310,7 @@ step << Human Paladin
     .goto Elwynn Forest,74.2,46.8,60,0
     .goto Elwynn Forest,76.6,53.6,60,0
     .goto Elwynn Forest,73.0,54.2,60,0
-    >>Tuez |cRXP_ENEMY_Defias Voleur Wizards|r. Dépouillez-les pour obtenir le |cRXP_LOOT_Defias Script|r
+    >>Tuez les |cRXP_ENEMY_Sorciers-voleurs défias|r. Dépouillez-les pour le |cRXP_LOOT_Script défias|r
     .complete 1787,1 --Defias Script (1)
     .mob Defias Rogue Wizard
 step << !Shaman
@@ -4575,7 +4575,7 @@ step
 step
     .goto Stranglethorn Vale,38.237,4.034
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Nizzle|r
-    .fp Rebel >> Apprenez le trajet aérien vers Camp Rebelle
+    .fp Rebel >> Get the Rebel Camp flight path
     .target Nizzle
 step
     #completewith stvEnd2
@@ -5125,7 +5125,7 @@ step << Draenei !Paladin
 step << Shaman
     #completewith next
     .goto The Exodar,42.29,71.54
-    .zone The Exodar >> Entrez à Exodar par l'entrée arrière
+    .zone The Exodar >> Enter The Exodar through the back entrance
 step << Shaman
     #completewith next
     .goto The Exodar,27.90,29.43,10 >> Dirigez-vous vers |cRXP_FRIENDLY_Farseer Nobundo|r en haut de la rampe
@@ -5160,7 +5160,7 @@ step << Shaman
     #completewith next
     .goto The Exodar,68.351,63.490
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Stephanos|r
-    .fly Blood Watch >> Envolez-vous vers Le Guet du sang
+    .fly Blood Watch >> Fly to Blood Watch
     .target Stephanos
     .zoneskip Bloodmyst Isle
 step << Shaman
@@ -5284,11 +5284,11 @@ RXPGuides.RegisterGuide([[
 #tbc
 #wotlk
 << Alliance
-#name 28-30 Bois de la Pénombre
+#name 28-30 Duskwood
 #version 7
 #group RestedXP Guide TBC (A)
 #subgroup RestedXP Alliance 20-32
-#next 30-32 Hautebrande
+#next 30-32 Hillsbrad
 #xprate >1.49
 
 step << !Mage
@@ -5298,7 +5298,7 @@ step << !Mage
     .zone Stormwind City >> Prenez le Tram des profondeurs pour Stormwind
 step << Mage
     #optional
-    .cast 3561 >>|cRXP_WARN_Lancez|r |T135763:0|t[Téléportation : Hurlevent]
+    .cast 3561 >>Lancez [Téléportation : Stormwind]
     .usespell 3561
     .zoneskip Stormwind City
 step
@@ -5526,7 +5526,7 @@ step << Human Paladin
     .goto Elwynn Forest,74.2,46.8,60,0
     .goto Elwynn Forest,76.6,53.6,60,0
     .goto Elwynn Forest,73.0,54.2,60,0
-    >>Tuez |cRXP_ENEMY_Defias Voleur Wizards|r. Dépouillez-les pour obtenir le |cRXP_LOOT_Defias Script|r
+    >>Tuez les |cRXP_ENEMY_Sorciers-voleurs défias|r. Dépouillez-les pour le |cRXP_LOOT_Script défias|r
     .complete 1787,1 --Defias Script (1)
     .mob Defias Rogue Wizard
 step << !Shaman
@@ -5614,7 +5614,7 @@ step
     #optional
     .isOnQuest 231
     .goto Duskwood,17.72,29.07
-    >>Cliquez sur le |cRXP_PICK_A Weathered Grave|r
+    >>Cliquez sur la |cRXP_PICK_A Weathered Grave|r
     .turnin 231 >> Rendez la quête L'amour d'une fille
 step
     .isOnQuest 181,101,78,58,160
@@ -5788,7 +5788,7 @@ step << Human !Paladin !Warlock
     .itemcount 2411,<1 -- Black Stallion Bridle
 step << Mage
     #optional
-    .cast 3561 >>|cRXP_WARN_Lancez|r |T135763:0|t[Téléportation : Hurlevent]
+    .cast 3561 >>Lancez [Téléportation : Stormwind]
     .usespell 3561
     .zoneskip Stormwind City
 step << !Mage
@@ -5799,10 +5799,10 @@ step << !Mage
     .zoneskip Duskwood,1
 step
     #completewith next
-    .zone Stormwind City >> Retour à Hurlevent
+    .zone Stormwind City >> Return to Stormwind City
 step << Shaman
 	.goto Stormwind City,61.822,83.991
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Long-voyante Umbrua|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Farseer Umbrua|r
     .accept 10491 >> Acceptez la quête L'appel de l'air
 	.trainer >> Apprenez vos sorts de classe
     .target Farseer Umbrua
@@ -5946,7 +5946,7 @@ step << skip
     .goto StormwindClassic,60.5,12.3,0
     .link https://www.youtube.com/watch?v=M_tXROi9nMQ >> Cliquez ici pour un "logout skip" à l'intérieur du tram
     .zone Ironforge >> Prenez le tram pour Ironforge
-    >>Téléportez-vous vers Forgefer à la place si vous avez ce sort entraîné << Mage
+    >>Teleport to Ironforge instead if you have that spell trained << Mage
     .zoneskip Wetlands
 step
     .goto Ironforge,69.540,50.325
@@ -5964,7 +5964,7 @@ step << skip
 	.goto Ironforge,61.34,89.25
 	.train 197 >> Acheter la compétence pour porter des haches à deux mains << !Rogue
 	.train 266 >> Apprenez la compétence pour porter des Fusils << Hunter/Warrior/Rogue
-    .train 199 >> Achetez la compétence pour porter des masses à deux mains << Warrior/Shaman
+    .train 199 >> Acheter la compétence pour porter des masses à deux mains << Warrior/Shaman
     .train 198 >> Acheter la compétence pour porter des masses à une main << Rogue/Shaman
     .train 44 >> Acheter la compétence pour porter des haches à une main << Warrior wotlk/Shaman/Rogue wotlk
     .zoneskip Wetlands
@@ -6128,7 +6128,7 @@ RXPGuides.RegisterGuide([[
 #version 7
 #group RestedXP Guide TBC (A)
 #subgroup RestedXP Alliance 20-32
-#name 30-32 Hautebrande
+#name 30-32 Hillsbrad
 #next 32-33 Les Salines
 #xprate >1.49
 
@@ -6247,7 +6247,7 @@ step << NightElf !Druid
     .zone Darnassus >> Prenez le portail violet pour Darnassus
 step << NightElf !Druid
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Lelanai|r et |cRXP_FRIENDLY_Jartsam|r
-    .vendor >>|cRXP_BUY_Achetez un|r [|cFF0070FFFrostsaber|r] |cRXP_BUY_ou un|r [|cFF0070FFNightsaber|r]
+    .vendor >>|cRXP_BUY_Achetez un|r [|cFF0070FFFrostsaber|r] |cRXP_BUY_ou  un|r [|cFF0070FFNightsaber|r]
     .goto Darnassus,38.283,15.365
     .train 33388 >>Apprenez [Apprenti cavalier]
     .goto Darnassus,38.694,15.857
@@ -6300,7 +6300,7 @@ step << Draenei !Paladin
 step << Shaman
     #completewith next
     .goto The Exodar,42.29,71.54
-    .zone The Exodar >> Entrez à Exodar par l'entrée arrière
+    .zone The Exodar >> Enter The Exodar through the back entrance
 step << Shaman
     #completewith next
     .goto The Exodar,27.90,29.43,10 >> Dirigez-vous vers |cRXP_FRIENDLY_Farseer Nobundo|r en haut de la rampe
@@ -6335,7 +6335,7 @@ step << Shaman
     #completewith next
     .goto The Exodar,68.351,63.490
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Stephanos|r
-    .fly Blood Watch >> Envolez-vous vers Le Guet du sang
+    .fly Blood Watch >> Fly to Blood Watch
     .target Stephanos
     .zoneskip Bloodmyst Isle
 step << Shaman
@@ -6426,7 +6426,7 @@ step << Draenei
     .zoneskip Wetlands
     .bindlocation 2104,1
 step << Shaman
-    .cast 556 >> |T136010:0|t[Rappel astral] vers Les Paluns
+    .cast 556 >> |T136010:0|t[Astral Recall] to Wetlands
     .cooldown spell,556,>0,1
     .zoneskip Wetlands
 step << Draenei
@@ -6645,7 +6645,7 @@ step
 step
     .goto Hillsbrad Foothills,50.71,58.76,15,0
     .goto Hillsbrad Foothills,52.09,58.70
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Brewmeister Bilger|r dans le sous-sol
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Brewmeister Bilger|r dans la cave
     >>Si vous ratez cette quête chronométrée, abandonnez-la et passez cette étape
     .turnin 647 >>Rendez la quête Le tord-boyaux de MacKreel
     .target Brewmeister Bilger
