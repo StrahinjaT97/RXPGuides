@@ -52,12 +52,12 @@ local function encodeNumber(n)
 end
 
 
-function addon.professions.export.encodeTable(t, out)
+function addon.professions.export.EncodeTable(t, out)
     if getmetatable(t) == ARRAY then
         out[#out + 1] = "["
         for i, v in ipairs(t) do
             if i > 1 then out[#out + 1] = "," end
-            addon.professions.export.encodeValue(v, out)
+            addon.professions.export.EncodeValue(v, out)
         end
         out[#out + 1] = "]"
         return
@@ -79,16 +79,15 @@ function addon.professions.export.encodeTable(t, out)
         if i > 1 then out[#out + 1] = "," end
         out[#out + 1] = escapeString(k)
         out[#out + 1] = ":"
-        addon.professions.export.encodeValue(byString[k], out)
+        addon.professions.export.EncodeValue(byString[k], out)
     end
     out[#out + 1] = "}"
 end
 
---encodeValue = function(v, out)
-function addon.professions.export.encodeValue(v, out)
+function addon.professions.export.EncodeValue(v, out)
     local kind = type(v)
     if kind == "table" then
-        addon.professions.export.encodeTable(v, out)
+        addon.professions.export.EncodeTable(v, out)
     elseif kind == "string" then
         out[#out + 1] = escapeString(v)
     elseif kind == "number" then
@@ -102,7 +101,7 @@ end
 
 function addon.professions.export.ToJSON(value)
     local out = {}
-    addon.professions.export.encodeValue(value, out)
+    addon.professions.export.EncodeValue(value, out)
     return tconcat(out)
 end
 

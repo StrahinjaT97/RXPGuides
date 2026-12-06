@@ -16,21 +16,10 @@ addon.professions.utils = addon.professions.utils or {}
 -- Localize globals
 local _G = _G
 local pairs, ipairs = pairs, ipairs
-local lower, split, trim, fmt, lower, match = string.lower, string.split, string.trim, string.format, string.lower, string.match
-local min, floor = math.min, math.floor
-local band = bit.band
+local lower, match = string.lower, string.match
 local CanSendAuctionQuery, QueryAuctionItems = _G.CanSendAuctionQuery, _G.QueryAuctionItems
-local GetNumAuctionItems, GetAuctionItemLink, GetAuctionItemInfo = _G.GetNumAuctionItems, _G.GetAuctionItemLink, _G.GetAuctionItemInfo
+local GetNumAuctionItems, GetAuctionItemInfo = _G.GetNumAuctionItems, _G.GetAuctionItemInfo
 local GetContainerNumSlots, GetContainerItemInfo = _G.C_Container.GetContainerNumSlots, _G.C_Container.GetContainerItemInfo
-local GetNumItemSearchResults, GetItemSearchResultInfo =
-    (_G.C_AuctionHouse and _G.C_AuctionHouse.GetNumItemSearchResults) or nil,
-    (_G.C_AuctionHouse and _G.C_AuctionHouse.GetItemSearchResultInfo) or nil
-local GetNumCommoditySearchResults, GetCommoditySearchResultInfo =
-    (_G.C_AuctionHouse and _G.C_AuctionHouse.GetNumCommoditySearchResults) or nil,
-    (_G.C_AuctionHouse and _G.C_AuctionHouse.GetCommoditySearchResultInfo) or nil
-local SendSearchQuery = (_G.C_AuctionHouse and _G.C_AuctionHouse.SendSearchQuery) or nil
-local IsThrottledMessageSystemReady = (_G.C_AuctionHouse and _G.C_AuctionHouse.IsThrottledMessageSystemReady) or nil
-local MakeItemKey = (_G.C_AuctionHouse and _G.C_AuctionHouse.MakeItemKey) or nil
 local GetNumSkillLines, GetSkillLineInfo = _G.GetNumSkillLines, _G.GetSkillLineInfo
 local GetNumFactions, GetFactionInfo =
     (_G.C_Reputation and _G.C_Reputation.GetNumFactions or _G.GetNumFactions),
@@ -255,13 +244,13 @@ local function gatherPlayerProfessionInfo()
             end
         end
     else
-        local prof1Index, prof2Index, archaeology, fishing, cooking = GetProfessions()
+        local prof1Index, prof2Index, _, _, _ = GetProfessions()
         local name, skillLevel, maxSkillLevel, skillLine, specializationIndex, specializationOffset, skillLineName
         if prof1Index then
             name, _, skillLevel, maxSkillLevel,
             _, _, skillLine,
-            _, specializationIndex,
-            specializationOffset, skillLineName = GetProfessionInfo(prof1Index)
+            _, _,
+            _, _ = GetProfessionInfo(prof1Index)
             RXPCData.professions.profession1 = {
                 name = lower(PROFESSION_NAMES[name]),
                 localeName = name,
@@ -273,8 +262,8 @@ local function gatherPlayerProfessionInfo()
         if prof2Index then
             name, _, skillLevel, maxSkillLevel,
             _, _, skillLine,
-            _, specializationIndex,
-            specializationOffset, skillLineName = GetProfessionInfo(prof2Index)
+            _, _,
+            _, _ = GetProfessionInfo(prof2Index)
             RXPCData.professions.profession2 = {
                 name = lower(PROFESSION_NAMES[name]),
                 localeName = name,
@@ -390,7 +379,7 @@ end
 --Checks if enough time
 --has passed since last call.
 --Also returns elapsed time since the last call
-function addon.professions.AH:hasEnoughTimePassed()
+function addon.professions.AH:HasEnoughTimePassed()
     if not RXPData.professions.lastScanAt then return true end
 
     local datetime = date("!%Y-%m-%dT%H:%M:%SZ", time())
@@ -421,12 +410,12 @@ function addon.professions.AH:hasEnoughTimePassed()
         second = tonumber(secondLast),
     }
 
-    local elapsedSeconds = addon.professions.utils:timeMetric(last, now)
+    local elapsedSeconds = addon.professions.utils:TimeMetric(last, now)
     return elapsedSeconds >= addon.professions.WAIT_TIME_IN_SECONDS, elapsedSeconds
 end
 
 local function toggleScanButton()
-    local isEnough, elapsedSeconds = addon.professions.AH:hasEnoughTimePassed()
+    local isEnough, elapsedSeconds = addon.professions.AH:HasEnoughTimePassed()
     if isEnough then
         addon.professions.gui.auctionHouse.frame.scanButton:SetEnabled(true)
     else
@@ -442,7 +431,7 @@ local function showCannotSearchAllMessage()
     if addon.professions.gui.cannotSearchAllMsgFrame then
         addon.professions.gui.cannotSearchAllMsgFrame:Clear()
         addon.professions.gui.cannotSearchAllMsgFrame = nil
-        addon.professions.gui.cannotSearchAllMsgFrame = addon.professions.gui:createMessageFrame("Cannot scan the entire Auction House at this moment", 2) --TODO: localizde this
+        addon.professions.gui.cannotSearchAllMsgFrame = addon.professions.gui:CreateMessageFrame("Cannot scan the entire Auction House at this moment", 2) --TODO: localizde this
     end
     addon.professions.gui.cannotSearchAllMsgFrame:Show()
 end
@@ -458,7 +447,7 @@ local function scanEntireAH()
             return
         end
         QueryAuctionItems("", nil, nil, 0, nil, nil, true, nil, nil)
-        RXPData.professions.lastScanAt = addon.professions.utils:getCurrentDateTime()
+        RXPData.professions.lastScanAt = addon.professions.utils:GetCurrentDateTime()
         addon.professions.AH.session.sentQuery = true
         addon.professions.gui.auctionHouse.frame.scanButton:SetEnabled(false)
         C_Timer.After(addon.professions.WAIT_TIME_IN_SECONDS, function ()
@@ -474,7 +463,7 @@ local function scanEntireAH()
         addon.professions.AH.session.sentQuery = true
         C_Timer.After(FOREVER_FULL_SCAN_RETRY_TIME_IN_SECONDS, function ()
             if addon.professions.AH.session.isScanning then
-                RXPData.professions.lastScanAt = addon.professions.utils:getCurrentDateTime()
+                RXPData.professions.lastScanAt = addon.professions.utils:GetCurrentDateTime()
                 C_Timer.After(addon.professions.WAIT_TIME_IN_SECONDS, function ()
                     toggleScanButton()
                 end)
@@ -530,9 +519,8 @@ function addon.professions.AH:AUCTION_ITEM_LIST_UPDATE()
     local name, count, buyoutPrice, owner, itemID, hasAllInfo, itemLink
     local pricePerItem
     for i = 1, resultCount do
-        itemLink = GetAuctionItemLink("list", i)
         -- name, texture, count, quality, canUse, level, levelColHeader, minBid, minIncrement, buyoutPrice, bidAmount, highBidder, bidderFullName, owner, ownerFullName, saleStatus, itemId, hasAllInfo = GetAuctionItemInfo(type, index)
-        name, _, count, _, _, _, _, _, _, buyoutPrice, _, _, _, owner, _, _, itemID, hasAllInfo = GetAuctionItemInfo("list", i)
+        _, _, count, _, _, _, _, _, _, buyoutPrice, _, _, _, _, _, _, itemID, _ = GetAuctionItemInfo("list", i)
         if includeInFoundItems(itemID) then
             self.session.foundItems[itemID] = self.session.foundItems[itemID] or {}
             if buyoutPrice > 0 then
@@ -564,7 +552,7 @@ local function foreverProcessEntireAHScan(scanIndex, totalAuctions)
     local pricePerItem
     while scanIndex < totalAuctions do
         --name, texture, count, qualityID, usable, level, levelType, minBid, minIncrement, buyoutPrice, bidAmount, highBidder, bidderFullName, owner, ownerFullName, saleStatus, itemID, hasAllInfo = C_AuctionHouse.GetReplicateItemInfo(index) 
-        name, _, count, _, _, _, _, _, _, buyoutPrice, _, _, _, owner, _, _, itemID, hasAllInfo = GetReplicateItemInfo(scanIndex)
+        _, _, count, _, _, _, _, _, _, buyoutPrice, _, _, _, _, _, _, itemID, _ = GetReplicateItemInfo(scanIndex)
         if itemID and includeInFoundItems(itemID) then
             addon.professions.AH.session.foundItems[itemID] = addon.professions.AH.session.foundItems[itemID] or {}
             if buyoutPrice > 0 then
@@ -584,7 +572,7 @@ end
 
 --Triggers on entire ah scan for forever
 function addon.professions.AH:REPLICATE_ITEM_LIST_UPDATE()
-    if self.session.isScanning or not self:hasEnoughTimePassed() then return end
+    if self.session.isScanning or not self:HasEnoughTimePassed() then return end
 
     if addon.professions.gui.auctionHouse.frame:IsShown() then
         addon.professions.gui.session.title = "Scanning full Auction House ..." --TODO: localize this

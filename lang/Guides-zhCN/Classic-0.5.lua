@@ -2,6 +2,7 @@ if GetLocale() ~= "zhCN" then return end
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP 终局指南
 #subgroup 凶蛮之心套装指南 << Druid
 #subgroup 兽王套装指南 << Hunter
@@ -13,6 +14,8 @@ RXPGuides.RegisterGuide([[
 #subgroup 英勇套装指南 << Warrior
 #subgroup 坚贞套装指南 << Priest
 #name 第1部：护腕
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next 第2部：腰带和手套
 
 
@@ -136,7 +139,7 @@ step << Horde
     .zone Orgrimmar >>前往|cFFfa9602奥格瑞玛|r
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     .accept 8913 >>接受任务 热心的建议 << Druid
     .accept 8914 >>接受任务 热心的建议 << Hunter
     .accept 8915 >>接受任务 热心的建议 << Mage
@@ -184,7 +187,7 @@ step << Horde
     .zone Orgrimmar >>前往|cFFfa9602奥格瑞玛|r
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     >>|cRXP_WARN_你需要20金币和|r |T132608:0|t[|cRXP_LOOT_野性之心护腕|r] |cRXP_WARN_来交还此任务|r << Druid
     >>|cRXP_WARN_你需要20金币和|r |T132616:0|t[|cRXP_LOOT_野兽追猎者护腕|r] |cRXP_WARN_来交还此任务|r << Hunter
     >>|cRXP_WARN_你需要20金币和|r |T133365:0|t[|cRXP_LOOT_博学者腕轮|r] |cRXP_WARN_来交还此任务|r << Mage
@@ -218,6 +221,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP 终局指南
 #subgroup 凶蛮之心套装指南 << Druid
 #subgroup 兽王套装指南 << Hunter
@@ -229,6 +233,8 @@ RXPGuides.RegisterGuide([[
 #subgroup 英勇套装指南 << Warrior
 #subgroup 坚贞套装指南 << Priest
 #name 第2部：腰带和手套
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next 第3部：腿甲、肩铠和战靴
 
 
@@ -349,7 +355,7 @@ step << Horde
     .zone Orgrimmar >>前往|cFFfa9602奥格瑞玛|r
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     .accept 8923 >>接受任务 超自然的设备
     .target Mokvar
 step
@@ -607,7 +613,7 @@ step << Horde
     .zone Orgrimmar >>前往|cFFfa9602奥格瑞玛|r
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     .turnin 8978 >>交任务 向莫克瓦尔回复
     .accept 8927 >>接受任务 小小的补偿 << Druid
     .accept 8938 >>接受任务 小小的补偿 << Hunter
@@ -620,7 +626,7 @@ step << Horde
     .target Mokvar
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     >>你需要 |T132504:0|t[|cRXP_LOOT_野性之心腰带|r] 和 |T132951:0|t[|cRXP_LOOT_野性之心手套|r] 来完成任务 << Druid
     >>你需要 |T132517:0|t[|cRXP_LOOT_野兽追猎者腰带|r] 和 |T132944:0|t[|cRXP_LOOT_野兽追猎者手套|r] 来完成任务 << Hunter
     >>你需要 |T132497:0|t[|cRXP_LOOT_博学者腰带|r] 和 |T132951:0|t[|cRXP_LOOT_博学者手套|r] 来完成任务 << Mage
@@ -662,6 +668,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP 终局指南
 #subgroup 凶蛮之心套装指南 << Druid
 #subgroup 兽王套装指南 << Hunter
@@ -673,6 +680,8 @@ RXPGuides.RegisterGuide([[
 #subgroup 英勇套装指南 << Warrior
 #subgroup 坚贞套装指南 << Priest
 #name 第3部：腿甲、肩铠和战靴
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next 第4部：头盔和胸部
 
 step
@@ -830,7 +839,7 @@ step << Horde
     .zone Orgrimmar >>前往|cFFfa9602奥格瑞玛|r
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     .accept 8930 >>接受任务 寻找安泰恩
     .target Mokvar
 step
@@ -1094,7 +1103,7 @@ step << Horde
     .zone Orgrimmar >>前往|cFFfa9602奥格瑞玛|r
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     >>你需要 |T132542:0|t[|cRXP_LOOT_野性之心长靴|r]、|T134588:0|t[|cRXP_LOOT_野性之心褶裙|r] 和 |T135032:0|t[|cRXP_LOOT_野性之心肩甲|r] 来完成这个任务 << Druid
     >>你需要 |T132588:0|t[|cRXP_LOOT_野兽追猎者长靴|r]、|T134583:0|t[|cRXP_LOOT_野兽追猎者短裤|r] 和 |T135041:0|t[|cRXP_LOOT_野兽追猎者衬肩|r] 来完成这个任务 << Hunter
     >>你需要 |T132536:0|t[|cRXP_LOOT_博学者长靴|r], |T134586:0|t[|cRXP_LOOT_博学者护腿|r] 和 |T135054:0|t[|cRXP_LOOT_博学者衬肩|r] 来完成此任务 << Mage
@@ -1144,6 +1153,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP 终局指南
 #subgroup 凶蛮之心套装指南 << Druid
 #subgroup 兽王套装指南 << Hunter
@@ -1155,6 +1165,8 @@ RXPGuides.RegisterGuide([[
 #subgroup 英勇套装指南 << Warrior
 #subgroup 坚贞套装指南 << Priest
 #name 第4部：头盔和胸部
+#guideKind gearset
+#guideIcon rxp-icon-quest
 
 
 step
@@ -1261,7 +1273,7 @@ step << Horde
     .zone Orgrimmar >>前往|cFFfa9602奥格瑞玛|r
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     .accept 8960 >>接受任务 伯德雷的不幸
     .target Mokvar
 step
@@ -2222,7 +2234,7 @@ step << Horde
     .zone Orgrimmar >>前往|cFFfa9602奥格瑞玛|r
 step << Horde
     .goto Orgrimmar,34.96,38.28
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫克瓦尔|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_莫克瓦尔|r 对话
     .turnin 8998 >>交任务 回到起点
     .accept 9007 >>接受任务 最后的奖赏 << Druid
     .accept 9008 >>接受任务 最后的奖赏 << Hunter

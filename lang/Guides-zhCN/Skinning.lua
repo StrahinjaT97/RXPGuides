@@ -4,6 +4,7 @@ RXPGuides.RegisterGuide([[
 #group 专业技能升级
 << Horde
 #name 1-450 剥皮 (部落)
+#guideKind profession
 #displayname 1-450 剥皮
 
 step << Mage
@@ -12,7 +13,7 @@ step << Mage
     .skill skinning,75,1
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .zoneskip Orgrimmar
     .zoneskip Dalaran
     .skill skinning,75,1
@@ -56,7 +57,7 @@ step << Mage
     .skill skinning,125,1
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,125,1
     .zoneskip Orgrimmar
 step << !Mage
@@ -139,7 +140,7 @@ step << Mage
     .zoneskip Hellfire Peninsula
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,305,1
     .zoneskip Hellfire Peninsula
 step << !Mage
@@ -151,7 +152,7 @@ step << !Mage
 step
     #completewith Moorutu
     .goto Shattrath City,64.1,41.1
-    .fly Thrallmar >> 飞往萨尔玛，地狱火半岛
+    .fly Thrallmar >> 飞往萨尔玛
     .skill skinning,305,1
     .skill riding,300,1
     .zoneskip Hellfire Peninsula
@@ -212,7 +213,7 @@ step << Mage
     .zoneskip Borean Tundra
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .zoneskip Shattrath City
     .skill skinning,375,1
 step << !Mage
@@ -245,7 +246,7 @@ step << Mage
     .zoneskip Zul'Drak
 step << !mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,400,1
     .zoneskip Zul'Drak
 step << !Mage
@@ -280,6 +281,7 @@ RXPGuides.RegisterGuide([[
 #group 专业技能升级
 << Alliance
 #name 1-450 剥皮 (联盟)
+#guideKind profession
 #displayname 1-450 剥皮
 
 step << Mage
@@ -288,7 +290,7 @@ step << Mage
     .skill skinning,75,1
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,75,1
     .zoneskip Stormwind City
 step << !Mage
@@ -334,7 +336,7 @@ step << !Mage
     .cooldown item,6948,<0,1
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,125,1
     .zoneskip Ironforge
 step << !Mage
@@ -374,7 +376,7 @@ step << !Mage
     .cooldown item,6948,<0,1
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,155,1
     .zoneskip Ironforge
 step << !Mage
@@ -423,7 +425,7 @@ step << !Mage
     .cooldown item,6948,<0,1
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,230,1
     .zoneskip Ironforge
 step << !Mage
@@ -492,7 +494,7 @@ step << Mage
     .zoneskip Hellfire Peninsula
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,330,1
     .zoneskip Hellfire Peninsula
 step >> !mage
@@ -558,7 +560,7 @@ step << Mage
     .skill skinning,375,1
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,375,1
 step
     #completewith next
@@ -586,7 +588,7 @@ step << Mage
     .zoneskip Zul'Drak
 step << !mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .skill skinning,400,1
     .zoneskip Zul'Drak
 step << !Mage

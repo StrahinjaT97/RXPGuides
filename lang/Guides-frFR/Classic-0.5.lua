@@ -2,6 +2,7 @@ if GetLocale() ~= "frFR" then return end
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP Guides Endgame
 #subgroup Guide du Set Cœur-Farouche << Druid
 #subgroup Guide du Set Armure de belluaire << Hunter
@@ -13,6 +14,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Guide du Set Tenue de combat d'héroïsme << Warrior
 #subgroup Guide du Set Habits du Vertueux << Priest
 #name Partie 1 : Brassards
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next Partie 2 : Ceinture et Gants
 
 
@@ -218,6 +221,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP Guides Endgame
 #subgroup Guide du Set Cœur-Farouche << Druid
 #subgroup Guide du Set Armure de belluaire << Hunter
@@ -229,6 +233,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Guide du Set Tenue de combat d'héroïsme << Warrior
 #subgroup Guide du Set Habits du Vertueux << Priest
 #name Partie 2 : Ceinture et Gants
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next Partie 3 : Pantalon, Épaulières et Bottes
 
 
@@ -662,6 +668,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP Guides Endgame
 #subgroup Guide du Set Cœur-Farouche << Druid
 #subgroup Guide du Set Armure de belluaire << Hunter
@@ -673,6 +680,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Guide du Set Tenue de combat d'héroïsme << Warrior
 #subgroup Guide du Set Habits du Vertueux << Priest
 #name Partie 3 : Pantalon, Épaulières et Bottes
+#guideKind gearset
+#guideIcon rxp-icon-quest
 #next Partie 4: Casque et Plastron
 
 step
@@ -914,7 +923,7 @@ step
 step
     #optional
     #completewith AnthionsFriend
-    .goto Kalimdor,43.39,66.52,20 >>Entrez à Hache-Tripes par l'entrée nord
+    .goto Kalimdor,43.39,66.52,20 >>Entrez dans Hache-Tripes par l'entrée nord
     .itemcount 18249,1 << !Rogue --Crescent Key
     .skill lockpicking,<300,1 << Rogue
 step
@@ -1144,6 +1153,7 @@ step << Horde
 RXPGuides.RegisterGuide([[
 #classic
 #tbc
+#forever
 #group RestedXP Guides Endgame
 #subgroup Guide du Set Cœur-Farouche << Druid
 #subgroup Guide du Set Armure de belluaire << Hunter
@@ -1155,6 +1165,8 @@ RXPGuides.RegisterGuide([[
 #subgroup Guide du Set Tenue de combat d'héroïsme << Warrior
 #subgroup Guide du Set Habits du Vertueux << Priest
 #name Partie 4: Casque et Plastron
+#guideKind gearset
+#guideIcon rxp-icon-quest
 
 
 step

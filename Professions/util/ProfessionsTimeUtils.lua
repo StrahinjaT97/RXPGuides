@@ -15,7 +15,7 @@ local SECONDS_IN_YEAR = 365 * 24 * 3600 --Leap year is considered later
 
 --Returns scan time in format:
 --!%Y-%m-%dT%H:%M:%SZ
-function addon.professions.utils:getCurrentDateTime()
+function addon.professions.utils:GetCurrentDateTime()
     local time = time()
     return date("!%Y-%m-%dT%H:%M:%SZ", time)
 end
@@ -41,7 +41,7 @@ local function hasTwentyNineDays(year, month)
 end
 
 --Checks if its benefitial to calculate
---timeMetric(y, x) instead of timeMetric(x, y).
+--TimeMetric(y, x) instead of TimeMetric(x, y).
 --Returns boolean and number? equal 0 if both are already equal
 local function shouldSwap(x, y)
     if x.year > y.year then return true
@@ -105,12 +105,12 @@ local function secondsFromYearStart(x)
 end
 
 --A metric for time in seconds
-function addon.professions.utils:timeMetric(x, y)
+function addon.professions.utils:TimeMetric(x, y)
     local x = x
     local y = y
     local isSwap, isZero = shouldSwap(x, y)
     if isZero == 0 then return 0 end
-    if isSwap then return self:timeMetric(y, x) end
+    if isSwap then return self:TimeMetric(y, x) end
 
     if x.year == y.year then
         return secondsFromYearStart(y) - secondsFromYearStart(x)

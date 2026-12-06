@@ -4,6 +4,7 @@ if faction == "Horde" then return end
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 << Alliance
 #name 1-6 Comté-du-nord
@@ -80,43 +81,43 @@ step << Priest/Mage/Warlock
 step
     #sticky
     #label WolfMeatEnd
-    .goto 1429,49.052,38.270,0
-    .goto 1429,45.708,38.720,0
-    .goto 1429,47.976,39.422,0
-    .waypoint 1429,49.052,38.270,45,0
-    .waypoint 1429,48.362,37.582,45,0
-    .waypoint 1429,47.136,37.636,45,0
-    .waypoint 1429,46.870,36.906,45,0
-    .waypoint 1429,46.476,37.034,45,0
-    .waypoint 1429,46.465,38.272,45,0
-    .waypoint 1429,45.896,38.013,45,0
-    .waypoint 1429,45.708,38.720,45,0
-    .waypoint 1429,46.302,39.994,45,0
-    .waypoint 1429,45.718,40.733,45,0
-    .waypoint 1429,46.399,41.838,45,0
-    .waypoint 1429,46.741,40.987,45,0
-    .waypoint 1429,47.703,40.299,45,0
-    .waypoint 1429,47.976,39.422,45,0
+    .goto 1429/0,-167.10,-8825.37,0--c:1429,49.052,38.270
+    .goto 1429/0,-51.03,-8835.79,0--c:1429,45.708,38.720
+    .goto 1429/0,-129.75,-8852.04,0--c:1429,47.976,39.422
+    .waypoint 1429/0,-167.10,-8825.37,45,0--c:1429,49.052,38.270
+    .waypoint 1429/0,-143.15,-8809.45,45,0--c:1429,48.362,37.582
+    .waypoint 1429/0,-100.60,-8810.70,45,0--c:1429,47.136,37.636
+    .waypoint 1429/0,-91.36,-8793.80,45,0--c:1429,46.870,36.906
+    .waypoint 1429/0,-77.69,-8796.77,45,0--c:1429,46.476,37.034
+    .waypoint 1429/0,-77.31,-8825.42,45,0--c:1429,46.465,38.272
+    .waypoint 1429/0,-57.56,-8819.43,45,0--c:1429,45.896,38.013
+    .waypoint 1429/0,-51.03,-8835.79,45,0--c:1429,45.708,38.720
+    .waypoint 1429/0,-71.65,-8865.28,45,0--c:1429,46.302,39.994
+    .waypoint 1429/0,-51.38,-8882.38,45,0--c:1429,45.718,40.733
+    .waypoint 1429/0,-75.02,-8907.96,45,0--c:1429,46.399,41.838
+    .waypoint 1429/0,-86.89,-8888.26,45,0--c:1429,46.741,40.987
+    .waypoint 1429/0,-120.27,-8872.34,45,0--c:1429,47.703,40.299
+    .waypoint 1429/0,-129.75,-8852.04,45,0--c:1429,47.976,39.422
     >>Tuez des |cRXP_ENEMY_Young Wolves|r et des |cRXP_ENEMY_Timber Wolves|r. Dépouillez-les pour leur |cRXP_LOOT_Tough Wolf Meat|r
     .complete 33,1 --Collect Tough Wolf Meat (x8)
 	.mob Young Wolf
 	.mob Timber Wolf
 step
     #loop
-    .goto 1429,47.601,36.720,0
-    .goto 1429,49.215,37.010,0
-    .goto 1429,47.569,34.967,0
-    .goto 1429,47.601,36.720,45,0
-    .goto 1429,47.381,36.314,45,0
-    .goto 1429,47.611,35.863,45,0
-    .goto 1429,48.314,36.487,45,0
-    .goto 1429,49.070,36.438,45,0
-    .goto 1429,49.215,37.010,45,0
-    .goto 1429,49.838,36.413,45,0
-    .goto 1429,50.105,35.668,45,0
-    .goto 1429,49.823,35.161,45,0
-    .goto 1429,48.845,35.066,45,0
-    .goto 1429,47.569,34.967,45,0
+    .goto 1429/0,-116.73,-8789.50,0--c:1429,47.601,36.720
+    .goto 1429/0,-172.75,-8796.21,0--c:1429,49.215,37.010
+    .goto 1429/0,-115.62,-8748.92,0--c:1429,47.569,34.967
+    .goto 1429/0,-116.73,-8789.50,45,0--c:1429,47.601,36.720
+    .goto 1429/0,-109.10,-8780.10,45,0--c:1429,47.381,36.314
+    .goto 1429/0,-117.08,-8769.66,45,0--c:1429,47.611,35.863
+    .goto 1429/0,-141.48,-8784.10,45,0--c:1429,48.314,36.487
+    .goto 1429/0,-167.72,-8782.97,45,0--c:1429,49.070,36.438
+    .goto 1429/0,-172.75,-8796.21,45,0--c:1429,49.215,37.010
+    .goto 1429/0,-194.38,-8782.39,45,0--c:1429,49.838,36.413
+    .goto 1429/0,-203.64,-8765.15,45,0--c:1429,50.105,35.668
+    .goto 1429/0,-193.86,-8753.41,45,0--c:1429,49.823,35.161
+    .goto 1429/0,-159.91,-8751.21,45,0--c:1429,48.845,35.066
+    .goto 1429/0,-115.62,-8748.92,45,0--c:1429,47.569,34.967
     >>Tuez les |cRXP_ENEMY_Vermines kobolds|r. Dépouillez-les pour |T133736:0|t[|cRXP_LOOT_Un livre grignoté|r]
     .use 247834 >> |cRXP_WARN_Utilisez le|r |T133736:0|t[|cRXP_LOOT_Livre grignoté|r] |cRXP_WARN_pour lancer la quête|r
     >>|cRXP_WARN_Vous devez rendre cette quête dès que vous obtenez le|r |T133736:0|t[|cRXP_LOOT_Livre grignoté|r] |cRXP_WARN_|r
@@ -125,6 +126,14 @@ step
     .complete 7,1 --Kill Kobold Vermin (x10)
     .disablecheckbox
     .mob Kobold Vermin
+step
+    #optional
+    .isQuestComplete 33
+    .goto 1429/0,-163.24,-8869.26
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Eagan Peltskinner|r
+    .turnin 33,2 >> Rendez la quête Les loups derrière la frontière << Warrior/Paladin/Rogue/Hunter
+    .turnin 33,1 >> Rendez la quête Les loups derrière la frontière << !Warrior !Paladin !Rogue !Hunter
+    .target Eagan Peltskinner
 step
     #completewith next
     .goto 1429/0,-136.900,-8913.800,10,0
@@ -147,20 +156,20 @@ step
     .target Brother Paxton
 step
     #loop
-    .goto 1429,47.601,36.720,0
-    .goto 1429,49.215,37.010,0
-    .goto 1429,47.569,34.967,0
-    .goto 1429,47.601,36.720,45,0
-    .goto 1429,47.381,36.314,45,0
-    .goto 1429,47.611,35.863,45,0
-    .goto 1429,48.314,36.487,45,0
-    .goto 1429,49.070,36.438,45,0
-    .goto 1429,49.215,37.010,45,0
-    .goto 1429,49.838,36.413,45,0
-    .goto 1429,50.105,35.668,45,0
-    .goto 1429,49.823,35.161,45,0
-    .goto 1429,48.845,35.066,45,0
-    .goto 1429,47.569,34.967,45,0
+    .goto 1429/0,-116.73,-8789.50,0--c:1429,47.601,36.720
+    .goto 1429/0,-172.75,-8796.21,0--c:1429,49.215,37.010
+    .goto 1429/0,-115.62,-8748.92,0--c:1429,47.569,34.967
+    .goto 1429/0,-116.73,-8789.50,45,0--c:1429,47.601,36.720
+    .goto 1429/0,-109.10,-8780.10,45,0--c:1429,47.381,36.314
+    .goto 1429/0,-117.08,-8769.66,45,0--c:1429,47.611,35.863
+    .goto 1429/0,-141.48,-8784.10,45,0--c:1429,48.314,36.487
+    .goto 1429/0,-167.72,-8782.97,45,0--c:1429,49.070,36.438
+    .goto 1429/0,-172.75,-8796.21,45,0--c:1429,49.215,37.010
+    .goto 1429/0,-194.38,-8782.39,45,0--c:1429,49.838,36.413
+    .goto 1429/0,-203.64,-8765.15,45,0--c:1429,50.105,35.668
+    .goto 1429/0,-193.86,-8753.41,45,0--c:1429,49.823,35.161
+    .goto 1429/0,-159.91,-8751.21,45,0--c:1429,48.845,35.066
+    .goto 1429/0,-115.62,-8748.92,45,0--c:1429,47.569,34.967
     >>Tuez les |cRXP_ENEMY_Vermines kobolds|r. Dépouillez-les pour leur |cRXP_LOOT_Livres dérobés|r
     >>|cRXP_WARN_Ne vous focalisez pas sur les |cRXP_LOOT_Livres dérobés|r pour l'instant|r
     .complete 7,1 --Kill Kobold Vermin (x10)
@@ -171,8 +180,8 @@ step
     #requires WolfMeatEnd
     .goto 1429/0,-163.24,-8869.26
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Eagan Peltskinner|r
-    .turnin 33,2 >> Rendez la quête Les loups derrière la frontière << Warrior/Paladin/Rogue
-    .turnin 33,1 >> Rendez la quête Les loups derrière la frontière << !Warrior !Paladin !Rogue
+    .turnin 33,2 >> Rendez la quête Les loups derrière la frontière << Warrior/Paladin/Rogue/Hunter
+    .turnin 33,1 >> Rendez la quête Les loups derrière la frontière << !Warrior !Paladin !Rogue !Hunter
     .target Eagan Peltskinner
 step << Priest/Mage/Warlock
     .goto 1429/0,-112.74,-8901.66
@@ -254,7 +263,7 @@ step << Warlock
 step << Warlock
     #softcore
     #completewith next
-    .goto 1429,49.527,43.491,0
+    .goto 1429/0,-183.58,-8946.22,0--c:1429,49.527,43.491
     .deathskip >> Mourez et ressuscitez au Gardien des âmes
     >>|cRXP_WARN_S'il n'y a pas de |cRXP_ENEMY_Défias|r à proximité, rebroussez chemin|r
     .target Gardien des âmes
@@ -277,24 +286,24 @@ step
 step
     #season 0,1 << Priest/Warrior
     #loop
-    .goto 1429,47.468,36.298,0
-    .goto 1429,50.224,34.125,0
-    .goto 1429,50.835,38.046,0
-    .goto 1429,47.468,36.298,45,0
-    .goto 1429,47.247,35.164,45,0
-    .goto 1429,47.012,33.828,45,0
-    .goto 1429,46.774,33.271,45,0
-    .goto 1429,46.271,32.489,45,0
-    .goto 1429,47.663,32.058,45,0
-    .goto 1429,48.038,33.075,45,0
-    .goto 1429,48.795,33.815,45,0
-    .goto 1429,49.278,34.610,45,0
-    .goto 1429,50.224,34.125,45,0
-    .goto 1429,50.245,34.884,45,0
-    .goto 1429,51.058,35.582,45,0
-    .goto 1429,52.062,35.801,45,0
-    .goto 1429,51.505,38.064,45,0
-    .goto 1429,50.835,38.046,45,0
+    .goto 1429/0,-112.12,-8779.73,0--c:1429,47.468,36.298
+    .goto 1429/0,-207.77,-8729.43,0--c:1429,50.224,34.125
+    .goto 1429/0,-228.98,-8820.19,0--c:1429,50.835,38.046
+    .goto 1429/0,-112.12,-8779.73,45,0--c:1429,47.468,36.298
+    .goto 1429/0,-104.45,-8753.48,45,0--c:1429,47.247,35.164
+    .goto 1429/0,-96.29,-8722.56,45,0--c:1429,47.012,33.828
+    .goto 1429/0,-88.03,-8709.67,45,0--c:1429,46.774,33.271
+    .goto 1429/0,-70.57,-8691.57,45,0--c:1429,46.271,32.489
+    .goto 1429/0,-118.89,-8681.59,45,0--c:1429,47.663,32.058
+    .goto 1429/0,-131.90,-8705.13,45,0--c:1429,48.038,33.075
+    .goto 1429/0,-158.18,-8722.26,45,0--c:1429,48.795,33.815
+    .goto 1429/0,-174.94,-8740.66,45,0--c:1429,49.278,34.610
+    .goto 1429/0,-207.77,-8729.43,45,0--c:1429,50.224,34.125
+    .goto 1429/0,-208.50,-8747.00,45,0--c:1429,50.245,34.884
+    .goto 1429/0,-236.72,-8763.16,45,0--c:1429,51.058,35.582
+    .goto 1429/0,-271.57,-8768.23,45,0--c:1429,52.062,35.801
+    .goto 1429/0,-252.24,-8820.61,45,0--c:1429,51.505,38.064
+    .goto 1429/0,-228.98,-8820.19,45,0--c:1429,50.835,38.046
     >>Tuez les |cRXP_ENEMY_Kobold Workers|r
     .complete 15,1 --Kill Kobold Worker (x10)
     .mob Kobold Worker
@@ -307,24 +316,24 @@ step
 step
     #label xp3
     #loop
-    .goto 1429,47.468,36.298,0
-    .goto 1429,50.224,34.125,0
-    .goto 1429,50.835,38.046,0
-    .goto 1429,47.468,36.298,45,0
-    .goto 1429,47.247,35.164,45,0
-    .goto 1429,47.012,33.828,45,0
-    .goto 1429,46.774,33.271,45,0
-    .goto 1429,46.271,32.489,45,0
-    .goto 1429,47.663,32.058,45,0
-    .goto 1429,48.038,33.075,45,0
-    .goto 1429,48.795,33.815,45,0
-    .goto 1429,49.278,34.610,45,0
-    .goto 1429,50.224,34.125,45,0
-    .goto 1429,50.245,34.884,45,0
-    .goto 1429,51.058,35.582,45,0
-    .goto 1429,52.062,35.801,45,0
-    .goto 1429,51.505,38.064,45,0
-    .goto 1429,50.835,38.046,45,0
+    .goto 1429/0,-112.12,-8779.73,0--c:1429,47.468,36.298
+    .goto 1429/0,-207.77,-8729.43,0--c:1429,50.224,34.125
+    .goto 1429/0,-228.98,-8820.19,0--c:1429,50.835,38.046
+    .goto 1429/0,-112.12,-8779.73,45,0--c:1429,47.468,36.298
+    .goto 1429/0,-104.45,-8753.48,45,0--c:1429,47.247,35.164
+    .goto 1429/0,-96.29,-8722.56,45,0--c:1429,47.012,33.828
+    .goto 1429/0,-88.03,-8709.67,45,0--c:1429,46.774,33.271
+    .goto 1429/0,-70.57,-8691.57,45,0--c:1429,46.271,32.489
+    .goto 1429/0,-118.89,-8681.59,45,0--c:1429,47.663,32.058
+    .goto 1429/0,-131.90,-8705.13,45,0--c:1429,48.038,33.075
+    .goto 1429/0,-158.18,-8722.26,45,0--c:1429,48.795,33.815
+    .goto 1429/0,-174.94,-8740.66,45,0--c:1429,49.278,34.610
+    .goto 1429/0,-207.77,-8729.43,45,0--c:1429,50.224,34.125
+    .goto 1429/0,-208.50,-8747.00,45,0--c:1429,50.245,34.884
+    .goto 1429/0,-236.72,-8763.16,45,0--c:1429,51.058,35.582
+    .goto 1429/0,-271.57,-8768.23,45,0--c:1429,52.062,35.801
+    .goto 1429/0,-252.24,-8820.61,45,0--c:1429,51.505,38.064
+    .goto 1429/0,-228.98,-8820.19,45,0--c:1429,50.835,38.046
     .xp 3+1110 >>|cRXP_WARN_Montez votre expérience jusqu'à 1110+/1400xp|r
     >>Tuez les |cRXP_ENEMY_Ouvriers kobolds|r pour les |cRXP_LOOT_Livres dérobés|r s'il vous en faut toujours
     .complete 91743,1 -- Stolen Book (8)
@@ -368,14 +377,14 @@ step
 step << Mage
     #optional
     #completewith next
-    .goto 1429,48.79,41.58,12,0
-    .goto 1429,48.975,41.146,12,0
-    .goto 1429,49.262,40.633,12,0
-    .goto 1429,49.510,40.095,6,0
-    .goto 1429,49.691,40.230,6,0
-    .goto 1429,49.595,40.673,6,0
-    .goto 1429,49.324,40.492,6,0
-    .goto 1429,49.436,39.881,10,0
+    .goto 1429/0,-158.00,-8901.99,12,0--c:1429,48.79,41.58
+    .goto 1429/0,-164.42,-8891.94,12,0--c:1429,48.975,41.146
+    .goto 1429/0,-174.39,-8880.07,12,0--c:1429,49.262,40.633
+    .goto 1429/0,-182.99,-8867.62,6,0--c:1429,49.510,40.095
+    .goto 1429/0,-189.28,-8870.74,6,0--c:1429,49.691,40.230
+    .goto 1429/0,-185.94,-8880.99,6,0--c:1429,49.595,40.673
+    .goto 1429/0,-176.54,-8876.80,6,0--c:1429,49.324,40.492
+    .goto 1429/0,-180.42,-8862.66,10,0--c:1429,49.436,39.881
     .goto 1429/0,-188.23,-8851.58,12 >>Dirigez-vous vers |cRXP_FRIENDLY_Khelden Bremen|r en haut des escaliers
 step << Mage
     #season 0,1
@@ -530,40 +539,40 @@ step
 step
     #label KoboldLaborers
     #loop
-    .goto 1429,47.784,31.540,0
-    .goto 1429,48.659,29.161,0
-    .goto 1429,50.491,26.867,0
-    .goto 1429,47.784,31.540,30,0
-    .goto 1429,47.909,30.850,30,0
-    .goto 1429,48.107,30.271,30,0
-    .goto 1429,48.428,30.248,30,0
-    .goto 1429,48.398,29.842,30,0
-    .goto 1429,48.659,29.161,30,0
-    .goto 1429,48.245,28.598,30,0
-    .goto 1429,48.637,27.354,30,0
-    .goto 1429,48.501,26.700,30,0
-    .goto 1429,49.979,25.620,30,0
-    .goto 1429,50.491,26.867,30,0
+    .goto 1429/0,-123.09,-8669.60,0--c:1429,47.784,31.540
+    .goto 1429/0,-153.46,-8614.54,0--c:1429,48.659,29.161
+    .goto 1429/0,-217.04,-8561.44,0--c:1429,50.491,26.867
+    .goto 1429/0,-123.09,-8669.60,30,0--c:1429,47.784,31.540
+    .goto 1429/0,-127.42,-8653.63,30,0--c:1429,47.909,30.850
+    .goto 1429/0,-134.30,-8640.23,30,0--c:1429,48.107,30.271
+    .goto 1429/0,-145.44,-8639.70,30,0--c:1429,48.428,30.248
+    .goto 1429/0,-144.40,-8630.30,30,0--c:1429,48.398,29.842
+    .goto 1429/0,-153.46,-8614.54,30,0--c:1429,48.659,29.161
+    .goto 1429/0,-139.09,-8601.51,30,0--c:1429,48.245,28.598
+    .goto 1429/0,-152.69,-8572.71,30,0--c:1429,48.637,27.354
+    .goto 1429/0,-147.97,-8557.58,30,0--c:1429,48.501,26.700
+    .goto 1429/0,-199.27,-8532.58,30,0--c:1429,49.979,25.620
+    .goto 1429/0,-217.04,-8561.44,30,0--c:1429,50.491,26.867
     >>Tuez les |cRXP_ENEMY_Kobold Laborers|r à l'intérieur de la Mine de la crête aux échos
     .complete 21,1 --Kill Kobold Laborer (x12)
     .mob Kobold Laborer
 step
     .isOnQuest 91743
     #loop
-    .goto 1429,47.784,31.540,0
-    .goto 1429,48.659,29.161,0
-    .goto 1429,50.491,26.867,0
-    .goto 1429,47.784,31.540,30,0
-    .goto 1429,47.909,30.850,30,0
-    .goto 1429,48.107,30.271,30,0
-    .goto 1429,48.428,30.248,30,0
-    .goto 1429,48.398,29.842,30,0
-    .goto 1429,48.659,29.161,30,0
-    .goto 1429,48.245,28.598,30,0
-    .goto 1429,48.637,27.354,30,0
-    .goto 1429,48.501,26.700,30,0
-    .goto 1429,49.979,25.620,30,0
-    .goto 1429,50.491,26.867,30,0
+    .goto 1429/0,-123.09,-8669.60,0--c:1429,47.784,31.540
+    .goto 1429/0,-153.46,-8614.54,0--c:1429,48.659,29.161
+    .goto 1429/0,-217.04,-8561.44,0--c:1429,50.491,26.867
+    .goto 1429/0,-123.09,-8669.60,30,0--c:1429,47.784,31.540
+    .goto 1429/0,-127.42,-8653.63,30,0--c:1429,47.909,30.850
+    .goto 1429/0,-134.30,-8640.23,30,0--c:1429,48.107,30.271
+    .goto 1429/0,-145.44,-8639.70,30,0--c:1429,48.428,30.248
+    .goto 1429/0,-144.40,-8630.30,30,0--c:1429,48.398,29.842
+    .goto 1429/0,-153.46,-8614.54,30,0--c:1429,48.659,29.161
+    .goto 1429/0,-139.09,-8601.51,30,0--c:1429,48.245,28.598
+    .goto 1429/0,-152.69,-8572.71,30,0--c:1429,48.637,27.354
+    .goto 1429/0,-147.97,-8557.58,30,0--c:1429,48.501,26.700
+    .goto 1429/0,-199.27,-8532.58,30,0--c:1429,49.979,25.620
+    .goto 1429/0,-217.04,-8561.44,30,0--c:1429,50.491,26.867
     >>Tuez les |cRXP_ENEMY_Travailleurs kobolds|r et les |cRXP_ENEMY_Ouvriers kobolds|r. Dépouillez-les pour leur |cRXP_LOOT_Livres dérobés|r
     .complete 91743,1 -- Stolen Book (8)
     .mob Kobold Laborer
@@ -602,7 +611,7 @@ step << Priest/Mage
     >>Ramassez les |cRXP_PICK_Milly's Harvest|r sur le sol
     .complete 3904,1 --Collect Milly's Harvest (x8)
 step
-    .goto 1429,57.518,48.253
+    .goto 1429/0,-460.94,-9056.44--c:1429,57.518,48.253
     >>Tuez |cRXP_ENEMY_Garrick Padfoot|r. Dépouillez-le pour sa |cRXP_LOOT_Tête|r
     .complete 6,1 --Collect Garrick's Head (x1)
     .mob Garrick Padfoot
@@ -636,8 +645,8 @@ step << Priest/Mage
 step
     .goto 1429/0,-136.48,-8933.47
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Deputy Willem|r
-    .turnin 6,2 >> Rendez la quête La prime pour Garrick Padfoot << Warrior/Rogue/Paladin
-    .turnin 6,1 >> Rendez la quête La prime pour Garrick Padfoot << !Warrior !Rogue !Paladin
+    .turnin 6,2 >> Rendez la quête La prime pour Garrick Padfoot << Warrior/Rogue/Paladin/Hunter
+    .turnin 6,1 >> Rendez la quête La prime pour Garrick Padfoot << !Warrior !Rogue !Paladin !Hunter
     .target Deputy Willem
 step
     #optional
@@ -658,9 +667,9 @@ step
     #label RestandR
     .goto 1429/0,-162.62,-8902.59
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Marshal McBride|r à l'intérieur
-    .turnin 21,1 >> Rendez la quête La bataille de la Crête aux échos << Rogue
+    .turnin 21,1 >> Rendez la quête La bataille de la Crête aux échos << Rogue/Hunter
     .turnin 21,2 >> Rendez la quête La bataille de la Crête aux échos << Warrior/Paladin
-    .turnin 21,3 >> Rendez la quête La bataille de la Crête aux échos << !Warrior !Paladin !Rogue
+    .turnin 21,3 >> Rendez la quête La bataille de la Crête aux échos << !Warrior !Paladin !Rogue !Hunter
     .accept 54 >> Acceptez la quête Rapport pour Goldshire
     .accept 96627 >> Acceptez la quête L'aventurier
     .target Marshal McBride
@@ -760,7 +769,7 @@ step
     #completewith RnR
     .isOnQuest 91772
     .goto 1429/0,-46.00,-9044.61,5 >>Cliquez sur les |cRXP_PICK_Empreintes de kobolds|r vertes au sol en vous dirigeant vers Goldshire
-    .use 247970 
+    .use 247970
     .complete 91772,1 -- Followed Kobold Tracks 6/6
     .disablecheckbox
 step
@@ -774,6 +783,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 #version 1
 << Alliance
@@ -1102,7 +1112,7 @@ step << Hunter
     .target Jeena Featherbow
 step << Hunter
     #completewith next
-    .equip 18,2506 >> Équipez le [Arc courbe en bois de corne]
+    .equip 18,2506 >> Équipez l'[Arc courbe en bois de corne]
     .use 2506
     .itemcount 2506,1 --Hornwood Recurve Bow (1)
 step << Hunter
@@ -1145,7 +1155,7 @@ step
     .goto 1429/0,92.38,-9548.20,0
     >>Tuez les |cRXP_ENEMY_Stonetusk Boars|r. Dépouillez-les pour leur |cRXP_LOOT_[Chunks of Boar Meat]|r
     >>Ils seront utilisés pour monter votre niveau de [Cuisine] plus tard
-    >>Vous aurez besoin d'un niveau de 10 en [Cuisine] pour une quête à Auberdine plus tard
+    >>Vous aurez besoin d'un niveau de [Cuisine] de 10 pour une quête à Auberdine plus tard
     .collect 769,10,86,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Stonetusk Boar
     .skill cooking,10,1 --XX Shows if cooking skill is <10
@@ -1179,10 +1189,8 @@ step << Warrior/Paladin/Rogue
     #optional
     #label RoughStone1
     #completewith NecklaceStart
-    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Ramassez les |cRXP_LOOT_[Rough Stones]|r << Warrior/Rogue
-    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Récupérez les |cRXP_LOOT_[Rough Stones]|r et les |cRXP_LOOT_[Linen Cloth]|r << Paladin
+    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r
     .collect 2835,1 --Rough Stone (1+)
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
     .itemcount 2862,<1 << Rogue/Warrior --Rough Sharpening Stone (<1)
     .itemcount 3239,<1 << Paladin --Rough Weightstone (<1)
     .train 2018,3 --Blacksmithing Trained
@@ -1192,17 +1200,15 @@ step << Warrior/Paladin/Rogue
     #label RoughStoneCraft1
     #completewith NecklaceStart
     +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r en [Pierre à aiguiser brute] << Warrior/Rogue
-    +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r et les |cRXP_LOOT_[Linen Cloth]|r en [Caillou brut] << Paladin
+    +Utilisez votre |T136241:0|t[Forge] |cRXP_WARN_pour transformer les|r |T135232:0|t|cRXP_LOOT_[Pierres brutes]|r |cRXP_WARN_en|r |T135255:0|t[Cailloux bruts] << Paladin
     .collect 2862,5 << Rogue/Warrior --Rough Sharpening Stone (5)
     .disablecheckbox
     .collect 3239,5 << Paladin --Rough Weightstone (5)
     .disablecheckbox << Paladin
     .collect 2835,5 --Rough Stone (5)
     .disablecheckbox
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
     .disablecheckbox << Paladin
     .itemcount 2835,1 --Rough Stone (1+)
-    .itemcount 2589,1 << Paladin --Linen Cloth (1+)
     .usespell 2018
     .train 2018,3
 step << Warrior/Paladin/Rogue
@@ -1210,7 +1216,7 @@ step << Warrior/Paladin/Rogue
     #requires RoughStoneCraft1
     #completewith NecklaceStart
     .cast 2828 >>Utilisez la [Pierre à aiguiser brute] sur votre arme actuelle << Warrior/Rogue
-    .cast 3112 >>Utilisez les [Caillou brut] sur votre arme actuelle << Paladin
+    .cast 3112 >>Utilisez le [Caillou brut] sur votre arme actuelle << Paladin
     .use 2862 << Rogue/Warrior --Rough Sharpening Stone (1)
     .use 3239 << Paladin --Rough Weightstone (1)
     .itemcount 2862,1 << Rogue/Warrior --Rough Sharpening Stone (1)
@@ -1264,10 +1270,8 @@ step << Warrior/Paladin/Rogue
     #optional
     #label RoughStone2
     #completewith Lovers
-    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Ramassez les |cRXP_LOOT_[Rough Stones]|r << Warrior/Rogue
-    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Récupérez les |cRXP_LOOT_[Rough Stones]|r et les |cRXP_LOOT_[Linen Cloth]|r << Paladin
+    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r
     .collect 2835,1 --Rough Stone (1+)
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
     .itemcount 2862,<1 << Rogue/Warrior --Rough Sharpening Stone (<1)
     .itemcount 3239,<1 << Paladin --Rough Weightstone (<1)
     .train 2018,3 --Blacksmithing Trained
@@ -1277,17 +1281,14 @@ step << Warrior/Paladin/Rogue
     #label RoughStoneCraft2
     #completewith Lovers
     +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r en [Pierre à aiguiser brute] << Warrior/Rogue
-    +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r et les |cRXP_LOOT_[Linen Cloth]|r en [Caillou brut] << Paladin
+    +Utilisez votre |T136241:0|t[Forge] |cRXP_WARN_pour transformer les|r |T135232:0|t|cRXP_LOOT_[Pierres brutes]|r |cRXP_WARN_en|r |T135255:0|t[Cailloux bruts] << Paladin
     .collect 2862,5 << Rogue/Warrior --Rough Sharpening Stone (5)
     .disablecheckbox
     .collect 3239,5 << Paladin --Rough Weightstone (5)
     .disablecheckbox << Paladin
     .collect 2835,5 --Rough Stone (5)
     .disablecheckbox
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
-    .disablecheckbox << Paladin
     .itemcount 2835,1 --Rough Stone (1+)
-    .itemcount 2589,1 << Paladin --Linen Cloth (1+)
     .usespell 2018
     .train 2018,3
 step << Warrior/Paladin/Rogue
@@ -1295,7 +1296,7 @@ step << Warrior/Paladin/Rogue
     #requires RoughStoneCraft2
     #completewith Lovers
     .cast 2828 >>Utilisez la [Pierre à aiguiser brute] sur votre arme actuelle << Warrior/Rogue
-    .cast 3112 >>Utilisez les [Caillou brut] sur votre arme actuelle << Paladin
+    .cast 3112 >>Utilisez le [Caillou brut] sur votre arme actuelle << Paladin
     .use 2862 << Rogue/Warrior --Rough Sharpening Stone (1)
     .use 3239 << Paladin --Rough Weightstone (1)
     .itemcount 2862,1 << Rogue/Warrior --Rough Sharpening Stone (1)
@@ -1340,7 +1341,7 @@ step
     .accept 84 >> Acceptez la quête Revenir voir Billy
     .target "Auntie" Bernice Stonefield
 step
-    .goto 1429,34.945,83.855
+    .goto 1429/0,322.53,-9880.48--c:1429,34.945,83.855
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gramma Stonefield|r à l'intérieur
     .turnin 111 >> Rendez la quête Discuter avec Mamie
     .accept 107 >> Acceptez la quête Note pour William
@@ -1349,10 +1350,8 @@ step << Warrior/Paladin/Rogue
     #optional
     #label RoughStone3
     #completewith Exchange
-    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Ramassez les |cRXP_LOOT_[Rough Stones]|r << Warrior/Rogue
-    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Récupérez les |cRXP_LOOT_[Rough Stones]|r et les |cRXP_LOOT_[Linen Cloth]|r << Paladin
+    >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r
     .collect 2835,1 --Rough Stone (1+)
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
     .itemcount 2862,<1 << Rogue/Warrior --Rough Sharpening Stone (<1)
     .itemcount 3239,<1 << Paladin --Rough Weightstone (<1)
     .train 2018,3 --Blacksmithing Trained
@@ -1363,17 +1362,14 @@ step << Warrior/Paladin/Rogue
     #label RoughStoneCraft3
     #completewith Exchange
     +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r en [Pierre à aiguiser brute] << Warrior/Rogue
-    +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r et les |cRXP_LOOT_[Linen Cloth]|r en [Caillou brut] << Paladin
+    +Utilisez votre |T136241:0|t[Forge] |cRXP_WARN_pour transformer les|r |T135232:0|t|cRXP_LOOT_[Pierres brutes]|r |cRXP_WARN_en|r |T135255:0|t[Cailloux bruts] << Paladin
     .collect 2862,5 << Rogue/Warrior --Rough Sharpening Stone (5)
     .disablecheckbox
     .collect 3239,5 << Paladin --Rough Weightstone (5)
     .disablecheckbox << Paladin
     .collect 2835,5 --Rough Stone (5)
     .disablecheckbox
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
-    .disablecheckbox << Paladin
     .itemcount 2835,1 --Rough Stone (1+)
-    .itemcount 2589,1 << Paladin --Linen Cloth (1+)
     .usespell 2018
     .train 2018,3
     .subzoneskip 87 --Goldshire
@@ -1382,7 +1378,7 @@ step << Warrior/Paladin/Rogue
     #requires RoughStoneCraft3
     #completewith Exchange
     .cast 2828 >>Utilisez la [Pierre à aiguiser brute] sur votre arme actuelle << Warrior/Rogue
-    .cast 3112 >>Utilisez les [Caillou brut] sur votre arme actuelle << Paladin
+    .cast 3112 >>Utilisez le [Caillou brut] sur votre arme actuelle << Paladin
     .use 2862 << Rogue/Warrior --Rough Sharpening Stone (1)
     .use 3239 << Paladin --Rough Weightstone (1)
     .itemcount 2862,1 << Rogue/Warrior --Rough Sharpening Stone (1)
@@ -1437,7 +1433,7 @@ step
     .complete 62,1 --Scout Through the Fargodeep Mine
 step
     #season 0,1
-    .goto 1429,41.732,78.024
+    .goto 1429/0,86.97,-9745.51--c:1429,41.732,78.024
     >>Tuez |cRXP_ENEMY_Goldtooth|r. Dépouillez-le pour le |cRXP_LOOT_Bernice's Necklace|r
     >>|cRXP_WARN_Faites attention car il arrive souvent avec les |cRXP_ENEMY_Kobold Miner|r proches de lui|r
     .complete 87,1 --Bernice's Necklace (1)
@@ -1453,7 +1449,7 @@ step
 step << Warrior
     #optional
     #completewith Exchange
-    +Essayez de garder une [Potion de soins mineure] à partir de maintenir, vous en aurez besoin pour le Cadavre de Rolf plus tard
+    +À partir de maintenant, essayez de garder au moins une [Potion de soins mineure] car vous en aurez besoin pour le Cadavre de Rolf plus tard
     .subzoneskip 87 --Goldshire
 step
     #requires KoboldEnd1
@@ -1727,10 +1723,10 @@ step
     #optional
     #label WolfMeatCooking1
     #completewith Jasperlode
-    .goto 1429,52.242,62.919,0
-    .goto 1429,53.837,60.950,0
-    .goto 1429,56.793,60.340,0
-    .goto 1429,59.033,60.673,0
+    .goto 1429/0,-277.82,-9395.90,0--c:1429,52.242,62.919
+    .goto 1429/0,-333.18,-9350.32,0--c:1429,53.837,60.950
+    .goto 1429/0,-435.77,-9336.20,0--c:1429,56.793,60.340
+    .goto 1429/0,-513.52,-9343.91,0--c:1429,59.033,60.673
     >>Tuez les |cRXP_ENEMY_Loups galeux|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
     .mob Mangy Wolf
@@ -1740,10 +1736,10 @@ step
     #optional
     #requires WolfMeatCooking1
     #completewith Jasperlode
-    .goto 1429,52.242,62.919,0
-    .goto 1429,53.837,60.950,0
-    .goto 1429,56.793,60.340,0
-    .goto 1429,59.033,60.673,0
+    .goto 1429/0,-277.82,-9395.90,0--c:1429,52.242,62.919
+    .goto 1429/0,-333.18,-9350.32,0--c:1429,53.837,60.950
+    .goto 1429/0,-435.77,-9336.20,0--c:1429,56.793,60.340
+    .goto 1429/0,-513.52,-9343.91,0--c:1429,59.033,60.673
     >>Tuez les |cRXP_ENEMY_Loups galeux|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -1754,26 +1750,26 @@ step
 
 
 step
-    .goto 1429,47.5,62.2
+    .goto 1429/0,-113.23,-9379.25--c:1429,47.5,62.2
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Jason Mathers|r
     .accept 99127 >> Acceptez la quête Filet sans arêtes
     .target Jason Mathers
 step
     #softcore
-    .goto 1429,47.6,62.3
+    .goto 1429/0,-116.70,-9381.57--c:1429,47.6,62.3
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Lee Brown|r
     .accept 99143 >> Acceptez la quête Appâts de pacotille
     .target Lee Brown
 step
     #loop
-    .goto 1429,48.5,58.3,40,0
-    .goto 1429,47.7,65.9,40,0
-    .goto 1429,49.9,66.5,40,0
+    .goto 1429/0,-147.94,-9288.98,40,0--c:1429,48.5,58.3
+    .goto 1429/0,-120.17,-9464.89,40,0--c:1429,47.7,65.9
+    .goto 1429/0,-196.53,-9478.78,40,0--c:1429,49.9,66.5
     >>Ramassez les |cRXP_PICK_Filets de pêche|r dans l'eau pour les |cRXP_LOOT_Poissons à moitié dévorés|r
     >>|cRXP_WARN_Ils peuvent être difficiles à voir|r
     .complete 99127,1 -- Half-Eaten Fish (7)
 step
-    .goto 1429,47.5,62.2
+    .goto 1429/0,-113.23,-9379.25--c:1429,47.5,62.2
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Jason Mathers|r
     .turnin 99127 >> Rendez la quête Filet sans arêtes
     .accept 99128 >> Acceptez la quête Menace visqueuse
@@ -1781,20 +1777,20 @@ step
 step
     #softcore
     #loop
-    .goto 1429,50.833,65.453,0
-    .goto 1429,57.435,63.662,0
-    .goto 1429,54.236,66.888,0
-    .goto 1429,50.833,65.453,50,0
-    .goto 1429,52.020,65.177,50,0
-    .goto 1429,54.144,62.468,50,0
-    .goto 1429,56.332,63.538,50,0
-    .goto 1429,57.162,62.157,50,0
-    .goto 1429,57.435,63.662,50,0
-    .goto 1429,58.237,64.888,50,0
-    .goto 1429,56.897,67.017,50,0
-    .goto 1429,55.523,66.707,50,0
-    .goto 1429,55.203,66.171,50,0
-    .goto 1429,54.236,66.888,50,0
+    .goto 1429/0,-228.91,-9454.55,0--c:1429,50.833,65.453
+    .goto 1429/0,-458.06,-9413.09,0--c:1429,57.435,63.662
+    .goto 1429/0,-347.02,-9487.76,0--c:1429,54.236,66.888
+    .goto 1429/0,-228.91,-9454.55,50,0--c:1429,50.833,65.453
+    .goto 1429/0,-270.11,-9448.16,50,0--c:1429,52.020,65.177
+    .goto 1429/0,-343.83,-9385.46,50,0--c:1429,54.144,62.468
+    .goto 1429/0,-419.77,-9410.22,50,0--c:1429,56.332,63.538
+    .goto 1429/0,-448.58,-9378.26,50,0--c:1429,57.162,62.157
+    .goto 1429/0,-458.06,-9413.09,50,0--c:1429,57.435,63.662
+    .goto 1429/0,-485.89,-9441.47,50,0--c:1429,58.237,64.888
+    .goto 1429/0,-439.38,-9490.75,50,0--c:1429,56.897,67.017
+    .goto 1429/0,-391.69,-9483.57,50,0--c:1429,55.523,66.707
+    .goto 1429/0,-380.59,-9471.17,50,0--c:1429,55.203,66.171
+    .goto 1429/0,-347.02,-9487.76,50,0--c:1429,54.236,66.888
     >>Tuez les |cRXP_ENEMY_Murlocs|r et les |cRXP_ENEMY_Murloc Streamrunners|r. Dépouillez-les pour leur |cRXP_LOOT_Crystal Kelp Fronds|r
     >>Ramassez les |cRXP_PICK_Tas de camelote|r au sol pour la |cRXP_LOOT_Camelote rutilante|r. |cRXP_WARN_Si vous ne pouvez pas les ramasser comme il y a trop de |cRXP_ENEMY_Murlocs|r, passez cet objectif|r
     .complete 99128,2 -- Murloc slain (7)
@@ -1809,20 +1805,20 @@ step
 step
     #hardcore
     #loop
-    .goto 1429,50.833,65.453,0
-    .goto 1429,57.435,63.662,0
-    .goto 1429,54.236,66.888,0
-    .goto 1429,50.833,65.453,50,0
-    .goto 1429,52.020,65.177,50,0
-    .goto 1429,54.144,62.468,50,0
-    .goto 1429,56.332,63.538,50,0
-    .goto 1429,57.162,62.157,50,0
-    .goto 1429,57.435,63.662,50,0
-    .goto 1429,58.237,64.888,50,0
-    .goto 1429,56.897,67.017,50,0
-    .goto 1429,55.523,66.707,50,0
-    .goto 1429,55.203,66.171,50,0
-    .goto 1429,54.236,66.888,50,0
+    .goto 1429/0,-228.91,-9454.55,0--c:1429,50.833,65.453
+    .goto 1429/0,-458.06,-9413.09,0--c:1429,57.435,63.662
+    .goto 1429/0,-347.02,-9487.76,0--c:1429,54.236,66.888
+    .goto 1429/0,-228.91,-9454.55,50,0--c:1429,50.833,65.453
+    .goto 1429/0,-270.11,-9448.16,50,0--c:1429,52.020,65.177
+    .goto 1429/0,-343.83,-9385.46,50,0--c:1429,54.144,62.468
+    .goto 1429/0,-419.77,-9410.22,50,0--c:1429,56.332,63.538
+    .goto 1429/0,-448.58,-9378.26,50,0--c:1429,57.162,62.157
+    .goto 1429/0,-458.06,-9413.09,50,0--c:1429,57.435,63.662
+    .goto 1429/0,-485.89,-9441.47,50,0--c:1429,58.237,64.888
+    .goto 1429/0,-439.38,-9490.75,50,0--c:1429,56.897,67.017
+    .goto 1429/0,-391.69,-9483.57,50,0--c:1429,55.523,66.707
+    .goto 1429/0,-380.59,-9471.17,50,0--c:1429,55.203,66.171
+    .goto 1429/0,-347.02,-9487.76,50,0--c:1429,54.236,66.888
     >>Tuez les |cRXP_ENEMY_Murlocs|r et les |cRXP_ENEMY_Murloc Streamrunners|r. Dépouillez-les pour leur |cRXP_LOOT_Crystal Kelp Fronds|r
     .complete 99128,2 -- Murloc slain (7)
     .mob +Murloc
@@ -1834,32 +1830,32 @@ step
 step
     #softcore
     #loop
-    .goto 1429,50.833,65.453,0
-    .goto 1429,57.435,63.662,0
-    .goto 1429,54.236,66.888,0
-    .goto 1429,50.833,65.453,50,0
-    .goto 1429,52.020,65.177,50,0
-    .goto 1429,54.144,62.468,50,0
-    .goto 1429,56.332,63.538,50,0
-    .goto 1429,57.162,62.157,50,0
-    .goto 1429,57.435,63.662,50,0
-    .goto 1429,58.237,64.888,50,0
-    .goto 1429,56.897,67.017,50,0
-    .goto 1429,55.523,66.707,50,0
-    .goto 1429,55.203,66.171,50,0
-    .goto 1429,54.236,66.888,50,0
+    .goto 1429/0,-228.91,-9454.55,0--c:1429,50.833,65.453
+    .goto 1429/0,-458.06,-9413.09,0--c:1429,57.435,63.662
+    .goto 1429/0,-347.02,-9487.76,0--c:1429,54.236,66.888
+    .goto 1429/0,-228.91,-9454.55,50,0--c:1429,50.833,65.453
+    .goto 1429/0,-270.11,-9448.16,50,0--c:1429,52.020,65.177
+    .goto 1429/0,-343.83,-9385.46,50,0--c:1429,54.144,62.468
+    .goto 1429/0,-419.77,-9410.22,50,0--c:1429,56.332,63.538
+    .goto 1429/0,-448.58,-9378.26,50,0--c:1429,57.162,62.157
+    .goto 1429/0,-458.06,-9413.09,50,0--c:1429,57.435,63.662
+    .goto 1429/0,-485.89,-9441.47,50,0--c:1429,58.237,64.888
+    .goto 1429/0,-439.38,-9490.75,50,0--c:1429,56.897,67.017
+    .goto 1429/0,-391.69,-9483.57,50,0--c:1429,55.523,66.707
+    .goto 1429/0,-380.59,-9471.17,50,0--c:1429,55.203,66.171
+    .goto 1429/0,-347.02,-9487.76,50,0--c:1429,54.236,66.888
     >>Ramassez les |cRXP_PICK_Tas de camelote|r au sol pour la |cRXP_LOOT_Camelote rutilante|r
     >>|cRXP_WARN_Si vous ne pouvez pas les ramasser comme il y a trop de |cRXP_ENEMY_Murlocs|r, passez cette étape|r
     .complete 99143,1 -- Shiny Junk (6)
 step
     .isQuestComplete 99143
-    .goto 1429,47.6,62.3
+    .goto 1429/0,-116.70,-9381.57--c:1429,47.6,62.3
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Lee Brown|r
     .turnin 99143 >> Rendez la quête Appâts de pacotille
     .target Lee Brown
 --xx abandon if didnt complete/check routing for potential later turnin
 step
-    .goto 1429,47.5,62.2
+    .goto 1429/0,-113.23,-9379.25--c:1429,47.5,62.2
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Jason Mathers|r
     .turnin 99128 >> Rendez la quête Menace visqueuse
     .accept 99129 >> Acceptez la quête Solution anti-Murloc
@@ -1869,10 +1865,8 @@ step << Warrior/Paladin/Rogue
     #optional
     #label RoughStone4
     #completewith JasperlodeExplore
-    >>Tuez les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r << Warrior/Rogue
-    >>Tuez les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r et leur |cRXP_LOOT_[Linen Cloth]|r << Paladin
+    >>Tuez les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r
     .collect 2835,1 --Rough Stone (1+)
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
     .itemcount 2862,<1 << Rogue/Warrior --Rough Sharpening Stone (<1)
     .itemcount 3239,<1 << Paladin --Rough Weightstone (<1)
     .train 2018,3 --Blacksmithing Trained
@@ -1883,17 +1877,14 @@ step << Warrior/Paladin/Rogue
     #label RoughStoneCraft4
     #completewith JasperlodeExplore
     +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r en [Pierre à aiguiser brute] << Warrior/Rogue
-    +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r et les |cRXP_LOOT_[Linen Cloth]|r en [Caillou brut] << Paladin
+    +Utilisez votre |T136241:0|t[Forge] |cRXP_WARN_pour transformer les|r |T135232:0|t|cRXP_LOOT_[Pierres brutes]|r |cRXP_WARN_en|r |T135255:0|t[Cailloux bruts] << Paladin
     .collect 2862,5 << Rogue/Warrior --Rough Sharpening Stone (5)
     .disablecheckbox
     .collect 3239,5 << Paladin --Rough Weightstone (5)
     .disablecheckbox << Paladin
     .collect 2835,5 --Rough Stone (5)
     .disablecheckbox
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
-    .disablecheckbox << Paladin
     .itemcount 2835,1 --Rough Stone (1+)
-    .itemcount 2589,1 << Paladin --Linen Cloth (1+)
     .usespell 2018
     .train 2018,3
 step << Warrior/Paladin/Rogue
@@ -1901,7 +1892,7 @@ step << Warrior/Paladin/Rogue
     #requires RoughStoneCraft4
     #completewith JasperlodeExplore
     .cast 2828 >>Utilisez la [Pierre à aiguiser brute] sur votre arme actuelle << Warrior/Rogue
-    .cast 3112 >>Utilisez les [Caillou brut] sur votre arme actuelle << Paladin
+    .cast 3112 >>Utilisez le [Caillou brut] sur votre arme actuelle << Paladin
     .use 2862 << Rogue/Warrior --Rough Sharpening Stone (1)
     .use 3239 << Paladin --Rough Weightstone (1)
     .itemcount 2862,1 << Rogue/Warrior --Rough Sharpening Stone (1)
@@ -1960,10 +1951,8 @@ step << Warrior/Paladin/Rogue
     #optional
     #label RoughStone5
     #completewith Find
-    >>Tuez les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r << Warrior/Rogue
-    >>Tuez les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r et leur |cRXP_LOOT_[Linen Cloth]|r << Paladin
+    >>Tuez les |cRXP_ENEMY_Kobold Miners|r. Ouvrez les |cRXP_PICK_Battered Chests|r. Dépouillez-les pour leur |cRXP_LOOT_[Rough Stones]|r
     .collect 2835,1 --Rough Stone (1+)
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
     .itemcount 2862,<1 << Rogue/Warrior --Rough Sharpening Stone (<1)
     .itemcount 3239,<1 << Paladin --Rough Weightstone (<1)
     .train 2018,3 --Blacksmithing Trained
@@ -1975,17 +1964,14 @@ step << Warrior/Paladin/Rogue
     #label RoughStoneCraft5
     #completewith Find
     +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r en [Pierre à aiguiser brute] << Warrior/Rogue
-    +|T136241:0|tÀ l'aide de votre [Forge], transformez les |cRXP_LOOT_[Rough Stones]|r et les |cRXP_LOOT_[Linen Cloth]|r en [Caillou brut] << Paladin
+    +Utilisez votre |T136241:0|t[Forge] |cRXP_WARN_pour transformer les|r |T135232:0|t|cRXP_LOOT_[Pierres brutes]|r |cRXP_WARN_en|r |T135255:0|t[Cailloux bruts] << Paladin
     .collect 2862,5 << Rogue/Warrior --Rough Sharpening Stone (5)
     .disablecheckbox
     .collect 3239,5 << Paladin --Rough Weightstone (5)
     .disablecheckbox << Paladin
     .collect 2835,5 --Rough Stone (5)
     .disablecheckbox
-    .collect 2589,1 << Paladin --Linen Cloth (1+)
-    .disablecheckbox << Paladin
     .itemcount 2835,1 --Rough Stone (1+)
-    .itemcount 2589,1 << Paladin --Linen Cloth (1+)
     .usespell 2018
     .train 2018,3
     .subzoneskip 54,1
@@ -1994,7 +1980,7 @@ step << Warrior/Paladin/Rogue
     #requires RoughStoneCraft5
     #completewith Find
     .cast 2828 >>Utilisez la [Pierre à aiguiser brute] sur votre arme actuelle << Warrior/Rogue
-    .cast 3112 >>Utilisez les [Caillou brut] sur votre arme actuelle << Paladin
+    .cast 3112 >>Utilisez le [Caillou brut] sur votre arme actuelle << Paladin
     .use 2862 << Rogue/Warrior --Rough Sharpening Stone (1)
     .use 3239 << Paladin --Rough Weightstone (1)
     .itemcount 2862,1 << Rogue/Warrior --Rough Sharpening Stone (1)
@@ -2007,16 +1993,16 @@ step
     #optional
     #label ExitJasperlode
     #completewith Find
-    .goto 1429,61.820,53.871,15 >> Quittez la mine de Jasperlode
+    .goto 1429/0,-610.25,-9186.47,15 >> Quittez la mine de Jasperlode--c:1429,61.820,53.871
     .subzoneskip 54,1
 step
     #optional
     #requires ExitJasperlode
     #label WolfMeatCooking2
     #completewith Find
-    .goto 1429,69.348,67.452,0
-    .goto 1429,67.244,63.880,0
-    .goto 1429,63.748,64.710,0
+    .goto 1429/0,-871.54,-9500.82,0--c:1429,69.348,67.452
+    .goto 1429/0,-798.51,-9418.14,0--c:1429,67.244,63.880
+    .goto 1429/0,-677.17,-9437.35,0--c:1429,63.748,64.710
     >>Tuez les |cRXP_ENEMY_Loups forestiers gris|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
     .mob Gray Forest Wolf
@@ -2025,9 +2011,9 @@ step
     #optional
     #requires WolfMeatCooking2
     #completewith Find
-    .goto 1429,69.348,67.452,0
-    .goto 1429,67.244,63.880,0
-    .goto 1429,63.748,64.710,0
+    .goto 1429/0,-871.54,-9500.82,0--c:1429,69.348,67.452
+    .goto 1429/0,-798.51,-9418.14,0--c:1429,67.244,63.880
+    .goto 1429/0,-677.17,-9437.35,0--c:1429,63.748,64.710
     >>Tuez les |cRXP_ENEMY_Loups forestiers gris|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -2063,9 +2049,9 @@ step
     #optional
     #label WolfMeatCooking3
     #completewith LostGuards
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Loups forestiers gris|r et les |cRXP_ENEMY_Rôdeurs|r . Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
     .mob Gray Forest Wolf
@@ -2075,9 +2061,9 @@ step
     #optional
     #requires WolfMeatCooking3
     #completewith LostGuards
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Loups forestiers gris|r et les |cRXP_ENEMY_Rôdeurs|r . Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -2095,9 +2081,9 @@ step
     #optional
     #label WolfMeatCooking4
     #completewith AcceptBundle
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
     .mob Prowler
@@ -2107,9 +2093,9 @@ step
     #optional
     #requires WolfMeatCooking4
     #completewith AcceptBundle
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -2135,9 +2121,9 @@ step
     #optional
     #label WolfMeatCooking5
     #completewith Prowlers
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
@@ -2148,9 +2134,9 @@ step
     #optional
     #requires WolfMeatCooking5
     #completewith Prowlers
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -2200,17 +2186,17 @@ step << !Paladin
     >>Lancez [Rénovation] et [Mot de pouvoir : Bouclier] |cRXP_WARN_puis remontez votre barre de mana à fond. Engagez les 2 |cRXP_ENEMY_Murlocs|r devant les huttes, écartez-vous, tuez-en un rapidement. Enfuyez-vous après en avoir tué un, puis tuez l'autre|r << Priest
     >>Engagez les 2 |cRXP_ENEMY_Murlocs|r devant les huttes, sortez et lancez [Métamorphone] sur l'un des deux avant de tuer l'autre. Tuez celui qui est Métamorphosé ensuite << Mage
     >>Gardez 100 points de rage. Engagez les 2 |cRXP_ENEMY_Murlocs|r devant les huttes, écartez-vous et maintenez [Brise-genou] sur l'un des deux avant de tuer l'autre. Utilisez le [Sac de billes] sur celui que vous tuez. Enfuyez-vous de celui que vous avez ralenti après avoir tué le premier << Warrior
-    >>Engagez les 2 |cRXP_ENEMY_Murlocs|r devant les huttes, écartez-vous et concentrez-vous sur l'un des deux. Utilisez [Évasion] une fois qu'ils vous attaquent tous les deux. C'est une bonne opportunité pour utiliser votre [Sac de billes]. Enfuyez-vous après avoir tué le premier << Rogue
-    >>Engagez les 2 |cRXP_ENEMY_Murlocs|r devant la hutte, écartez-vous et maintenez [Peur] sur l'un des deux, et essayez de maintenir vos DoTs sur les deux << Warlock
+    >>Engagez les 2 |cRXP_ENEMY_Murlocs|r devant les huttes, sortez et concentrez-vous sur l'un d'entre eux. Utilisez [Évasion] une fois qu'ils vous attaquent tous les deux. Il s'agit d'une bonne opportunité pour utiliser le [Sac de billes]. Enfuyez-vous une fois que vous avez tué l'un des deux << Rogue
+    >>Engagez les 2  |cRXP_ENEMY_Murlocs|r devant les huttes, sortez et maintenez [Peur] sur l'un d'entre eux en boucle, en essayant de maintenir vos DoTs sur les deux << Warlock
     .turnin 45 >> Rendez la quête La destinée de Rolf
     .accept 71 >> Acceptez la quête Faire son rapport au garde Thomas
 step
     #optional
     #label WolfMeatCooking6
     #completewith BundleOT
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
     .mob Prowler
@@ -2219,9 +2205,9 @@ step
     #optional
     #requires WolfMeatCooking6
     #completewith BundleOT
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -2277,9 +2263,9 @@ step
     #optional
     #label WolfMeatCooking7
     #completewith DeliverStart
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
     .mob Prowler
@@ -2288,9 +2274,9 @@ step
     #optional
     #requires WolfMeatCooking7
     #completewith DeliverStart
-    .goto 1429,73.679,67.978,0
-    .goto 1429,72.275,65.278,0
-    .goto 1429,71.605,61.294,0
+    .goto 1429/0,-1021.86,-9512.99,0--c:1429,73.679,67.978
+    .goto 1429/0,-973.13,-9450.50,0--c:1429,72.275,65.278
+    .goto 1429/0,-949.87,-9358.28,0--c:1429,71.605,61.294
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -2313,16 +2299,16 @@ step
 step
     >>Ramassez la |cRXP_PICK_Scie détrempée|r au sol
     .complete 91733,2 -- Waterlogged Saw 1/1
-    .goto 1429,74.3,76.4
+    .goto 1429/0,-1043.41,-9707.92--c:1429,74.3,76.4
 step
     >>Ramassez la |cRXP_PICK_Hache détrempée|r au sol
     .complete 91733,1 -- Waterlogged Axe 1/1
-    .goto 1429,76.7,82.5
+    .goto 1429/0,-1126.71,-9849.11--c:1429,76.7,82.5
 step
     #label WaterloggedToolbox
     >>Ramassez la |cRXP_PICK_Boîte à outils détrempée|r au sol
     .complete 91733,3 -- Waterlogged Toolbox 1/1
-    .goto 1429,77.3,86.8
+    .goto 1429/0,-1147.54,-9948.64--c:1429,77.3,86.8
 step
     .group 3
     .goto 1429/0,-1119.800,-9931.300
@@ -2334,16 +2320,16 @@ step
     .mob Croaky
 step
     #loop
-    .goto 1429,77.499,74.518,0
-    .goto 1429,80.496,78.223,0
-    .goto 1429,87.342,63.763,0
-    .goto 1429,77.499,74.518,55,0
-    .goto 1429,77.222,77.499,55,0
-    .goto 1429,78.483,79.323,55,0
-    .goto 1429,80.496,78.223,55,0
-    .goto 1429,81.434,76.695,55,0
-    .goto 1429,87.145,69.922,55,0
-    .goto 1429,87.342,63.763,55,0
+    .goto 1429/0,-1154.44,-9664.36,0--c:1429,77.499,74.518
+    .goto 1429/0,-1258.47,-9750.12,0--c:1429,80.496,78.223
+    .goto 1429/0,-1496.08,-9415.43,0--c:1429,87.342,63.763
+    .goto 1429/0,-1154.44,-9664.36,55,0--c:1429,77.499,74.518
+    .goto 1429/0,-1144.83,-9733.36,55,0--c:1429,77.222,77.499
+    .goto 1429/0,-1188.60,-9775.58,55,0--c:1429,78.483,79.323
+    .goto 1429/0,-1258.47,-9750.12,55,0--c:1429,80.496,78.223
+    .goto 1429/0,-1291.02,-9714.75,55,0--c:1429,81.434,76.695
+    .goto 1429/0,-1489.24,-9557.99,55,0--c:1429,87.145,69.922
+    .goto 1429/0,-1496.08,-9415.43,55,0--c:1429,87.342,63.763
     >>Tuez les |cRXP_ENEMY_Prowlers|r et les |cRXP_ENEMY_Young Forest Bears|r
     .complete 52,1 --Kill Prowler (x8)
     .mob +Prowler
@@ -2463,10 +2449,10 @@ step << !Warlock
     #label WolfMeatCooking8
     #requires EVDeathskip
     #completewith RedridgeS
-    .goto 1429,84.448,72.486,0
-    .goto 1429,88.611,71.379,0
-    .goto 1429,89.657,75.373,0
-    .goto 1429,87.250,75.853,0
+    .goto 1429/0,-1395.63,-9617.33,0--c:1429,84.448,72.486
+    .goto 1429/0,-1540.12,-9591.71,0--c:1429,88.611,71.379
+    .goto 1429/0,-1576.43,-9684.15,0--c:1429,89.657,75.373
+    .goto 1429/0,-1492.89,-9695.26,0--c:1429,87.250,75.853
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
     .mob Prowler
@@ -2475,10 +2461,10 @@ step << !Warlock
     #optional
     #requires WolfMeatCooking8
     #completewith RedridgeS
-    .goto 1429,84.448,72.486,0
-    .goto 1429,88.611,71.379,0
-    .goto 1429,89.657,75.373,0
-    .goto 1429,87.250,75.853,0
+    .goto 1429/0,-1395.63,-9617.33,0--c:1429,84.448,72.486
+    .goto 1429/0,-1540.12,-9591.71,0--c:1429,88.611,71.379
+    .goto 1429/0,-1576.43,-9684.15,0--c:1429,89.657,75.373
+    .goto 1429/0,-1492.89,-9695.26,0--c:1429,87.250,75.853
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -2728,7 +2714,7 @@ step << Priest
     #requires GoldshireVendor
     .goto 1429/0,33.14,-9460.75
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Priestess Josetta|r
-    .accept 5635 >> Acceptez la quête Prière du désespoir
+    .accept 94774 >> Acceptez la quête Grâce divine
     .trainer >> Apprenez vos sorts de classe
     .target Priestess Josetta
     .xp <10,1
@@ -2765,7 +2751,7 @@ step
 
 step << skip
     >>Ramassez les |cRXP_PICK_Pétales de brunelle|r dans les fermes de la Forêt d'Elwynn
-    >>Tuez les Sangliers Brocherocs|cRXP_ENEMY_. Dépouillez-les pour leur |rFioles de sang d’animal|cRXP_LOOT_ [|r
+    >>Kill |cRXP_ENEMY_Stonetusk Boars|r. Loot them for their |cRXP_LOOT_Vials of Animal Blood|r
     .complete 99130,1 -- Duskweed Petal 18/18
     .complete 99130,2 -- Vial of Animal Blood 6/6
     .mob +Stonetusk Boar
@@ -2776,7 +2762,7 @@ step << skip
     .accept 99131 >> Acceptez la quête Appâter pour mieux tuer
     .target Remy "Two Times"
 sstep << skip
-    .goto 1429,47.5,62.2
+    .goto 1429/0,-113.23,-9379.25--c:1429,47.5,62.2
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Jason Mathers|r
     .turnin 99131 >> Rendez la quête Appâter pour mieux tuer
     .target Jason Mathers
@@ -2995,7 +2981,7 @@ step << !Hunter
 step << Paladin
     #xprate >1.59
     #optional
-    .goto 1436,48.249,46.729
+    .goto 1436/0,1327.95,-10490.34--c:1436,48.249,46.729
     .xp 11+5360 >> Monter votre expérience jusqu'à 5360+/8800xp
 --XX 625+210+85+800 = 1720 x2 = 3440
 step << skip
@@ -3005,15 +2991,11 @@ step << skip
     .target Gardien des âmes
 -- .subzoneskip 108
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gryan Roidemantel|r et au |cRXP_FRIENDLY_Capitaine Danuvin|r << !Hunter
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gryan Stoutmantle|r << Hunter
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gryan Stoutmantle|r
     .turnin 109 >> Rendez la quête Aller voir Gryan Roidemantel
     .accept 12 >> Acceptez la quête La milice du peuple << !Hunter
     .goto 1436/0,1045.22,-10508.800
-    .target +Gryan Stoutmantle
-    .accept 102 >> Acceptez la quête Patrouilles dans la marche de l'Ouest << !Hunter
-    .goto 1436/0,1041.93,-10511.20 << !Hunter
-    .target +Captain Danuvin << !Hunter
+    .target Gryan Stoutmantle
 step << Human
     #optional
     .goto 1436/0,1055.27,-10128.70
@@ -3040,7 +3022,7 @@ step
     #season 0,1 << Paladin
     .goto 1453/0,625.48,-8857.76
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Morgan Pestle|r
-    .turnin 61,1 >> Rendez la quête Une cargaison pour Hurlevent
+    .turnin 61 >> Rendez la quête Une cargaison pour Hurlevent
     >>Choisissez en récompense de quête les [Roquette explosive]. Elles infligent de bon dégâts et peuvent être utilisées pour "Split pull" ce qui peut être incroyablement utile
     .link https://www.youtube.com/watch?v=H-IwZ6P-ldY >> Cliquez ici pour un exemple vidéo du "Split pulling", cette vidéo est courte et très utile à apprendre
     .target Morgan Pestle
@@ -3065,7 +3047,7 @@ step << Rogue
 step << Rogue
     #optional
     #completewith Continue
-    +Équipez les [Couteau de lancer perçant]
+    +Équipez le [Couteau de lancer perçant]
     .use 3107
     .itemcount 3107,1
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<6.3
@@ -3081,15 +3063,15 @@ step
     #optional << Warlock/Mage/Warrior/Rogue
     .goto 1453/0,613.0,-8796.03
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Woo Ping|r
-    .trainer >>Achetez la compétence pour porter les Épées à une main et les Bâtons << Warlock/Mage
-    .trainer >>Achetez la compétence pour porter des épées à une main << Rogue
+    .trainer >>Achetez la compétence pour porter les Épées à une main et les Bâtons << Warlock
+    .trainer >>Achetez la compétence pour porter des épées à une main << Rogue/Mage
     .trainer >>Apprenez la compétence Bâtons << Priest
     .trainer >>Achetez la compétence pour porter des épées à deux mains << Warrior/Paladin
     .target Woo Ping
     .money <0.2 << Warlock/Mage
     .money <0.3 << Warrior
     .money <0.55 << Rogue
-step << Warlock/Mage
+step << Warlock
     .goto 1453/0,613.0,-8796.03
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Woo Ping|r
     .trainer >>Apprenez la compétence Bâtons
@@ -3254,11 +3236,11 @@ step << Warlock
     #optional
     #label BoarMeatCooking4
     #completewith SChoker
-    .goto 1429,49.917,72.959,0
-    .goto 1429,54.444,75.879,0
-    .goto 1429,57.620,76.213,0
-    .goto 1429,61.911,78.274,0
-    .goto 1429,65.619,78.388,0
+    .goto 1429/0,-197.12,-9628.28,0--c:1429,49.917,72.959
+    .goto 1429/0,-354.24,-9695.87,0--c:1429,54.444,75.879
+    .goto 1429/0,-464.48,-9703.60,0--c:1429,57.620,76.213
+    .goto 1429/0,-613.41,-9751.30,0--c:1429,61.911,78.274
+    .goto 1429/0,-742.11,-9753.94,0--c:1429,65.619,78.388
     >>Tuez les |cRXP_ENEMY_Sangliers Rochecuirs|r. Dépouillez-les pour obtenir leur |T133970:0|t|cRXP_LOOT_[Morceaux de viande de sanglier]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Rockhide Boar
@@ -3268,11 +3250,11 @@ step << Warlock
     #optional
     #requires BoarMeatCooking4
     #completewith SChoker
-    .goto 1429,49.917,72.959,0
-    .goto 1429,54.444,75.879,0
-    .goto 1429,57.620,76.213,0
-    .goto 1429,61.911,78.274,0
-    .goto 1429,65.619,78.388,0
+    .goto 1429/0,-197.12,-9628.28,0--c:1429,49.917,72.959
+    .goto 1429/0,-354.24,-9695.87,0--c:1429,54.444,75.879
+    .goto 1429/0,-464.48,-9703.60,0--c:1429,57.620,76.213
+    .goto 1429/0,-613.41,-9751.30,0--c:1429,61.911,78.274
+    .goto 1429/0,-742.11,-9753.94,0--c:1429,65.619,78.388
     >>Tuez les |cRXP_ENEMY_Sangliers Rochecuirs|r. Dépouillez-les pour obtenir leur |T133970:0|t|cRXP_LOOT_[Morceaux de viande de sanglier]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les sangliers que vous rencontrez|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -3319,10 +3301,10 @@ step << Warlock
     #optional
     #label WolfMeatCooking9
     #completewith WlockRedridge
-    .goto 1429,84.448,72.486,0
-    .goto 1429,88.611,71.379,0
-    .goto 1429,89.657,75.373,0
-    .goto 1429,87.250,75.853,0
+    .goto 1429/0,-1395.63,-9617.33,0--c:1429,84.448,72.486
+    .goto 1429/0,-1540.12,-9591.71,0--c:1429,88.611,71.379
+    .goto 1429/0,-1576.43,-9684.15,0--c:1429,89.657,75.373
+    .goto 1429/0,-1492.89,-9695.26,0--c:1429,87.250,75.853
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     .collect 2672,10,2178,1,0x20,cooking --Stringy Wolf Meat (1-10)
     .mob Prowler
@@ -3331,10 +3313,10 @@ step << Warlock
     #optional
     #requires WolfMeatCooking8
     #completewith WlockRedridge
-    .goto 1429,84.448,72.486,0
-    .goto 1429,88.611,71.379,0
-    .goto 1429,89.657,75.373,0
-    .goto 1429,87.250,75.853,0
+    .goto 1429/0,-1395.63,-9617.33,0--c:1429,84.448,72.486
+    .goto 1429/0,-1540.12,-9591.71,0--c:1429,88.611,71.379
+    .goto 1429/0,-1576.43,-9684.15,0--c:1429,89.657,75.373
+    .goto 1429/0,-1492.89,-9695.26,0--c:1429,87.250,75.853
     >>Tuez les |cRXP_ENEMY_Rôdeurs|r. Dépouillez-les pour leur |T133970:0|t|cRXP_LOOT_[Viandes de loup maigre]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les loups que vous rencontrez|r
     .collect 2672,50,2178,1,0x20,cooking --Stringy Wolf Meat (10-50)
@@ -3521,20 +3503,11 @@ step << Priest
     #completewith Prayer
     .goto 1453/0,809.52,-8579.22,20 >> Entrez dans la Cathédrale de Stormwind
 step << Priest
-    #optional
     .goto 1453/0,862.89,-8519.61
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_High Priestess Laurena|r
-    .turnin 5635 >> Rendez la quête Prière du désespoir
-    .train 8092 >> Apprenez vos sorts de classe
+    .turnin -94774 >> Rendez la quête Grâce divine
+    .trainer >> Apprenez vos sorts de classe
     .target High Priestess Laurena
-    .isOnQuest 5635
-step << Priest
-    .goto 1453/0,862.89,-8519.61
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_High Priestess Laurena|r
-    .turnin 5634 >> Rendez la quête Prière du désespoir
-    .train 8092 >> Apprenez vos sorts de classe
-    .target High Priestess Laurena
-    .train 13908,1
 step << Priest
     #optional
     #label Prayer
@@ -3658,7 +3631,7 @@ step
     >>Montez vos [Premiers soins] en attendant le Tram pour Ironforge si nécessaire << Rogue/Warrior/Paladin
     >>Vous aurez besoin d'un niveau de compétence en [Premiers soins] de 80 pour une quête au niveau 24 << Rogue !Dwarf
     >>Lancez [Invocation : marcheur du vide] et [Création d'une pierre de soin] en attendant le Tram pour Ironforge si nécessaire << Warlock
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Monty|r sur la plateforme du milieu du côté Ironforge dans le Tram des Profondeurs
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Monty|r sur la plateforme du milieu du Tram des Profondeurs du côté d'Ironforge
     .accept 6661 >> Acceptez la quête Chasse au rat dans les profondeurs
     .target Monty
 step
@@ -3678,7 +3651,7 @@ step
 step << Warrior
     #optional
     #completewith next
-    .goto 1455,67.400,84.909,15,0
+    .goto 1455/0,-1246.47,-5017.22,15,0--c:1455,67.400,84.909
     .goto 1455/0,-1234.65,-5035.67,12 >> Dirigez-vous vers |cRXP_FRIENDLY_Bilban Cléamornifles|r
 step << Warrior
     .goto 1455/0,-1234.65,-5035.67
@@ -3691,8 +3664,8 @@ step << Warrior
 step << Warrior
     #optional
     #completewith next
-    .goto 1455,61.552,85.636,10,0
-    .goto 1455,61.356,88.398,6 >> Entrez dans le bâtiment des Marchand d'armes
+    .goto 1455/0,-1200.24,-5021.06,10,0--c:1455,61.552,85.636
+    .goto 1455/0,-1198.69,-5035.63,6 >> Entrez dans le bâtiment des Marchand d'armes--c:1455,61.356,88.398
 step << Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Bixi Wobblebonk|r et à |cRXP_FRIENDLY_Buliwyf Stonehand|r
     .train 2567 >> Apprenez la compétence Armes de jet
@@ -3723,7 +3696,7 @@ step << Warrior
 step << Warrior
     #optional
     #completewith Rudra
-    +Équipez les [Couteau de lancer perçant]
+    +Équipez le [Couteau de lancer perçant]
     .use 3107
     .itemcount 3107,1
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<6.3
@@ -3738,7 +3711,7 @@ step << Warrior
 step << Warrior
     #optional
     #completewith next
-    .goto 1455,61.356,88.398,6 >> Quittez le bâtiment des Marchand d'armes
+    .goto 1455/0,-1198.69,-5035.63,6 >> Quittez le bâtiment des Marchand d'armes--c:1455,61.356,88.398
 step
     .goto 1455/0,-1152.40,-4821.13
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gryth Thurden|r
@@ -3821,23 +3794,23 @@ step
     .isQuestAvailable 418
     .skill cooking,<50,1 --XX Shows if cooking skill is 50+
 step
-    .goto 1426,53.47,35.02
+    .goto 1426/0,-831.31,-5026.91--c:1426,53.47,35.02
     >>Quittez Ironforge
     .zone Dun Morogh >> Voyagez vers Dun Morogh
 --logout skip - remove if logout skips re-added
 step
     .goto 1426/0,-682.300,-5489.000
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Beldin Steelgrill::1376|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Beldin Steelgrill::1376|r
     .target Beldin Steelgrill::1376
     .accept 96408 >>Acceptez la quête Une visite à Dun Morogh
 step
     #optional
     #label BoarMeatDunMorogh1
     #completewith Dirt
-    .goto 1426,57.936,50.787,0
+    .goto 1426/0,-1051.26,-5544.59,0--c:1426,57.936,50.787
     >>Tuez les |cRXP_ENEMY_Elder Crag Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     >>Ils seront utilisés pour monter votre niveau de [Cuisine] plus tard
-    >>Vous aurez besoin d'un niveau de 10 en [Cuisine] pour une quête à Auberdine plus tard
+    >>Vous aurez besoin d'un niveau de [Cuisine] de 10 pour une quête à Auberdine plus tard
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Elder Crag Boar
     .skill cooking,10,1 --XX Shows if cooking skill is <10
@@ -3845,7 +3818,7 @@ step
     #optional
     #requires BoarMeatDunMorogh1
     #completewith Dirt
-    .goto 1426,57.936,50.787,0
+    .goto 1426/0,-1051.26,-5544.59,0--c:1426,57.936,50.787
     >>Tuez les |cRXP_ENEMY_Elder Crag Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     >>Ils seront utilisés pour monter votre niveau de [Cuisine] plus tard
     >>Vous aurez besoin d'un niveau de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
@@ -3864,8 +3837,8 @@ step
 step
     #completewith VagashEnd
     #requires Dirt
-    .goto 1426,62.778,54.591,0
-    .goto 1426,62.538,46.195,0
+    .goto 1426/0,-1289.73,-5669.49,0--c:1426,62.778,54.591
+    .goto 1426/0,-1277.91,-5393.82,0--c:1426,62.538,46.195
     +|cRXP_WARN_Ramenez (Kite) |cRXP_ENEMY_Vagash|r jusqu'à|r |cRXP_FRIENDLY_Rudra|r en bas
     .link https://youtu.be/Zg4FNWw-P5k?t=3815 >>CLIQUEZ ICI pour la méthode << Mage
     .link https://www.youtube.com/watch?v=ZJX6sCkm5JY >> Cliquez ici pour un exemple vidéo << !Mage
@@ -3874,7 +3847,7 @@ step << Warrior/Rogue
     #optional
     #requires Dirt
     #completewith VagashEnd
-    +Équipez les [Couteau de lancer perçant]
+    +Équipez le [Couteau de lancer perçant]
     .use 3107
     .itemcount 3107,1
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<6.3
@@ -3887,10 +3860,10 @@ step
     .target Rudra Amberstill
 step
     #label VagashEnd
-    .goto 1426,62.778,54.591,0
-    .goto 1426,62.094,47.154,40,0
-    .goto 1426,62.434,48.989,40,0
-    .goto 1426,62.538,46.195
+    .goto 1426/0,-1289.73,-5669.49,0--c:1426,62.778,54.591
+    .goto 1426/0,-1256.05,-5425.31,40,0--c:1426,62.094,47.154
+    .goto 1426/0,-1272.79,-5485.56,40,0--c:1426,62.434,48.989
+    .goto 1426/0,-1277.91,-5393.82--c:1426,62.538,46.195
     >>Tuez |cRXP_ENEMY_Vagash|r. Dépouillez-le pour sa |cRXP_LOOT_Fang|r
     >>Guidez-le (Kite) vers le garde au sud du ranch. Faites bien en sorte de lui infliger au moins 51%+ de dégâts
     >>|cRXP_WARN_Regardez bien la vidéo avant de tenter de tuer|cRXP_ENEMY_Vagash|r. Il peut être tuer en solo par n'importe quelle classe|r
@@ -3907,7 +3880,7 @@ step
     #optional
     #label BoarMeatDunMorogh2
     #completewith QuarryStart
-    .goto 1426,66.356,51.02,0
+    .goto 1426/0,-1465.95,-5552.24,0--c:1426,66.356,51.02
     >>Tuez les |cRXP_ENEMY_Elder Crag Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Large Crag Boar
@@ -3917,7 +3890,7 @@ step
     #optional
     #requires BoarMeatDunMorogh2
     #completewith QuarryStart
-    .goto 1426,66.356,51.02,0
+    .goto 1426/0,-1465.95,-5552.24,0--c:1426,66.356,51.02
     >>Tuez les |cRXP_ENEMY_Elder Crag Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les sangliers que vous rencontrez|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -3995,11 +3968,17 @@ step
     .goto 1426/0,-1679.89,-5728.88,40,0
     .goto 1426/0,-1675.95,-5597.22,25,0
     .goto 1426/0,-1679.89,-5728.88
-    >>Tuez les |cRXP_ENEMY_Rockjaw Skullthumpers|r et les |cRXP_ENEMY_Rockjaw Bonesnappers|r à l'intérieur de la grotte
+    >>Tuez les |cRXP_ENEMY_Brise-crânes Mâcheroc|r et les |cRXP_ENEMY_Briseurs d’os Mâcheroc|r dans la grotte. Dépouillez-les pour le |T132621:0|t[|cRXP_LOOT_Baril de poudre vide|r]
+    .use 268548 >> |cRXP_WARN_Utilisez le|r |T132621:0|t[|cRXP_LOOT_Baril de poudre vide|r] |cRXP_WARN_pour lancer une quête|r
+    >>|cRXP_WARN_NOTE: Cet objet n'a que peu de chance de tomber. Passez cette étape si vous n'arrivez pas à l'obtenir|r
     .complete 432,1 --Kill Rockjaw Skullthumper (x6)
     .mob +Rockjaw Skullthumper
     .complete 433,1 --Kill Rockjaw Bonesnapper (x10)
     .mob +Rockjaw Bonesnapper
+    .collect 268548,1,95213,1 -- Empty Powder Keg (1)
+    .disablecheckbox
+    .accept 95213 >> Acceptez la quête Poudre explosive volée
+    .disablecheckbox
 step
     #label QuarryEnd
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Foreman Stonebrow|r et à |cRXP_FRIENDLY_Senator Mehr Stonehallow|r
@@ -4009,12 +3988,32 @@ step
     .turnin 433 >> Rendez la quête Le serviteur public
     .goto 1426/0,-1579.96,-5714.73
     .target +Senator Mehr Stonehallow
+step
+    .isOnQuest 95213
+    .goto 1426/0,-1606.02,-5676.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Responsable Thesten|r
+    .turnin 95213 >> Rendez la quête Poudre explosive volée
+    .accept 95214 >> Acceptez la quête Poudre explosive volée
+    .target Quarrymaster Thesten
+step
+    #optional
+    .isQuestTurnedIn 95213
+    .goto 1426/0,-1606.02,-5676.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Responsable Thesten|r
+    .accept 95214 >> Acceptez la quête Poudre explosive volée
+    .target Quarrymaster Thesten
 step << !Warrior !Rogue !Paladin !Hunter
     .goto 1426/0,-1577.16,-5671.20
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Kazan Mogosh|r
     .vendor >> |cRXP_BUY_Achetez jusqu'à 20|r [Ice Cold Milk] |cRXP_BUY_à Kazan|r
     .target Kazan Mogosh
     .xp >15,1
+step
+    .isOnQuest 95214
+    #completewith SpyMap
+    >>Tuez les |cRXP_ENEMY_Embusqués Mâcherocs|r. Dépouillez-les pour leur |cRXP_LOOT_Poudre explosive volée|r
+    .complete 95214,1 -- Stolen Blasting Powder (16)
+    .mob Rockjaw Ambusher
 step
     #completewith OII
     >>Tuez les |cRXP_ENEMY_Embusqués Mâcherocs|r. Dépouillez-les pour le |T132621:0|t[|cRXP_LOOT_Baril de poudre vide|r]
@@ -4024,6 +4023,7 @@ step
     .accept 95213 >> Acceptez la quête Poudre explosive volée
     .mob Rockjaw Ambusher
 step
+    #label SpyMap
     .goto 1426/0,-2009.87,-5860.22,40,0
     .goto 1426/0,-2034.49,-5922.60
     >>Tuez les |cRXP_ENEMY_Espions Sombrefers|r. Dépouillez-les pour la |T237385:0|t[|cRXP_LOOT_Carte sombrefer|r]
@@ -4032,6 +4032,24 @@ step
     .collect 274268,1,96391,1 -- Dark Iron Map (1)
     .accept 96391 >> Acceptez la quête La carte souterraine
     .mob Dark Iron Spy
+step
+    .isOnQuest 95214
+    #loop
+    .goto 1426/0,-1881.82,-5735.45,50,0
+    .goto 1426/0,-1832.57,-5571.28,50,0
+    .goto 1426/0,-1724.22,-5636.95,50,0
+    .goto 1426/0,-1881.82,-5735.45,0
+    .goto 1426/0,-1832.57,-5571.28,0
+    .goto 1426/0,-1724.22,-5636.95,0
+    >>Tuez les |cRXP_ENEMY_Embusqués Mâcherocs|r. Dépouillez-les pour leur |cRXP_LOOT_Poudre explosive volée|r
+    .complete 95214,1 -- Stolen Blasting Powder (16)
+    .mob Rockjaw Ambusher
+step
+    .isQuestComplete 95214
+    .goto 1426/0,-1606.02,-5676.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Responsable Thesten|r
+    .turnin 95214 >> Rendez la quête Poudre explosive volée
+    .target Quarrymaster Thesten
 step
     #label OII
     .goto 1426/0,-1394.24,-5797.83
@@ -4109,6 +4127,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 #version 1
 << Alliance
@@ -4141,15 +4160,15 @@ step
     #optional
     #label BoarMeatLoch1
     #completewith ThelsamarFirst
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Tuez  les|cRXP_ENEMY_Mountain Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     >>Ils seront utilisés pour monter votre niveau de [Cuisine] plus tard
-    >>Vous aurez besoin d'un niveau de 10 en [Cuisine] pour une quête à Auberdine plus tard
+    >>Vous aurez besoin d'un niveau de [Cuisine] de 10 pour une quête à Auberdine plus tard
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Mountain Boar
     .skill cooking,10,1 --XX Shows if cooking skill is <10
@@ -4158,12 +4177,12 @@ step
     #optional
     #requires BoarMeatLoch1
     #completewith ThelsamarFirst
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Tuez  les|cRXP_ENEMY_Mountain Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     >>Ils seront utilisés pour monter votre niveau de [Cuisine] plus tard
     >>Vous aurez besoin d'un niveau de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
@@ -4282,12 +4301,12 @@ step
     #optional
     #label BoarMeatLoch2
     #completewith SilverStream
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Tuez  les|cRXP_ENEMY_Mountain Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Mountain Boar
@@ -4298,12 +4317,12 @@ step
     #optional
     #requires BoarMeatLoch2
     #completewith SilverStream
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Tuez  les|cRXP_ENEMY_Mountain Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les sangliers que vous rencontrez|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -4435,12 +4454,12 @@ step
     #optional
     #label BoarMeatLoch3
     #completewith FlintTinder
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Tuez  les|cRXP_ENEMY_Mountain Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Mountain Boar
@@ -4451,12 +4470,12 @@ step
     #optional
     #requires BoarMeatLoch3
     #completewith FlintTinder
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Tuez  les|cRXP_ENEMY_Mountain Boars|r. Dépouillez-les pour leur|cRXP_LOOT_[Chunks of Boar Meat]|r
     >>|cRXP_WARN_Ne changez pas votre route pour le faire maintenant. Tuez et dépouillez simplement tous les sangliers que vous rencontrez|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -4514,8 +4533,8 @@ step
 step
     #optional
     #completewith FlintTinder
-    .goto 1432,35.273,47.750,10,0
-    .goto 1432,35.433,48.243,12 >> Entrez dans l'auberge de Thelsamar
+    .goto 1432/0,-2966.70,-5365.90,10,0--c:1432,35.273,47.750
+    .goto 1432/0,-2971.11,-5374.97,12 >> Entrez dans l'auberge de Thelsamar--c:1432,35.433,48.243
 step
     .isQuestComplete 418
     #label FlintTinder
@@ -4613,9 +4632,6 @@ step << Human Warrior
     .target Bilban Tosslespanner
     .zoneskip Ironforge,1
 
-step -- dont delete
-    #label NormalRouteEnd
-
 step
     .hs >> Utilisez votre Pierre de foyer pour revenir à Hurlevent
     .zoneskip Stormwind City
@@ -4670,14 +4686,13 @@ step << Warlock/Mage/Rogue/Priest/Warrior/Paladin
     #optional
     .goto 1453/0,613.0,-8796.03
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Woo Ping|r
-    .trainer >>Achetez la compétence pour porter les Épées à une main et les Bâtons << Warlock/Mage
-    .trainer >>Achetez la compétence pour porter des épées à une main << Rogue
-    .trainer >>Apprenez la compétence Bâtons << Priest
-    .trainer >>Achetez la compétence pour porter des épées à deux mains << Warrior/Paladin
+    .train 201 >>Achetez la compétence pour porter des épées à une main << Warlock/Mage/Rogue
+    .train 227 >>Apprenez la compétence Bâtons << Warlock/Mage/Priest
+    .train 202 >>Achetez la compétence pour porter des épées à deux mains << Warrior/Paladin
     .target Woo Ping
 step
     .isOnQuest 6261
-    .goto 1453/0,489.99,-8835.76
+    .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dungar Longdrink|r
     .turnin 6261 >> Rendez la quête Dungar Grangodet
     .target Dungar Longdrink
@@ -4845,6 +4860,9 @@ step << Rogue
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<8.7
     .xp <14,1
 
+step -- dont delete
+    #label NormalRouteEnd
+
 --Hunter going Darkshore, rest Westfall
 step << Hunter
     .goto 1453/0,765.700,-8804.000
@@ -4859,12 +4877,12 @@ step << Hunter
     .target Gilbert Gray::267118
     .accept 95065 >>Acceptez la quête L'heure de la pêche
     .turnin 95065 >>Rendez la quête L'heure de la pêche
-step << Hunter
+step << Hunter skip
     #optional
     #requires DockTravel
     #label DarkshoreCook1
     #completewith DarkshoreBoat
-    >>Sur le bateau si il vient d'arriver, ou sur le quai si le bateau vient de partir:
+    >>|cRXP_WARN_En attendant le Bateau sur le quai:|r
     .cast 818 >>|cRXP_WARN_Fabriquez un|r |T135805:0|t[Feu de camp basique] |cRXP_WARN_(dans votre onglet de Cuisine)|r
     .usespell 818
     .zoneskip Darkshore
@@ -4873,12 +4891,12 @@ step << Hunter
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook1
     #label DarkshoreCook2
     #completewith DarkshoreBoat
-    >>Sur le bateau si il vient d'arriver, ou sur le quai si le bateau vient de partir:
+    >>|cRXP_WARN_En attendant le Bateau sur le quai:|r
     .cast 818 >>|cRXP_WARN_Fabriquez un|r |T135805:0|t[Feu de camp basique] |cRXP_WARN_(dans votre onglet de Cuisine)|r
     .usespell 818
     .zoneskip Darkshore
@@ -4887,12 +4905,12 @@ step << Hunter
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook2
     #label DarkshoreCook3
     #completewith DarkshoreBoat
-    >>Sur le bateau si il vient d'arriver, ou sur le quai si le bateau vient de partir:
+    >>|cRXP_WARN_En attendant le Bateau sur le quai:|r
     .cast 818 >>|cRXP_WARN_Fabriquez un|r |T135805:0|t[Feu de camp basique] |cRXP_WARN_(dans votre onglet de Cuisine)|r
     .usespell 818
     .zoneskip Darkshore
@@ -4901,7 +4919,7 @@ step << Hunter
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook3
     #label DarkshoreCook4
@@ -4916,7 +4934,7 @@ step << Hunter
     .itemcount 2672,1 --Stringy Wolf Meat (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook4
     #label DarkshoreCook5
@@ -4929,7 +4947,7 @@ step << Hunter
     .itemcount 2672,1 --Stringy Wolf Meat (1)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook5
     #label DarkshoreCook6

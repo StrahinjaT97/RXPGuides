@@ -72,6 +72,7 @@ local classColor = _G.RAID_CLASS_COLORS[select(2, UnitClass("player"))]
 themes['DarkMode'] = {
     name = 'DarkMode',
     background = {14 / 255, 14 / 255, 14 / 255, 255 / 255},
+    borderColor = {32 / 255, 32 / 255, 32 / 255, 1},
     bottomFrameBG = {19 / 255, 19 / 255, 19 / 255, 255 / 255},
     bottomFrameHighlight = {classColor.r, classColor.g, classColor.b, 128 / 255},
     displayName = L("DarkMode"),
@@ -111,7 +112,11 @@ addon.customThemeBase = CopyTable(themes['RXP Blue'])
 addon.customThemeBase.name = "Custom"
 addon.customThemeBase.displayName = _G.CUSTOM
 addon.customThemeBase.applicable = true
-addon.customThemeBase.author = UnitName("player") or L "Unknown"
+local name,lastName = UnitName("player")
+if lastName and lastName ~= "" then
+    name = format("%s %s", name, lastName)
+end
+addon.customThemeBase.author = name or L "Unknown"
 addon.customThemeBase.bgTextures.guideName = "Interface/BUTTONS/WHITE8X8"
 
 addon.guideTextColors = {}
@@ -141,7 +146,7 @@ end
 local function GetDefaultTheme()
     local guideTheme = addon.currentGuide and addon.currentGuide.theme
 
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         if guideTheme and addon.v2.themes[guideTheme] then
             return addon.v2.themes[guideTheme]
         elseif RXPCData.GA and addon.v2.themes['RXP Gold'] then
@@ -171,8 +176,10 @@ function addon:UsesDefaultTheme()
 end
 
 function addon:LoadActiveTheme()
+    if self.activeTheme and not self.settings.profile.enableThemeLiveReload then return self.activeTheme end
+
     local applicableTheme = addon.settings.profile.activeTheme
-    local v2Enabled = addon.v2:IsGuideWindowEnabled()
+    local v2Enabled = addon.v2:IsEnabled()
     local useDefaultTheme = self:UsesDefaultTheme()
 
     if applicableTheme == 'Default' then
@@ -235,28 +242,24 @@ end
 function addon:ReloadTheme()
     if not self.settings.profile.enableThemeLiveReload then return end
 
-    self.RenderFrame('themeReload')
-    self.v2:ConvertThemes()
-    self.SetupArrow()
+    self:RegisterTheme(CopyTable(self.settings.profile.customTheme))
+    if not self.v2:IsEnabled() then self.v2:ConvertThemes() end
+    self:UpdateTheme(true)
 
-    if self.v2:IsGuideWindowEnabled() then
+    if self.v2:IsEnabled() then
         self.v2:UpdateGuideWindow()
         self.v2:GetGuideWindow():UpdateTheme({})
+
         self.v2:UpdateActiveStepTheme()
-
-        if self.activeItemFrame then self.activeItemFrame:UpdateVisuals() end
-
-        if self.targeting and self.targeting.activeTargetFrame then
-            self.targeting.activeTargetFrame:UpdateVisuals()
-        end
     end
 
     if self.guideImporter then self.guideImporter:UpdateTheme() end
+    self.ui.v2.configurator:UpdateTheme()
 end
 
 function addon:GetThemeOptions()
     local themeOptions = {}
-    local selectedThemes = addon.v2:IsGuideWindowEnabled() and addon.v2.themes or themes
+    local selectedThemes = addon.v2:IsEnabled() and addon.v2.themes or themes
 
     for k, t in pairs(selectedThemes) do
         if themeApplies(t.applicable) then
@@ -293,7 +296,7 @@ function addon:RegisterTheme(theme)
 
     themes[theme.name] = theme
 
-    if self.v2:IsGuideWindowEnabled() then self.v2:ConvertThemes() end
+    if self.v2:IsEnabled() then self.v2:ConvertThemes() end
 end
 
 function addon.GetV1Texture(name)
@@ -310,7 +313,7 @@ end
 
 function addon:ImportCustomThemes()
     -- Register empty custom theme
-    self:RegisterTheme(addon.settings.profile.customTheme)
+    self:RegisterTheme(CopyTable(self.settings.profile.customTheme))
 
     if not _G.RXPGuides_Themes then return end
 
@@ -328,33 +331,34 @@ addon.v2.themes['RXP Blue V2'] = {
     displayName = "RXP Blue V2",
     name = 'RXP Blue',
     version = 2,
-    applicable = function() return addon.v2:IsGuideWindowEnabled() end,
+    applicable = function() return addon.v2:IsEnabled() end,
     font = _G.GameFontNormal:GetFont(),
     mapPins = {26 / 255, 28 / 255, 48 / 255, 0.95}, -- #1A1C30F2
     headerTexture = {
-        path = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-header-texture",
+        path = addon.ui.v2:GetTexture("rxp-header-texture"),
         texCoords = {0, 1, 0, 63 / 64}
     },
     guideWindow = {
-        logo = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-icon-logo",
-        settingsIcon = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-icon-cog",
-        guideSelectIcon = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-icon-scroll"
+        logo = addon.ui.v2:GetTexture("rxp-icon-logo"),
+        settingsIcon = addon.ui.v2:GetTexture("rxp-icon-cog"),
+        guideSelectIcon = addon.ui.v2:GetTexture("rxp-icon-scroll")
     },
     auctionHouse = {
         upgradeRatioColor = "|cffffff00",
         upgradeEPColor = "|cffff00ff",
-        upgradeIcon = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-reward-upgrade",
-        valueIcon = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-reward-gold",
+        upgradeIcon = addon.ui.v2:GetTexture("rxp-reward-upgrade"),
+        valueIcon = addon.ui.v2:GetTexture("rxp-reward-gold"),
         legacyUpgradeIcon = "Interface/AddOns/" .. addonName .. "/Textures/rxp_logo-64",
         legacyValueIcon = "Interface/GossipFrame/VendorGossipIcon.blp"
     },
-    navigationArrow = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp_navigation_arrow-1",
+    navigationArrow = addon.ui.v2:GetTexture("rxp_navigation_arrow-1"),
 
     backgroundColors = {
         common = {26 / 255, 28 / 255, 48 / 255, 0.95}, -- #1A1C30F2
         guideName = {26 / 255, 28 / 255, 48 / 255, 1}, -- #1A1C30FF
         guideWindow = {7 / 255, 8 / 255, 19 / 255, 0.95}, -- #070813F2
         scrollbar = {1 / 255, 1 / 255, 11 / 255, 1}, -- #01010BFF
+        guideSelector = {57 / 255, 51 / 255, 95 / 255, 1}, -- #39335FFF
         inactivePartyTab = {32 / 255, 33 / 255, 49 / 255, 1}, -- #202131FF
         activeStepCheckbox = {5 / 255, 7 / 255, 19 / 255, 1}, -- #050713FF
         activeStepCheckboxChecked = {17 / 255, 132 / 255, 1, 1} -- #118401FF
@@ -368,7 +372,7 @@ addon.v2.themes['RXP Blue V2'] = {
     },
 
     edge = {
-        edgeFile = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-borders-v2",
+        edgeFile = addon.ui.v2:GetTexture("rxp-borders-v2"),
         edgeSize = 1,
         texCoords = {
             top = {0, 0.25, 0, 1},
@@ -386,7 +390,7 @@ addon.v2.themes['RXP Blue V2'] = {
 }
 
 function addon.v2:ConvertThemes()
-    local convertedBorderColors = {"common", "commonEdge", "inactivePartyTab", "activeStepCheckboxChecked"}
+    local convertedBorderColors = {"common", "inactivePartyTab", "activeStepCheckboxChecked"}
     local convertedTextColors = {"common", "title", "inactivePartyTab"}
 
     local baseTheme = self.themes['RXP Blue V2']
@@ -417,7 +421,7 @@ function addon.v2:ConvertThemes()
                 converted.guideWindow = {
                     logo = source.texturePath .. "rxp_logo-64",
                     settingsIcon = source.texturePath .. "rxp_cog-32",
-                    guideSelectIcon = "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-minimap-icon"
+                    guideSelectIcon = addon.ui.v2:GetTexture("rxp-minimap-icon")
                 }
                 converted.navigationArrow = source.texturePath .. "rxp_navigation_arrow-1"
                 converted.edge.edgeFile = source.bgTextures and source.bgTextures.edge or "Interface/BUTTONS/WHITE8X8"
@@ -425,9 +429,13 @@ function addon.v2:ConvertThemes()
 
                 backgroundColors.common = CopyTable(source.background)
                 backgroundColors.inactivePartyTab = CopyTable(source.bottomFrameBG)
+                backgroundColors.guideSelector = CopyTable(source.bottomFrameBG)
+                backgroundColors.guideWindow = CopyTable(source.background)
+                backgroundColors.scrollbar = CopyTable(source.bottomFrameBG)
                 backgroundColors.activeStepCheckbox = CopyTable(source.background)
                 backgroundColors.activeStepCheckboxChecked = CopyTable(source.mapPins)
                 for _, key in ipairs(convertedBorderColors) do borderColors[key] = edgeColor end
+                borderColors.commonEdge = source.borderColor and CopyTable(source.borderColor) or edgeColor
                 for _, key in ipairs(convertedTextColors) do textColor[key] = CopyTable(source.textColor) end
                 converted.mapPins = CopyTable(backgroundColors.common)
 
@@ -438,18 +446,13 @@ function addon.v2:ConvertThemes()
 end
 
 function addon.v2:GetTheme()
-    local profile = addon.settings and addon.settings.profile
-    local name = profile and profile.activeTheme
-    local defaultTheme = GetDefaultTheme()
-    local fallbackTheme = defaultTheme
+    if not addon.activeTheme then return self.themes['RXP Blue V2'] end
+    if addon.activeTheme.backgroundColors then return addon.activeTheme end
+    return self.themes[addon.activeTheme.name] or self.themes['RXP Blue V2']
+end
 
-    if not fallbackTheme.backgroundColors then
-        fallbackTheme = self.themes[defaultTheme.name] or self.themes['RXP Blue V2']
-    end
-
-    self.activeTheme = addon:UsesDefaultTheme() and fallbackTheme or self.themes[name] or fallbackTheme
-
-    return self.activeTheme
+function addon.v2:GetTextureFilter()
+    return self:GetTheme().version == 2 and "TRILINEAR" or "LINEAR"
 end
 
 function addon.v2:GetAuctionHouseTheme()

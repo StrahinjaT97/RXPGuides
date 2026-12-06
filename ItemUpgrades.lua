@@ -1,9 +1,9 @@
-if not _G.GetNumTalentTabs then return end
 local _, addon = ...
 local L = addon.locale.Get
 local AceGUI = LibStub("AceGUI-3.0")
 
-if not (addon.game == "CLASSIC" or addon.game == "TBC" or addon.game == "CATA") then return end
+if not (addon.game == "CLASSIC" or addon.game == "TBC" or addon.game == "CATA" or
+    addon.game == "FOREVER") then return end
 
 local locale = GetLocale()
 
@@ -15,10 +15,14 @@ local fmt, tinsert, ipairs, pairs, next, type, wipe, tonumber, strlower, smatch 
 
 local GetItemInfo = C_Item and C_Item.GetItemInfo or _G.GetItemInfo
 local GetItemInfoInstant = C_Item and C_Item.GetItemInfoInstant or _G.GetItemInfoInstant
+local GetItemLinkByGUID = C_Item and C_Item.GetItemLinkByGUID
 local IsEquippedItem = C_Item and C_Item.IsEquippedItem or _G.IsEquippedItem
 local GetItemStats = C_Item and C_Item.GetItemStats or _G.GetItemStats
+local GetCombatRatingBonusForCombatRatingValue = _G.GetCombatRatingBonusForCombatRatingValue
 local UnitLevel = _G.UnitLevel
 local GetInventoryItemLink = _G.GetInventoryItemLink
+local AddTooltipPostCall = _G.TooltipDataProcessor and _G.TooltipDataProcessor.AddTooltipPostCall
+local C_AuctionHouse = _G.C_AuctionHouse
 
 local ItemArmorSubclass, ItemWeaponSubclass = Enum.ItemArmorSubclass, Enum.ItemWeaponSubclass
 
@@ -128,6 +132,7 @@ local CLASS_MAP = {
         ["WeaponType"] = {
             [ItemWeaponSubclass.Mace1H] = true,
             [ItemWeaponSubclass.Mace2H] = true,
+            [ItemWeaponSubclass.Polearm] = function() return addon.game == "FOREVER" and UnitLevel("player") >= 20 end,
             [ItemWeaponSubclass.Staff] = true,
             [ItemWeaponSubclass.Unarmed] = true,
             [ItemWeaponSubclass.Dagger] = true
@@ -157,6 +162,7 @@ local CLASS_MAP = {
             [ItemWeaponSubclass.Staff] = true,
             [ItemWeaponSubclass.Unarmed] = true,
             [ItemWeaponSubclass.Dagger] = true,
+            [ItemWeaponSubclass.Thrown] = addon.game == "FOREVER",
             [ItemWeaponSubclass.Crossbow] = true
         }
     },
@@ -209,6 +215,7 @@ local CLASS_MAP = {
         },
         ["ArmorType"] = {[ItemArmorSubclass.Leather] = true},
         ["WeaponType"] = {
+            [ItemWeaponSubclass.Axe1H] = addon.game == "FOREVER",
             [ItemWeaponSubclass.Bows] = true,
             [ItemWeaponSubclass.Guns] = true,
             [ItemWeaponSubclass.Mace1H] = true,
@@ -220,7 +227,7 @@ local CLASS_MAP = {
         }
     },
     ["SHAMAN"] = {
-        ["Slot"] = {{["INVTYPE_SHIELD"] = _G.INVSLOT_OFFHAND}},
+        ["Slot"] = {["INVTYPE_SHIELD"] = _G.INVSLOT_OFFHAND},
         ["ArmorType"] = {
             [ItemArmorSubclass.Shield] = true,
             [ItemArmorSubclass.Leather] = true,
@@ -298,7 +305,6 @@ local KEY_TO_TEXT = {
     ['ITEM_MOD_DEFENSE_SKILL_RATING_SHORT'] = _G.ITEM_MOD_DEFENSE_SKILL_RATING
 
     -- Data in GetItemStats
-    -- ['ITEM_MOD_DAMAGE_PER_SECOND_SHORT'] = _G.DPS_TEMPLATE,
     -- ['ITEM_MOD_SPELL_DAMAGE_DONE'] = { -- CANNOT BE TRUSTED, replaced by parsing STAT_SPELLDAMAGE
     --   _G.ITEM_MOD_SPELL_POWER, _G.ITEM_MOD_SPELL_DAMAGE_DONE
     -- },
@@ -338,6 +344,16 @@ local OUT_OF_BAND_KEYS = {
     -- Overrides ITEM_MOD_SPELL_DAMAGE_DONE built-in
     ['STAT_SPELLDAMAGE'] = {_G.ITEM_MOD_SPELL_POWER, _G.ITEM_MOD_SPELL_DAMAGE_DONE}
 }
+
+if addon.game == "FOREVER" then
+    OUT_OF_BAND_KEYS['ITEM_MOD_ATTACK_POWER_SHORT'] = OUT_OF_BAND_KEYS['ITEM_MOD_ATTACK_POWER_SHORT'] .. "%s*%.?%s*$"
+    OUT_OF_BAND_KEYS['ITEM_MOD_HIT_RATING_SHORT'] = nil
+    -- Some crit effects are only available in the tooltip.
+    OUT_OF_BAND_KEYS['ITEM_MOD_CRIT_RATING_SHORT'] = {
+        "Improves your chance to get a [Cc]ritical [Ss]trike with [Ss]pells by (%d+[.,]?%d*)%%%s*%.?%s*$",
+        "Improves your chance to get a [Cc]ritical [Ss]trike with [Mm]elee and [Rr]anged [Aa]ttacks by (%d+[.,]?%d*)%%%s*%.?%s*$"
+    }
+end
 
 local WEAPON_SLOT_MAP = {
     ['2H'] = {['Slot'] = {["INVTYPE_2HWEAPON"] = _G.INVSLOT_MAINHAND}},
@@ -386,9 +402,23 @@ if locale == 'frFR' then
     OUT_OF_BAND_KEYS['ITEM_MOD_CR_SPEED_SHORT'] = _G.ITEM_MOD_CR_SPEED_SHORT .. "%s+(%d+,%d+)"
 
     OUT_OF_BAND_KEYS['ITEM_MOD_CRIT_RATING_SHORT'] = "%s+Augmente vos chances d'infliger un coup critique de (%d+)%%."
-    OUT_OF_BAND_KEYS['ITEM_MOD_HIT_RATING_SHORT'] = "%s+Augmente vos chances de toucher de (%d+)%%."
+    if OUT_OF_BAND_KEYS['ITEM_MOD_HIT_RATING_SHORT'] then
+        OUT_OF_BAND_KEYS['ITEM_MOD_HIT_RATING_SHORT'] = "%s+Augmente vos chances de toucher de (%d+)%%."
+    end
     OUT_OF_BAND_KEYS['ITEM_MOD_DODGE_RATING_SHORT'] = "%s+Augmente vos chances d'esquiver une attaque de (%d+)%%."
     OUT_OF_BAND_KEYS['ITEM_MOD_PARRY_RATING_SHORT'] = "%s+Augmente vos chances de parer une attaque de (%d+)%%."
+end
+
+if addon.game == "FOREVER" then
+    OUT_OF_BAND_KEYS['ITEM_MOD_CR_SPEED_SHORT'] = _G.ITEM_MOD_CR_SPEED_SHORT .. "%s+(%d+[.,]?%d*)"
+
+    if _G.DPS_TEMPLATE then
+        local prefix, suffix = _G.DPS_TEMPLATE:match("^(.-)%%[%d%.]*[fgs](.*)$")
+        if prefix then
+            OUT_OF_BAND_KEYS['ITEM_MOD_DAMAGE_PER_SECOND_SHORT'] =
+                prefix:gsub("([^%w%s])", "%%%1") .. "(%d+[.,]?%d*)" .. suffix:gsub("([^%w%s])", "%%%1")
+        end
+    end
 end
 
 local SPEC_MAP = {
@@ -484,11 +514,25 @@ local function enableTotalEPLines(itemData, lines)
     end
 end
 
-local function TooltipSetItem(tooltip, ...)
+local function TooltipSetItem(tooltip, data)
     if not addon.settings.profile.enableItemUpgrades or not addon.settings.profile.enableTips or
         addon.settings.profile.disableUpgradeTooltip then return end
 
-    local _, itemLink = tooltip:GetItem()
+    local itemLink
+    if data then
+        if tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip and tooltip ~= ShoppingTooltip1 then return end
+
+        itemLink = data.hyperlink
+
+        if not itemLink and data.guid and GetItemLinkByGUID then
+            itemLink = GetItemLinkByGUID(data.guid)
+        end
+
+        if not itemLink and data.id then itemLink = select(2, GetItemInfo(data.id)) end
+    elseif tooltip.GetItem then
+        _, itemLink = tooltip:GetItem()
+    end
+
     if not itemLink then return end
     -- print("TooltipSetItem", tooltip:GetName(), itemLink)
 
@@ -531,58 +575,33 @@ local function TooltipSetItem(tooltip, ...)
     end
 
     local lineText
-    local equippedWeaponWeight, comparedWeaponWeight
 
     for _, statsData in ipairs(statComparisons) do
         lineText = nil
 
         if IsWeaponSlot(statsData.itemEquipLoc) then
-
-            -- DpsWeights exists when weapon, but only if not Empty
-            for suffix, comparisonDpsData in pairs(statsData.DpsWeights or {}) do
-                -- Only compare weights if they are compatible
-                if itemData.dpsWeights[suffix] then
-                    equippedWeaponWeight = statsData.TotalWeight + comparisonDpsData.totalWeight
-                    comparedWeaponWeight = itemData.totalWeight + itemData.dpsWeights[suffix].totalWeight
-
-                    if statsData['ItemLink'] == _G.EMPTY then
+            for suffix in pairs(itemData.dpsWeights or {}) do
+                if SPEED_SUFFIX_SLOT_MAP[suffix] == statsData.SlotCompared then
+                    if statsData.Ratio then
+                        lineText = fmt("  %s (%s): %s / +%.2f EP", statsData.ItemLink, SPEED_SUFFIX_NAME_MAP[suffix],
+                                       prettyPrintRatio(statsData.Ratio), statsData.WeightIncrease)
+                    elseif statsData.ItemLink == _G.EMPTY then
                         lineText = fmt("  %s (%s): +%.2f EP", _G.EMPTY, SPEED_SUFFIX_NAME_MAP[suffix],
-                                       comparedWeaponWeight)
-                    else
-                        lineText = fmt("  %s (%s): %s / +%.2f EP", statsData['ItemLink'], SPEED_SUFFIX_NAME_MAP[suffix],
-                                       prettyPrintRatio(comparedWeaponWeight / equippedWeaponWeight),
-                                       comparedWeaponWeight - equippedWeaponWeight)
+                                       statsData.WeightIncrease)
                     end
 
-                    if statsData['debug'] and addon.settings.profile.debug then
-                        lineText = fmt("%s (%s)", lineText, statsData['debug'])
-                    end
-
-                    -- Limit dual wielding comparison output to weapon in the specific slot
-                    -- E.g. Compare a new 1H against current 1H in MH slot, not against that 1H in MH and OH slot (4 lines)
-                    if statsData.itemEquipLoc == 'INVTYPE_WEAPON' or statsData.itemEquipLoc == 'INVTYPE_WEAPONOFFHAND' then
-                        if statsData['SlotCompared'] == _G.INVSLOT_MAINHAND and suffix == "MH" then
-                            tinsert(lines, lineText)
-                        elseif statsData['SlotCompared'] == _G.INVSLOT_OFFHAND and suffix == "OH" then
-                            tinsert(lines, lineText)
-                            -- else -- ignore cross-hand comparisons in tooltip
-                        end
-                    else
-                        -- Add a comparison line for every statComparison, should be 1 except for 1H weapons
-                        tinsert(lines, lineText)
-                    end
+                    if lineText and statsData.debug then lineText = fmt("%s (%s)", lineText, statsData.debug) end
+                    break
                 end
             end
-        else
-            if statsData['Ratio'] then
-                lineText = fmt("  %s: %s / +%.2f EP", statsData['ItemLink'] or _G.UNKNOWN,
-                               prettyPrintRatio(statsData['Ratio']), statsData.WeightIncrease)
-            elseif statsData['ItemLink'] == _G.EMPTY then
-                lineText = fmt("  %s: +%s EP", _G.EMPTY, statsData.WeightIncrease)
-            end
-
-            if lineText then tinsert(lines, lineText) end
+        elseif statsData.Ratio then
+            lineText = fmt("  %s: %s / +%.2f EP", statsData.ItemLink, prettyPrintRatio(statsData.Ratio),
+                           statsData.WeightIncrease)
+        elseif statsData.ItemLink == _G.EMPTY then
+            lineText = fmt("  %s: +%s EP", _G.EMPTY, statsData.WeightIncrease)
         end
+
+        if lineText then tinsert(lines, lineText) end
     end
 
     if #lines > 0 then
@@ -593,7 +612,7 @@ local function TooltipSetItem(tooltip, ...)
         for _, line in ipairs(lines) do tooltip:AddLine(line) end
     end
 
-    tooltip:Show()
+    if not data then tooltip:Show() end
 end
 
 function addon.itemUpgrades:UpdateSlotMap()
@@ -648,15 +667,14 @@ function addon.itemUpgrades:Setup()
     -- Add out-of-band (aka hackery) stat parsing
     for key, regex in pairs(OUT_OF_BAND_KEYS) do session.statsRegexes[key] = regex end
 
-    -- Inventory
-    GameTooltip:HookScript("OnTooltipSetItem", TooltipSetItem)
+    if addon.game == "FOREVER" and AddTooltipPostCall then
+        AddTooltipPostCall(Enum.TooltipDataType.Item, TooltipSetItem)
+    else
+        GameTooltip:HookScript("OnTooltipSetItem", TooltipSetItem)
+        ItemRefTooltip:HookScript("OnTooltipSetItem", TooltipSetItem)
 
-    -- Vendor?
-    ItemRefTooltip:HookScript("OnTooltipSetItem", TooltipSetItem)
-
-    -- Enable AH
-    ShoppingTooltip1:HookScript("OnTooltipSetItem", TooltipSetItem)
-    -- ShoppingTooltip2:HookScript("OnTooltipSetItem", TooltipSetItem)
+        if ShoppingTooltip1 then ShoppingTooltip1:HookScript("OnTooltipSetItem", TooltipSetItem) end
+    end
 
     session.isInitialized = true
 
@@ -769,31 +787,40 @@ end
 function addon.itemUpgrades:ActivateSpecWeights()
     if not session.specWeights then return end
 
-    local spec = getSpec()
+    local spec
+    if addon.game == "FOREVER" then
+        spec = addon.settings.profile.itemUpgradeSpec
+        if not session.specWeights[spec] then
+            spec = next(session.specWeights)
+            if spec then addon.settings.profile.itemUpgradeSpec = spec end
+        end
+    else
+        spec = getSpec()
 
-    -- Uninitialized spec, so set to calculated value
-    if not addon.settings.profile.itemUpgradeSpec then
-        addon.settings.profile.itemUpgradeSpec = spec
-    elseif addon.settings.profile.itemUpgradeSpec ~= spec then
-        -- Handle spec name changes
-        if not session.specWeights[addon.settings.profile.itemUpgradeSpec] then
+        -- Uninitialized spec, so set to calculated value
+        if not addon.settings.profile.itemUpgradeSpec then
             addon.settings.profile.itemUpgradeSpec = spec
+        elseif addon.settings.profile.itemUpgradeSpec ~= spec then
+            -- Handle spec name changes
+            if not session.specWeights[addon.settings.profile.itemUpgradeSpec] then
+                addon.settings.profile.itemUpgradeSpec = spec
+            end
+
+            -- Chosen talents don't match itemUpgradeSpec
+            -- Leave alone as is, don't spam user if there's a mismatch
+            addon.comms.PrettyDebug("ItemUpgrades selected spec (%s) differs from calculated spec (%s)",
+                                    addon.settings.profile.itemUpgradeSpec, spec)
         end
 
-        -- Chosen talents don't match itemUpgradeSpec
-        -- Leave alone as is, don't spam user if there's a mismatch
-        addon.comms.PrettyDebug("ItemUpgrades selected spec (%s) differs from calculated spec (%s)",
-                                addon.settings.profile.itemUpgradeSpec, spec)
+        spec = addon.settings.profile.itemUpgradeSpec
+        if not spec then return end
     end
 
-    if not addon.settings.profile.itemUpgradeSpec then return end
-
-    addon.comms.PrettyDebug("Activating spec weights for %s", addon.settings.profile.itemUpgradeSpec)
-
-    session.activeStatWeights = session.specWeights[addon.settings.profile.itemUpgradeSpec]
+    session.activeStatWeights = session.specWeights[spec]
 
     if not session.activeStatWeights then return end
 
+    addon.comms.PrettyDebug("Activating spec weights for %s", spec)
     session.activeStatWeights.extraWeight = ITEM_WEIGHT_ADDITIONS[addon.player.class] or {}
 
     return session.activeStatWeights ~= nil
@@ -824,9 +851,11 @@ local function GetTooltipLines(tooltip, baseItemData)
     local setMatch = {}
 
     for _, r in ipairs(regions) do
+        rText = r:IsObjectType("FontString") and r:GetText()
+        -- A partial scan could miss stats and cache an incorrect score.
+        if addon.IsSecretValue(rText) then return end
 
-        if r:IsObjectType("FontString") and r:GetText() then
-            rText = r:GetText()
+        if rText then
             -- print("GetTooltipLines, regions", rText)
 
             -- Set bonus, so stop gathering lines past set bonus
@@ -882,7 +911,7 @@ local function IsUsableForClass(itemSubTypeID, itemEquipLoc)
     return true
 end
 
-local function CalculateDPSWeight(itemData, stats, itemEquipLoc)
+local function CalculateDPSWeight(itemData, stats)
     -- Example:
     -- itemData = {
     --    ['itemEquipLoc'] = 'INVTYPE_RANGED',
@@ -894,16 +923,6 @@ local function CalculateDPSWeight(itemData, stats, itemEquipLoc)
     -- }
     local dpsWeights = {}
 
-    -- This only happens if an empty slot comparison
-    -- Fake a 0 weight base item to preserve upstream comparison logic
-    if itemEquipLoc and not itemData then
-        for _, keySuffix in ipairs(session.weaponSlotToWeightKey[itemEquipLoc] or {}) do
-            dpsWeights[keySuffix] = {['totalWeight'] = 0.00, ['speedWeight'] = 0.00}
-        end
-
-        return dpsWeights
-    end
-
     -- Shield gets here from being INVTYPE_OFFHAND
     if itemData.itemEquipLoc == "INVTYPE_SHIELD" then return end
 
@@ -913,7 +932,7 @@ local function CalculateDPSWeight(itemData, stats, itemEquipLoc)
         return nil
     end
 
-    itemEquipLoc = itemData.itemEquipLoc
+    local itemEquipLoc = itemData.itemEquipLoc
     local speedWeightKey, speedWeightModifier, dpsWeight, speedKindWeight, dpsWeightModifier
 
     -- Look through weaponSlotToWeightKey for all kinds associated with itemEquipLoc
@@ -1072,6 +1091,18 @@ function addon.itemUpgrades:GetItemData(itemLink, tooltip)
         return
     end
 
+    -- Forever returns rating points, while its stat weights use percentage points.
+    if addon.game == "FOREVER" then
+        if stats.ITEM_MOD_HIT_RATING_SHORT then
+            stats.ITEM_MOD_HIT_RATING_SHORT =
+                GetCombatRatingBonusForCombatRatingValue(_G.CR_HIT_MELEE, stats.ITEM_MOD_HIT_RATING_SHORT)
+        end
+        if stats.ITEM_MOD_CRIT_RATING_SHORT then
+            stats.ITEM_MOD_CRIT_RATING_SHORT =
+                GetCombatRatingBonusForCombatRatingValue(_G.CR_CRIT_MELEE, stats.ITEM_MOD_CRIT_RATING_SHORT)
+        end
+    end
+
     local totalWeight = 0
     local statWeight, tooltipTextLines
 
@@ -1093,8 +1124,6 @@ function addon.itemUpgrades:GetItemData(itemLink, tooltip)
     -- Parse tooltip for all additional stats
     if tooltip then
         tooltipTextLines = GetTooltipLines(tooltip, itemData)
-
-        if not tooltipTextLines then return end
     else -- If not tooltip, set hidden comparison tooltip
         tooltip = GetComparisonTip()
 
@@ -1108,38 +1137,33 @@ function addon.itemUpgrades:GetItemData(itemLink, tooltip)
         -- print("RXPItemUpgradesComparison:SetHyperlink", itemLink)
 
         tooltipTextLines = GetTooltipLines(tooltip, itemData)
-
-        if not tooltipTextLines then
-            -- print("Comparisontip lines empty")
-            return
-        end
-
         -- Would bug out if cache is reset or invalidated
         tooltip:ClearLines()
     end
 
-    local match1, match2
+    if not tooltipTextLines then return end
+
+    local match1, match2, patterns
 
     -- Will be more stat weighted keys than tooltip lines
     -- Use larger dataset as parent loop
     for key, regex in pairs(session.statsRegexes) do
-        -- Skip if stat already came from API call
         if not stats[key] then
+            patterns = type(regex) == "table" and regex
 
             -- Check all tooltip lines for regex matches
             for _, line in ipairs(tooltipTextLines) do
                 -- print("Checking tooltip line", i, line)
 
-                if type(regex) == "table" then
-                    for _, r in ipairs(regex) do
+                if patterns then
+                    for _, r in ipairs(patterns) do
                         -- print("Parsing table", i, line, "for", r)
                         match1, match2 = smatch(line, r)
 
                         -- Only expect one number per line, so ignore if double match
                         if match1 and not match2 then
                             -- print("Extracted multi-match", tonumber(match1), "from", line)
-                            -- If no match, try EU , -> . for numbers
-                            stats[key] = tonumber(match1) or tonumber((match1:gsub(",", "%.", 1)))
+                            stats[key] = tonumber(match1) or tonumber((match1:gsub(",", ".", 1)))
                         end
                     end
                 else
@@ -1288,8 +1312,8 @@ function addon.itemUpgrades:CompareItemWeight(itemLink, tooltip)
     local statComparisons = {
         -- { ['Ratio'] = 1.23, ['WeightIncrease'] = 23.4, ['ItemLink'] = 'item:1234', ['itemEquipLoc'] = itemEquipLoc },
     }
-    local equippedItemLink, equippedData, ratio, weightIncrease, debug
-    local slotNamesToCompare, dpsWeights = {}, nil
+    local equippedItemLink, ratio, weightIncrease, debug
+    local slotNamesToCompare = {}
 
     if type(session.equippableSlots[comparedData.itemEquipLoc]) == "table" then
         -- print("is multi-slot", comparedData.itemEquipLoc)
@@ -1306,10 +1330,13 @@ function addon.itemUpgrades:CompareItemWeight(itemLink, tooltip)
     -- Check applicable slots
     -- Will be 1 for most and 1-2 for rings
     for itemEquipLoc, slotId in pairs(slotNamesToCompare) do
-        dpsWeights = nil
-
         -- print("Stack2.2, CompareItemWeight pairs(slotNamesToCompare)", slotId or itemEquipLoc)
         equippedItemLink = GetInventoryItemLink("player", slotId or itemEquipLoc)
+
+        if comparedData.itemEquipLoc == "INVTYPE_2HWEAPON" and
+            (not equippedItemLink or select(4, GetItemInfoInstant(equippedItemLink)) ~= "INVTYPE_2HWEAPON") then
+            return statComparisons
+        end
 
         if comparedData.itemEquipLoc == "INVTYPE_SHIELD" or comparedData.itemEquipLoc == "INVTYPE_HOLDABLE" then
             -- Prevent shields from showing up as "Empty: " upgrades when using 2H
@@ -1319,26 +1346,12 @@ function addon.itemUpgrades:CompareItemWeight(itemLink, tooltip)
             ratio = nil
             debug = 'same'
             weightIncrease = nil
-        elseif slotId == _G.INVSLOT_MAINHAND or slotId == _G.INVSLOT_OFFHAND or slotId == _G.INVSLOT_RANGED then
-            ratio, weightIncrease, debug = self:GetEquippedComparisonRatio(equippedItemLink, comparedData, slotId)
-
-            equippedData = self:GetItemData(equippedItemLink, tooltip)
-
-            if equippedData and equippedData.stats then
-                dpsWeights = CalculateDPSWeight(equippedData, equippedData.stats)
-            else
-                dpsWeights = CalculateDPSWeight(nil, nil, itemEquipLoc)
-
-                debug = _G.EMPTY
-                equippedItemLink = _G.EMPTY
-                ratio = nil
-                weightIncrease = nil
-            end
         elseif not equippedItemLink or equippedItemLink == "" then
             ratio = nil
             debug = _G.EMPTY
             equippedItemLink = _G.EMPTY
-            weightIncrease = comparedData.totalWeight
+            weightIncrease = IsWeaponSlot(comparedData.itemEquipLoc) and
+                                 self:CalculateWeaponWeight(comparedData, slotId) or comparedData.totalWeight
         else
             ratio, weightIncrease, debug = self:GetEquippedComparisonRatio(equippedItemLink, comparedData, slotId)
         end
@@ -1347,8 +1360,6 @@ function addon.itemUpgrades:CompareItemWeight(itemLink, tooltip)
         if ratio or equippedItemLink == _G.EMPTY or equippedItemLink == _G.NONE then
             tinsert(statComparisons, {
                 ['Ratio'] = ratio,
-                ['DpsWeights'] = dpsWeights,
-                ['TotalWeight'] = comparedData.totalWeight,
                 ['WeightIncrease'] = weightIncrease or 0,
                 ['ItemLink'] = equippedItemLink or _G.UNKNOWN, -- Pass "Unknown" for debugging
                 ['itemEquipLoc'] = itemEquipLoc, -- Is actually slotID for rings/trinkets
@@ -1421,6 +1432,7 @@ local function clearAHSelection()
     if ahSession.selectedRow then ahSession.selectedRow:UnlockHighlight() end
 
     ahSession.selectedRow = nil
+    ahSession.buyoutSearch = nil
 
     if ahSession.displayFrame and ahSession.displayFrame.buyButton then ahSession.displayFrame.buyButton:Disable() end
 end
@@ -1465,17 +1477,24 @@ local function getAHCache()
         end
     end
 
+    if cache.results and cache.results["INVTYPE_2HWEAPON"] then
+        equippedItemLink = cache.gear[_G.INVSLOT_MAINHAND]
+        if not equippedItemLink or select(4, GetItemInfoInstant(equippedItemLink)) ~= "INVTYPE_2HWEAPON" then
+            cache.results["INVTYPE_2HWEAPON"] = nil
+        end
+    end
+
     return cache
 end
 
-local function resetAHScanResults()
+local function resetAHScanResults(keepCache)
     invalidateAHCallbacks()
     clearAHSelection()
     ahSession.scanData = {}
     ahSession.pendingItemInfo = {}
     ahSession.bestAnalysis = nil
 
-    if RXPCData then RXPCData.itemUpgradeAHCache = nil end
+    if RXPCData and not keepCache then RXPCData.itemUpgradeAHCache = nil end
 end
 
 local function resetAHScanProgress()
@@ -1487,10 +1506,11 @@ local function resetAHScanProgress()
     ahSession.scanStatus.totalAuctions = 0
     ahSession.cancelRequested = false
     ahSession.isScanning = false
+    if ahSession.displayFrame and ahSession.displayFrame.SearchStatus then ahSession.displayFrame.SearchStatus:Hide() end
 end
 
 local function setAHScanButton(text, enabled)
-    local button = ahSession.displayFrame and ahSession.displayFrame.scanButton
+    local button = ahSession.displayFrame and ahSession.displayFrame.searchButton
     if not button then return end
 
     button:SetText(text)
@@ -1513,18 +1533,30 @@ local function getAHCancelledTitle(hasResults)
     return title
 end
 
-local function finishAHScan(cancelled)
+local function finishAHScan(cancelled, failureTitle)
     resetAHScanProgress()
     ahSession.scanCancelled = cancelled
-    setAHScanButton(_G.SEARCH, true)
+
+    local ah = addon.itemUpgrades.AH
+    if ah.forever then
+        ah.forever.UpdateSearchButton()
+    else
+        setAHScanButton(_G.SEARCH, true)
+    end
 
     local hasResults = next(ahSession.scanData) ~= nil
-    local title = cancelled and getAHCancelledTitle(hasResults) or ahSession.scanStatus.baseTitle
-    if ahSession.displayFrame then ahSession.displayFrame.Title:SetText(title) end
+    local title = failureTitle or (cancelled and getAHCancelledTitle(hasResults) or ahSession.scanStatus.baseTitle)
+    if ahSession.displayFrame then
+        if C_AuctionHouse and ahSession.displayFrame:GetParent() == _G.AuctionHouseFrame then
+            if ahSession.displayFrame:IsVisible() then _G.AuctionHouseFrame:SetTitle(title) end
+        else
+            ahSession.displayFrame.Title:SetText(title)
+        end
+    end
 
     if hasResults or not cancelled then
-        addon.itemUpgrades.AH:Analyze()
-        addon.itemUpgrades.AH:DisplayEmbeddedResults(true)
+        if not failureTitle then ah:Analyze() end
+        ah:DisplayEmbeddedResults(not failureTitle)
     end
 end
 
@@ -1539,7 +1571,11 @@ function addon.itemUpgrades.AH:Setup()
     self:RegisterEvent("AUCTION_HOUSE_CLOSED")
 
     self:RegisterEvent("GET_ITEM_INFO_RECEIVED")
-    self:RegisterEvent("AUCTION_ITEM_LIST_UPDATE")
+    if self.forever then
+        self.forever:Setup()
+    else
+        self:RegisterEvent("AUCTION_ITEM_LIST_UPDATE")
+    end
 
     ahSession.isInitialized = true
 end
@@ -1555,6 +1591,7 @@ function addon.itemUpgrades.AH:AUCTION_HOUSE_CLOSED()
     ahSession.scanCancelled = false
     setAHScanButton(_G.SEARCH, true)
     if ahSession.displayFrame then ahSession.displayFrame.Title:SetText(ahSession.scanStatus.baseTitle) end
+    if self.forever and ahSession.displayFrame then ahSession.displayFrame:Hide() end
 end
 
 -- Fired when GetItemInfo queries the server for an uncached item and the reponse has arrived.
@@ -1588,19 +1625,12 @@ function addon.itemUpgrades.AH:GET_ITEM_INFO_RECEIVED(_, itemID, success)
     end)
 end
 
-function addon.itemUpgrades.AH:SearchForSelectedItem()
-    local itemData = ahSession.selectedRow and ahSession.selectedRow.nodeData
-    if not itemData then return end
-
-    return self:SearchForBuyoutItem(itemData)
-end
-
 function addon.itemUpgrades.AH:SearchForBuyoutItem(itemData)
     if not (itemData and itemData.Name) then return end
 
-    if not _G.AuctionFrame:IsShown() then return end
+    if self.forever then return self.forever.SearchForBuyoutItem(itemData) end
 
-    -- print("SearchForBuyoutItem", itemData.itemLink)
+    if not _G.AuctionFrame:IsShown() then return end
 
     if _G.BrowseResetButton then _G.BrowseResetButton:Click() end
 
@@ -1613,33 +1643,20 @@ function addon.itemUpgrades.AH:SearchForBuyoutItem(itemData)
 
     -- Sort to make item very likely on first page
     -- sortTable, sortColumn, oppositeOrder
-    _G.AuctionFrame_SetSort("list", "bid", false);
+    _G.AuctionFrame_SetSort("list", "bid", false)
     _G.AuctionFrameTab1:Click()
 
     -- Pre-populates UI, so let user retry if server overloaded
     if CanSendAuctionQuery() then
-        session.sentQuery = true
+        ahSession.buyoutSearch = itemData
         _G.AuctionFrameBrowse_Search()
     end
 
     -- Results get processed async by AUCTION_ITEM_LIST_UPDATE
 end
 
-function addon.itemUpgrades.AH:FindItemAuction(itemData, recursive)
-    if not itemData then
-        -- print("FindItemAuction error: itemData nil")
-        return
-    end
-    if not (itemData.ItemID and itemData.ItemLink and itemData.BuyoutMoney) then return end
-
-    local resultCount, totalAuctions = GetNumAuctionItems("list")
-
-    if resultCount == 0 then
-        -- print("FindItemAuction no results, recursive =", recursive)
-        return
-    end
-
-    -- print("FindItemAuction", itemData.Name, resultCount)
+local function findItemAuction(itemData)
+    local resultCount = GetNumAuctionItems("list")
     local itemLink, buyoutPrice, itemID
 
     for i = 1, resultCount do
@@ -1647,25 +1664,17 @@ function addon.itemUpgrades.AH:FindItemAuction(itemData, recursive)
 
         -- name, texture, count, quality, canUse, level, levelColHeader, minBid, minIncrement, buyoutPrice, bidAmount, highBidder, bidderFullName, owner, ownerFullName, saleStatus, itemId, hasAllInfo = GetAuctionItemInfo(type, index)
         _, _, _, _, _, _, _, _, _, buyoutPrice, _, _, _, _, _, _, itemID, _ = GetAuctionItemInfo("list", i)
-        -- print("Evaluating", i, itemLink, buyoutPrice)
-
         if itemID == itemData.ItemID and itemLink == itemData.ItemLink and buyoutPrice == itemData.BuyoutMoney then
+            ahSession.buyoutSearch = nil
             SetSelectedAuctionItem("list", i)
-            return i
+            return
         end
-
     end
 
-    -- Rely on BrowseNextPageButton:IsEnabled() for easy pagination handling
-    if _G.BrowseNextPageButton:IsEnabled() then
-        -- If next button is enabled, and we're down here; then auction not found
-        -- Additionally, the next page button is disabled on final page, so no need to track count
+    if resultCount > 0 and _G.BrowseNextPageButton:IsEnabled() then
         _G.BrowseNextPageButton:Click()
-        return self:FindItemAuction(itemData, true)
     else
-        -- If next page not enabled, and we're here; then no results at all
-        -- print("FindItemAuction no matches in", totalAuctions, "results")
-        return nil
+        ahSession.buyoutSearch = nil
     end
 end
 
@@ -1673,9 +1682,9 @@ end
 -- Scrolling, initial population
 -- Blizzard's standard auction house view overcomes this problem by reacting to AUCTION_ITEM_LIST_UPDATE and re-querying the items.
 function addon.itemUpgrades.AH:AUCTION_ITEM_LIST_UPDATE()
-    -- TODO prevent overwriting/blocking full scan
-    if ahSession.selectedRow and ahSession.selectedRow.nodeData then
-        self:FindItemAuction(ahSession.selectedRow.nodeData)
+    if ahSession.buyoutSearch then
+        findItemAuction(ahSession.buyoutSearch)
+        return
     end
 
     if not ahSession.sentQuery then return end
@@ -1709,7 +1718,7 @@ function addon.itemUpgrades.AH:AUCTION_ITEM_LIST_UPDATE()
     end
 
     local itemLink
-    local name, texture, level, buyoutPrice, itemID
+    local name, texture, level, buyoutPrice, itemID, scanData
 
     for i = 1, resultCount do
         itemLink = GetAuctionItemLink("list", i)
@@ -1717,23 +1726,18 @@ function addon.itemUpgrades.AH:AUCTION_ITEM_LIST_UPDATE()
         -- name, texture, count, quality, canUse, level, levelColHeader, minBid, minIncrement, buyoutPrice, bidAmount, highBidder, bidderFullName, owner, ownerFullName, saleStatus, itemId, hasAllInfo = GetAuctionItemInfo(type, index)
         name, texture, _, _, _, level, _, _, _, buyoutPrice, _, _, _, _, _, _, itemID, _ = GetAuctionItemInfo("list", i)
 
-        -- TODO if not hasAllInfo
-        if ahSession.scanData[itemLink] then
-            if buyoutPrice < ahSession.scanData[itemLink].lowestPrice then
-                ahSession.scanData[itemLink].lowestPrice = buyoutPrice
+        if itemLink and itemID and buyoutPrice and buyoutPrice > 0 then
+            scanData = ahSession.scanData[itemLink]
+            if not scanData or buyoutPrice < scanData.lowestPrice then
+                ahSession.scanData[itemLink] = {
+                    name = name,
+                    lowestPrice = buyoutPrice,
+                    itemID = itemID,
+                    level = level,
+                    itemIcon = texture
+                }
             end
-        else
-            ahSession.scanData[itemLink] = {
-                name = name,
-                lowestPrice = buyoutPrice,
-                itemID = itemID,
-                level = level,
-                scanType = ahSession.scanType, -- TODO propagate scanType for proper filters
-                itemIcon = texture
-            }
         end
-
-        -- print("scan", itemLink, itemID, hasAllInfo, buyoutPrice)
     end
 
     ahSession.sentQuery = false
@@ -1771,6 +1775,8 @@ function addon.itemUpgrades.AH:Scan(retries, maxRetries, scanGeneration)
     -- Prevent double calls
     if ahSession.sentQuery then return end
 
+    if self.forever then return self.forever.Scan(retries, maxRetries, scanGeneration) end
+
     if not AuctionCategories or not CanSendAuctionQuery() then
         -- print("addon.itemUpgrades.AH:Scan() - queued", ahSession.scanPage, ahSession.scanType)
 
@@ -1788,52 +1794,55 @@ end
 
 local function calculate(itemLink, scanData)
     if scanData.lowestPrice <= 0 then return end
-    local itemData = addon.itemUpgrades:GetItemData("item:" .. scanData.itemID)
+    local itemDataLink = scanData.itemKey and itemLink or "item:" .. scanData.itemID
+    local itemData = session.itemCache[itemDataLink] or
+                     addon.itemUpgrades:GetItemData(itemDataLink)
 
-    -- Should only have queried usable items, so not intentionally nil
     if not itemData then
         ahSession.pendingItemInfo[scanData.itemID] = true
-        -- print("itemData nil", itemLink)
         return
     end
 
     ahSession.pendingItemInfo[scanData.itemID] = nil
+    if itemData.unusable then return end
+
+    if scanData.itemKey then
+        scanData.name, _, _, scanData.level, _, _, _, _, _, scanData.itemIcon = GetItemInfo(itemLink)
+    end
+
     scanData.totalWeight = itemData.totalWeight
     scanData.weightPerCopper = itemData.totalWeight / scanData.lowestPrice
     scanData.itemEquipLoc = itemData.itemEquipLoc
     scanData.ratio = 10.0 -- Empty slot value
     scanData.comparisons = addon.itemUpgrades:CompareItemWeight(itemLink) or {}
 
-    local rwpc
-    local highestRWPC, highestRatio, hightestWeightIncrease = -1, 0, 0
+    local budgetCost = math.max(1, scanData.lowestPrice - (itemData.sellPrice or 0))
+    local ratio, rwpc, weightIncrease
+    local highestRWPC, highestRatio, highestWeightIncrease = -1, 0, 0
     -- TODO account for multi-slot comparisons, show both
     for _, compareData in ipairs(scanData.comparisons) do
         -- To avoid complicated comparison, use ratio as a multiplier
-        if compareData.Ratio then
-            rwpc = (scanData.totalWeight * compareData.Ratio) / scanData.lowestPrice
+        ratio = compareData.Ratio
+        weightIncrease = compareData.WeightIncrease
+        if ratio then
+            rwpc = (scanData.totalWeight * ratio) / budgetCost
         else -- Treat an empty slot as 1:1 upgrade weight
-            rwpc = scanData.totalWeight / scanData.lowestPrice
-            compareData.Ratio = scanData.totalWeight
+            weightIncrease = IsWeaponSlot(itemData.itemEquipLoc) and compareData.WeightIncrease or scanData.totalWeight
+            ratio = weightIncrease
+            rwpc = weightIncrease / budgetCost
         end
 
         if rwpc > highestRWPC then highestRWPC = rwpc end
 
-        if compareData.Ratio > highestRatio then
-            highestRatio = compareData.Ratio
-
-            -- Include flat EP for AH Scanning UI
-            if compareData.WeightIncrease then -- Item upgrade
-                hightestWeightIncrease = compareData.WeightIncrease
-            else -- Empty slot upgrade
-                hightestWeightIncrease = scanData.totalWeight
-            end
-            -- print(itemLink, scanData.totalWeight, hightestWeightIncrease)
+        if ratio > highestRatio then
+            highestRatio = ratio
+            highestWeightIncrease = weightIncrease
         end
     end
 
     scanData.ratio = highestRatio
     scanData.relativeWeightPerCopper = highestRWPC
-    scanData.weightIncrease = hightestWeightIncrease
+    scanData.weightIncrease = highestWeightIncrease
 end
 
 local function analyzeSlotUpgrade(scanData, itemLink, bAS)
@@ -1844,6 +1853,7 @@ local function analyzeSlotUpgrade(scanData, itemLink, bAS)
         bAS.best.ratio = scanData.ratio
         bAS.best.itemLink = itemLink
         bAS.best.itemID = scanData.itemID
+        bAS.best.itemKey = scanData.itemKey
         bAS.best.itemIcon = scanData.itemIcon
         bAS.best.name = scanData.name
         bAS.best.level = scanData.level
@@ -1861,6 +1871,7 @@ local function analyzeSlotUpgrade(scanData, itemLink, bAS)
         bAS.budget.rwpc = scanData.relativeWeightPerCopper
         bAS.budget.itemLink = itemLink
         bAS.budget.itemID = scanData.itemID
+        bAS.budget.itemKey = scanData.itemKey
         bAS.budget.itemIcon = scanData.itemIcon
         bAS.budget.name = scanData.name
         bAS.budget.level = scanData.level
@@ -1913,7 +1924,7 @@ function addon.itemUpgrades.AH:Analyze()
 
     local cache = {
         version = AHCacheVersion,
-        createdAt = time(),
+        createdAt = self.forever and RXPCData.itemUpgradeAHScan and RXPCData.itemUpgradeAHScan.createdAt or time(),
         class = addon.player.class,
         level = UnitLevel("player"),
         spec = addon.settings.profile.itemUpgradeSpec or false,
@@ -1943,6 +1954,7 @@ function addon.itemUpgrades.AH:Analyze()
                 targetRow = cache.results[invEquipType].best
                 targetRow.itemLink = sourceRow.itemLink
                 targetRow.itemID = sourceRow.itemID
+                targetRow.itemKey = sourceRow.itemKey
                 targetRow.itemIcon = sourceRow.itemIcon
                 targetRow.name = sourceRow.name
                 targetRow.level = sourceRow.level
@@ -1956,6 +1968,7 @@ function addon.itemUpgrades.AH:Analyze()
                 targetRow = cache.results[invEquipType].budget
                 targetRow.itemLink = sourceRow.itemLink
                 targetRow.itemID = sourceRow.itemID
+                targetRow.itemKey = sourceRow.itemKey
                 targetRow.itemIcon = sourceRow.itemIcon
                 targetRow.name = sourceRow.name
                 targetRow.level = sourceRow.level
@@ -1970,8 +1983,6 @@ function addon.itemUpgrades.AH:Analyze()
     RXPCData.itemUpgradeAHCache = cache
 end
 
-local function isAHV2Enabled() return addon.v2 and addon.v2:IsGuideWindowEnabled() end
-
 local function setKindIcon(frame, image)
     if not frame or not image then
         -- print("setKindIcon: error", frame, image)
@@ -1981,7 +1992,7 @@ local function setKindIcon(frame, image)
     if not frame.KindIcon then frame.KindIcon = frame:CreateTexture(nil, 'OVERLAY') end
 
     frame.KindIcon:ClearAllPoints()
-    if isAHV2Enabled() then
+    if addon.v2 and addon.v2:IsEnabled() then
         frame.KindIcon:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 4, -4)
         frame.KindIcon:SetSize(20, 20)
     else
@@ -2079,8 +2090,6 @@ local auctionHouseRowHandlers = {
     OnClick = onAuctionHouseRowClick
 }
 
-local auctionHouseHandlers = {OnBuyout = function() addon.itemUpgrades.AH:SearchForSelectedItem() end}
-
 local function initializeAuctionHouseRow(row, data)
     if not data then
         row:Hide()
@@ -2118,6 +2127,7 @@ local function getAuctionHouseRowData(data, itemKindIcon, updateEPText, theme)
     return {
         ItemLink = data.itemLink,
         ItemID = data.itemID,
+        ItemKey = data.itemKey,
         ItemKindIcon = itemKindIcon,
         Name = data.name,
         ColorizedName = getColorizedName(data.itemLink, data.name),
@@ -2144,18 +2154,13 @@ local function getAuctionHouseBlockData(data, theme, upgradeIcon, valueIcon)
 end
 
 function addon.itemUpgrades.AH:CreateEmbeddedGui()
-    if ahSession.displayFrame then return end
+    if ahSession.displayFrame or not addon.ui.v2 then return end
 
     local attachment = _G.AuctionFrame
+    if self.forever then attachment = _G.AuctionHouseFrame end
     if not attachment then return end
 
-    if not addon.ui.v2 then return end
-
-    addon.ui.v2:InitializeAuctionHouse()
-    ahSession.displayFrame = addon.ui.v2:CreateAuctionHouse(auctionHouseHandlers).frame
-    addon.itemUpgrades.displayFrame = ahSession.displayFrame
-
-    if not ahSession.displayFrame then return end
+    ahSession.displayFrame = addon.ui.v2:CreateAuctionHouse().frame
 
     ahSession.displayFrame:SetParent(attachment)
     ahSession.displayFrame:SetPoint("TOPLEFT", attachment, "TOPLEFT")
@@ -2164,9 +2169,7 @@ function addon.itemUpgrades.AH:CreateEmbeddedGui()
     ahSession.scanStatus.baseTitle = fmt("%s - %s", addon.title, _G.MINIMAP_TRACKING_AUCTIONEER)
     ahSession.displayFrame.Title:SetText(ahSession.scanStatus.baseTitle)
 
-    ahSession.displayFrame.scanButton = ahSession.displayFrame.searchButton
-
-    ahSession.displayFrame.scanButton:SetScript("OnClick", function(this)
+    ahSession.displayFrame.searchButton:SetScript("OnClick", function()
         if ahSession.isScanning then
             ahSession.cancelRequested = true
             setAHScanButton(_G.CANCEL, false)
@@ -2174,21 +2177,33 @@ function addon.itemUpgrades.AH:CreateEmbeddedGui()
             return
         end
 
-        resetAHScanResults()
+        resetAHScanResults(self.forever ~= nil)
         ahSession.displayFrame.Results:ReleaseChildren()
         ahSession.displayFrame.Results:SetScroll(0)
         resetAHScanProgress()
 
         ahSession.scanCancelled = false
         ahSession.isScanning = true
-        ahSession.displayFrame.Title:SetText(ahSession.scanStatus.baseTitle)
+        if C_AuctionHouse and attachment == _G.AuctionHouseFrame then
+            attachment:SetTitle(ahSession.scanStatus.baseTitle)
+            ahSession.displayFrame.SearchStatus:SetText(_G.SEARCHING)
+            ahSession.displayFrame.SearchStatus:Show()
+        else
+            ahSession.displayFrame.Title:SetText(ahSession.scanStatus.baseTitle)
+        end
 
         setAHScanButton(_G.CANCEL, true)
 
         addon.itemUpgrades.AH:Scan(0)
     end)
 
+    ahSession.displayFrame.buyButton:SetScript("OnClick", function(this)
+        this:Disable()
+        addon.itemUpgrades.AH:SearchForBuyoutItem(ahSession.selectedRow and ahSession.selectedRow.nodeData)
+    end)
     ahSession.displayFrame.buyButton:Disable()
+
+    if self.forever then return self.forever.CreateTab(self, attachment) end
 
     local index = attachment.numTabs + 1
     local tabButton = CreateFrame("Button", "AuctionFrameTab" .. index, attachment, "AuctionTabTemplate")
@@ -2229,7 +2244,8 @@ function addon.itemUpgrades.AH:CreateEmbeddedGui()
         ahSession.displayFrame:Hide()
     end
 
-    hooksecurefunc(_G, "AuctionFrameTab_OnClick", function(button, ...)
+    hooksecurefunc(_G, "AuctionFrameTab_OnClick", function(button)
+        ahSession.buyoutSearch = nil
         if not button.isRXP then
             tabButton:Deselected()
 
@@ -2256,7 +2272,7 @@ StaticPopupDialogs["RXPNoUpgradesFound"] = {
 
 function addon.itemUpgrades.AH:DisplayEmbeddedResults(showEmptyResults)
     self:CreateEmbeddedGui()
-    if not _G.AuctionFrame:IsShown() then return end
+    if not ahSession.displayFrame or not ahSession.displayFrame:IsVisible() then return end
 
     if not ahSession.bestAnalysis then
         local cache = getAHCache()
@@ -2277,33 +2293,279 @@ function addon.itemUpgrades.AH:DisplayEmbeddedResults(showEmptyResults)
     results:PauseLayout()
 
     local theme = addon.v2:GetAuctionHouseTheme()
-    local useV2Icons = isAHV2Enabled()
+    local useV2Icons = addon.v2 and addon.v2:IsEnabled()
     local upgradeIcon = useV2Icons and theme.upgradeIcon or theme.legacyUpgradeIcon
     local valueIcon = useV2Icons and theme.valueIcon or theme.legacyValueIcon
-    local blockData, itemBlock
-    local hasResults = false
-
-    for _, data in pairs(ahSession.bestAnalysis) do
-        if data.budget.itemLink or data.best.itemLink then
-            hasResults = true
-
-            -- print("DisplayEmbeddedResults:", data.slotName, "processing upgrades")
-            blockData = getAuctionHouseBlockData(data, theme, upgradeIcon, valueIcon)
-
-            if blockData.best or blockData.budget then
-                itemBlock = AceGUI:Create("RXPV2AuctionHouseItemBlock")
-                itemBlock:SetFullWidth(true)
-                itemBlock:SetResultCount(blockData.best and blockData.budget and 2 or 1)
-
-                initializeAuctionHouseBlock(itemBlock, blockData)
-
-                results:AddChild(itemBlock)
+    local orderedResults, weaponCount = {}, 0
+    for equipSlot, data in pairs(ahSession.bestAnalysis) do
+        if data.best.itemLink or data.budget.itemLink then
+            if IsWeaponSlot(equipSlot) then
+                weaponCount = weaponCount + 1
+                tinsert(orderedResults, weaponCount, data)
+            else
+                tinsert(orderedResults, data)
             end
         end
+    end
+
+    local blockData, itemBlock
+    for _, data in ipairs(orderedResults) do
+        blockData = getAuctionHouseBlockData(data, theme, upgradeIcon, valueIcon)
+        itemBlock = AceGUI:Create("RXPV2AuctionHouseItemBlock")
+        itemBlock:SetFullWidth(true)
+        itemBlock:SetResultCount(blockData.best and blockData.budget and 2 or 1)
+
+        initializeAuctionHouseBlock(itemBlock, blockData)
+        results:AddChild(itemBlock)
     end
 
     results:ResumeLayout()
     results:DoLayout()
 
-    if showEmptyResults and not hasResults then _G.StaticPopup_Show("RXPNoUpgradesFound") end
+    if showEmptyResults and #orderedResults == 0 then _G.StaticPopup_Show("RXPNoUpgradesFound") end
+end
+
+if addon.game ~= "FOREVER" or not C_AuctionHouse then return end
+
+addon.itemUpgrades.AH.forever = {}
+
+local GetNumReplicateItems = C_AuctionHouse.GetNumReplicateItems
+local GetReplicateItemInfo = C_AuctionHouse.GetReplicateItemInfo
+local GetReplicateItemLink = C_AuctionHouse.GetReplicateItemLink
+local MakeItemKey = C_AuctionHouse.MakeItemKey
+local ReplicateItems = C_AuctionHouse.ReplicateItems
+
+local replicateCooldown = 15 * 60
+local replicateTimeout, searchCooldownTimer
+
+function addon.itemUpgrades.AH.forever.UpdateSearchButton()
+    if ahSession.isScanning then return end
+
+    if searchCooldownTimer then
+        searchCooldownTimer:Cancel()
+        searchCooldownTimer = nil
+    end
+
+    local lastScan = RXPData.itemUpgradeAHReplicateAt
+    local remaining = lastScan and lastScan + replicateCooldown - time() or 0
+    setAHScanButton(_G.SEARCH, remaining <= 0)
+    if remaining > 0 then
+        searchCooldownTimer = C_Timer.NewTimer(remaining, addon.itemUpgrades.AH.forever.UpdateSearchButton)
+    end
+end
+
+local function processReplicateResults()
+    local scanGeneration = ahSession.scanGeneration
+    local total = GetNumReplicateItems()
+    local minLevel, maxLevel = math.max(1, addon.player.level - 5), addon.player.level
+    local listingGroups = {}
+    local processed = 0
+
+    local function processBatch()
+        if scanGeneration ~= ahSession.scanGeneration or not ahSession.isScanning then return end
+        if ahSession.cancelRequested then
+            finishAHScan(true)
+            return
+        end
+
+        local quality, usable, buyout, itemID, itemLink, equipSlot, classID, subclassID
+        local itemLevel, requiredLevel, suffix, groupKey, group
+        local batchEnd = math.min(processed + 1000, total)
+        for index = processed, batchEnd - 1 do
+            _, _, _, quality, usable, _, _, _, _, buyout, _, _, _, _, _, _, itemID = GetReplicateItemInfo(index)
+            if usable ~= false and quality and quality >= Enum.ItemQuality.Uncommon and
+                buyout and buyout > 0 and itemID and itemID > 0 then
+                _, _, _, equipSlot, _, classID, subclassID = GetItemInfoInstant(itemID)
+                if (classID == Enum.ItemClass.Armor or classID == Enum.ItemClass.Weapon) and
+                    session.equippableSlots[equipSlot] and IsUsableForClass(subclassID, equipSlot) then
+                    itemLink = GetReplicateItemLink(index)
+                    if itemLink then
+                        _, _, _, itemLevel, requiredLevel = GetItemInfo(itemLink)
+                        if requiredLevel and requiredLevel >= minLevel and requiredLevel <= maxLevel then
+                            -- The suffix follows the enchant and four gem fields.
+                            suffix = tonumber(itemLink:match("item:%d+:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:([%-]?%d+)")) or 0
+                            groupKey = fmt("%d:%d:%d", itemID, itemLevel, suffix)
+                            group = listingGroups[groupKey]
+                            if not group then
+                                group = {itemKey = MakeItemKey(itemID, itemLevel, suffix)}
+                                listingGroups[groupKey] = group
+                            end
+                            tinsert(group, {itemLink = itemLink, lowestPrice = buyout})
+                        end
+                    end
+                end
+            end
+        end
+        processed = batchEnd
+
+        if processed < total then
+            ahSession.displayFrame.SearchStatus:SetText(fmt("%s %s / %s (%d/%d)", _G.SEARCHING,
+                                                           _G.AUCTION_CATEGORY_ARMOR, _G.AUCTION_CATEGORY_WEAPONS,
+                                                           processed, total))
+            C_Timer.After(0, processBatch)
+            return
+        end
+
+        local listing
+        for _, listings in pairs(listingGroups) do
+            table.sort(listings, function(first, second) return first.lowestPrice < second.lowestPrice end)
+            for listingIndex = 1, math.min(5, #listings) do
+                listing = listings[listingIndex]
+                if not ahSession.scanData[listing.itemLink] then
+                    listing.itemID = listings.itemKey.itemID
+                    listing.itemKey = listings.itemKey
+                    ahSession.scanData[listing.itemLink] = listing
+                end
+            end
+        end
+        RXPCData.itemUpgradeAHScan = {
+            createdAt = RXPData.itemUpgradeAHReplicateAt or time(),
+            level = maxLevel,
+            listings = CopyTable(ahSession.scanData)
+        }
+        finishAHScan(false)
+    end
+
+    processBatch()
+end
+
+function addon.itemUpgrades.AH.forever:Setup()
+    addon.itemUpgrades.AH:RegisterEvent("REPLICATE_ITEM_LIST_UPDATE", function()
+        if ahSession.isScanning and not replicateTimeout then return end
+
+        local now = time()
+        if GetNumReplicateItems() > 0 and (not RXPData.itemUpgradeAHReplicateAt or
+            now - RXPData.itemUpgradeAHReplicateAt >= replicateCooldown) then
+            RXPData.itemUpgradeAHReplicateAt = now
+            if ahSession.displayFrame then self.UpdateSearchButton() end
+        end
+        if not ahSession.sentQuery or not replicateTimeout then return end
+
+        replicateTimeout:Cancel()
+        replicateTimeout = nil
+        processReplicateResults()
+    end)
+end
+
+function addon.itemUpgrades.AH.forever.Scan(retries, maxRetries, scanGeneration)
+    if replicateTimeout then
+        replicateTimeout:Cancel()
+        replicateTimeout = nil
+    end
+
+    if RXPData.itemUpgradeAHReplicateAt then
+        local snapshotAge = time() - RXPData.itemUpgradeAHReplicateAt
+        if snapshotAge < AHCacheTTL and GetNumReplicateItems() > 0 then
+            ahSession.sentQuery = true
+            processReplicateResults()
+            return
+        elseif snapshotAge < replicateCooldown then
+            finishAHScan(false, L("Full auction scan unavailable"))
+            return
+        end
+    end
+
+    if not C_AuctionHouse.IsThrottledMessageSystemReady() then
+        if retries < 10 then
+            C_Timer.After(1, function() addon.itemUpgrades.AH:Scan(retries + 1, maxRetries, scanGeneration) end)
+        else
+            finishAHScan(false, L("Full auction scan unavailable"))
+        end
+        return
+    end
+
+    ahSession.sentQuery = true
+    replicateTimeout = C_Timer.NewTimer(45, function()
+        replicateTimeout = nil
+        if not ahSession.isScanning or scanGeneration ~= ahSession.scanGeneration then return end
+        if ahSession.cancelRequested then
+            finishAHScan(true)
+        else
+            finishAHScan(false, L("Full auction scan unavailable"))
+        end
+    end)
+    ReplicateItems()
+end
+
+function addon.itemUpgrades.AH.forever.SearchForBuyoutItem(itemData)
+    if not _G.AuctionHouseFrame:IsShown() then return end
+
+    if not C_AuctionHouse.IsThrottledMessageSystemReady() then
+        ahSession.displayFrame.buyButton:Enable()
+        return
+    end
+
+    _G.AuctionHouseFrame:SetDisplayMode(_G.AuctionHouseFrameDisplayMode.Buy)
+    _G.AuctionHouseFrame:GetCategoriesList():SetSelectedCategory(nil)
+    _G.AuctionHouseFrame:SetSearchText(itemData.Name)
+    _G.AuctionHouseFrame.SearchBar:StartSearch()
+end
+
+function addon.itemUpgrades.AH.forever.CreateTab(ah, attachment)
+    ah.forever.UpdateSearchButton()
+    local searchButton = ahSession.displayFrame.searchButton
+    searchButton:SetMotionScriptsWhileDisabled(true)
+    searchButton:HookScript("OnEnter", function(this)
+        if this:IsEnabled() or ahSession.isScanning or not RXPData.itemUpgradeAHReplicateAt then return end
+
+        local remaining = RXPData.itemUpgradeAHReplicateAt + replicateCooldown - time()
+        if remaining <= 0 then return end
+
+        GameTooltip:SetOwner(this, "ANCHOR_TOP")
+        GameTooltip:SetText(fmt(L("Full scan on cooldown (%s remaining)"),
+                                fmt("%d:%02d", math.floor(remaining / 60), remaining % 60)))
+        GameTooltip:Show()
+    end)
+    searchButton:HookScript("OnLeave", function(this)
+        if GameTooltip:IsOwned(this) then GameTooltip:Hide() end
+    end)
+
+    ahSession.displayFrame:HookScript("OnShow", function()
+        ah.forever.UpdateSearchButton()
+
+        local cache = getAHCache()
+        if cache then
+            ahSession.bestAnalysis = cache.results
+        elseif not next(ahSession.scanData) then
+            local scan = RXPCData.itemUpgradeAHScan
+            if scan and scan.level == addon.player.level and time() - scan.createdAt < AHCacheTTL then
+                ahSession.scanData = CopyTable(scan.listings)
+            end
+        end
+
+        if not cache and next(ahSession.scanData) then ah:Analyze() end
+        ah:DisplayEmbeddedResults()
+    end)
+    ahSession.displayFrame:HookScript("OnHide", function()
+        if ahSession.isScanning then finishAHScan(true) end
+    end)
+
+    local tabLibrary = LibStub("LibAHTab-1-0", true)
+    if tabLibrary then
+        tabLibrary:CreateTab(addon.name, ahSession.displayFrame, addon.name, ahSession.scanStatus.baseTitle)
+    else
+        local previousTab = attachment.Tabs[#attachment.Tabs]
+
+        local tabButton = CreateFrame("Button", nil, attachment, "AuctionHouseFrameDisplayModeTabTemplate")
+        tabButton:SetText(addon.name)
+        PanelTemplates_TabResize(tabButton, 20, nil, 70)
+        tabButton:SetPoint("TOPLEFT", previousTab, "TOPRIGHT", 3, 0)
+        PanelTemplates_DeselectTab(tabButton)
+
+        tabButton:SetScript("OnClick", function(this)
+            attachment:SetDisplayMode({})
+            attachment.displayMode = nil
+            for _, tab in ipairs(attachment.Tabs) do PanelTemplates_DeselectTab(tab) end
+            PanelTemplates_SelectTab(this)
+            attachment:SetTitle(ahSession.scanStatus.baseTitle)
+            ahSession.displayFrame:Show()
+        end)
+
+        hooksecurefunc(attachment, "SetDisplayMode", function(_, mode)
+            if mode and #mode > 0 then
+                PanelTemplates_DeselectTab(tabButton)
+                ahSession.displayFrame:Hide()
+            end
+        end)
+    end
 end

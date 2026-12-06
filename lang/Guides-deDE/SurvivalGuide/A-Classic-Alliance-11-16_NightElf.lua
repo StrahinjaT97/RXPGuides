@@ -8,7 +8,7 @@ RXPGuides.RegisterGuide([[
 #version 1
 #group RestedXP Überlebens-Guide (A)
 #subgroup RXP Überlebens-Guide 1-20
-#next 13-13 Loch Modan (Nacht Elf)
+#next 13-13 Loch Modan (Nachtelf)
 #defaultfor NightElf
 
 step << NightElf
@@ -90,7 +90,7 @@ step
 step << Warrior/Rogue/Paladin
     .goto Darkshore,38.250,41.008
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Kurdram Stonehammer|r
-    .train 2581 >> Erlernen Bergbau, wirkt Mineraliensuche
+    .train 2581 >> Erlernt Bergbau, wirkt Mineraliensuche
     .skill mining,1,1
     .target Kurdram Stonehammer
 step << Warrior/Rogue/Paladin
@@ -156,7 +156,7 @@ step
     .goto Darkshore,39.79,58.33,50,0
     .goto Darkshore,38.86,60.72,50,0
     .goto Darkshore,38.47,57.92
-    .use 7586 >>|cRXP_WARN_Use|r |T134335:0|t[Tharnariuns Hoffnung] |cRXP_WARN_on a|r |cRXP_ENEMY_Rabid Distelbär|r
+    .use 7586 >>|cRXP_WARN_Benutzt|r |T134335:0|t[Tharnariuns Hoffnung] |cRXP_WARN_auf einen|r |cRXP_ENEMY_Tollwütigen Distelbären|r
     .complete 2118,1
     .unitscan Rabid Thistle Bear
 step
@@ -537,7 +537,7 @@ RXPGuides.RegisterGuide([[
 #classic
 #tbc
 << Alliance
-#name 13-13 Loch Modan (Nacht Elf)
+#name 13-13 Loch Modan (Nachtelf)
 #version 1
 #group RestedXP Überlebens-Guide (A)
 #subgroup RXP Überlebens-Guide 1-20
@@ -763,7 +763,7 @@ step
 step
     #som
     .goto Dun Morogh,83.892,39.188
-    >>Wählt den Dolch, benutzt ihn als euer Nebenhand-Slot, bis ihr ein Vendorschwert bekommt << Rogue
+    >>Wählt den Dolch, benutzt ihn als eure Nebenhand, bis ihr ein Schwert vom Händler bekommt << Rogue
     .target Pilot Hammerfoot
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Pilot Hammerfuß|r
     .turnin 417 >> Gebt die Quest Pilotenrache ab

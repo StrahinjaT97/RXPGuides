@@ -752,7 +752,7 @@ step
     .goto 1437/0,-819.67,-3691.42,15,0
     .goto 1437/0,-807.26,-3716.22,15,0
     .goto 1437/0,-827.94,-3724.49,15,0
-    .goto 1437,10.760,56.721
+    .goto 1437/0,-834.55,-3711.29--c:1437,10.760,56.721
     >> 如果你有8银，检查尼尔·艾伦是否有青铜管，如果有就买下。否则跳过此步骤
     .collect 4371,1,175,1
 step
@@ -837,7 +837,7 @@ step
     .goto 1433/0,-2298.28,-9283.90
 .target 治安官马瑞斯
 >>与|cRXP_FRIENDLY_治安官马瑞斯|r 对话
-    .accept 20 >>接受任务 黑石氏族的威胁
+    .accept 20 >>接受任务黑石氏族的威胁
 step
     .goto 1433/0,-2268.54,-9279.27
 .target Foreman Oslow
@@ -853,7 +853,7 @@ step
     .goto 1433/0,-2216.00,-9215.85
 .target 拜里弗·科纳彻尔
 >>与|cRXP_FRIENDLY_拜里弗·科纳彻尔|r交谈
-    .accept 91 >>接受任务 所罗门的律法
+    .accept 91 >>接受任务所罗门的律法
 step
     .goto 1433/0,-2221.87,-9218.60
     >>进入建筑内
@@ -940,7 +940,7 @@ step
     >>跑向哨兵岭
     .goto 1436/0,1045.12,-10508.80
 .target 格里安·斯托曼
->>与|cRXP_FRIENDLY_格里安·斯托曼|r交谈
+>>与|cRXP_FRIENDLY_格里安·斯托曼|r 对话
     .accept 65 >>接受任务 迪菲亚兄弟会
 step
     #completewith next
@@ -955,7 +955,7 @@ step
 step
     #requires WFFP
     .goto 1433/0,-2243.14,-9259.43
->>与|cRXP_FRIENDLY_弗纳·奥斯古|r交谈
+>>与|cRXP_FRIENDLY_弗纳·奥斯古|r 对话
     .turnin 119 >>交任务 回复弗纳
 .target Verner Osgood
     .accept 122 >>接受任务 雏龙的鳞片
@@ -968,8 +968,8 @@ step
 .target 所罗门镇长
     .accept 143 >>接受任务 送往西部荒野的信
 .target 拜里弗·科纳彻尔
->>与|cRXP_FRIENDLY_拜里弗·科纳彻尔|r交谈
-    .accept 91 >>接受任务 所罗门的律法
+>>与|cRXP_FRIENDLY_拜里弗·科纳彻尔|r 对话
+    .accept 91 >>接受任务所罗门的律法
 step
     >>进入旅馆的顶楼
     .goto 1433/0,-2145.45,-9231.63

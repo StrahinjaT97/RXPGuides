@@ -595,7 +595,7 @@ step << Priest
     .mob 霜鬃先知
     .train 402852,1
 step << Priest
-    .train 402852 >> |cRXP_WARN_使用|r |T135975:0|t|T237570:0|t|cRXP_FRIENDLY_遭渎城堡的预言|r |cRXP_WARN_来训练|r |T237570:0|t|T237570:0|t裂魂魔
+    .train 402852 >> |cRXP_WARN_使用|r |T135975:0|t|cRXP_FRIENDLY_遭渎城堡的预言|r |cRXP_WARN_来训练|r |T237570:0|t[裂魂魔]
     >>|cRXP_WARN_你必须在圣洁区域（如北郡修道院、暴风城大教堂、安威玛尔的光明祭坛、洛克莫丹或铁炉堡的神秘结界）输入/kneel，以获得2层|r |T135934:0|t|T136057:0|t|T136057:0|t|T136057:0|t[冥想] |cRXP_WARN_增益效果|r
     .use 205947
     .itemcount 205947,1
@@ -644,7 +644,7 @@ step << Priest
     .mob Shadow Sprite
     .train 402852,1
 step << Priest
-    .train 402852 >> |cRXP_WARN_使用|r |T135975:0|t|T237570:0|t|cRXP_FRIENDLY_遭渎城堡的预言|r |cRXP_WARN_来训练|r |T237570:0|t|T237570:0|t裂魂魔
+    .train 402852 >> |cRXP_WARN_使用|r |T135975:0|t|cRXP_FRIENDLY_遭渎城堡的预言|r |cRXP_WARN_来训练|r |T237570:0|t[裂魂魔]
     >>|cRXP_WARN_你必须在圣洁区域（如一座月亮井、北郡修道院、暴风城大教堂、安威玛尔的光线祭坛、洛克莫丹或铁炉堡的神秘结界）输入/下跪以获得2层|r |T135934:0|t|T136057:0|t[冥想] |cRXP_WARN_buff|r
     .use 205947
     .itemcount 205947,1
@@ -796,7 +796,7 @@ step << Troll
     .itemcount 205932,1
 step << Undead
     >>你现在必须获得两个|T237569:0|t|T136077:0|t[冥想] buff
-    >>你必须在以下地点之一的祭坛前|cRXP_WARN_/kneel|r，然后与出现的灵魂交谈：森金村或十字路口
+    >>你必须在以下地点之一的祭坛前|cRXP_WARN_/kneel|r，然后与出现的灵魂对话：森金村或十字路口
     .emote KNEEL,208309
     .goto The Barrens,51.5,29.5,0
     .goto The Barrens,50.7,32.7,0
@@ -835,7 +835,7 @@ step << Troll
     .itemcount 205932,1
 step << Undead
     >>你现在必须获得两个|T237569:0|t|T136077:0|t[冥想] buff
-    >>你必须在以下地点之一的祭坛前|cRXP_WARN_/kneel|r，然后与出现的灵魂交谈：森金村或十字路口
+    >>你必须在以下地点之一的祭坛前|cRXP_WARN_/kneel|r，然后与出现的灵魂对话：森金村或十字路口
     .emote KNEEL,208309
     .goto Durotar,55.32,72.66,0
     .goto The Barrens,51.5,29.5,0
@@ -1193,7 +1193,7 @@ step
     .collect 215425,1
 step
     .train 402855,1
-    .zone Tirisfal Glades >>前往 |cFFfa9602提瑞斯法林地|r
+    .zone Tirisfal Glades >>前去 |cFFfa9602提瑞斯法林地|r
 step
     .train 402855,1
     .goto 1415,47.44,19.75,10,0
@@ -1686,7 +1686,7 @@ step << Alliance
     .zone Stormwind City >> 前往暴风城
 step << Alliance
     .goto Stormwind City,53.612,59.764
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_拍卖师亚克森|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_拍卖师亚克森|r 对话
     >>从拍卖行购买6 |T133682:0|t|T134834:0|t[|cRXP_LOOT_厚符文布绷带|r]、4 |T132834:0|t|T134855:0|t[|cRXP_LOOT_特效治疗药水|r]和8 |T132834:0|t|T132834:0|t[|cRXP_LOOT_巨蛋|r]。这些物品将与你已收集的|T134855:0|t|T134855:0|t[|cRXP_LOOT_斯坦索姆圣水|r]一起，用于该任务链的第一个任务
     .collect 14530,6 --Heavy runecloth bandage (6)
     .collect 13446,4 --Major Healing Potion (4)
@@ -1735,7 +1735,7 @@ step << Alliance
     .zone Stormwind City >> 返回暴风城
 step << Alliance
     .goto Stormwind City,53.612,59.764
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_拍卖师亚克森|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_拍卖师亚克森|r 对话
     >>从拍卖行购买2个|T134459:0|t|T134086:0|t[|cRXP_LOOT_奥金锭|r]、2个|T134132:0|t|T134086:0|t[|cRXP_LOOT_山脉之血|r]和3个|T134132:0|t|T134132:0|t[|cRXP_LOOT_蓝宝石|r]。你很快需要这些物品来交任务，它们可能价格不菲
     .collect 12360,2 --Arcanite Bar(2)
     .collect 11382,2 --Blood of the Mountain(2)

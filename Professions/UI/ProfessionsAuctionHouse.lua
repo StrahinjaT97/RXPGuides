@@ -8,9 +8,8 @@ addon.professions.gui = {}
 
 -- Localize globlas
 local _G = _G
-local pairs, ipairs, next, type, tostring, tonumber, error, unpack = pairs, ipairs, next, type, tostring, tonumber, error, unpack
+local pairs, ipairs = pairs, ipairs
 local fmt = string.format
-local max = math.max
 
 -- Local renaming
 local CreateFrame, UIParent = CreateFrame, UIParent
@@ -62,7 +61,7 @@ local function updateTooltip(this)
     if this:IsEnabled() then
         GameTooltip:AddLine("Scans the entire Auction House for relevant information. This may be done only once every 15 minutes. The scan might take few seconds to finish, please be patient and DON'T MOVE!", 0.8, 0.8, 0.8, true) --TODO: localize this
     else
-        local _, waitTime = addon.professions.AH:hasEnoughTimePassed()
+        local _, waitTime = addon.professions.AH:HasEnoughTimePassed()
         waitTime = addon.professions.WAIT_TIME_IN_SECONDS - waitTime
         local message
         if waitTime < 0 and addon.professions.AH.session.sentQuery then message = fmt("Wait for scan to finish")
@@ -72,7 +71,7 @@ local function updateTooltip(this)
     end
 end
 
-function addon.professions.gui:createMessageFrame(text, timeVisible)
+function addon.professions.gui:CreateMessageFrame(text, timeVisible)
     local messageFrame = CreateFrame("MessageFrame", nil, UIParent)
     messageFrame:SetPoint("TOP")
     messageFrame:SetSize(200, 200)
@@ -85,7 +84,7 @@ function addon.professions.gui:createMessageFrame(text, timeVisible)
     return messageFrame
 end
 
-local function RegisterProfessionsAuctionHouse()
+local function registerProfessionsAuctionHouse()
     local self = addon.professions.gui
     local Type, Version = "RXPProfessionsAuctionHouse", 1
     if not AceGUI or (AceGUI:GetWidgetVersion(Type) or 0) >= Version then return end
@@ -169,7 +168,7 @@ local function RegisterProfessionsAuctionHouse()
     AceGUI:RegisterWidgetType(Type, Constructor, Version)
 end
 
-local function CreateClassicGui()
+local function createClassicGui()
     local self = addon.professions.gui
     if self.session.isGuiCreated then return end
 
@@ -177,7 +176,7 @@ local function CreateClassicGui()
     if not attachment then return end
 
 
-    RegisterProfessionsAuctionHouse()
+    registerProfessionsAuctionHouse()
 
     if not self.auctionHouse then
         self.auctionHouse = AceGUI:Create("RXPProfessionsAuctionHouse")
@@ -235,7 +234,7 @@ local function CreateClassicGui()
     self.session.isGuiCreated = true
 end
 
-local function CreateModernGui()
+local function createModernGui()
     local self = addon.professions.gui
     if self.session.isGuiCreated then return end
 
@@ -321,9 +320,9 @@ end
 
 function addon.professions.gui:CreateGui()
     if addon.professions.session.isClassic then
-        CreateClassicGui()
+        createClassicGui()
     else
-        CreateModernGui()
+        createModernGui()
     end
-    self.cannotSearchAllMsgFrame = self:createMessageFrame("Cannot scan the entire Auction House at this moment", 2) --TODO: localize this
+    self.cannotSearchAllMsgFrame = self:CreateMessageFrame("Cannot scan the entire Auction House at this moment", 2) --TODO: localize this
 end

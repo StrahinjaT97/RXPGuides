@@ -4,6 +4,7 @@ if faction == "Horde" then return end
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 << Alliance
 #name 1-6 Sombrevallon
@@ -45,7 +46,7 @@ step << Druid
     .mob +Young Thistle Boar
 step << Druid
     #completewith next
-    +|cRXP_WARN_Gardez bien 96 cuivre à vendre au marchand avec votre camelote|r, vous pouvez y ajouter votre bâton qui se vend pour 9 cuivre
+    +|cRXP_WARN_Gardez bien 1 argent et 2 cuivre à vendre au marchand avec votre camelote|r, vous pouvez y ajouter votre bâton qui se vend pour 9 cuivre
 step << !sod/Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dirania Silvershine|r et à |cRXP_FRIENDLY_Melithar Staghelm|r
     #label GoodProtector
@@ -120,7 +121,7 @@ step << !Priest !Rogue
 	.accept 3120 >> Acceptez la quête Sceau verdoyant << Druid
 step << !Hunter !Druid !Warrior
     #completewith next
-    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r en rejoignant Iverron
+    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r sur la route vers Iverron. Vous n'avez pas à terminer cet objectif maintenant
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step << !Hunter !Druid !Warrior
@@ -145,6 +146,7 @@ step << Priest/Rogue
 	.goto 1438/1,826.03,10328.97
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Conservator Ilthalaine|r
     .turnin 456 >> Rendez la quête L'Equilibre de la nature
+    .accept 457 >> Acceptez la quête L'Equilibre de la nature
     .target Conservator Ilthalaine
 	.accept 3119 >> Acceptez la quête Sceau béni << Priest
 step << Druid
@@ -161,7 +163,7 @@ step << Druid
     .mob Grellkin
 step << Druid
     #completewith next
-    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r en rejoignant Iverron
+    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r sur la route vers Iverron. Vous n'avez pas à terminer cet objectif maintenant
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step << Druid
@@ -256,7 +258,7 @@ step
     .mob Webwood Spider
 step
     #completewith next
-    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r sur la route vers les Grells
+    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r sur la route vers les Grells. Vous n'avez pas à terminer cet objectif maintenant
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step << !Druid
@@ -283,7 +285,7 @@ step
     .turnin 97977 >>Rendez la quête L’appel de la nature
 step
     #completewith next
-    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r en rejoignant Iverron
+    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r sur la route vers Iverron. Vous n'avez pas à terminer cet objectif maintenant
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step
@@ -319,7 +321,7 @@ step << Hunter/Rogue
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<2.05
 step
     #completewith next
-    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r en rejoignant Iverron
+    >>Tuez les |cRXP_ENEMY_Sangliers des chardons|r sur la route vers Iverron. Vous n'avez pas à terminer cet objectif maintenant
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob +Thistle Boar
 step
@@ -443,6 +445,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 << Alliance
 #name 6-11 Teldrassil
@@ -489,6 +492,8 @@ step
 step
     .goto 1438/1,882.300,9909.101
     >>Utilisez l'émote |cRXP_WARN_/assis|r à côté du feu de camp et |cRXP_WARN_restez immobile pendant 1 minute|r afin de compléter l'objectif
+    >>|cRXP_WARN_Si la quête ne se valide pas lorsque vous vous asseyez, abandonnez la quête et acceptez-la à nouveau !|r
+    .complete 96606,1 --Sit
     .complete 96606,2 --Gain the Boosted Rest buff
 step
     .goto 1438/1,879.700,9907.601
@@ -548,7 +553,7 @@ step << Hunter
     .target Jeena Featherbow
 step << Hunter
     #completewith next
-    +Équipez le [Arc courbe en bois de corne]
+    +Équipez l'[Arc courbe en bois de corne]
     .use 2506
     .itemcount 2506,1
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<2.37
@@ -597,7 +602,7 @@ step << Rogue
 step << Druid
     .goto 1438/1,947.57,9812.38
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Shalomon|r
-    >>|cRXP_BUY_Achetez et équipez le|r |T135145:0|t[Bâton de marche] |cRXP_BUY_si vous pouvez vous le permettre (4 argent 79 cuivre), sinon passez cette étape|r
+    >>|cRXP_BUY_Achetez et équipez le|r [Bâton de marche] |cRXP_BUY_si vous pouvez vous le permettre (5s 4c), sinon passez cette étape|r
     .collect 2495,1 --Walking Stick (1)
     .target Shalomon
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<4.20
@@ -682,7 +687,7 @@ step << Druid
     #optional
     #completewith end
     #label GatheringQ
-    .skill herbalism,15 >>Montez votre [Herboristerie] à un niveau de 15 pour vous permettre de récolter 5 [Terrestrine] pour une quête de classe importante plus tard. Vous pourrez ensuite oublier le métier
+    .skill herbalism,15 >>Montez votre [Herboristerie] à un niveau de 15 pour être capable de récolter 5 [Terrestrine] pour une quête de classe importante plus tard. Vous pourrez l'oublier plus tard
     .collect 2449,5,6123,1 --Earthroot (5)
     .disablecheckbox
 step << Druid
@@ -862,7 +867,7 @@ step << Hunter
     .target Jeena Featherbow
 step << Hunter
     #completewith next
-    +Équipez le [Arc courbe en bois de corne]
+    +Équipez l'[Arc courbe en bois de corne]
     .use 2506
     .itemcount 2506,1
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<2.37
@@ -1308,7 +1313,7 @@ step << Druid/Priest
     .turnin 487 >> Rendez la quête La route de Darnassus
 step
     #completewith next
-    .goto 1438/1,1863.46,10665.16,50 >> Voyagez jusqu'à la clairière de l'Oracle
+    .goto 1438/1,1899.700,10582.900,50 >> Voyagez jusqu'à la clairière de l'Oracle
 step
     .goto 1438/1,1899.700,10582.900
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Sentinelle Eralya Feuillombre::275683|r
@@ -1326,11 +1331,10 @@ step
     .complete 7383,1 --Collect Filled Amethyst Phial (x1)
 
 --with the new quests, druids can go straight to 10, a 5 minute save later down the road
---@TODO add mist here
 step << Druid/Priest
     #completewith next
     >>Tuez les |cRXP_ENEMY_Bloodfeather Harpies|r. Dépouillez les pour leur |cRXP_LOOT_Belts|r
-    >>Les |cRXP_ENEMY_Bloodfeather Matriarchs|r lancent [Vague de soins] et [Éclair] qui inflige des dégâts importants. Essayez de les tuer rapidement
+    >>Les |cRXP_ENEMY_Bloodfeather Matriarchs|r lancent [Vague de soins] et [Éclair] qui inflige énormément de dégâts. Essayez de les tuer rapidement
     >>|cRXP_WARN_Évitez-les autant que possible|r
     .complete 937,1 --Collect Bloodfeather Belt (x6)
     .mob Bloodfeather Harpy
@@ -1356,7 +1360,7 @@ step
 	#label harpies
     .goto 1438/1,2102.82,10819.27,0,0
     >>Tuez les |cRXP_ENEMY_Bloodfeather Harpies|r. Dépouillez les pour leur |cRXP_LOOT_Belts|r
-    >>Les |cRXP_ENEMY_Bloodfeather Matriarchs|r lancent [Vague de soins] et [Éclair] qui inflige des dégâts importants. Essayez de les tuer rapidement
+    >>Les |cRXP_ENEMY_Bloodfeather Matriarchs|r lancent [Vague de soins] et [Éclair] qui inflige énormément de dégâts. Essayez de les tuer rapidement
     >>|cRXP_WARN_Évitez-les autant que possible|r
     .complete 937,1 --Collect Bloodfeather Belt (x6)
     .mob Bloodfeather Harpy
@@ -1405,7 +1409,7 @@ step << Druid/Priest
     .accept 940 >> Acceptez la quête Teldrassil
 step << Druid/Priest
     #label xp10
-    .xp 10-900 >> Gagnez en expérience jusqu'à ce qu'il ne vous manque que 900xp pour le niveau 10 (5600/6500)
+    .xp 10-870 >> Gagnez en expérience jusqu'à ce qu'il ne vous manque que 9870xp pour le niveau 10 (5630/6500)
 step << Hunter
     #completewith xp10
     #label mist1
@@ -1417,7 +1421,7 @@ step << Hunter
 step << Hunter
     #sticky
     #label xp10
-    .xp 9+800 >> Broyez jusqu'à ce que vous ayez 800 XP au niveau 9
+    .xp 9+800 >> Tuez des mobs jusqu'à avoir 800xp dans le niveau 9
     >>|cRXP_WARN_Une fois que vous atteignez ce seuil d'expérience, ignorez la quête des harpies/l'escorte et allez directement à Darnassus. Vous aurez une autre occasion de terminer ces quêtes plus tard|r
 step << Hunter
     #completewith xp10
@@ -1437,10 +1441,7 @@ step << Hunter
 step << !Rogue
     #softcore
     #requires xp10
-    #completewith next
     .deathskip >> Mourez et ressuscitez au Gardien des âmes de Darnassus
-    >>|cRXP_WARN_Assurez-vous que vous êtes plus proche du cimetière de Darnassus que de celui de Dolanaar, sinon vous pourriez atterrir au mauvais cimetière. Courez jusqu'à sortir complètement de la tanière, puis mourez si vous n'êtes pas sûr de la distance|r << sod Priest
-    >>|cRXP_WARN_Assurez-vous que vous êtes plus proche du cimetière de Darnassus que de celui de Dolanaar, sinon vous pourriez atterrir au mauvais cimetière. Courez sur le côté ouest de la rivière, puis mourez si vous n'êtes pas sûr de la distance|r << sod Hunter/sod Warrior/sod Druid
     .target Gardien des âmes
 step << !Rogue
     #hardcore
@@ -1580,7 +1581,7 @@ step << Druid NightElf
 step << Druid NightElf
     .isOnQuest 5923
     .goto 1457/1,2563.92,10179.040
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r sur la plateforme du milieu
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r à la plateforme du milieu
     .turnin 5923 >> Rendez la quête Écouter l’appel
     .accept 5921 >> Acceptez la quête Reflet-de-Lune
 	.trainer >> Apprenez vos sorts de classe
@@ -1588,14 +1589,14 @@ step << Druid NightElf
 step << Druid NightElf
     .isOnQuest 5925
     .goto 1457/1,2563.92,10179.040
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r sur la plateforme du milieu
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r à la plateforme du milieu
     .turnin 5925 >> Rendez la quête Écouter l’appel
     .accept 5921 >> Acceptez la quête Reflet-de-Lune
 	.trainer >> Apprenez vos sorts de classe
     .target Mathrengyl Bearwalker
 step << Druid NightElf
     .goto 1457/1,2563.92,10179.040
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r sur la plateforme du milieu
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r à la plateforme du milieu
     .accept 5921 >> Acceptez la quête Reflet-de-Lune
     .target Mathrengyl Bearwalker
 step << !Rogue
@@ -1610,7 +1611,7 @@ step << !Rogue
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Prêtresse A'moora|r en haut des escaliers
     .accept 2518 >> Acceptez la quête Les larmes de la Lune
 step << Priest
-    .goto Darnassus,40.0,80.0
+    .goto 1457/1,2515.0296,9673.7323
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à la |cRXP_FRIENDLY_Prêtresse Alathea|r en haut des escaliers
     .accept 5627 >>Acceptez la quête Etoiles d'Elune
     .turnin 5627 >>Rendez la quête Etoiles d'Elune
@@ -1622,7 +1623,7 @@ step << Druid NightElf
 	.zoneskip Moonglade
 step << Druid NightElf
     .goto 1450/1,-2678.76,8019.94
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dendrite Starblaze|r à l'étage
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dendrite Starblaze|r en haut des escaliers
     .turnin 5921 >> Rendez la quête Reflet-de-Lune
     .target Dendrite Starblaze
     .accept 5929 >> Acceptez la quête L'esprit du Grand ours
@@ -1639,7 +1640,7 @@ step << Druid NightElf
     >>Ceci vous fera revenir plus vite
 step << Druid NightElf
     .goto 1450/1,-2678.76,8019.94
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dendrite Starblaze|r à l'étage
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dendrite Starblaze|r en haut des escaliers
     .turnin 5929 >> Rendez la quête L'esprit du Grand ours
     .target Dendrite Starblaze
     .accept 5931 >> Acceptez la quête Retour à Darnassus
@@ -1660,18 +1661,18 @@ step << !Druid
     .collect 3371,1 --Empty Vial
     .target Narret Shadowgrove
 step
-    .goto 1438/1,984.94,9898.58
-    .target Tallonkai Swiftroot
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Tallonkai Swiftroot|r au sommet de l'Arbre
-    .turnin 932 >> Rendez la quête Haine folle
-    .turnin 2459 >> Rendez la quête Ferocitas le Mangeur de rêves
-step
     #optional
     .goto 1438/1,988.30,9891.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Aldia|r en haut des escaliers
     .turnin 87288 >> Rendez la quête Fourrures soyeuses de sabre-de-nuit
     .target Aldia
     .isQuestComplete 87288
+step
+    .goto 1438/1,984.94,9898.58
+    .target Tallonkai Swiftroot
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Tallonkai Swiftroot|r au sommet de l'Arbre
+    .turnin 932 >> Rendez la quête Haine folle
+    .turnin 2459 >> Rendez la quête Ferocitas le Mangeur de rêves
 step
     >>Tuez les |cRXP_ENEMY_Sabres-de-nuit sauvages|r et dépouillez-les pour leurs |cRXP_LOOT_Crocs|r et |cRXP_LOOT_Fourrures|r
     >>Tuez les |cRXP_ENEMY_Strigid Owls|r. Dépouillez-les pour leur|cRXP_LOOT_Feathers|r
@@ -1747,7 +1748,7 @@ step << Hunter/Warrior/Rogue
     .target Moon Priestess Amara
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Moon Priestess Amara|r
     .turnin 487 >> Rendez la quête La route de Darnassus
-	.maxlevel 9
+	.xp 9.56,1 --Only Turn in early if needed to ding 10
 step << Hunter
 #xprate <1.99
     #optional
@@ -1965,15 +1966,6 @@ step << Priest
 	.trainer >> Apprenez vos sorts de classe
     .target Laurna Morninglight
 step << Hunter
-	#xprate <1.5--money issues 1.5x
-    .goto 1438/1,947.57,9812.38
-    .money <0.0504
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Shalomon|r
-    >>|cRXP_BUY_Achetez une|r |T135145:0|t[Canne de marche]
-    >>|cRXP_WARN_Vous l'équiperez plus tard. Passez cette étape si vous trouvez un bâton différent|r
-    .collect 2495,1 -- Walking Stick (1)
-    .target Shalomon
-    .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<4.20step
     .goto 1438/1,997.200,9903.601
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Byancie::6094|r
     .target Byancie::6094
@@ -2037,7 +2029,7 @@ step << Hunter
 	.goto 1438/1,1900.12,10853.85,0
     >>Lancez [Apprivoiser une bête] |cRXP_WARN_sur un |cRXP_ENEMY_Strigid Hunter|r pour le dompter|r -- .tame 1997
     .train 2981 >> Attaquez des mobs avec celui-ci pour qu'il apprenne [Claw (Rank 2)]
-    .link https://www.wow-petopia.com/classic/training.php >> |cRXP_WARN_Cliquez ici pour plus d'information sur le dressage des familiers|r
+    .link https://www.wow-petopia.com/classic/training.php >> Cliquez ici pour plus d'information sur le dressage des familiers
 	.unitscan Strigid Hunter
 step
     .goto 1438/1,1691.36,10412.66
@@ -2051,9 +2043,6 @@ step
     #loop
     .goto 1438/1,1828.600,10964.800
     >>Tuez |cRXP_ENEMY_Lady Sathrah|r. Dépouillez-la pour ses |cRXP_LOOT_Spinnerets|r
-    >>|cRXP_ENEMY_Lady Sathrah|r peut apparaître à 3 endroits différents, regardez votre carte pour le chemin que nous vous recommandons de prendre
-    >>Dirigez-vous au nord le long de la rivière et vérifiez le premier endroit le plus à l'est. Commencez la quête des [Tumeurs] sur la route
-    >>Si elle n'est pas à l'est de la rivière, complétez la quête des [Tumeurs] avant de vous diriger vers l'ouest
     .complete 2518,1 --Collect Silvery Spinnerets (x1)
     .mob Lady Sathrah
 step
@@ -2064,7 +2053,7 @@ step
 step << Rogue
     .goto 1438/1,1879.75,10976.02
     >>Lancez [Vol à la tire] sur |cRXP_ENEMY_Sethir the Ancient|r
-    >>Vous devez être en [Camouflage] pour utiliser votre [Vol à la tire]
+    >>Vous devez être en [Camouflage] pour utiliser [Vol à la tire]
     >>|cRXP_ENEMY_Sethir the Ancient|r marche le long de la grande branche d'arbre
     >>|cRXP_WARN_Évitez d'affronter |cRXP_ENEMY_Sethir the Ancient|r. Laissez le passez devant vous, puis utilisez|r [Camouflage] et ensuite [Vol à la tire] lorsque vous êtes derrière lui
     .complete 2242,1
@@ -2074,7 +2063,7 @@ step
 	#label harpies2
     .goto 1438/1,2102.82,10819.27,0,0
     >>Tuez les |cRXP_ENEMY_Bloodfeather Harpies|r. Dépouillez les pour leur |cRXP_LOOT_Belts|r
-    >>Les |cRXP_ENEMY_Bloodfeather Matriarchs|r lancent [Vague de soins] et [Éclair] qui inflige des dégâts importants. Essayez de les tuer rapidement
+    >>Les |cRXP_ENEMY_Bloodfeather Matriarchs|r lancent [Vague de soins] et [Éclair] qui inflige énormément de dégâts. Essayez de les tuer rapidement
     .complete 937,1 --Collect Bloodfeather Belt (x6)
     .mob Bloodfeather Harpy
     .mob Bloodfeather Rogue
@@ -2137,22 +2126,20 @@ step
     >>Dirigez-vous vers l' |cRXP_FRIENDLY_Écorce de l'arbre de l'Oracle|r
     .turnin 98398 >> Rendez la quête L’arbre de l’Oracle
     .accept 940 >> Acceptez la quête Teldrassil
-step
+step << !Warrior --remove warrior tag if they fix the ress sickness
     #softcore
 	#completewith darn << era
     #completewith darnSoD << sod
     .deathskip >>Mourez et ressuscitez au cimetière de Darnassus
     >>Faites bien attention à être du côté ouest de la rivière ou vous risquez de prendre la mauvaise route << sod
     .target Gardien des âmes
-step
-    #hardcore
+step << Warrior --remove warrior tag if they fix the ress sickness
     #completewith next
     .goto 1457/1,2070.42,9979.310
     .zone Darnassus >> Voyagez jusqu'à Darnassus
-step
+step << !Warrior --remove warrior tag if they fix the ress sickness 
     #hardcore
     #completewith next
-    #season 2
     .goto 1457/1,2070.42,9979.310
     .zone Darnassus >> Voyagez jusqu'à Darnassus
 step << !Warrior
@@ -2222,7 +2209,7 @@ step
     .use 279378
 step << Druid NightElf
     .goto 1457/1,2563.92,10179.040
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r sur la plateforme du milieu
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r à la plateforme du milieu
     .turnin 5931 >> Rendez la quête Retour à Darnassus
     .target Mathrengyl Bearwalker
     .accept 6001 >> Acceptez la quête Corps et cœur
@@ -2329,14 +2316,12 @@ step << Hunter
     >>|cRXP_WARN_Vous allez en avoir besoin pour nourrir votre chouette, elles ne mangent que de la viande et il n'y a pas de vendeur de viande à Sombrivage|r
     .collect 117,15
     .target Jaeana
-step << Hunter/Warrior/Priest/Sod Rogue
+step << Hunter/Warrior/Priest
     .goto 1457/1,2329.19,9908.53
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ilyenia Moonfire|r
     .skipgossipid 96881
     .train 227 >>Apprenez la compétence Bâtons << Hunter/Warrior/Priest
-    .train 265 >>Apprenez la compétence Arcs << Sod Rogue
     >>Si vous avez un Bâton dans votre sac, équipez-le. << Hunter
-    >>Si vous avez un Arc dans votre sac, équipez-le. << Rogue
     .target Ilyenia Moonfire
 step << Hunter
     #optional
@@ -2407,6 +2392,14 @@ step << Rogue
     >>|cRXP_BUY_Achetez une|r [Dague de lancer équilibrée]
     .collect 2946,1 -- Balanced Throwing Dagger
     .target Turian
+step << Hunter
+    #optional
+    .goto 1457/1,2511.04,10178.01
+    .target Jocaste
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Jocaste|r
+    .train 2974 >>Apprenez |T132309:0|t[|cRXP_LOOT_Coupure d'ailes|r]
+    .xp <12,1
+    .money <0.0600
 step
     #completewith NessaShadowsong
     .goto 1457/1,2636.53,9956.80

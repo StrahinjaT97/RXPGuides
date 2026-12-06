@@ -9,8 +9,8 @@ RXPGuides.RegisterGuide([[
 << Horde
 #name 1-6 Mulgore
 #version 11
-#group RestedXP Forever Dungeonführer (H)
-#subgroup Speedrun Guide 1-22
+#group RestedXP Forever Route (H)
+#subgroup Schnellste Route 1-22
 --#groupid RXP-SRGCE-H1
 #defaultfor Tauren
 #next 6-12 Mulgore;6-13 Mulgore
@@ -109,7 +109,7 @@ step
 step << Shaman
     .goto 1412/1,-216.18,-2926.26--c:Mulgore,44.07,77.47
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Marjak|r
-    .vendor >> Verkauft Ramsch. Verkauft die Waffe von Euch, wenn sie euch genug Geld für einen |T135139:0|t[Kurzstab] (1s 02c) bringt. Ihr werdet später zurückkommen, wenn ihr noch nicht genug habt.
+    .vendor >> Verkauft Müll. Verkauft die Waffe von Euch, wenn sie euch genug Geld für einen |T135139:0|t[Kurzstab] (1s 02c) bringt. Ihr werdet später zurückkommen, falls ihr jetzt noch nicht genug habt
     .itemStat 16,QUALITY,<7
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<1.9
     .target Marjak Keenblade
@@ -141,7 +141,7 @@ step
     >>|cRXP_WARN_Dies startet eine Quest mit einem 10-Minuten-Zeitlimit|r
     .turnin 755 >>Gebt die Quest Riten der Erdenmutter ab
     .accept 757 >>Akzeptiert die Quest Ritus der Kraft
-    .accept 95805 >>Akzeptiert die Quest Barmherzigkeit von An'she und Mu'sha
+    .accept 95805 >>Akzeptiert die Quest Gunst von An'she und Mu'sha
     .target Seer Graytongue
 step
     #loop
@@ -263,7 +263,7 @@ step
     .goto 1412/1,-1005.500,-3372.700
     >>Klickt den |cRXP_PICK_Schrein|r
     >>|cRXP_WARN_Stellt sicher, dass der Timer nicht abläuft|r
-    .turnin 95805 >>Gebt die Quest Barmherzigkeit von An'she und Mu'sha ab
+    .turnin 95805 >>Gebt die Quest Gunst von An'she und Mu'sha ab
 step
     #loop
     .goto 1412/1,-828.57,-3199.92,0--c:Mulgore,55.99,85.46
@@ -479,11 +479,11 @@ RXPGuides.RegisterGuide([[
 << Horde
 #name 6-12 Mulgore
 #version 11
-#group RestedXP Forever Dungeonführer (H)
-#subgroup Speedrun Guide 1-22
+#group RestedXP Forever Route (H)
+#subgroup Schnellste Route 1-22
 --#groupid RXP-SRGCE-H1
 #defaultfor Tauren
-#next 12-17 das Brachland
+#next 12-17 Das Brachland
 
 
 step
@@ -1227,7 +1227,7 @@ step
     .goto 1412/1,-285.000,-2263.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Pyall|r
     .train 2550 >>Erlerne Kochkunst
-    .turnin 96661 >>Gebt die Quest Lager aufschlagen 101 ab: Kochkunst
+    .turnin 96661 >>Gebt die Quest Grundlagen des Zeltens: Kochen ab
     .target Pyall Silentstride
 step
     .goto 1412/1,-392.500,-2318.500
@@ -1372,7 +1372,7 @@ step
 step
     #completewith TBHome
     .goto 1456/1,186.800,-1309.400,30,0
-    .goto 1456/1,147.900,-1290.600,30 >>Nehmt den Aufzug nach Donnerfels
+    .goto 1456/1,147.900,-1290.600,30 >>Nehmt den Aufzug nach Thunder Bluff
 step
     .goto 1456/1,104.500,-1308.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit Eberton Schattentotem|cRXP_FRIENDLY_
@@ -1383,14 +1383,14 @@ step
     #label TBHome
     .goto 1456/1,38.32,-1300.48--c:Thunder Bluff,45.83,64.74
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirtin Pala|r
-    .home >>Setzt euren Ruhestein in Donnerfels
+    .home >>Setzt euren Ruhestein in Thunder Bluff
     .target Innkeeper Pala
     .bindlocation 1638
 step
     #completewith SacredBurial
     .goto 1456/1,186.800,-1309.400,30,0
     .goto 1456/1,147.900,-1290.600,30,0
-    .zone Mulgore >>Verlasst Donnerfels
+    .zone Mulgore >>Verlasst Thunder Bluff
 step
     #completewith SacredBurial
     >>|cRXP_WARN_Beendet das Sammeln der Gegenstände für Mazzranache|r
@@ -1429,7 +1429,7 @@ step
     .goto 1412/1,-1109.08,-992.51--c:Mulgore,61.45,21.01
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit dem |cRXP_FRIENDLY_Vorfahrengeist|r
     .turnin 773 >>Gebt die Quest Ritus der Weisheit ab
-    .accept 775 >>Akzeptiert die Quest Reise nach Donnerfels
+    .accept 775 >>Akzeptiert die Quest Reise nach Thunder Bluff
     .target Ancestral Spirit
 step
     #loop
@@ -1917,16 +1917,16 @@ step
     .mob +Venture Co. Supervisor
 step
     #loop
-    .goto Mulgore,63.77,43.97,0
-    .goto Mulgore,63.77,43.97,15,0
-    .goto Mulgore,62.81,42.81,15,0
-    .goto Mulgore,60.38,42.78,15,0
-    .goto Mulgore,61.64,41.33,15,0
-    .goto Mulgore,63.51,39.29,15,0
-    .goto Mulgore,63.39,40.80,15,0
-    .goto Mulgore,60.99,37.00,15,0
-    .goto Mulgore,59.64,36.05,15,0 --Outside
-    .goto Mulgore,61.72,35.15,15,0 --Outside
+    .goto 1412/1,-1228.27,-1778.89,0--c:Mulgore,63.77,43.97
+    .goto 1412/1,-1228.27,-1778.89,15,0--c:Mulgore,63.77,43.97
+    .goto 1412/1,-1178.95,-1739.16,15,0--c:Mulgore,62.81,42.81
+    .goto 1412/1,-1054.11,-1738.13,15,0--c:Mulgore,60.38,42.78
+    .goto 1412/1,-1118.84,-1688.47,15,0--c:Mulgore,61.64,41.33
+    .goto 1412/1,-1214.91,-1618.60,15,0--c:Mulgore,63.51,39.29
+    .goto 1412/1,-1208.74,-1670.32,15,0--c:Mulgore,63.39,40.80
+    .goto 1412/1,-1085.44,-1540.17,15,0--c:Mulgore,60.99,37.00
+    .goto 1412/1,-1016.09,-1507.63,15,0 --Outside--c:Mulgore,59.64,36.05
+    .goto 1412/1,-1122.95,-1476.80,15,0 --Outside--c:Mulgore,61.72,35.15
     >>Öffnet die |cRXP_PICK_Sprengvorräte|r im Bergwerk und draußen auf der anderen Seite. Sammelt sie für die |cRXP_LOOT_Zephyriumbergbauladung|r
     >>|cRXP_WARN_Bleibt, wenn möglich, in der oberen Ebenen der Höhle|r
     .complete 76156,1 --Seaforium Mining Charge (5)
@@ -1945,12 +1945,12 @@ step
     .turnin 765 >>Gebt die Quest Vorsteher Fizsprocket ab
     .turnin 98424 >>Gebt die Quest Fizsprockets Notizen ab
 	.unitscan Morin Cloudstalker
-step << Tauren
+step << skip -- Tauren
     #softcore
 	#completewith Thunderhorn2
     .deathskip >> Stirb und beleb dich am |cRXP_FRIENDLY_Geistheiler|r wieder
 step << Tauren
-    #hardcore
+    --#hardcore
     #completewith Thunderhorn2
     .subzone 222 >>Reist zum Dorf der Bluthufe
 step
@@ -1968,14 +1968,14 @@ step << Tauren
     .target Mull Thunderhorn
 step << !Druid
     #completewith ExitTB2
-    .hs >> Ruhestein nach Donnerfels
+    .hs >> Ruhestein nach Thunder Bluff
     .bindlocation 1638,1
     .zoneskip Thunder Bluff
     .cooldown item,6948,>0
     .use 6948
 step << Druid
     #completewith ExitTB2
-    .zone Thunder Bluff >>Reist nach Donnerfels
+    .zone Thunder Bluff >>Reist nach Thunder Bluff
 step
     .goto 1456/1,104.500,-1308.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eberton Schattentotem|r
@@ -2030,7 +2030,7 @@ step
     #optional
     .goto 1456/1,-109.58,-1209.75--c:Thunder Bluff,60.0,51.7
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Cairne|r
-    .turnin 775 >>Gebt die Quest Reise nach Donnerfels ab
+    .turnin 775 >>Gebt die Quest Reise nach Thunder Bluff ab
     .accept 776 >>Akzeptiert die Quest Riten der Erdenmutter
     .turnin 99082 >>Gebt die Quest Der Oberhäuptling ab
     .turnin 98430 >>Gebt die Quest Die Langläufer ab
@@ -2039,7 +2039,7 @@ step
 step
     .goto 1456/1,-109.58,-1209.75--c:Thunder Bluff,60.0,51.7
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Cairne|r
-    .turnin 775 >>Gebt die Quest Reise nach Donnerfels ab
+    .turnin 775 >>Gebt die Quest Reise nach Thunder Bluff ab
     .accept 776 >>Akzeptiert die Quest Riten der Erdenmutter
     .turnin 98430 >>Gebt die Quest Die Langläufer ab
     .target Cairne Bloodhoof
@@ -2088,11 +2088,11 @@ step << Tauren Druid
     .goto 1450/1,-2678.76,8019.94--c:Moonglade,56.21,30.64
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Dendrite|r
     .turnin 5930 >>Gebt die Quest Großer Bärengeist ab
-    .accept 5932 >>Akzeptiert die Quest Zurück nach Donnerfels
+    .accept 5932 >>Akzeptiert die Quest Zurück nach Thunder Bluff
     .target Dendrite Starblaze
 step << Tauren Druid
     #completewith DruidBearForm
-    .hs >> Ruhestein nach Donnerfels
+    .hs >> Ruhestein nach Thunder Bluff
     .bindlocation 1638,1
     .zoneskip Thunder Bluff
     .cooldown item,6948,>0
@@ -2101,7 +2101,7 @@ step << Tauren Druid
     #completewith next
     .goto 1450/1,-2403.61,7785.46--c:Moonglade,44.29,45.87
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Bunthen|r
-    .fly Thunder Bluff >> Fliege nach Donnerfels
+    .fly Thunder Bluff >> Fliegt nach Thunder Bluff
     .target Bunthen Plainswind
     .zoneskip Thunder Bluff
     .cooldown item,6948,<0
@@ -2109,7 +2109,7 @@ step << Tauren Druid
     #label DruidBearForm
     .goto 1456/1,-283.89,-1039.96--c:Thunder Bluff,76.7,27.3
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Turak|r
-    .turnin 5932 >>Gebt die Quest Zurück nach Donnerfels ab
+    .turnin 5932 >>Gebt die Quest Zurück nach Thunder Bluff ab
     .accept 6002 >>Akzeptiert die Quest Körper und Herz
     .target Turak Runetotem
 step
@@ -2152,7 +2152,7 @@ step
     #completewith Harpies
     .goto 1456/1,186.800,-1309.400,30,0
     .goto 1456/1,147.900,-1290.600,30,0
-    .zone Mulgore >>Verlasst Donnerfels
+    .zone Mulgore >>Verlasst Thunder Bluff
 step
     #completewith ThunderBluff2
     >>Haltet Ausschau nach |cRXP_ENEMY_Geistheuler|r. Plündert ihn für seinen |T134358:0|t[|cRXP_LOOT_Dämonennarben-Umhang|r]. Benutzt es, um die Quest zu starten
@@ -2225,7 +2225,7 @@ step
 step
     #label ThunderBluff2
     #completewith next
-    .zone Thunder Bluff >> Reist nach Donnerfels
+    .zone Thunder Bluff >> Reist zurück nach Thunder Bluff
 step
     #label RFCPickups1
     .goto 1456/1,-218.13,-1055.97--c:Thunder Bluff,70.4,29.6
@@ -2246,7 +2246,7 @@ step
     .turnin 744 >>Gebt die Quest Vorbereitungen auf die Zeremonie ab
     .target Eyahn Eagletalon
 step
-    .goto Thunder Bluff,39.45,65.86
+    .goto 1456/1,104.91,-1308.28--c:Thunder Bluff,39.45,65.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eberton Schattentotem|r
     >>|cRXP_WARN_Er ist in|r |T132320:0|t[Verstohlenheit]
     .turnin 76160 >>Gebt die Quest Schleicht mit der Erdenmutter ab
@@ -2254,8 +2254,8 @@ step
     .target Boarton Shadetotem
 step
     #ah
-    .goto Thunder Bluff,45.23,59.40,0
-    .goto Thunder Bluff,40.41,51.78
+    .goto 1456/1,44.58,-1263.32,0--c:Thunder Bluff,45.23,59.40
+    .goto 1456/1,94.89,-1210.30--c:Thunder Bluff,40.41,51.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Auktionator Rikno Noragg|r
     >>|cRXP_BUY_Kauft einen|r |T133894:0|t[Roher glänzender Kleinfisch] |cRXP_BUY_vom Auktionshaus|r
     .collect 6291,1,76240,1 --Raw Brilliant Smallfish (1)
@@ -2263,24 +2263,24 @@ step
 step
     #ssf
     #completewith Sewa
-    .goto Thunder Bluff,46.13,51.59,12,0
-    .goto Thunder Bluff,47.09,50.07,4,0
-    .goto Thunder Bluff,46.49,49.16,4,0
-    .goto Thunder Bluff,46.05,49.74,4,0
-    .goto Thunder Bluff,46.34,50.50,4,0
-    .goto Thunder Bluff,55.78,47.02,15 >>Reist zu |cRXP_FRIENDLY_Sewa Mistrunner|r
+    .goto 1456/1,35.18,-1208.98,12,0--c:Thunder Bluff,46.13,51.59
+    .goto 1456/1,25.16,-1198.40,4,0--c:Thunder Bluff,47.09,50.07
+    .goto 1456/1,31.43,-1192.07,4,0--c:Thunder Bluff,46.49,49.16
+    .goto 1456/1,36.02,-1196.11,4,0--c:Thunder Bluff,46.05,49.74
+    .goto 1456/1,32.99,-1201.40,4,0--c:Thunder Bluff,46.34,50.50
+    .goto 1456/1,-65.54,-1177.18,15 >>Reist zu |cRXP_FRIENDLY_Sewa Mistrunner|r--c:Thunder Bluff,55.78,47.02
 step
     #ssf
     #sticky
     #label Kah
-    .goto Thunder Bluff,56.13,46.39,-1
+    .goto 1456/1,-69.19,-1172.80,-1--c:Thunder Bluff,56.13,46.39
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Kah Mistrunner|r
     .train 7734 >>Erlernt |T136245:0|t[Angeln]
     .target Kah Mistrunner
 step
     #ssf
     #label Sewa
-    .goto Thunder Bluff,55.78,47.02,-1
+    .goto 1456/1,-65.54,-1177.18,-1--c:Thunder Bluff,55.78,47.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Sewa Mistrunner|r
     >>|cRXP_BUY_Kauft eine|r |T132932:0|t[Angelrute] |cRXP_BUY_und|r |T134335:0|t[Glänzendes Schmuckstück] |cRXP_BUY_von ihr|r
     .collect 6256,1 --Fishing Pole (1)
@@ -2303,7 +2303,7 @@ step
     #ssf
     #label Fish
     #requires Kah
-    .goto Thunder Bluff,40.42,58.55
+    .goto 1456/1,94.78,-1257.41--c:Thunder Bluff,40.42,58.55
     >>Fischt im Teich, bis ihr einen |T133894:0|t[|cRXP_LOOT_Roher glänzender Kleinfisch|r] erhaltet
     .collect 6291,1,76240,1 --Raw Brilliant Smallfish (1)
 step
@@ -2311,7 +2311,7 @@ step
     .complete 76240,1 --Fish Chunks (1)
     .use 206344
 step
-    .goto Thunder Bluff,39.45,65.86
+    .goto 1456/1,104.91,-1308.28--c:Thunder Bluff,39.45,65.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eberton Schattentotem|r
     >>|cRXP_WARN_Er ist in|r |T132320:0|t[Verstohlenheit]
     .turnin 76240 >>Gebt die Quest Schleicht mit der Erdenmutter ab
@@ -2326,7 +2326,7 @@ step
     #completewith next
     .goto 1456/1,-141.400,-1432.700,10,0
     .goto 1456/1,-161.300,-1454.200,10,0
-    .zone Mulgore >>Springt von der Anhöhe der Jäger auf den kleinen Hügel um Donnerfels zu verlassen
+    .zone Mulgore >>Springt von der Anhöhe der Jäger auf den kleinen Hügel um Thunder Bluff zu verlassen
     >>|cRXP_WARN_Folgt den Pfeil genau, um nicht zu sterben. Heilt euch vor dem zweiten Sprung.|r
 step
     #completewith WildManeTurnIn
@@ -2393,7 +2393,7 @@ step << Druid
     .goto 1413/1,-1881.35,-2383.82--c:The Barrens,44.45,59.15
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Omusa|r
     .fp Camp Taurajo >> Erlernt die Camp Taurajo-Flugroute
-    .fly Thunder Bluff >>Fliege nach Donnerfels << Tauren
+    .fly Thunder Bluff >>Fliegt nach Thunder Bluff << Tauren
     .target Omusa Thunderhorn
     .isQuestAvailable 848
 step << Tauren Druid
@@ -2405,7 +2405,7 @@ step << Tauren Druid
     .turnin 6002 >>Gebt die Quest Körper und Herz ab
     .target Turak Runetotem
 step << Tauren Druid
-    .goto Thunder Bluff,47.00,49.82
+    .goto 1456/1,26.10,-1196.66--c:Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
     .fly Camp Taurajo >>Fliege nach Camp Taurajo
     .target Tal
