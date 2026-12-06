@@ -75,3 +75,12 @@ Guides/Talents/classic.xml
 ItemUpgrades.lua
 
 CptStadicsVendorTreasures.lua
+
+
+Professions/Professions.lua
+Professions/DB/ProfessionsIds.lua
+Professions/locale/ProfessionsLocale.lua
+Professions/util/ProfessionsTimeUtils.lua
+Professions/AH/ProfessionsAH.lua
+Professions/Export/ProfessionsExport.lua
+Professions/UI/ProfessionsAuctionHouse.lua
