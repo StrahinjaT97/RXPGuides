@@ -60,3 +60,8 @@ addon.professions.tradeableRecipeIds = {
         tailoring = {},
     },
 }
+
+addon.professions.questIds = {
+    classic = {7653, 7654, 7655, 7657, 7659},
+    forever = {92109, 92110, 7653, 7654, 7655, 7657, 7659},
+}

@@ -163,6 +163,17 @@ local function auctionScan()
     return { scannedAt = isoTime(scannedAt or time()), items = items }
 end
 
+local function completedQuests()
+    local list = array()
+    local questsIds = (addon.professions.session.isClassic and addon.professions.questIds.classic) or addon.professions.questIds.forever
+    for _, questId in ipairs(questsIds) do
+        if addon.IsQuestTurnedIn(questId) then
+            list[#list+1] = questId
+        end
+    end
+    return list
+end
+
 
 local function getRuleset()
     local ruleset = ""
@@ -204,6 +215,7 @@ local function exportJSONDataClassic()
         },
         professions = professionsList(),
         auctionScan = auctionScan(),
+        completedQuests = completedQuests(),
 
         game = addon.game,
         gameVersion = addon.gameVersion,
@@ -242,6 +254,7 @@ local function exportJSONDataForever()
         },
         professions = professionsList(),
         auctionScan = auctionScan(),
+        completedQuests = completedQuests(),
 
         game = addon.game,
         gameVersion = addon.gameVersion,
