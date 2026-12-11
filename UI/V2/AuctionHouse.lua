@@ -210,17 +210,6 @@ local function createAuctionHousePanelButton(parent, text)
     return button
 end
 
-local function createAuctionHouseCheckButton(parent, text)
-    local radioButton = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
-    radioButton:SetSize(20, 20)
-    local textFrame = parent:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    textFrame:SetText(text)
-
-    textFrame:SetPoint("RIGHT", radioButton, "LEFT", -10, 0)
-
-    return radioButton, textFrame
-end
-
 function addon.ui.v2:RegisterRXPV2AuctionHouseItemBlock()
     local Type, Version = "RXPV2AuctionHouseItemBlock", 1
     if not AceGUI or (AceGUI:GetWidgetVersion(Type) or 0) >= Version then return end
@@ -423,40 +412,6 @@ function addon.ui.v2:CreateAuctionHouse()
 
         local searchButton = createAuctionHousePanelButton(frame, _G.SEARCH)
         searchButton:SetPoint("RIGHT", buyButton, "LEFT", C_AuctionHouse and -4 or 0, 0)
-
-        local exportButton = createAuctionHousePanelButton(frame, "Export")
-        exportButton:SetPoint("RIGHT", searchButton, "LEFT")
-
-        exportButton:SetScript("OnClick", function ()
-            addon.professions.AH:exportInfo()
-        end)
-
-        local scanButton = createAuctionHousePanelButton(frame, "Scan")
-        scanButton:SetPoint("RIGHT", exportButton, "LEFT")
-
-        local professionButton1,  professionButton2, professionText2
-        if RXPCData.professions.profession1 and RXPCData.professions.profession1.skillLineId ~= 0 then
-            professionButton1, _ = createAuctionHouseCheckButton(frame, RXPCData.professions.profession1.name)
-            professionButton1:SetPoint("RIGHT", scanButton, "LEFT", -10, 0)
-        end
-        if RXPCData.professions.profession1 and RXPCData.professions.profession2 and
-           RXPCData.professions.profession1.skillLineId ~= 0 and RXPCData.professions.profession2.skillLineId ~= 0 then
-            professionButton2, professionText2 = createAuctionHouseCheckButton(frame, RXPCData.professions.profession2.name)
-            professionButton2:SetPoint("RIGHT", scanButton, "LEFT", -10, 0)
-            professionButton1:SetPoint("RIGHT", professionText2, "LEFT", -10, 0)
-        end
-
-        scanButton:SetScript("OnClick", function (this)
-            if not addon.professions then addon.professions = {} end
-
-            local flags = (professionButton1 and professionButton2 and professionButton1:GetChecked()
-                            and professionButton2:GetChecked() and 3) or
-                      (professionButton1 and professionButton1:GetChecked() and 1) or
-                      (professionButton2 and professionButton2:GetChecked() and 2) or
-                      0
-            addon.professions.AH:fullScan(flags)
-        end)
-
 
         frame.searchButton = searchButton
         frame.buyButton = buyButton
