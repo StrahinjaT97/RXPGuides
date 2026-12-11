@@ -149,7 +149,7 @@ RXPGuides.RegisterGuide([[
 step << Priest
     #season 2
     .goto Tirisfal Glades,31.11,66.02
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Duesten|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Clérigo das Trevas Duesten|r
     .accept 77670 >>Aceite Meditação da Morte-Viva
     .target Dark Cleric Duesten
 step << Priest
@@ -161,7 +161,7 @@ step << Priest
 step << Priest
     #season 2
     .goto Tirisfal Glades,31.11,66.02
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Duesten|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Clérigo das Trevas Duesten|r
     .turnin 77670 >>Entregue Meditação da Morte-Viva
     .target Dark Cleric Duesten
 
@@ -1119,7 +1119,7 @@ step
     .mob Lord Sakrasis
 step
     #completewith next
-    .subzone 102 >> Viaje para as Ruínas de Zul'Kunda
+    .subzone 102 >> Vá até as Ruínas de Zul'Kanda
 step
     .train 425314,1
     .goto Stranglethorn Vale,23.569,7.955
@@ -1155,7 +1155,7 @@ RXPGuides.RegisterGuide([[
 
 step
     .train 402855,1
-    .zone Tirisfal Glades >>Voe para |cFFfa9602Tirisfal Glades|r
+    .zone Tirisfal Glades >>Vá às |cFFfa9602Clareiras de Tirisfal|r
 step
     .train 402855,1
     .goto 1415,47.44,19.75,10,0
@@ -1169,7 +1169,7 @@ step
 step
     #optional
     .train 402855,1
-    .zone Arathi Highlands >>Vá para Planalto Arathi
+    .zone Arathi Highlands >>Vá ao Planalto Arathi
 step
     .train 402855,1
     .goto Arathi Highlands,62.1,54.5
@@ -1185,7 +1185,7 @@ step
     .collect 215428,1
 step
     .train 402855,1
-    .zone Swamp of Sorrows >>Vá para |cFFfa9602Pântano das Mágoas|r
+    .zone Swamp of Sorrows >>Vá ao |cFFfa9602Pântano das Mágoas|r
 step
     .train 402855,1
     .goto Swamp of Sorrows,16.7,53.8
@@ -1193,7 +1193,7 @@ step
     .collect 215425,1
 step
     .train 402855,1
-    .zone Tirisfal Glades >>Voe para |cFFfa9602Tirisfal Glades|r
+    .zone Tirisfal Glades >>Vá às |cFFfa9602Clareiras de Tirisfal|r
 step
     .train 402855,1
     .goto 1415,47.44,19.75,10,0
@@ -1248,7 +1248,7 @@ step
     .train 402864,1
 step
     #completewith next
-    .zone Searing Gorge >>Vá para Garganta Abrasadora
+    .zone Searing Gorge >>Vá à Garganta Abrasadora
     .train 402864,1
 step
     .goto Searing Gorge,43.8,45.8
@@ -1257,7 +1257,7 @@ step
     .train 402864,1
 step
     #completewith next
-    .zone Stranglethorn Vale >>Viagem para Stranglethorn Vale
+    .zone Stranglethorn Vale >>Vá para Vale do Espinho
     .train 402864,1
 step
     .goto Stranglethorn Vale,33,88
@@ -1354,7 +1354,7 @@ step
     .train 431669,1
 step
     #completewith next
-    .zone Swamp of Sorrows >>Vá para Pântano das Mágoas
+    .zone Swamp of Sorrows >>Vá ao Pântano das Mágoas
     .train 431669,1
 step
     .train 431669,1
@@ -1420,7 +1420,7 @@ step
     .train 431669,1
 step
     #completewith next
-    .zone Stranglethorn Vale >>Viagem para Stranglethorn Vale
+    .zone Stranglethorn Vale >>Vá para Vale do Espinho
     .train 431669,1
 step
     .train 431669,1
@@ -1453,7 +1453,7 @@ step
     .train 431669,1
 step
     #completewith next
-    .zone Stranglethorn Vale >>Viagem para Stranglethorn Vale
+    .zone Stranglethorn Vale >>Vá para Vale do Espinho
     .train 431669,1
 step
     .train 431669,1
@@ -1638,7 +1638,7 @@ step
 step
     >>|cRXP_WARN_A runa de|r |T135978:0|t[|cRXP_FRIENDLY_Toque Vampírico|r] |cRXP_WARN_cai do chefe final do Cânion do Demônio Caído, a nova masmorra adicionada em SoD. Comece a procurar por um grupo para ela enquanto você se dirige para Vale Gris|r
     >>Se você está voando, voe para Ponto Talendris em Azshara em vez de Astranaar. É mais próximo da entrada da masmorra << Alliance
-    .zone Ashenvale >> Viaje para Vale Gris
+    .zone Ashenvale >> Vá até o Vale Gris
 step
     .goto Ashenvale,84.5,75.0,50 >> Vá para a entrada da masmorra Cânion do Demônio Caído
 step

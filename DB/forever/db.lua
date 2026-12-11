@@ -30,12 +30,13 @@ if class == "HUNTER" then
 end
 ]]
 
+local L = addon.locale.Get
 if faction == "Horde" then
-    addon.defaultGroup = "RestedXP Forever Guide (H)"
-    addon.defaultGroupHC = "RestedXP Forever Guide (H)"
+    addon.defaultGroup = L"RestedXP Forever Guide (H)"
+    addon.defaultGroupHC = L"RestedXP Forever Guide (H)"
 elseif faction == "Alliance" then
-    addon.defaultGroup = "RestedXP Forever Guide (A)"
-    addon.defaultGroupHC = "RestedXP Forever Guide (A)"
+    addon.defaultGroup = L"RestedXP Forever Guide (A)"
+    addon.defaultGroupHC = L"RestedXP Forever Guide (A)"
 end
 
 
@@ -143,9 +144,9 @@ local dungeonList = {
     ["ROL"] = 153,--Ruins of lordaeron
     ["ES"] = 16732,--Excavation site
     ["COD"] = 16544,--City of dalaran
-    ["TDC"] = 17853,--The Drowned city
+    ["TDC"] = 16550,--The Drowned city
     ["KS"] = 17780,--Krol'dok stronghold
-    ["AP"] = 2079,--Alcaz Prison
+    ["AP"] = 16620,--Alcaz Prison
     ["BH"] = 1216,--Blackmaw Hold
     ["TST"] = 16985,--The shaper's terrace
 }

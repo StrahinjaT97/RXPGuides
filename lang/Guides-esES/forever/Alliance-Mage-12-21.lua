@@ -4,12 +4,13 @@ if faction == "Horde" then return end
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 << Alliance Mage
 #name 12-18 Costa Oscura Mago AoE
 #version 1
-#group RestedXP Guía Forever (A)
-#subgroup Guía de subida rápida de nivel de Mago
-#defaultfor Alliance Mage
+#group RestedXP Alianza Mago
+
+#defaultfor none Alliance Mage
 #next 18-21 Montañas Crestagrana Mago AoE
 
 step
@@ -751,7 +752,7 @@ step
     .goto 1437/0,-819.67,-3691.42,15,0
     .goto 1437/0,-807.26,-3716.22,15,0
     .goto 1437/0,-827.94,-3724.49,15,0
-    .goto 1437,10.760,56.721
+    .goto 1437/0,-834.55,-3711.29--c:1437,10.760,56.721
     >> Si tienes 8 platas, comprueba si Neal Allen tiene el tubo de bronce y cómpralo. Si no, salta este paso
     .collect 4371,1,175,1
 step
@@ -799,12 +800,13 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 << Alliance Mage
 #name 18-21 Montañas Crestagrana Mago AoE
 #version 1
-#group RestedXP Guía Forever (A)
-#subgroup Guía de subida rápida de nivel de Mago
-#defaultfor Alliance Mage
+#group RestedXP Alianza Mago
+
+#defaultfor none Alliance Mage
 #next 21-22 Bosque del Ocaso Mago AoE
 
 step

@@ -29,7 +29,7 @@ step
 step
     .goto The Barrens,52.2,31.0
 >>Sprecht mit |cRXP_FRIENDLY_Sergra Darkthorn|r
-    .turnin 842 >>Gebt die Quest Wegekreuz-Wehrpflicht ab
+    .turnin 842 >>Gebt die Quest Crossroads-Wehrpflicht ab
 .target Sergra Darkthorn
     .accept 844 >>Akzeptiert die Quest Ebenenschreiter-Bedrohung
 step << Troll Mage
@@ -45,7 +45,7 @@ step
 step
     .goto The Barrens,51.99,29.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Boorand|r
-    .home >> Setzt euren Ruhestein im Wegekreuz
+    .home >> Setzt euren Ruhestein in Crossroads
     .target Innkeeper Boorand Plainswind
 step
     .goto The Barrens,51.5,30.8
@@ -55,7 +55,7 @@ step
     .accept 5041 >>Akzeptiert die Quest Vorräte für Crossroads
 step
     .goto The Barrens,51.5,30.4
-    .fp The Crossroads >> Erlernt die Flugroute beim Wegekreuz
+    .fp The Crossroads >> Erlernt die Flugroute nach Crossroads
 step << Troll Mage
     >>Geht NICHT nach Orgrimmar
     .goto The Barrens,51.5,30.3
@@ -167,7 +167,7 @@ step << !Undead
 >>Sprecht mit |cRXP_FRIENDLY_Ak'Zeloth|r
     .turnin 924 >>Gebt die Quest Die Dämonensaat ab
 step
-    >>Tötet alle Zhevras die ihr seht. Sammelt sie für Hufe. Stellt sicher, dass ihr 4 habt bevor ihr Ratschet erreicht
+    >>Tötet alle Zhevras die ihr seht. Sammelt sie für Hufe. Stellt sicher, dass ihr 4 habt bevor ihr Ratchet erreicht
     .goto The Barrens,58.03,19.76,150,0 << Undead
     .goto The Barrens,63.9,35.8
     .complete 845,1 --Zhevra Hooves (4)
@@ -179,7 +179,7 @@ step
     .accept 887 >>Akzeptiert die Quest Südmeerfreibeuter
 step
     .goto The Barrens,63.1,37.1
-    .fp Ratchet >> Erlernt die Flugroute nach Ratschet
+    .fp Ratchet >> Erlernt die Flugroute nach Ratchet
 step
     .goto The Barrens,63.0,37.2
 .target Sputtervalve
@@ -242,7 +242,7 @@ step
     .accept 888 >>Akzeptiert die Quest Gestohlene Beute
 step
     .goto The Barrens,63.08,37.16
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
 step
     .goto The Barrens,51.5,30.8
 .target Thork
@@ -437,7 +437,7 @@ step
     .accept 1061 >>Akzeptiert die Quest Die Geister des Steinkrallengebirges
 step
     #completewith next
-    .hs >>Ruhestein nach Das Wegekreuz
+    .hs >>Ruhestein nach Crossroads
 step << Troll Mage
     .goto The Barrens,52.6,29.9
 .target Zargh
@@ -491,7 +491,7 @@ step
     .turnin 848 >> Gebt die Quest Pilzsporen ab
 step
     .goto The Barrens,51.5,30.3
-    .fly Ratchet >>Fliege nach Ratschet
+    .fly Ratchet >>Fliegt nach Ratchet
 step
     .goto The Barrens,63.0,37.2
 >>Sprecht mit |cRXP_FRIENDLY_Sputtervalve|r
@@ -598,7 +598,7 @@ step
 step
     .goto The Barrens,44.5,59.2
     .fp Camp Taurajo >> Erlernt die Camp Taurajo-Flugroute
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
 step
     .goto The Barrens,51.9,30.3
 .target Gazrog
@@ -879,7 +879,7 @@ step
     .complete 821,2 --Plainstrider Kidney (5)
 step
 	.goto The Barrens,62.7,36.3
-    >>Lauft zu Ratschet zurück
+    >>Lauft zu Ratchet zurück
 .target Gazlowe
 >>Sprecht mit |cRXP_FRIENDLY_Gazlowe|r
     .turnin 888 >>Gebt die Quest Gestohlene Beute ab
@@ -902,7 +902,7 @@ step
     .turnin 821 >>Gebt die Quest Chens leeres Fässchen ab
 step
     .goto The Barrens,63.1,37.1
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
 step
     .goto The Barrens,52.2,31.9
 >>Sprecht mit |cRXP_FRIENDLY_Tonga Runetotem|r
@@ -1021,10 +1021,10 @@ step
 >>Sprecht mit |cRXP_FRIENDLY_Quetschzahn|r
     .turnin 889 >> Gebt die Quest Geist des Windes ab
 step
-    .goto Thunder Bluff,32.0,66.9,60 >>Lauft zum Aufzug und nehmt ihn nach Donnerfels
+    .goto Thunder Bluff,32.0,66.9,60 >>Lauft zum Aufzug und nehmt ihn nach Thunder Bluff
 step
     .goto Thunder Bluff,45.814,64.711
-    .home >>Setzt euren Ruhestein in Donnerfels
+    .home >>Setzt euren Ruhestein in Thunder Bluff
 step
     .goto Thunder Bluff,61.538,80.919
 >>Sprecht mit |cRXP_FRIENDLY_Melor Stonehoof|r
@@ -1049,8 +1049,8 @@ step
     .accept 264 >>Akzeptiert die Quest Bis dass der Tod uns scheidet
 step
 	.goto Thunder Bluff,47.003,49.832
-    .fp Thunder Bluff >> Erlernt die Flugroute nach Donnerfels
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fp Thunder Bluff >> Erlernt die Flugroute nach Thunder Bluff
+    .fly Crossroads >>Fliegt nach Crossroads
 step
     >>Tötet Serena Blutfeder. Plündert sie für ihren Kopf
 	.goto The Barrens,39.2,12.2
@@ -1087,7 +1087,7 @@ step
     .fp Sun Rock>> Erlernt die Flugroute nach Sonnenfels
 step
     #completewith next
-    .hs >> Ruhestein nach Donnerfels
+    .hs >> Ruhestein nach Thunder Bluff
 step
     .goto Thunder Bluff,70.00,30.90
 >>Sprecht mit |cRXP_FRIENDLY_Magatha Grimtotem|r
@@ -1117,7 +1117,7 @@ step
 	>>Spezialisiert euch auf Frostschaden AoE , falls ihr das noch nicht getan habt
 step
     .goto Thunder Bluff,46.8,50.0
-    .fly The Crossroads >>Fliege nach Das Wegekreuz
+    .fly The Crossroads >>Fliegt nach Crossroads
 step
     .goto The Barrens,51.60,30.90
 	>>Geh nach oben

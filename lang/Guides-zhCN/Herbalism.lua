@@ -4,6 +4,7 @@ RXPGuides.RegisterGuide([[
 #group 专业技能升级
 << Horde
 #name 1-450 草药学 (部落)
+#guideKind profession
 #displayname 1-450 草药学
 
 step << Mage
@@ -53,7 +54,7 @@ step << !Mage
     .skill herbalism,115,1
     .cooldown item,6948,<0,1
 step << !Mage
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .zoneskip Undercity
     .skill herbalism,115,1
 step << !Mage
@@ -80,7 +81,7 @@ step
     .goto Silverpine Forest,45.6,42.6,-1
     .goto Hillsbrad Foothills,21.0,46.2,-1
     >>前往希尔斯布莱德丘陵。如果你靠近边界，就骑马去那里；否则骑马回到瑟伯切尔并飞到塔伦米尔
-    .fly Tarren Mill >> 飞往塔伦米尔，希尔斯布莱德
+    .fly Tarren Mill >> 飞往塔伦米尔
     .zoneskip Hillsbrad Foothills
     .skill herbalism,150,1
 step
@@ -97,7 +98,7 @@ step << Mage
 step << !Mage
     #completewith next
     .goto Hillsbrad Foothills,60.1,18.6
-    .fly Stonard >> 飞往斯通纳德
+    .fly Stonard >> 飞往斯通纳德，悲伤沼泽
     .skill herbalism,225,1
 step
     >>先专注于活根草和皇血草，等技能达到160后再采集枯叶草
@@ -157,7 +158,7 @@ step << !Mage
 step << !Mage
     #completewith next
     .goto Stranglethorn Vale,32.5,29.4
-    .fly Stonard >> 飞往斯通纳德
+    .fly Stonard >> 飞往斯通纳德，悲伤沼泽
     .skill herbalism,300,1
     .zoneskip Swamp of Sorrows
 step
@@ -220,7 +221,7 @@ step << !Mage
     .cooldown item,6948,<0,1
 step << !Mage
     #completewith next
-    .hs >> 炉石返回达拉然
+    .hs >> 炉石返回到达拉然
     .zoneskip Shattrath City
     .skill herbalism,350,1
 step << !Mage
@@ -330,6 +331,7 @@ RXPGuides.RegisterGuide([[
 #group 专业技能升级
 << Alliance
 #name 1-450 草药学 (联盟)
+#guideKind profession
 #displayname 1-450 草药学
 
 

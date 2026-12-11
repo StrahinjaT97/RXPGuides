@@ -38,6 +38,7 @@ def ReadCSV(fileName,validEntries,mapIdField,outputType):
                         mapId = int(v)
                     if column in validEntries:
                         entry[column] = outputType(v)
+                        #print(column,outputType(v))
                 output[mapId] = entry
     return output
 
@@ -174,12 +175,16 @@ for mapId in tMatrix.keys():
     if len(tMatrix[mapId]) > 4:
         mapName = tMatrix[mapId][4]
         mapIds[mapName] = mapId
+        mapIds[str(mapId)] = mapId
 
 def GetMapId(name):
+    name = name.split(",")[0]
     if name in mapIds:
         return mapIds[name]
+    elif name and name.isdigit():
+        return int(name)
     else:
-        print("map not found: ",map)
+        print("map not found: ",name)
         return -1
 
 """
@@ -245,6 +250,7 @@ def GetWorldCoords(map,x,y):
         print('error: ',map,x,y)
 
 
+
 print(FindWorldCoords(41/100,46.13/100,1411))
 
 print(GetWorldCoords("Durotar",41,46.13))
@@ -284,8 +290,8 @@ def update_file_contents(file_path):
         lines = content.splitlines(keepends=True)
 
         for line in lines:
-            # Pattern: ^(\s*\.\w+\s+)([A-Za-z][^,]+),(\d+\.?\d*),(\d+\.?\d*)(.*)$
-            match = re.match(r'^(\s*\.[gpw][oia][tny]\w+\s+)([A-Za-z][^,]+),(\d+\.?\d*),(\d+\.?\d*)(.*)([\r\n]*)$', line)
+            # Pattern: ^(\s*\.\w+\s+)([A-Za-z0-9][^,\/]+),(\d+\.?\d*),(\d+\.?\d*)(.*)$
+            match = re.match(r'^(\s*\.[gpw][oia][tny]\w+\s+)([A-Za-z0-9][^,\/]+),(\d+\.?\d*),(\d+\.?\d*)(.*)([\r\n]*)$', line)
 
             if match:
                 cmd_part = match.group(1)
@@ -304,7 +310,13 @@ def update_file_contents(file_path):
                         # Convert coordinates
                         old_coords = f'{zone_name},{x_coord},{y_coord}'
                         new_coords = GetWorldCoords(zone_name, x_val, y_val)
-                        line = cmd_part + new_coords + suffix + "--c:" + old_coords + line_break
+                        post = line_break
+                        if not new_coords:
+                            print(f"Conversion failed for: {old_coords} in file {file_path}")
+                            new_coords = old_coords  # Fallback to old coordinates
+                        else:
+                            post = "--c:" + old_coords + line_break
+                        line = cmd_part + new_coords + suffix + post
                     except ValueError:
                         pass  # Not a valid number, skip conversion
 

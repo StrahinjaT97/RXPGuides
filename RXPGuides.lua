@@ -1,4 +1,6 @@
 local addonName, addon = ...
+addon.v2 = addon.v2 or {}
+
 addon.startTime = debugprofilestop()
 
 local _G = _G
@@ -168,15 +170,15 @@ addon.gameVersion = gameVersion
 local maxLevel
 addon.enabledLocale = {
     ["enUS"] = false,
-    -- ["deDE"] = true,
-    -- ["esES"] = true,
-    -- ["esMX"] = true,
-    -- ["frFR"] = true,
+    ["deDE"] = true,
+    ["esES"] = true,
+    ["esMX"] = true,
+    ["frFR"] = true,
     -- ["itIT"] = true,
     -- ["koKR"] = true,
-    -- ["ptBR"] = true,
+    ["ptBR"] = true,
     -- ["ruRU"] = true,
-    -- ["zhCN"] = true,
+    ["zhCN"] = true,
     -- ["zhTW"] = true
 }
 
@@ -241,7 +243,6 @@ addon.player = {
     race = select(2, UnitRace("player")),
     faction = select(1,UnitFactionGroup("player")),
     guid = UnitGUID("player"),
-    name = UnitName("player"),
     level = UnitLevel("player"),
     maxlevel = maxLevel,
     season = addon.GetSeason(),
@@ -249,6 +250,12 @@ addon.player = {
     lang = GetLocale():sub(1,2),
     hardcore = C_GameRules and C_GameRules.IsHardcoreActive and C_GameRules.IsHardcoreActive(),
 }
+if addon.game == "FOREVER" then
+    local firstName, lastName = UnitName("player")
+    addon.player.name = fmt("%s %s", firstName, lastName)
+else
+    addon.player.name = UnitName("player")
+end
 addon.player.neutral = addon.player.faction == "Neutral"
 
 addon.generatedSteps = {}
@@ -267,6 +274,7 @@ function addon.Call(label,func,...)
     addon.lastCall = label
     local pass, r1, r2, r3, r4 = pcall(func,...)
     if not pass then
+        if addon.IsSecretValue(r1) then return end
         local msg = r1
         addon.errors[label] = addon.errors[label] or {}
         local count = addon.errors[label][msg] or 0
@@ -400,7 +408,7 @@ end
 
 addon.currrentSkillLevel = currrentSkillLevel
 function addon.GetProfessionLevel()
-    local GetSkillLineInfo = C_SkillInfo and C_SkillInfo.GetSkillLineInfo or _G.SkillLineInfo
+    local GetSkillLineInfo = C_SkillInfo and C_SkillInfo.GetSkillLineInfo or _G.GetSkillLineInfo
     local GetNumSkillLines = C_SkillInfo and C_SkillInfo.GetNumSkillLines or _G.GetNumSkillLines
     local names
     if not (professionNames and professionNames.riding) then
@@ -464,10 +472,6 @@ function addon.UpdateSkillData()
     addon.GetProfessionLevel()
 end
 
-local GetContainerNumSlots = C_Container and C_Container.GetContainerNumSlots or _G.GetContainerNumSlots
-local GetContainerItemID = C_Container and C_Container.GetContainerItemID or _G.GetContainerItemID
-local GetItemSpell = C_Item and C_Item.GetItemSpell or _G.GetItemSpell
-
 function addon.GetSkillLevel(skill, useMaxValue)
     addon.UpdateSkillData()
 
@@ -484,13 +488,11 @@ function addon.GetSkillLevel(skill, useMaxValue)
 
     if skill == "riding" and gameVersion < 20000 and addon.mountIDs then
         local level = -1
-
         for bag = BACKPACK_CONTAINER, NUM_BAG_FRAMES do
-            for slot = 1,GetContainerNumSlots(bag) do
-                local id = GetContainerItemID(bag, slot)
-                local _,spellId = GetItemSpell(id or 0)
-                level = math.max(level,finditem(spellId))
-            end
+            addon.ForEachContainerItem(bag, function(itemID)
+                local spellID = addon.GetItemSpellID(itemID)
+                level = math.max(level, finditem(spellID))
+            end)
         end
         return level
     elseif skill then
@@ -582,6 +584,7 @@ local function ProcessSpells(names, rank)
         return
     end
 
+    local playerLevelMax = GetEffectivePlayerMaxLevel and GetEffectivePlayerMaxLevel() or 90
     local _, race = UnitRace("player")
     local level = UnitLevel("player")
     local entries = {race, addon.player.class}
@@ -589,8 +592,9 @@ local function ProcessSpells(names, rank)
 	local spellsToBuy = {}
     for _, entry in pairs(entries) do
         if addon.defaultSpellList[entry] then
-            for spellLvl, spells in pairs(addon.defaultSpellList[entry]) do
-                if spellLvl <= level then
+            for spellLvl = 1,playerLevelMax do
+                local spells = addon.defaultSpellList[entry][spellLvl]
+                if spells and spellLvl <= level then
                     for i, spellId in ipairs(spells) do
                         if not (spellRequest[spellId] or
                             C_Spell.IsSpellDataCached(spellId)) then
@@ -608,6 +612,9 @@ local function ProcessSpells(names, rank)
                                 end
                             end
                         end
+                    end
+                    if next(spellsToBuy) then
+                        break
                     end
                 end
             end
@@ -659,8 +666,9 @@ local function OnTrainer()
     for spellName, spellRank in pairs(addon.skillList) do
         for id, name in pairs(names) do
             --Handles a specific corner case with professions where the text shown is not equal to the spell name
-            local category = _G.GetTrainerServiceSkillLine(id)
-            if name == spellName or spellName == category then
+            --local category = _G.GetTrainerServiceSkillLine(id)
+            --if name == spellName or spellName == category then
+            if name == spellName then
                 local r = rank[id]
                 r = r and tonumber(r:match("(%d+)")) or 0
                 if (r <= spellRank or spellRank == 0) then
@@ -770,8 +778,8 @@ local function createRewardChoiceIcons()
 
     if not questRewardChoiceIcons["ratio"] then
         questRewardChoiceIcons["ratio"] = _G.QuestInfoRewardsFrame:CreateTexture()
-        questRewardChoiceIcons["ratio"]:SetTexture(addon.v2:IsGuideWindowEnabled() and
-                                                         "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-reward-upgrade" or
+        questRewardChoiceIcons["ratio"]:SetTexture(addon.v2:IsEnabled() and
+                                                         addon.ui.v2:GetTexture("rxp-reward-upgrade") or
                                                          "Interface/AddOns/" .. addonName .. "/Textures/rxp_logo-64")
         questRewardChoiceIcons["ratio"]:SetSize(20, 20)
         questRewardChoiceIcons["ratio"]:SetDrawLayer("OVERLAY", 1)
@@ -781,14 +789,14 @@ local function createRewardChoiceIcons()
 
     if not questRewardChoiceIcons["value"] then
         questRewardChoiceIcons["value"] = _G.QuestInfoRewardsFrame:CreateTexture()
-        questRewardChoiceIcons["value"]:SetTexture(addon.v2:IsGuideWindowEnabled() and
-                                                         "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-reward-gold" or
+        questRewardChoiceIcons["value"]:SetTexture(addon.v2:IsEnabled() and
+                                                         addon.ui.v2:GetTexture("rxp-reward-gold") or
                                                          "Interface/GossipFrame/VendorGossipIcon.blp")
         questRewardChoiceIcons["value"]:SetSize(20, 20)
         questRewardChoiceIcons["value"]:SetDrawLayer("OVERLAY", 1)
     end
 
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         createRewardChoiceGlow(_G.QuestInfoRewardsFrame, questRewardChoiceIcons["ratio"])
         createRewardChoiceGlow(_G.QuestInfoRewardsFrame, questRewardChoiceIcons["value"])
     end
@@ -805,8 +813,8 @@ local function createLogRewardChoiceIcons()
 
     if not questLogRewardChoiceIcons["ratio"] then
         questLogRewardChoiceIcons["ratio"] = _G.QuestLogDetailScrollFrame:CreateTexture()
-        questLogRewardChoiceIcons["ratio"]:SetTexture(addon.v2:IsGuideWindowEnabled() and
-                                                            "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-reward-upgrade" or
+        questLogRewardChoiceIcons["ratio"]:SetTexture(addon.v2:IsEnabled() and
+                                                            addon.ui.v2:GetTexture("rxp-reward-upgrade") or
                                                             "Interface/AddOns/" .. addonName .. "/Textures/rxp_logo-64")
         questLogRewardChoiceIcons["ratio"]:SetSize(20, 20)
         questLogRewardChoiceIcons["ratio"]:SetDrawLayer("OVERLAY", 1)
@@ -816,14 +824,14 @@ local function createLogRewardChoiceIcons()
 
     if not questLogRewardChoiceIcons["value"] then
         questLogRewardChoiceIcons["value"] = _G.QuestLogDetailScrollFrame:CreateTexture()
-        questLogRewardChoiceIcons["value"]:SetTexture(addon.v2:IsGuideWindowEnabled() and
-                                                            "Interface/AddOns/" .. addonName .. "/Textures/v2/rxp-reward-gold" or
+        questLogRewardChoiceIcons["value"]:SetTexture(addon.v2:IsEnabled() and
+                                                            addon.ui.v2:GetTexture("rxp-reward-gold") or
                                                             "Interface/GossipFrame/VendorGossipIcon.blp")
         questLogRewardChoiceIcons["value"]:SetSize(20, 20)
         questLogRewardChoiceIcons["value"]:SetDrawLayer("OVERLAY", 1)
     end
 
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         createRewardChoiceGlow(_G.QuestLogDetailScrollFrame, questLogRewardChoiceIcons["ratio"])
         createRewardChoiceGlow(_G.QuestLogDetailScrollFrame, questLogRewardChoiceIcons["value"])
     end
@@ -848,8 +856,6 @@ local function createLogRewardChoiceIcons()
 
     questLogRewardChoiceIcons["ratio"].isHooked = true
 end
-
-local GetItemInfo = C_Item and C_Item.GetItemInfo or _G.GetItemInfo
 
 local GetQuestLogSelection, GetNumQuestLogChoices = _G.GetQuestLogSelection,
                                                     _G.GetNumQuestLogChoices
@@ -903,26 +909,17 @@ local function evaluateQuestChoices(questID, numChoices, GetQuestItemInfo, GetQu
                 options[i] = itemData
             end
         else
-            local _, _, _, _, itemMinLevel, _, _, _, itemEquipLoc, _, sellPrice, _,
-                itemSubTypeID = GetItemInfo(itemLink)
-
-            -- Build ItemUpgrades object without comparisons
-            options[i] = {
-                itemLink = itemLink,
-                itemSubTypeID = itemSubTypeID,
-                itemEquipLoc = itemEquipLoc,
-                sellPrice = sellPrice,
-                itemMinLevel = itemMinLevel,
-                comparisons = {},
-                isUsable = isUsable
-            }
+            itemData = addon.GetItemData(itemLink) or {}
+            itemData.comparisons = {}
+            itemData.isUsable = isUsable
+            options[i] = itemData
         end
     end
 
     local bestSellOption, bestSellValue = -1, -1
     local bestRatioOption, bestRatioValue = -1, 0
     for choice, data in ipairs(options) do
-        if data.sellPrice > bestSellValue then
+        if data.sellPrice and data.sellPrice > bestSellValue then
             bestSellValue = data.sellPrice
             bestSellOption = choice
         end
@@ -947,7 +944,7 @@ end
 
 local function handleQuestComplete()
     local id = GetQuestID()
-    if not id or id < 0 or addon.questTurnIn[id] == false or addon.disabledQuests[id] then return end
+    if not id or id <= 0 or addon.questTurnIn[id] == false or addon.disabledQuests[id] then return end
 
     local numChoices = GetNumQuestChoices()
 
@@ -1081,6 +1078,8 @@ function addon:QuestAutomation(event, arg1, arg2, arg3)
     if not event then
         if _G.GossipFrame and _G.GossipFrame:IsShown() then
             event = "GOSSIP_SHOW"
+        elseif not (_G.QuestFrame and _G.QuestFrame:IsVisible()) then
+            return
         elseif _G.QuestFrameGreetingPanel and
             _G.QuestFrameGreetingPanel:IsShown() then
             event = "QUEST_GREETING"
@@ -1530,6 +1529,15 @@ function addon:OnInitialize()
     addon.CreateMetaDataTable()
     addon.settings:InitializeSettings()
 
+    if addon.game == "FOREVER" and addon.settings.profile.lootSparkle then
+        addon.settings.profile.lootSparkle = true
+        local SetCVar = _G.SetCVar or C_CVar.SetCVar
+        SetCVar("outlineModeShowLootEffectWhenDisabled", 1)
+        SetCVar("graphicsOutlineMode", 0)
+        SetCVar("OutlineEngineMode", 0)
+        SetCVar("raidGraphicsOutlineMode", 0)
+        SetCVar("RAIDOutlineEngineMode", 0)
+    end
 
     -- Retail has enough helpers and massive UI differences
     if addon.gameVersion < 40000 then
@@ -1563,15 +1571,17 @@ function addon:OnInitialize()
     addon.settings:UpdateMinimapButton()
     addon.settings:SetupMapButton()
     addon.SetupGuideWindow()
-    addon.RenderFrame()
+    addon:UpdateTheme()
     addon.SetupArrow()
     addon.SetupWorldMap()
+    self:SetupFlightHooks()
     addon:CreateActiveItemFrame()
     addon.comms:Setup()
+    addon.orphans:Setup()
     addon.targeting:Setup()
     if addon.talents then addon.talents:Setup() end
     if addon.settings.profile.enableTracker then
-        addon.tracker:SetupTracker()
+        addon.safeCall(addon.tracker.Setup, addon.tracker)
     end
     if addon.tips then addon.tips:Setup() end
     if addon.player.season == 2 then
@@ -1584,9 +1594,6 @@ function addon:OnInitialize()
     addon.RXPFrame:SetScale(addon.settings.profile.windowScale)
     addon.arrowFrame:SetSize(32 * addon.settings.profile.arrowScale,
                              32 * addon.settings.profile.arrowScale)
-    addon.arrowFrame.text:SetFont(addon.font,
-                                  addon.settings.profile.arrowText, "OUTLINE")
-    addon.activeItemFrame:SetScale(addon.settings.profile.activeItemsScale)
 
     addon.v2:Setup()
 
@@ -1807,11 +1814,7 @@ function addon:PLAYER_ENTERING_WORLD(_, isInitialLogin)
         end)
     end
 
-    if addon.ui and addon.ui.v2 and addon.ui.v2.LaunchConfigurator then
-        addon.ui.v2.LaunchConfigurator(true)
-    end
-
-    addon.targeting:Setup()
+    addon.ui.v2.configurator:Open(true)
 end
 --addon:LoadGuideTable(addon.defaultGroupHC, addon.defaultGuideHC)
 function addon:PLAYER_LEAVING_WORLD() addon.isHidden = true end
@@ -2143,7 +2146,7 @@ function addon.LegacyUpdateLoop()
 
             addon.updateStepText = false
 
-            if addon.v2:IsGuideWindowEnabled() then
+            if addon.v2:IsEnabled() then
                 table.wipe(addon.stepUpdateList)
                 addon.updateTipWindow = false
                 addon.v2.events:Trigger("GuideStepsChanged")
@@ -2180,7 +2183,7 @@ function addon.LegacyUpdateLoop()
 
             errorCount = 0
 
-            if addon.v2:IsGuideWindowEnabled() then
+            if addon.v2:IsEnabled() then
                 addon.updateBottomFrame = false
                 addon.RXPFrame.SetStepFrameAnchor()
                 addon.v2.events:Trigger("GuideStepsChanged")
@@ -2239,7 +2242,7 @@ function addon.LegacyUpdateLoop()
     elseif cycle32 == 29 then
         addon.tickers.CycleThirty()
     elseif skip ~= 1 and not guideLoaded and addon.currentGuide and
-           not addon.v2:IsGuideWindowEnabled() then
+           not addon.v2:IsEnabled() then
 
         event = event .. "/istep"
         local max = #addon.currentGuide.steps
@@ -2452,8 +2455,8 @@ function addon.HardcoreToggle()
             addon.settings.profile.hardcore = not hc
         end
         if hc ~= addon.settings.profile.hardcore then
-            addon.RenderFrame()
-            if addon.v2:IsGuideWindowEnabled() then
+            addon:UpdateTheme()
+            if addon.v2:IsEnabled() then
                 addon.v2:UpdateActiveStepTheme()
             end
         end
@@ -2463,11 +2466,10 @@ end
 function addon.GAToggle()
     if RXPCData and addon.farmGuides > 0 then
         RXPCData.GA = not RXPCData.GA
-        addon.RenderFrame()
     else
         RXPCData.GA = false
-        addon.RenderFrame()
     end
+    addon:UpdateTheme()
 end
 
 addon.stepLogic = {}
@@ -2497,8 +2499,14 @@ end
 function addon.stepLogic.PhaseCheck(phase)
 
     if type(phase) == "table" then phase = phase.phase end
-
-    local currentPhase = addon.settings.profile.phase or 6
+    local default = 6
+    if addon.game == "FOREVER" then
+        default = 5
+        if  addon.settings.profile.phase then
+             addon.settings.profile.phase = 5
+        end
+    end
+    local currentPhase = addon.settings.profile.phase or default
 
     if phase and currentPhase then
         local pmin, pmax
@@ -2760,7 +2768,7 @@ function addon:ShowMenu(menu, menuFrame, anchor, x, y, displayMode, autoHideDela
     y = y or 0
     displayMode = displayMode or "MENU"
 
-    local v2GuideWindow = addon.v2:IsGuideWindowEnabled()
+    local v2GuideWindow = addon.v2:IsEnabled()
     local hadV2MenuTheme = menuFrame.rxpV2MenuTheme
     if v2GuideWindow then
         menuFrame.rxpV2MenuTheme = addon.settings.profile.enableV2MenuTheme
@@ -2777,7 +2785,7 @@ function addon:ShowMenu(menu, menuFrame, anchor, x, y, displayMode, autoHideDela
             addon.v2:UpdateMenuTheme(_G.DropDownList1, menuFrame.rxpV2MenuTheme)
         end
 
-        if v2GuideWindow then addon.v2:HookMenuSubmenus("DropDownList") end
+        if v2GuideWindow then addon.v2:HookMenuListFrames("DropDownList") end
     else
         if hadV2MenuTheme then addon.v2:UpdateMenuTheme(_G.L_DropDownList1, false) end
 
@@ -2787,14 +2795,16 @@ function addon:ShowMenu(menu, menuFrame, anchor, x, y, displayMode, autoHideDela
             addon.v2:UpdateMenuTheme(_G.L_DropDownList1, menuFrame.rxpV2MenuTheme)
         end
 
-        if v2GuideWindow then addon.v2:HookMenuSubmenus("L_DropDownList") end
+        if v2GuideWindow then addon.v2:HookMenuListFrames("L_DropDownList") end
     end
 end
 
-addon.v2 = addon.v2 or {}
+addon.ui.v2.configurator = addon:NewModule("GuideConfigurator", addon.ui.v2.configurator)
+
 function addon.v2:Setup()
     addon.v2.events:Setup()
-    if not self:IsGuideWindowEnabled() then return end
+    addon.ui.v2.configurator:Setup()
+    if not self:IsEnabled() then return end
 
     local legacy = addon.RXPFrame
     self:GetGuideWindow()
@@ -2862,7 +2872,7 @@ function addon.v2.events:GuideStepsChanged(_, scheduled)
         end
 
         addon.v2:UpdateGuideWindow()
-    elseif addon.v2:IsGuideWindowEnabled() then
+    elseif addon.v2:IsEnabled() then
         addon:ScheduleTask(addon.v2.events.GuideStepsChanged, false, true)
     end
 end
@@ -2873,12 +2883,12 @@ function addon.v2.events:GuideWindowRefresh(_, change, value)
 
         if window then window:UpdateTheme({}) end
     elseif change == "visibility" then
-        if addon.v2:IsGuideWindowEnabled() then
+        if addon.v2:IsEnabled() then
             local window = addon.v2:GetGuideWindow()
 
             if window then window.frame:SetShown(value) end
         end
-    elseif change == "layout" and addon.v2:IsGuideWindowEnabled() then
+    elseif change == "layout" and addon.v2:IsEnabled() then
         addon.v2:SetActiveStepsFrameAnchor()
     end
 end

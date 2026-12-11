@@ -3171,7 +3171,7 @@ step
     .goto 338,47.022,91.368
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_玛法里奥·怒风|r对话
     .target Malfurion Stormrage
-    .turnin 29203 >> 交任务深入神庙
+    .turnin 29203 >> 交任务 深入神庙
 step
     .isQuestTurnedIn 29203
     >>|cRXP_WARN_你现在应已收到 |cRXP_FRIENDLY_瑟蕾莎·树皮|r 寄来的邮件，内含|r |T514925:0|t[|cRXP_LOOT_烟熏过的坠饰|r]
@@ -4670,7 +4670,7 @@ step
     .goto 338,47.022,91.368
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_玛法里奥·怒风|r对话
     .target Malfurion Stormrage
-    .turnin 29203 >> 交任务深入神庙
+    .turnin 29203 >> 交任务 深入神庙
 step
     .isQuestTurnedIn 29203
     >>|cRXP_WARN_你现在应已收到 |cRXP_FRIENDLY_瑟蕾莎·树皮|r 寄来的邮件，内含|r |T514925:0|t[|cRXP_LOOT_烟熏过的坠饰|r]

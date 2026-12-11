@@ -2,12 +2,12 @@ if GetLocale() ~= "zhCN" then return end
 RXPGuides.RegisterGuide([[
 #tbc
 #version 7
-#group RXP TBC 生存指南 (H)
+#group RXP 燃烧的远征 生存指南 (部落)
 << Horde
 #name 21-24 Stonetalon/The Barrens
 #version 7
 #subgroup RXP TBC Survival Guide 1-30
-#next 24-25 希尔斯布莱德丘陵
+#next 24-25 Hillsbrad Foothills
 
 step
     #completewith MeetingTW
@@ -179,7 +179,7 @@ step << Warlock
 step << Warlock
     .goto Orgrimmar,37.04,59.45
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赞卡沙|r 对话
-    .turnin 1508 >>交任务盲眼卡祖尔
+    .turnin 1508 >>交任务  盲眼卡祖尔
     .accept 1509 >>接受任务多格兰的消息
     .target 赞卡沙
 step << skip --Warlock
@@ -223,7 +223,7 @@ step << Paladin
     #label HanashiWepT
     .goto Orgrimmar,81.53,19.64
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_哈纳什|r 对话
-    .train 197 >>学习双手斧
+    .train 197 >>学习双手斧技能
     .money <0.0950 << Warrior
     .money <0.1 << Paladin
     .target 哈纳什
@@ -237,14 +237,14 @@ step
 step
     .goto The Barrens,51.95,31.58
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_曼科里克|r 对话
-    .accept 899 >>接受任务 复仇的怒火
+    .accept 899 >>接受任务复仇的怒火
     .accept 4921 >>接受任务 在战斗中失踪
     .target 曼科里克
 step
     #optional
     .goto The Barrens,52.26,31.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图加|r 对话
-    .turnin 870 >>交任务  遗忘之池
+    .turnin 870 >>交任务 遗忘之池
     .accept 877 >>接受任务 死水绿洲
     .target 图加·符文图腾
     .isQuestComplete 870
@@ -262,7 +262,7 @@ step
 step << Warlock
     .goto The Barrens,51.93,30.32
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_加兹罗格|r 对话
-    .turnin 1509 >>交任务  多格兰的消息
+    .turnin 1509 >>交任务多格兰的消息
     .accept 1510 >>接受任务 多格兰的消息
     .target 加兹罗格
 step
@@ -318,7 +318,7 @@ step
 step
     #optional
     #completewith LostmyWife
-    >>杀死 |cRXP_ENEMY_Ornery 平原陆行鸟|r。拾取它们的 |cRXP_LOOT_Kidneys|r作为战利品
+    >>Kill |cRXP_ENEMY_Ornery Plainstrider|r. Loot them for their |cRXP_LOOT_Kidneys|r
     .complete 821,2 --Plainstrider Kidney (5)
     .mob 暴躁的平原陆行鸟
 step
@@ -335,14 +335,14 @@ step
     >>击杀 |cRXP_ENEMY_维罗戈|r，拾取他的 |cRXP_LOOT_头颅|r
     >>|cRXP_WARN_每次击杀一个 |cRXP_ENEMY_科卡尔|r 都有几率刷新他|r
     >>|cRXP_WARN_在高人口服务器或新服开启时，最好的做法是在他的刷新点蹲守|r
-    >>|cRXP_WARN_如果无法击杀他，请跳过此步|r
+    >>|cRXP_WARN_Skip this step if you cannot get him|r
     .complete 851,1 --Verog's Head (1)
     .unitscan 狂热的维罗戈
     .isOnQuest 851
 step
     .goto The Barrens,57.39,52.28,60,0
     .goto The Barrens,58.04,53.87
-    >>拾取地上的|cRXP_PICK_被偷走的银币|r
+    >>拾取地上的|cRXP_PICK_[DEPRECATED] 被偷走的银币|r
     .complete 3281,1 --Stolen Silver (1)
 step
     .goto The Barrens,52.60,46.10
@@ -430,8 +430,8 @@ step
     .isOnQuest 883
 step
     .goto The Barrens,44.55,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
-    .accept 878 >>接受任务野猪人的内战
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
+    .accept 878 >>接受任务 野猪人的内战
     .target 碎牙
 step
     #completewith Xroadsturnins2
@@ -447,11 +447,11 @@ step
     .goto The Barrens,51.95,31.58
     .turnin 880 >>交任务  变异的生物
     .accept 1489 >>接受任务哈缪尔·符文图腾
-    .accept 3301 >>接受任务茉拉·符文图腾
+    .accept 3301 >>接受任务 茉拉·符文图腾
     .target 图加·符文图腾
     .goto The Barrens,52.26,31.93
     .turnin 905 >>交任务  在迅猛龙的巢穴里
-    .accept 3261 >>接受任务 乔恩·星眼
+    .accept 3261 >>接受任务 [DEPRECATED in 4.x] 乔恩·星眼
     .target 瑟格拉·黑棘
     .goto The Barrens,52.24,31.01
     .turnin 3281 >>交任务  被偷走的银币
@@ -463,11 +463,11 @@ step
     .turnin 4921 >>交任务在战斗中失踪
     .target 曼科里克
     .goto The Barrens,51.95,31.58
-    .turnin 877 >>交任务  死水绿洲
+    .turnin 877 >>交任务死水绿洲
     .target 图加·符文图腾
     .goto The Barrens,52.26,31.93
     .turnin 905 >>交任务  在迅猛龙的巢穴里
-    .accept 3261 >>接受任务 乔恩·星眼
+    .accept 3261 >>接受任务 [DEPRECATED in 4.x] 乔恩·星眼
     .target 瑟格拉·黑棘
     .goto The Barrens,52.24,31.01
     .turnin 3281 >>交任务  被偷走的银币
@@ -496,8 +496,8 @@ step
     #optional
     #map Stonetalon Mountains
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_希雷斯|r 和 |cRXP_FRIENDLY_玛卡巴|r 对话
-    .turnin 1061 >>交任务  石爪之灵
-    .accept 1062 >>接受任务地精侵略者
+    .turnin 1061 >>交任务石爪之灵
+    .accept 1062 >>接受任务 地精侵略者
     .target 希雷斯·碎石
     .goto The Barrens,35.26,27.88
     .accept 6548 >>接受任务 为我的村庄复仇
@@ -509,8 +509,8 @@ step
     #map Stonetalon Mountains
     .goto The Barrens,35.26,27.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_希雷斯|r 对话
-    .turnin 1061 >>交任务  石爪之灵
-    .accept 1062 >>接受任务地精侵略者
+    .turnin 1061 >>交任务石爪之灵
+    .accept 1062 >>接受任务 地精侵略者
     .target 希雷斯·碎石
 step
     #loop
@@ -539,7 +539,7 @@ step
     .goto The Barrens,35.19,27.79
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_玛卡巴|r 对话
     .turnin 6548 >>交任务  为我的村庄复仇
-    .accept 6629 >>接受任务杀死格鲁迪格·黑云
+    .accept 6629 >>接受任务 杀死格鲁迪格·黑云
     .target 玛卡巴·扁蹄
     .isQuestComplete 6548
 step
@@ -547,7 +547,7 @@ step
     #map Stonetalon Mountains
     .goto The Barrens,35.19,27.79
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_玛卡巴|r 对话
-    .accept 6629 >>接受任务杀死格鲁迪格·黑云
+    .accept 6629 >>接受任务 杀死格鲁迪格·黑云
     .target 玛卡巴·扁蹄
     .isQuestTurnedIn 6548
 step
@@ -558,14 +558,14 @@ step
 step << Warlock
     .goto Stonetalon Mountains,73.25,95.13
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_肯兹格拉|r 对话
-    .turnin 1510 >>交任务  多格兰的消息
-    .accept 1511 >>接受任务 肯兹格拉的伤药
+    .turnin 1510 >>交任务多格兰的消息
+    .accept 1511 >>接受任务肯兹格拉的伤药
     .target 肯兹格拉
 step
     #label BloodFeeders
     .goto Stonetalon Mountains,71.25,95.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_辛吉拉|r 对话
-    .accept 6461 >> 接受任务盗窃的蜘蛛
+    .accept 6461 >> 接受任务 盗窃的蜘蛛
     .target 辛吉拉
 step
     #completewith next
@@ -583,7 +583,7 @@ step
 step
     .goto Stonetalon Mountains,73.48,85.59
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_卡雅|r对话
-    .accept 6523,1 >> 接受任务 保护卡雅
+    .accept 6523,1 >> 接受任务保护卡雅
     .target 卡雅·扁蹄
     .isQuestTurnedIn 6548
 step
@@ -607,7 +607,7 @@ step
 step
     .goto Stonetalon Mountains,59.08,75.70
     >>点击 |cRXP_PICK_通缉布告|r
-    .accept 6284 >>接受任务 贝瑟莱斯
+    .accept 6284 >>接受任务贝瑟莱斯
 step
     #completewith Besseleth1
     >>击杀 |cRXP_ENEMY_深苔毒蜘蛛|r 和 |cRXP_ENEMY_深苔爬行者|r
@@ -642,8 +642,8 @@ step
 step
     .goto Stonetalon Mountains,58.99,62.60
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_其兹|r 对话
-    .turnin 1483 >>交任务  菲兹克斯
-    .accept 1093 >>接受任务超级收割机6000
+    .turnin 1483 >>交任务菲兹克斯
+    .accept 1093 >>接受任务 超级收割机6000
     .target 菲兹克斯
 step
     #completewith BluePrints
@@ -823,7 +823,7 @@ step
     #label JornSkyseerTurnin
     .goto The Barrens,44.85,59.14
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 3261 >>交任务  乔恩·星眼
+    .turnin 3261 >>交任务  [DEPRECATED in 4.x] 乔恩·星眼
     .accept 882 >>接受任务 伊沙姆哈尔
     .target 乔恩·星眼
 step << Warlock
@@ -834,12 +834,12 @@ step << Warlock
     .target 步兵劳格玛
 step
     .goto The Barrens,44.55,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
-    .accept 878 >>接受任务野猪人的内战
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
+    .accept 878 >>接受任务 野猪人的内战
     .target 碎牙
 step << Warlock
     #completewith next
-    >>Kill |cRXP_ENEMY_Bristleback Quilboars|r. Loot them for their |cRXP_LOOT_Tusks|r (NOT TRANSLATED IN :zhCN YET)
+    >>击杀 |cRXP_ENEMY_刺背野猪人|r。拾取它们的 |cRXP_LOOT_獠牙|r
     >>|cRXP_WARN_请保留|r|cRXP_LOOT_你获得的 |T134128:0|t[|r血之碎片|cRXP_WARN_]|r
 	.complete 878,1 --Kill Bristleback Water Seeker (x6)
     .mob 刺背寻水者
@@ -854,7 +854,7 @@ step << Warlock
 step << Warlock
     .goto The Barrens,43.31,47.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_多格兰|r 对话
-    .turnin 1515 >>交任务  多格兰之囚
+    .turnin 1515 >>交任务多格兰之囚
     .accept 1512 >>接受任务爱的礼物
     .target 步兵多格兰
 step
@@ -872,7 +872,7 @@ step
     .goto The Barrens,43.11,48.70,60,0
     .goto The Barrens,43.40,52.22,60,0
     .goto The Barrens,43.00,55.21,60,0
-    >>Kill |cRXP_ENEMY_Bristleback Quilboars|r. Loot them for their |cRXP_LOOT_Tusks|r (NOT TRANSLATED IN :zhCN YET)
+    >>击杀 |cRXP_ENEMY_刺背野猪人|r。拾取它们的 |cRXP_LOOT_獠牙|r
     >>|cRXP_WARN_请保留|r|cRXP_LOOT_你获得的 |T134128:0|t[|r血之碎片|cRXP_WARN_]|r
 	.complete 878,1 --Kill Bristleback Water Seeker (x6)
     .mob 刺背寻水者
@@ -887,7 +887,7 @@ step
 step
     #optional
     #completewith next
-    >>击杀 |cRXP_ENEMY_暴躁的平原陆行鸟|r，拾取它们的 |cRXP_LOOT_Kidneys|r
+    >>Kill |cRXP_ENEMY_Ornery Plainstrider|r. Loot them for their |cRXP_LOOT_Kidneys|r
     .complete 821,2 --Plainstrider Kidney (5)
     .mob 暴躁的平原陆行鸟
 step
@@ -911,7 +911,7 @@ step
     .goto The Barrens,54.32,49.38,50,0
     .goto The Barrens,54.82,49.00,50,0
     .goto The Barrens,55.23,47.96,50,0
-    >>击杀 |cRXP_ENEMY_暴躁的平原陆行鸟|r，拾取它们的 |cRXP_LOOT_Kidneys|r
+    >>Kill |cRXP_ENEMY_Ornery Plainstrider|r. Loot them for their |cRXP_LOOT_Kidneys|r
     .complete 821,2 --Plainstrider Kidney (5)
     .mob 暴躁的平原陆行鸟
 step
@@ -924,7 +924,7 @@ step
 step
     #label TribesTurnin
     .goto The Barrens,44.55,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
     .turnin 878 >>交任务  野猪人的内战
     .accept 5052 >>接受任务 阿迦玛甘的血岩碎片
     .turnin 5052 >>交任务  阿迦玛甘的血岩碎片
@@ -932,8 +932,8 @@ step
     .addquestitem 5075,5052
 step << !Tauren
     .goto The Barrens,44.55,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
-    .aura 16618 >>|cRXP_WARN_使用你的|r |T134128:0|t[|cRXP_LOOT_鲜血 碎片|r |cRXP_WARN_来获取|r |T136022:0|t[经典怀旧服 道具] |cRXP_WARN_从|r |cRXP_FRIENDLY_碎牙|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
+    .aura 16618 >>|cRXP_WARN_Use your|r |T134128:0|t[|cRXP_LOOT_Blood Shards|r |cRXP_WARN_to obtain|r |T136022:0|t[Spirit of the Wind] |cRXP_WARN_from|r |cRXP_FRIENDLY_Mangletooth|r
     >>|cRXP_WARN_如果你已经拥有雷霆崖的飞行点，请跳过此步骤|r
     .itemcount 5075,10
     .train 5118,1 << Hunter --skip step if aspect of the cheetah trained
@@ -965,7 +965,7 @@ step
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_雷霆崖信使斯塔德尔|r对话
 	>>|cRXP_WARN_他在台地附近巡逻，所以你可能需要四处寻找他|r
     .accept 742 >>接受任务灰谷狩猎
-	.unitscan 雷霆崖信使斯塔德尔
+	.unitscan Bluff Runner Windstrider
     .isNotOnQuest 6382
     .isNotOnQuest 235
 step << !Tauren
@@ -988,7 +988,7 @@ step
 step
     .goto Thunder Bluff,78.61,28.55
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_哈缪尔|r 对话
-    .turnin 1489 >> 交任务  哈缪尔·符文图腾
+    .turnin 1489 >> 交任务哈缪尔·符文图腾
     .accept 1490 >> 接受任务 纳拉·蛮鬃
     .dungeon WC
 step
@@ -1002,7 +1002,7 @@ step << Druid
     .goto Thunder Bluff,76.48,27.25
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图拉克|r 对话
     .trainer >> 训练你的职业技能
-    .accept 27 >> 接受任务必修的课程
+    .accept 27 >> 接受任务 必修的课程
     .target 图拉克·符文图腾
 step
     .goto Thunder Bluff,70.4,29.6
@@ -1131,7 +1131,7 @@ step
     .goto Thunder Bluff,61.31,78.25,60 >> 前往猎人高地
 step
     .goto Thunder Bluff,61.53,80.92
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_梅洛|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_梅洛|r
     .accept 1131 >> 接受任务钢齿土狼
     .target 梅洛·石蹄
 step << Hunter
@@ -1163,7 +1163,7 @@ step
     #label TBvisit1
     .goto Thunder Bluff,54.96,51.42
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赞金|r 对话
-    .accept 1195 >> 接受任务 神圣之火
+    .accept 1195 >> 接受任务神圣之火
     .target 赞金·石蹄
 step
     #loop
@@ -1174,7 +1174,7 @@ step
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_雷霆崖信使斯塔德尔|r对话
 	>>|cRXP_WARN_他在台地附近巡逻，所以你可能需要四处寻找他|r
     .accept 742 >>接受任务灰谷狩猎
-	.unitscan 雷霆崖信使斯塔德尔
+	.unitscan Bluff Runner Windstrider
     .isNotOnQuest 6382
     .isNotOnQuest 235
 step
@@ -1190,7 +1190,7 @@ step
     .accept 1095 >>接受任务 新的指示
     .target 斯布特瓦夫
     .goto The Barrens,62.98,37.22
-    .turnin 865 >>交任务  一定是因为角
+    .turnin 865 >>交任务一定是因为角
     .turnin 1069 >>交任务  深苔蜘蛛的卵
     .accept 1491 >>接受任务 智慧饮料
     .target 麦伯克·米希瑞克斯
@@ -1237,7 +1237,7 @@ step << Rogue/Hunter/Warrior/Shaman/Druid
 step
     .goto The Barrens,62.27,38.39
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_德罗恩|r 对话
-    .turnin 821 >>交任务 老陈的空酒桶
+    .turnin 821 >>交任务  老陈的空酒桶
     .target 酿酒师德罗恩
     .isQuestComplete 821
 step << Rogue
@@ -1272,7 +1272,7 @@ step
 step
     .goto The Barrens,51.95,31.58
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_曼科里克|r 对话
-    .turnin 899 >> 交任务  复仇的怒火
+    .turnin 899 >> 交任务复仇的怒火
     .target 曼科里克
 step
     .goto The Barrens,51.10,29.60
@@ -1346,7 +1346,7 @@ step
 step
     .goto The Barrens,44.85,59.14
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_乔恩|r 对话
-    .turnin 884 >>交任务  奥瓦坦卡
+    .turnin 884 >>交任务奥瓦坦卡
     .turnin 907 >>交任务  被激怒的雷霆蜥蜴
     .accept 913 >>接受任务 雷鹰的嘶鸣
     .isOnQuest 884
@@ -1382,7 +1382,7 @@ step
 step
     .goto The Barrens,44.85,59.14
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 884 >>交任务  奥瓦坦卡
+    .turnin 884 >>交任务奥瓦坦卡
     .turnin 913 >>交任务  雷鹰的嘶鸣
     .accept 874 >>接受任务 玛伦·星眼
     .target 乔恩·星眼
@@ -1463,7 +1463,7 @@ step
     .accept 1486 >> 接受任务 变异皮革
     .target 纳尔帕克
     .goto Kalimdor,51.91,55.42
-    .accept 1487 >> 接受任务 清除变异者
+    .accept 1487 >> 接受任务清除变异者
     .target 厄布鲁
     .goto Kalimdor,51.92,55.44
     .dungeon WC
@@ -1777,7 +1777,7 @@ step
     .dungeon WC
 step
     #completewith GShard
-    .hs >> 炉石返回棘齿城
+    .hs >> 使用炉石返回棘齿城
     .use 6948
     .cooldown item,6948,>2,1
     .bindlocation 392,1
@@ -1801,7 +1801,7 @@ step
 step
     .goto The Barrens,63.09,37.61
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_比戈弗兹|r 对话
-    .turnin 959 >> 交任务 港口的麻烦
+    .turnin 959 >> 交任务  港口的麻烦
     .target 起重机操作员比戈弗兹
     .isQuestComplete 959
     .dungeon WC
@@ -1832,15 +1832,15 @@ step
 step
     .goto The Barrens,48.18,32.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_菲拉|r 对话
-    .turnin 6981 >> 交任务 发光的碎片
-    .accept 3369 >> 接受任务 在噩梦中
+    .turnin 6981 >> 交任务发光的碎片
+    .accept 3369 >> 接受任务在噩梦中
     .target 菲拉·古风
     .isOnQuest 6981
     .dungeon WC
 step
     .goto The Barrens,48.18,32.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_菲拉|r 对话
-    .accept 3369 >> 接受任务 在噩梦中
+    .accept 3369 >> 接受任务在噩梦中
     .target 菲拉·古风
     .isQuestTurnedIn 6981
     .dungeon WC
@@ -1848,7 +1848,7 @@ step
     .goto Kalimdor,51.92,55.44
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_厄布鲁|r 对话
     >>|cRXP_WARN_他位于哀嚎洞穴入口上方|r
-    .turnin 1487 >> 交任务 清除变异者
+    .turnin 1487 >> 交任务清除变异者
     .target 厄布鲁
     .isQuestComplete 1487
     .dungeon WC
@@ -1903,10 +1903,10 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_希雷斯|r 和 |cRXP_FRIENDLY_玛卡巴|r 对话
     .turnin 1062 >>交任务地精侵略者
     .timer 4,地精侵略者 剧情
-    .accept 1063 >>接受任务 巫婆长老
+    .accept 1063 >>接受任务巫婆长老
     .target 希雷斯·碎石
     .goto The Barrens,35.26,27.88
-    .turnin 6629 >>交任务  杀死格鲁迪格·黑云
+    .turnin 6629 >>交任务杀死格鲁迪格·黑云
     .turnin 6523 >>交任务保护卡雅
     .accept 6401 >>接受任务卡雅还活着
     .target 玛卡巴·扁蹄
@@ -1919,10 +1919,10 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_希雷斯|r 和 |cRXP_FRIENDLY_玛卡巴|r 对话
     .turnin 1062 >>交任务地精侵略者
     .timer 4,地精侵略者 剧情
-    .accept 1063 >>接受任务 巫婆长老
+    .accept 1063 >>接受任务巫婆长老
     .target 希雷斯·碎石
     .goto The Barrens,35.26,27.88
-    .turnin 6629 >>交任务  杀死格鲁迪格·黑云
+    .turnin 6629 >>交任务杀死格鲁迪格·黑云
     .target 玛卡巴·扁蹄
     .goto The Barrens,35.19,27.79
     .isQuestComplete 6629
@@ -1932,7 +1932,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_希雷斯|r 和 |cRXP_FRIENDLY_玛卡巴|r 对话
     .turnin 1062 >>交任务地精侵略者
     .timer 4,地精侵略者 剧情
-    .accept 1063 >>接受任务 巫婆长老
+    .accept 1063 >>接受任务巫婆长老
     .target 希雷斯·碎石
     .goto The Barrens,35.26,27.88
     .turnin 6523 >>交任务保护卡雅
@@ -1946,7 +1946,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_希雷斯|r 对话
     .turnin 1062 >>交任务地精侵略者
     .timer 4,地精侵略者 剧情
-    .accept 1063 >>接受任务 巫婆长老
+    .accept 1063 >>接受任务巫婆长老
     .goto The Barrens,35.26,27.88
     .target 希雷斯·碎石
 step
@@ -1957,7 +1957,7 @@ step
 step
     .goto Stonetalon Mountains,71.25,95.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_辛吉拉|r 对话
-    .turnin 6461 >>交任务盗窃的蜘蛛
+    .turnin 6461 >>交任务  盗窃的蜘蛛
     .target 辛吉拉
 step
     #completewith next
@@ -1987,7 +1987,7 @@ step
 step
     .goto Stonetalon Mountains,47.20,61.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_马格兰|r 对话
-	.turnin 6284 >>交任务  贝瑟莱斯
+	.turnin 6284 >>交任务贝瑟莱斯
     .target 马格兰
 step
     .goto Stonetalon Mountains,47.46,58.37
@@ -2039,41 +2039,41 @@ step
     .isQuestAvailable 6442
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r, |cRXP_FRIENDLY_凯朗|r, |cRXP_FRIENDLY_米苏瓦|r 和 |cRXP_FRIENDLY_玛鲁凯|r 对话
-    .turnin 6562 >>交任务  帮助耶努萨克雷
-    .accept 6563 >>接受任务 阿库麦尔的精华
+    .turnin 6562 >>交任务帮助耶努萨克雷
+    .accept 6563 >>接受任务阿库麦尔的精华
     .accept 6921 >>接受任务废墟之间
     .target 耶努萨克雷
     .goto Ashenvale,11.56,34.29
-    .accept 216 >>接受任务 蓟皮熊怪的麻烦
+    .accept 216 >>接受任务蓟皮熊怪的麻烦
     .target 卡拉恩·阿玛卡
     .goto Ashenvale,11.90,34.53
     .accept 6462 >>接受任务巨魔符咒
     .target 米苏瓦
     .goto Ashenvale,11.65,34.85
-    .accept 6442 >>接受任务 佐拉姆海岸的纳迦
+    .accept 6442 >>接受任务佐拉姆海岸的纳迦
     .target 玛鲁凯
     .goto Ashenvale,11.69,34.90
     .dungeon BFD
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r, |cRXP_FRIENDLY_凯朗|r, |cRXP_FRIENDLY_米苏瓦|r 和 |cRXP_FRIENDLY_玛鲁凯|r 对话
-    .turnin 6562 >>交任务  帮助耶努萨克雷
-    .accept 6563 >>接受任务 阿库麦尔的精华
+    .turnin 6562 >>交任务帮助耶努萨克雷
+    .accept 6563 >>接受任务阿库麦尔的精华
     .target 耶努萨克雷
     .goto Ashenvale,11.56,34.29
-    .accept 216 >>接受任务 蓟皮熊怪的麻烦
+    .accept 216 >>接受任务蓟皮熊怪的麻烦
     .target 卡拉恩·阿玛卡
     .goto Ashenvale,11.90,34.53
     .accept 6462 >>接受任务巨魔符咒
     .target 米苏瓦
     .goto Ashenvale,11.65,34.85
-    .accept 6442 >>接受任务 佐拉姆海岸的纳迦
+    .accept 6442 >>接受任务佐拉姆海岸的纳迦
     .target 玛鲁凯
     .goto Ashenvale,11.69,34.90
     .dungeon !BFD
 step
     .goto Ashenvale,12.06,34.63
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_穆格拉什|r 对话
-    >>|cRXP_WARN_这将启动一个护送任务。要非常小心！|cRXP_ENEMY_ Vorsha|r 打得很猛|r
+    >>|cRXP_WARN_This will start an escort quest. Be VERY careful! |cRXP_ENEMY_Vorsha|r hits very hard|r
     .accept 6641,1 >> 接受任务鞭笞者沃尔沙
     .target 穆格拉什
     .group 2
@@ -2158,15 +2158,15 @@ step
     .goto Kalimdor,44.53,34.86,20,0
     >>击杀 |cRXP_ENEMY_黑暗深渊海潮祭司|r，并拾取她们的 |T134332:0|t[|cRXP_LOOT_潮湿便笺|r]，使用它来开启任务
     .collect 16790,1,6564 --Collect Damp Note (1)
-    .accept 6564 >> 接受任务 上古之神的仆从
+    .accept 6564 >> 接受任务上古之神的仆从
     .mob 黑暗深渊海潮祭司
     .use 16790
 step
     #completewith EnterBFD
     .goto Ashenvale,11.56,34.29,0
-    >>|cRXP_WARN_Optionally talk to|r |cRXP_FRIENDLY_Je'neu Sancrea|r |cRXP_WARN_back at Zoram'gar Outpost to get another BFD follow-up quest|r (NOT TRANSLATED IN :zhCN YET)
-    .turnin 6564 >>交任务  上古之神的仆从
-    .accept 6565 >>接受任务 上古之神的仆从
+    >>|cRXP_WARN_可选择返回佐拉姆加前哨站与|r |cRXP_FRIENDLY_耶努萨克雷|r |cRXP_WARN_对话，接取另一个黑暗深渊的后续任务|r
+    .turnin 6564 >>交任务上古之神的仆从
+    .accept 6565 >>接受任务上古之神的仆从
     .target 耶努萨克雷
     .dungeon BFD
 step
@@ -2190,7 +2190,7 @@ step
     .dungeon BFD
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_斥候塞尔瑞德|r 对话
-    .accept 6561 >>接受任务 黑暗深渊中的恶魔
+    .accept 6561 >>接受任务黑暗深渊中的恶魔
     .target 斥候塞尔瑞德
     .dungeon BFD
 step
@@ -2226,7 +2226,7 @@ step
     .dungeon BFD
 step
     #completewith BFDTurnins
-    .zone Ashenvale >>Exit the dungeon (NOT TRANSLATED IN :zhCN YET)
+    .zone Ashenvale >>离开地下城
     >>|cRXP_WARN_如果你愿意，可以先|r击杀 |cRXP_ENEMY_|r阿库麦尔|cRXP_WARN_。这是副本的最终首领|r
     .dungeon BFD
 step
@@ -2236,26 +2236,26 @@ step
 step
     .goto Ashenvale,12.22,34.21
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_战歌信使|r 对话
-    .turnin 6641 >>交任务鞭笞者沃尔沙
-    .target 召火者阿库鲁
+    .turnin 6641 >>交任务  鞭笞者沃尔沙
+    .target Warsong Runner
     .isQuestComplete 6641
     .group
 step
     .goto Ashenvale,11.69,34.90
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_玛鲁凯|r 对话
     .turnin 6442 >>交任务佐拉姆海岸的纳迦
-    .target 纳拉杜
+    .target Marukai
     .isQuestComplete 6641
 step
     .goto Ashenvale,11.56,34.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r 对话
-    .turnin 6563 >>交任务  阿库麦尔的精华
-    .turnin 6564 >>交任务  上古之神的仆从
+    .turnin 6563 >>交任务阿库麦尔的精华
+    .turnin 6564 >>交任务上古之神的仆从
     .target 耶努萨克雷
 step
     .goto Ashenvale,11.56,34.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r 对话
-    .turnin 6565 >>交任务  上古之神的仆从
+    .turnin 6565 >>交任务上古之神的仆从
     .target 耶努萨克雷
     .dungeon BFD
     .isQuestComplete 6565
@@ -2283,7 +2283,7 @@ step
 step
     .goto Ashenvale,12.22,34.21
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_战歌信使|r 对话
-    .turnin 6641 >>交任务鞭笞者沃尔沙
+    .turnin 6641 >>交任务  鞭笞者沃尔沙
     .target Warsong Runner
     .isQuestComplete 6641
     .group
@@ -2297,8 +2297,8 @@ step
     #label Zoram2
     .goto Ashenvale,11.56,34.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r 对话
-    .turnin 6563 >>交任务  阿库麦尔的精华
-    .turnin 6564 >>交任务  上古之神的仆从
+    .turnin 6563 >>交任务阿库麦尔的精华
+    .turnin 6564 >>交任务上古之神的仆从
     .target 耶努萨克雷
 step << Druid
     #completewith next
@@ -2337,12 +2337,12 @@ step << Druid
 step << Druid
     .goto Moonglade,36.52,40.10
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_塔加里|r 对话
-    .turnin 28 >> 交任务 湖中试炼
+    .turnin 28 >> 交任务湖中试炼
     .accept 30 >> 接受任务 海狮试炼
     .target 塔加里
 step
     #completewith JourneytoTM
-    .destroy 16784>>|cRXP_WARN_Delete your remaining|r |T134133:0|t[|cRXP_LOOT_Sapphire of Aku'Mai|r] |cRXP_WARN_as they're no longer needed|r (NOT TRANSLATED IN :zhCN YET)
+    .destroy 16784>>|cRXP_WARN_摧毁你剩余的|r |T134133:0|t[|cRXP_LOOT_阿库麦尔蓝宝石|r] |cRXP_WARN_，因为你不再需要它们了|r
 step
     #completewith JourneytoTM
     .hs >> 使用炉石返回雷霆崖
@@ -2366,13 +2366,13 @@ step
     .goto Thunder Bluff,69.88,30.90
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_玛加萨|r 对话
     .turnin 1063 >>交任务巫婆长老
-    .accept 1064 >>接受任务 被遗忘者的援助
+    .accept 1064 >>接受任务被遗忘者的援助
     .timer 6,长者 剧情
     .target 玛加萨·恐怖图腾
 step
     .goto Thunder Bluff,75.65,31.57
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_纳拉|r 对话
-    .turnin 914 >>交任务  尖牙德鲁伊
+    .turnin 914 >>交任务尖牙德鲁伊
     .target 纳拉·蛮鬃
     .isQuestComplete 914
     .dungeon WC
@@ -2432,7 +2432,7 @@ step
     #label DockTrouble
     .goto The Barrens,63.09,37.61
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_比戈弗兹|r 对话
-    .turnin 959 >> 交任务 港口的麻烦
+    .turnin 959 >> 交任务  港口的麻烦
     .target 起重机操作员比戈弗兹
     .isQuestComplete 959
     .dungeon !WC
@@ -2444,7 +2444,7 @@ step << Shaman
     .target 水之先知伊斯伦
     .goto The Barrens,65.83,43.78
     .turnin 874 >>交任务  玛伦·星眼
-    .accept 873 >>接受任务依沙瓦克
+    .accept 873 >>接受任务 依沙瓦克
     .target 玛伦·星眼
     .goto The Barrens,65.83,43.86
     .isOnQuest 1529
@@ -2455,7 +2455,7 @@ step << Shaman
     .target 水之先知伊斯伦
     .goto The Barrens,65.83,43.78
     .turnin 874 >>交任务  玛伦·星眼
-    .accept 873 >>接受任务依沙瓦克
+    .accept 873 >>接受任务 依沙瓦克
     .target 玛伦·星眼
     .goto The Barrens,65.83,43.86
     .isOnQuest 1528
@@ -2466,7 +2466,7 @@ step << Shaman
     .target 水之先知伊斯伦
     .goto The Barrens,65.83,43.78
     .turnin 874 >>交任务  玛伦·星眼
-    .accept 873 >>接受任务依沙瓦克
+    .accept 873 >>接受任务 依沙瓦克
     .target 玛伦·星眼
     .goto The Barrens,65.83,43.86
     .isQuestTurnedIn 1529
@@ -2478,7 +2478,7 @@ step << Shaman
     .target 水之先知伊斯伦
     .goto The Barrens,65.83,43.78
     .turnin 874 >>交任务  玛伦·星眼
-    .accept 873 >>接受任务依沙瓦克
+    .accept 873 >>接受任务 依沙瓦克
     .target 玛伦·星眼
     .goto The Barrens,65.83,43.86
     .isQuestTurnedIn 1528
@@ -2598,7 +2598,7 @@ step << Rogue
     .train 1856 >> 学习 |T132331:0|t[消失]
     .train 1725 >> 学习 |T132289:0|t[扰乱]
     .train 1785 >> 学习 |T132320:0|t[潜行 等级2]
-    .accept 2460 >>接受任务 碎手军礼
+    .accept 2460 >>接受任务碎手军礼
     .target 申苏尔
 step << Rogue
     .goto Orgrimmar,43.05,53.73
@@ -2680,7 +2680,7 @@ step << Rogue
 step << Rogue/Druid
     #completewith MissionProbable
     .goto The Barrens,57.63,7.48,120,0
-    .subzone 382 >> Travel to The Sludge Fen (NOT TRANSLATED IN :zhCN YET)
+    .subzone 382 >> 前往淤泥沼泽
     .isOnQuest 30 << Druid
 step << Druid
     .goto The Barrens,56.67,8.32
@@ -2697,7 +2697,7 @@ step << Rogue
 step << Rogue
     .goto The Barrens,55.44,5.56
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |r|cRXP_FRIENDLY_工头费苏勒|r 对话
-    .turnin 2458 >>交任务  卧底密探
+    .turnin 2458 >>交任务卧底密探
     .accept 2478 >>接受任务基本不可能的任务
     .target 工头费苏勒
 step << Rogue/Druid
@@ -2826,7 +2826,7 @@ step << Rogue
 step << skip --!Shaman
     .goto Orgrimmar,54.10,68.42
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_旅店老板格雷什卡|r 对话
-    .home >> 将你的炉石设置到奥格瑞玛
+    .home >> 将你的炉石绑在铁炉堡
 	.target 旅店老板格雷什卡
     .bindlocation 1637
     .train 3567,1 << Mage --Skips if Teleport Orgrimmar is trained
@@ -2861,9 +2861,9 @@ step
 RXPGuides.RegisterGuide([[
 #tbc
 #version 7
-#group RXP TBC 生存指南 (H)
+#group RXP 燃烧的远征 生存指南 (部落)
 << Horde
-#name 24-25 希尔斯布莱德丘陵
+#name 24-25 Hillsbrad Foothills
 #version 7
 #subgroup RXP TBC Survival Guide 1-30
 #next 25-27 South Barrens
@@ -2906,8 +2906,8 @@ step << Mage
     .zoneskip Undercity
 step << !Undead
     .goto Undercity,63.25,48.56
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_迈克尔 |r 对话
-    .fp Undercity >> 获得幽暗城的飞行路径
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_麦克尔|r 对话
+    .fp Undercity >> 获取幽暗城的飞行路线
     .target 迈克尔·加勒特
     .isQuestAvailable 9621 << BloodElf
     .isQuestAvailable 9812 << !BloodElf
@@ -2964,7 +2964,7 @@ step
     .target 药剂师伦弗利尔
 step
     .goto Silverpine Forest,43.43,40.85
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Hadrec|r downstairs in the crypt (NOT TRANSLATED IN :zhCN YET)
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与楼下地穴中的 |cRXP_FRIENDLY_高级执行官哈德瑞克|r 对话
     .accept 1098 >>接受任务影牙城堡里的亡灵哨兵
     .target 高级执行官哈德瑞克
     .dungeon SFK
@@ -3865,7 +3865,7 @@ step
 RXPGuides.RegisterGuide([[
 #tbc
 #version 7
-#group RXP TBC 生存指南 (H)
+#group RXP 燃烧的远征 生存指南 (部落)
 << Horde
 #name 25-27 South Barrens
 #version 7
@@ -3910,7 +3910,7 @@ step << Druid
     .goto Thunder Bluff,76.48,27.25
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图拉克|r 对话
     .trainer >> 训练你的职业技能
-    .turnin 31 >> 交任务 水栖形态
+    .turnin 31 >> 交任务水栖形态
     .target 图拉克·符文图腾
 step << Hunter
     .goto Thunder Bluff,46.98,45.69
@@ -3985,7 +3985,7 @@ step
 step
     .goto Thunder Bluff,54.96,51.42
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赞金|r 对话
-    .accept 1195 >> 接受任务 神圣之火
+    .accept 1195 >> 接受任务神圣之火
     .target 赞金·石蹄
 step
     #label FlytoCampT2
@@ -3997,7 +3997,7 @@ step
     .zoneskip The Barrens
 step
     .goto The Barrens,44.55,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
     .accept 879 >> 接受任务内奸
     .target 碎牙
     .isQuestTurnedIn 5052
@@ -4075,7 +4075,7 @@ step
     .collect 5138,1,897 --Collect Harvester's Head
     .accept 897 >>接受任务 收割者
     .use 5138
-    .unitscan 卡德加
+    .unitscan Silithid Harvester
 step
     #label SilithidEggs
     #loop
@@ -4145,8 +4145,8 @@ step
     >>击杀 |cRXP_ENEMY_钢鬃战士|r，并拾取他们的 |T134955:0|t[|cRXP_LOOT_钢鬃大盾|r]
     >>|cRXP_WARN_这些 |cRXP_ENEMY_钢鬓捕猎者|r 是潜行状态|r
     .collect 5093,1,893,1 --Collect Razormane Backstabber
-    .mob 卡德加的仆从
-    .mob |Tinterface/worldmap/chatbubble_64grey.blp:20|t与 卡德加 对话
+    .mob +Razormane Stalker
+    .mob +Razormane Pathfinder
     .collect 5092,1,893,1 --Charred Razormane Wand
     .mob 钢鬃先知
     .collect 5094,1,893,1 --Collect Razormane War Shield
@@ -4460,7 +4460,7 @@ step
     .goto The Barrens,44.86,59.13
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_乔恩|r 对话
     .accept 884 >>接受任务 奥瓦坦卡
-    .turnin 884 >>交任务  奥瓦坦卡
+    .turnin 884 >>交任务奥瓦坦卡
     .itemcount 5102,1
     .target 乔恩·星眼
 step
@@ -4486,7 +4486,7 @@ step
     .isQuestTurnedIn 913
 step
     .goto The Barrens,44.54,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
     .turnin 879 >> 交任务内奸
     .accept 906 >> 接受任务内奸
     .target 碎牙
@@ -4494,7 +4494,7 @@ step
 step
     #optional
     .goto The Barrens,44.54,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
     .accept 906 >> 接受任务内奸
     .target 碎牙
     .isQuestTurnedIn 879
@@ -4530,9 +4530,9 @@ step
     .isQuestAvailable 1096
 step << Rogue
     .goto The Barrens,51.39,30.20
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_哈拉玛|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与|cRXP_FRIENDLY_哈拉玛|r 对话
     .vendor >>备足 |T134387:0|t[闪光粉] |cRXP_BUY_和用来制作|r |T132273:0|t[速效毒药] |cRXP_BUY_的材料|r
-    .target +穆玛基酋长
+    .target Hula'mahi
     .subzoneskip 380,1
 step
     #label XroadsEnd --hidden step for #completewith
@@ -4548,7 +4548,7 @@ step << Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_与|r |cRXP_FRIENDLY_特拉克根|r 对话
     >>|cRXP_BUY_从他那里|r购买|cRXP_BUY_ |T132382:0|t[锐锋箭]|r
     .collect 3030,1800,874,1 << Hunter --Razor Arrow (1800)
-    .target *泥沼游荡者
+    .target Trak'gend
     --VV Add hunter training
 step << Hunter
     #completewith IshaAwak
@@ -4568,7 +4568,7 @@ step
     .goto The Barrens,65.84,43.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_玛伦|r 对话
     .turnin 874 >>交任务  玛伦·星眼
-    .accept 873 >>接受任务依沙瓦克
+    .accept 873 >>接受任务 依沙瓦克
     .target 玛伦·星眼
     .isQuestTurnedIn 913
 step
@@ -4695,11 +4695,12 @@ step << Warlock
 step << Priest/Warlock
     .goto Orgrimmar,44.16,48.45
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_与|r |cRXP_FRIENDLY_卡提斯|r |cRXP_BUY_对话。购买一把|r |T135466:0|t[致命魔杖] |cRXP_BUY_从她那里|r
-    .collect 5347,1,6544,1 --Collect Pestilent Wand (1)
+    .collect 5347,1 --Collect Pestilent Wand (1)
     .money <1.5713
     .itemStat 18,QUALITY,<7
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<26.9
     .target 卡提斯
+    .zoneskip Orgrimmar,1
 step << Hunter
     .goto Orgrimmar,66.05,18.52
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_奥玛克|r 对话
@@ -4754,7 +4755,7 @@ step
 RXPGuides.RegisterGuide([[
 #tbc
 #version 7
-#group RXP TBC 生存指南 (H)
+#group RXP 燃烧的远征 生存指南 (部落)
 << Horde
 #name 27-29级 灰谷
 #version 7
@@ -4766,20 +4767,25 @@ step
     #ah
     .goto Orgrimmar,55.59,62.92
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_萨苏恩|r 对话
-    >>|cRXP_BUY_从拍卖行购买|r |T134332:0|t|T134332:0|t[切割机操作手册页]|cRXP_BUY_（如果有货的话）|r --Shredder Operating Manual Page 1-12
+    >>|cRXP_BUY_如果拍卖行有货|r |cRXP_BUY_，直接购买剩下的|r |T134332:0|t[伐木机操作手册的书页] --Shredder Operating Manual Page 1-12
+    >>|cRXP_WARN_把它们组合成|r |T133677:0|t[|cRXP_LOOT_伐木机操作手册|r]
+    >>|cRXP_WARN_如果你无法获得全部，请跳过次步骤|r
 	.target 拍卖师萨苏恩
-	.collect 16645,1,6504,1 -- Page 1
-    .collect 16646,1,6504,1 -- Page 2
-    .collect 16647,1,6504,1 -- Page 3
-    .collect 16648,1,6504,1 -- Page 4
-    .collect 16649,1,6504,1 -- Page 5
-    .collect 16650,1,6504,1 -- Page 6
-    .collect 16651,1,6504,1 -- Page 7
-    .collect 16652,1,6504,1 -- Page 8
-    .collect 16653,1,6504,1 -- Page 9
-    .collect 16654,1,6504,1 -- Page 10
-    .collect 16655,1,6504,1 -- Page 11
-    .collect 16656,1,6504,1 -- Page 12
+    .collect 16642,1,6504,1 --Shredder Operating Manual - Chapter 1
+    .collect 16643,1,6504,1 --Shredder Operating Manual - Chapter 2
+    .collect 16644,1,6504,1 --Shredder Operating Manual - Chapter 3
+	--.collect 16645,1,6504,1 -- Page 1
+    --.collect 16646,1,6504,1 -- Page 2
+    --.collect 16647,1,6504,1 -- Page 3
+    --.collect 16648,1,6504,1 -- Page 4
+    --.collect 16649,1,6504,1 -- Page 5
+    --.collect 16650,1,6504,1 -- Page 6
+    --.collect 16651,1,6504,1 -- Page 7
+    --.collect 16652,1,6504,1 -- Page 8
+    --.collect 16653,1,6504,1 -- Page 9
+    --.collect 16654,1,6504,1 -- Page 10
+    --.collect 16655,1,6504,1 -- Page 11
+    --.collect 16656,1,6504,1 -- Page 12
 step
     #completewith next
     .goto Orgrimmar,26.22,61.58,80,0
@@ -4877,7 +4883,7 @@ step << Hunter
     .goto Ashenvale,68.59,60.53,50,0
     .goto Ashenvale,66.62,62.81,50,0
     .goto Ashenvale,65.31,64.65,50,0
-    .train 16830 >>|cRXP_WARN_对 |r老灰谷熊|cRXP_WARN_ |cRXP_ENEMY_施放 |T132164:0|t[驯服野兽]|r。使用它攻击怪物以学习 |T132140:0|t[爪击(等级4) |r
+    .train 16830 >>|cRXP_WARN_Cast|r |T132164:0|t[Tame Beast] |cRXP_WARN_on a |cRXP_ENEMY_Elder Ashenvale Bear|r. Attack mobs with it to learn|r |T132140:0|t[Claw (Rank 4)]
     .mob 老灰谷熊
     .train 17264 >>|cRXP_WARN_对 |r鬼爪狼王|cRXP_WARN_ |cRXP_ENEMY_|r 施放 |T132164:0|t[驯服野兽]。使用它攻击怪物以学习 |T132278:0|t[撕咬(等级4)]|r
     .mob 幽爪前锋
@@ -4891,7 +4897,7 @@ step << Hunter
     .goto Ashenvale,68.59,60.53,50,0
     .goto Ashenvale,66.62,62.81,50,0
     .goto Ashenvale,65.31,64.65,50,0
-    .train 16830 >>|cRXP_WARN_对 |r老灰谷熊|cRXP_WARN_ |cRXP_ENEMY_施放 |T132164:0|t[驯服野兽]|r。使用它攻击怪物以学习 |T132140:0|t[爪击(等级4) |r
+    .train 16830 >>|cRXP_WARN_Cast|r |T132164:0|t[Tame Beast] |cRXP_WARN_on a |cRXP_ENEMY_Elder Ashenvale Bear|r. Attack mobs with it to learn|r |T132140:0|t[Claw (Rank 4)]
     .mob 老灰谷熊
     .link https://www.wow-petopia.com/classic/training.php >> |cRXP_WARN_点击此处了解更多关于宠物训练的信息|r
     .xp >27,1 --Ghostpaw Alphas are lvl 27-28
@@ -4959,7 +4965,7 @@ step
     .goto Ashenvale,68.34,75.30
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_托雷克|r 对话以开始护送任务
     >>|cRXP_FRIENDLY_托雷克|r |cRXP_WARN_重生时间为 5 分钟|r
-    .accept 6544 >> 接受任务托雷克的突袭
+    .accept 6544,1 >> 接受任务托雷克的突袭
     .target 托雷克
 step
     .goto Ashenvale,66.08,74.50,60,0
@@ -4973,11 +4979,12 @@ step
     .mob 银翼战士
     .mob 银翼哨兵
     .unitscan 杜瑞尔·月火
+    .isOnQuest 6544
 step
     .goto Ashenvale,59.73,62.81,80,0
     .goto Ashenvale,62.99,44.16,50 >> 前往夜行蜘蛛洞的西侧入口
     >>|cRXP_WARN_小心！一名 35 级的|r |cRXP_ENEMY_游荡的守护古树|r |cRXP_WARN_（PVP 精英）可能会在该区域巡逻！|r
-    .unitscan These are very small statues. They can be hard to spot
+    .unitscan Wandering Protector
     .subzoneskip 428
     .isOnQuest 6441
 step
@@ -5283,7 +5290,7 @@ step
     .line Ashenvale,71.46,70.10,72.08,70.47,72.50,70.60,72.94,70.67,73.33,70.61,74.36,70.10,74.86,70.06,75.26,69.96,75.94,69.80,76.11,68.95,76.93,68.04,77.35,66.96,77.60,66.33,77.93,65.93,78.24,65.72
     >>击杀 |cRXP_ENEMY_锐爪鹰|r，并拾取他的 |T136063:0|t[|cRXP_LOOT_锐爪鹰的爪子|r]，使用它来接取任务
     >>|cRXP_WARN_小心！|r |cRXP_ENEMY_锐爪鹰|r |cRXP_WARN_是31级并会在周围巡逻。如果你很难击杀它，可以将它风筝回碎木哨岗或被遗忘者营地。如果你这样做，确保对它造成 50% 以上伤害才能获得任务进度|r
-    >>|cRXP_WARN_Skip this if you are unable to kill him|r (NOT TRANSLATED IN :zhCN YET)
+    >>|cRXP_WARN_如果你无法击杀他，跳过这个|r
     .collect 16305,1,2 --Sharptalon's Claw (1)
     .accept 2 >> 接受任务尖爪的爪子
     .unitscan 尖爪
@@ -5293,6 +5300,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_埃尔托格|r 对话
     .turnin 6544 >> 交任务托雷克的突袭
     .target 埃尔托格·怒齿
+    .isQuestComplete 6544
 step
     .goto Ashenvale,73.78,61.46
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_塞娜尼|r 对话
@@ -5351,7 +5359,7 @@ step << Hunter
     .goto Ashenvale,68.59,60.53,50,0
     .goto Ashenvale,66.62,62.81,50,0
     .goto Ashenvale,65.31,64.65,50,0
-    .train 16830 >>|cRXP_WARN_对 |r老灰谷熊|cRXP_WARN_ |cRXP_ENEMY_施放 |T132164:0|t[驯服野兽]|r。使用它攻击怪物以学习 |T132140:0|t[爪击(等级4) |r
+    .train 16830 >>|cRXP_WARN_Cast|r |T132164:0|t[Tame Beast] |cRXP_WARN_on a |cRXP_ENEMY_Elder Ashenvale Bear|r. Attack mobs with it to learn|r |T132140:0|t[Claw (Rank 4)]
     .mob 老灰谷熊
     .train 17264 >>|cRXP_WARN_对 |r鬼爪狼王|cRXP_WARN_ |cRXP_ENEMY_|r 施放 |T132164:0|t[驯服野兽]。使用它攻击怪物以学习 |T132278:0|t[撕咬(等级4)]|r
     .mob 幽爪前锋
@@ -5365,7 +5373,7 @@ step << Hunter
     .goto Ashenvale,68.59,60.53,50,0
     .goto Ashenvale,66.62,62.81,50,0
     .goto Ashenvale,65.31,64.65,50,0
-    .train 16830 >>|cRXP_WARN_对 |r老灰谷熊|cRXP_WARN_ |cRXP_ENEMY_施放 |T132164:0|t[驯服野兽]|r。使用它攻击怪物以学习 |T132140:0|t[爪击(等级4) |r
+    .train 16830 >>|cRXP_WARN_Cast|r |T132164:0|t[Tame Beast] |cRXP_WARN_on a |cRXP_ENEMY_Elder Ashenvale Bear|r. Attack mobs with it to learn|r |T132140:0|t[Claw (Rank 4)]
     .mob 老灰谷熊
     .link https://www.wow-petopia.com/classic/training.php >> |cRXP_WARN_点击此处了解更多关于宠物训练的信息|r
     .xp >26,1 --Ghostpaw Alphas are lvl 27-28
@@ -5395,9 +5403,9 @@ step
     .goto Ashenvale,11.56,34.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r 对话
     .turnin 824 >> 交任务大地之环的耶努萨克雷
-    .accept 6563 >> 接受任务 阿库麦尔的精华
+    .accept 6563 >> 接受任务阿库麦尔的精华
     .accept 6921 >> 接受任务废墟之间
-    .accept 6565 >> 接受任务 上古之神的仆从
+    .accept 6565 >> 接受任务上古之神的仆从
     .target 耶努萨克雷
     .dungeon BFD
     .isQuestTurnedIn 6564
@@ -5405,7 +5413,7 @@ step
     .goto Ashenvale,11.56,34.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r 对话
     .turnin 824 >> 交任务大地之环的耶努萨克雷
-    .accept 6563 >> 接受任务 阿库麦尔的精华
+    .accept 6563 >> 接受任务阿库麦尔的精华
     .accept 6921 >> 接受任务废墟之间
     .target 耶努萨克雷
     .dungeon BFD
@@ -5436,7 +5444,7 @@ step
     .goto Kalimdor,44.53,34.86,20,0
     >>击杀 |cRXP_ENEMY_黑暗深渊海潮祭司|r，并拾取她们的 |T134332:0|t[|cRXP_LOOT_潮湿便笺|r]，使用它来开启任务
     .collect 16790,1,6564 --Collect Damp Note (1)
-    .accept 6564 >> 接受任务 上古之神的仆从
+    .accept 6564 >> 接受任务上古之神的仆从
     .mob 黑暗深渊海潮祭司
     .use 16790
     .dungeon BFD
@@ -5462,7 +5470,7 @@ step
     .dungeon BFD
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_斥候塞尔瑞德|r 对话
-    .accept 6561 >>接受任务 黑暗深渊中的恶魔
+    .accept 6561 >>接受任务黑暗深渊中的恶魔
     .target 斥候塞尔瑞德
     .dungeon BFD
 step
@@ -5518,27 +5526,27 @@ step
     .goto Ashenvale,73.18,61.59
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_乌尔格拉|r 对话
     .fly Zoram'gar >> 飞往佐拉姆加前哨站
-    .target +缚地者雷葛
+    .target Vhulgr
     .subzoneskip 2897
     .dungeon BFD
 step
     .goto Ashenvale,11.56,34.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r 对话
-    .turnin 6564 >>交任务  上古之神的仆从
+    .turnin 6564 >>交任务上古之神的仆从
     .target 耶努萨克雷
     .dungeon BFD
     .isOnQuest 6564
 step
     .goto Ashenvale,11.56,34.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r 对话
-    .turnin 6565 >>交任务  上古之神的仆从
+    .turnin 6565 >>交任务上古之神的仆从
     .target 耶努萨克雷
     .dungeon BFD
     .isQuestComplete 6565
 step
     .goto Ashenvale,11.56,34.29
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r 对话
-    .turnin 6563 >>交任务  阿库麦尔的精华
+    .turnin 6563 >>交任务阿库麦尔的精华
     .target 耶努萨克雷
     .dungeon BFD
     .isQuestComplete 6563
@@ -5694,12 +5702,12 @@ step
 RXPGuides.RegisterGuide([[
 #tbc
 #version 7
-#group RXP TBC 生存指南 (H)
+#group RXP 燃烧的远征 生存指南 (部落)
 << Horde
 #name 29-31级 千针石林
 #version 7
 #subgroup RXP TBC Survival Guide 1-30
-#next RXP TBC 生存指南 (H)\31-33级 希尔斯布莱德/阿拉希 第1部分
+#next RXP 燃烧的远征 生存指南 (部落)\31-33级 希尔斯布莱德/阿拉希 第1部分
 
 step << Shaman/Warrior
     #ah
@@ -5761,14 +5769,14 @@ step
     .goto Thunder Bluff,54.90,51.60
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赞金|r 对话
     .turnin 1195 >> 交任务神圣之火
-    .accept 1196 >> 接受任务 神圣之火
+    .accept 1196 >> 接受任务神圣之火
     .target 赞金·石蹄
     .isOnQuest 1195
 step
     #optional
     .goto Thunder Bluff,54.90,51.60
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赞金|r 对话
-    .accept 1196 >> 接受任务 神圣之火
+    .accept 1196 >> 接受任务神圣之火
     .target 赞金·石蹄
     .isQuestTurnedIn 1195
 step << Druid
@@ -5795,7 +5803,7 @@ step << Druid
     .xp <30,1
 step
     .goto Thunder Bluff,61.53,80.92
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_梅洛|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_梅洛|r
     .turnin 1130 >> 交任务 梅洛的关注
     .accept 1131 >> 接受任务钢齿土狼
     .target 梅洛·石蹄
@@ -5803,7 +5811,7 @@ step
 step
     #optional
     .goto Thunder Bluff,61.53,80.92
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_梅洛|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_梅洛|r
     .accept 1131 >>接受任务钢齿土狼
     .target 梅洛·石蹄
 step << Hunter
@@ -5854,7 +5862,7 @@ step << Warrior
     .goto Thunder Bluff,57.27,87.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_托姆|r 对话
     .train 7369 >> 训练你的职业技能
-    .accept 1718 >>接受任务 岛民
+    .accept 1718 >>接受任务岛民
     .target 托姆·暴怒图腾
     .xp <30,1
 step
@@ -6013,7 +6021,7 @@ step
     .isQuestTurnedIn 893
 step
     .goto The Barrens,44.55,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
     .aura 16618 >>|cRXP_WARN_如果你剩余 10 个|r |T134128:0|t[|cRXP_LOOT_血岩碎片|r]|cRXP_WARN_，可用它们从|r 撕牙鱼人|cRXP_WARN_ |r处兑换|cRXP_FRIENDLY_ |T136022:0|t[风之精灵]|r
     .itemcount 5075,10
     .target 碎牙
@@ -6023,7 +6031,7 @@ step
 step << Druid/Shaman/Hunter
     #optional
     .goto The Barrens,44.55,59.27
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_碎牙|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
     +|cRXP_WARN_如果你还有剩余的|r |T134128:0|t[|cRXP_LOOT_血岩碎片|r] |cRXP_WARN_，可以使用它们向|r 碎牙|cRXP_FRIENDLY_ 获取你想要的 Buff|r
     .itemcount 5075,4
     .target 碎牙
@@ -6135,7 +6143,7 @@ step
     .goto Thousand Needles,46.10,51.60
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_劳恩|r 对话
     .turnin 1196 >> 交任务神圣之火
-    .accept 1197 >> 接受任务 神圣之火
+    .accept 1197 >> 接受任务神圣之火
     .target 拉乌·峭壁信使
     .group
     .maxlevel 30
@@ -6163,14 +6171,14 @@ step
     .goto Thousand Needles,45.15,50.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫塔尔|r 对话
     .vendor >> |cRXP_BUY_购买|r |T134831:0|t[治疗药水]|cRXP_BUY_和|r |T134937:0|t[卷轴] |cRXP_BUY_如果有货的话从他那里购买|r << !Warrior
-    .vendor >> |cRXP_BUY_如果有出售的话，从他那里|r购买|cRXP_BUY_ |T134831:0|t[治疗药水]、|r购买|cRXP_BUY_|T134937:0|t[卷轴]和 |r购买|cRXP_BUY_|T134413:0|t[活根草]|r << Warrior
+    .vendor >> |cRXP_BUY_如果有出售的话，从他那里|r|cRXP_BUY_购买|r |T134831:0|t[治疗药水]|cRXP_BUY_、|r|T134937:0|t[卷轴] |cRXP_BUY_和|r T134413:0|t[活根草] << Warrior
     .target 莫塔尔
     .isQuestAvailable 4821,4841,1149
     .subzoneskip 484,1
 step << Hunter
     .goto Thousand Needles,44.89,50.68
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_斯塔恩|r 对话
-    .vendor >>|cRXP_BUY_如果有出售的话，从他那里|r|cRXP_FRIENDLY_购买一把|r |T135495:0|t[|cRXP_BUY_致密短弓|r]
+    .vendor >>如果有出售的话，|cRXP_BUY_f从他那里|r购买|cRXP_FRIENDLY_ |T135495:0|t[|r致密短弓|cRXP_BUY_]|r
     .target 斯塔恩
     .money <2.7172
     .itemStat 18,QUALITY,<7
@@ -6311,7 +6319,7 @@ step
     .goto Thousand Needles,53.95,41.49
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_多恩|r 对话
     .turnin 1149 >> 交任务信仰的试炼
-    .accept 1150 >> 接受任务 耐力的试炼
+    .accept 1150 >> 接受任务耐力的试炼
     .target 多恩·平原行者
 step
     .goto Thousand Needles,53.95,41.49
@@ -6328,12 +6336,12 @@ step
     .goto Thousand Needles,59.79,58.16,0
     >>击杀 |cRXP_ENEMY_砂齿勘探员|r、|cRXP_ENEMY_砂鼻掘地者|r 和 |cRXP_ENEMY_吉布尔斯尼克|r(如果他出现)。拾取他们的 |cRXP_LOOT_矿石样本|r
     .complete 1153,1 --Unrefined Ore Sample (1)
-    .unitscan 波尔泰姆
+    .unitscan Gravelsnout Digger;Gravelsnout Surveyor;Gibblesnik
     .isOnQuest 1153
 step
     #completewith next
     .goto Thousand Needles,56.36,50.39,20,0
-    >>拾取地上的 |cRXP_LOOT_异型卵|r
+    >>拾取地上的 the |cRXP_LOOT_异型卵|r
     .complete 4821,1 --Collect Alien Egg (x1)
 step
     #loop
@@ -6357,7 +6365,7 @@ step
     .goto Thousand Needles,52.34,55.24,20,0
     .goto Thousand Needles,37.63,56.11,20,0
     .goto Thousand Needles,56.36,50.39,20,0
-    >>拾取地上的 |cRXP_LOOT_异型卵|r
+    >>拾取地上的 the |cRXP_LOOT_异型卵|r
     >>|cRXP_WARN_它有3个不同的刷新位置，已在地图上标记|r
     .complete 4821,1 --Collect Alien Egg (x1)
 step
@@ -6366,15 +6374,15 @@ step
 step
     .goto Thousand Needles,45.70,50.66
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图林·长角|r 对话
-    .turnin 4841 >> 交任务 清除半人马
-    .accept 5064 >> 接受任务 恐怖图腾的密信
+    .turnin 4841 >> 交任务清除半人马
+    .accept 5064 >> 接受任务恐怖图腾的密信
     .target 峭壁卫兵图林·长角
     .isQuestComplete 4841
 step
     #optional
     .goto Thousand Needles,45.70,50.66
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图林·长角|r 对话
-    .accept 5064 >> 接受任务 恐怖图腾的密信
+    .accept 5064 >> 接受任务恐怖图腾的密信
     .target 峭壁卫兵图林·长角
     .isQuestTurnedIn 4841
 step
@@ -6386,13 +6394,13 @@ step
 step
     .goto Thousand Needles,44.70,50.30
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_哈加尔|r 对话
-    .turnin 4821 >> 交任务 异型卵
+    .turnin 4821 >> 交任务异型卵
     .accept 4865 >> 接受任务狂热之蛇
     .target 哈加尔·雷蹄
 step << Hunter
     .goto Thousand Needles,44.89,50.68
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_斯塔恩|r 对话
-    .vendor >>|cRXP_BUY_如果有出售的话，从他那里|r|cRXP_FRIENDLY_购买一把|r |T135495:0|t[|cRXP_BUY_致密短弓|r]
+    .vendor >>如果有出售的话，|cRXP_BUY_f从他那里|r购买|cRXP_FRIENDLY_ |T135495:0|t[|r致密短弓|cRXP_BUY_]|r
     .target 斯塔恩
     .money <2.7172
     .itemStat 18,QUALITY,<7
@@ -6411,7 +6419,7 @@ step
     .goto Thousand Needles,45.15,50.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫塔尔|r 对话
     .vendor >> |cRXP_BUY_购买|r |T134831:0|t[治疗药水]|cRXP_BUY_和|r |T134937:0|t[卷轴] |cRXP_BUY_如果有货的话从他那里购买|r << !Warrior
-    .vendor >> |cRXP_BUY_如果有出售的话，从他那里|r购买|cRXP_BUY_ |T134831:0|t[治疗药水]、|r购买|cRXP_BUY_|T134937:0|t[卷轴]和 |r购买|cRXP_BUY_|T134413:0|t[活根草]|r << Warrior
+    .vendor >> |cRXP_BUY_如果有出售的话，从他那里|r|cRXP_BUY_购买|r |T134831:0|t[治疗药水]|cRXP_BUY_、|r|T134937:0|t[卷轴] |cRXP_BUY_和|r T134413:0|t[活根草] << Warrior
     .target 莫塔尔
     .subzoneskip 484,1
     .isQuestAvailable 4767
@@ -6437,7 +6445,7 @@ step
     .goto Thousand Needles,26.69,55.62,15,0
     .goto Thousand Needles,25.90,55.23
     >>击杀 |cRXP_ENEMY_格伦卡·血啸|r，并拾取她的 |cRXP_LOOT_格伦卡的爪子|r
-    >>|cRXP_WARN_This quest was nerfed in TBC. No adds will spawn|r (NOT TRANSLATED IN :zhCN YET)
+    >>|cRXP_WARN_此任务在TBC版本被削弱。不会刷新小怪了|r
     .complete 1150,1 --Collect Grenka's Claw (x1)
     .mob 格林卡·血啸
     .isOnQuest 1150
@@ -6478,7 +6486,7 @@ step
     .goto Thousand Needles,17.89,40.57
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_波卡|r 对话开始护送任务
     >>|cRXP_WARN_如果 |cRXP_ENEMY_哈特拉斯|r 出现，请小心！这是 32 级稀有精英|r
-    .accept 4770,1 >> 接受任务 回家
+    .accept 4770,1 >> 接受任务回家
     .target 帕奥卡·迅山
     .unitscan 锐爪飞心
     .isOnQuest 4767
@@ -6645,39 +6653,17 @@ step
 step
     #loop
     .line Thousand Needles,14.34,30.13,15.08,31.63,15.67,31.56,16.59,30.34,17.19,29.60,17.82,27.50,18.48,26.74,18.64,25.90,18.68,24.68,18.57,24.07,18.11,23.65,17.66,22.98,17.24,22.32,17.54,21.49,17.87,20.78,17.96,20.18,17.66,19.46,17.28,18.93,16.70,18.61,16.20,18.53,15.69,18.65,14.49,20.04,12.89,19.97,11.88,20.90,11.50,21.61,11.20,22.29,11.16,23.21,11.49,24.07,11.55,24.44,11.91,25.02,13.01,26.31,13.36,26.97,13.75,28.54,14.34,30.13
-    .goto Thousand Needles,11.50,21.61,0
-    .goto Thousand Needles,11.50,21.61,40,0
-    .goto Thousand Needles,11.88,20.90,40,0
-    .goto Thousand Needles,12.89,19.97,40,0
-    .goto Thousand Needles,14.49,20.04,40,0
-    .goto Thousand Needles,15.69,18.65,40,0
-    .goto Thousand Needles,16.20,18.53,40,0
-    .goto Thousand Needles,16.70,18.61,40,0
-    .goto Thousand Needles,17.28,18.93,40,0
-    .goto Thousand Needles,17.66,19.46,40,0
-    .goto Thousand Needles,17.96,20.18,40,0
-    .goto Thousand Needles,17.87,20.78,40,0
-    .goto Thousand Needles,17.54,21.49,40,0
-    .goto Thousand Needles,17.24,22.32,40,0
-    .goto Thousand Needles,17.66,22.98,40,0
-    .goto Thousand Needles,18.11,23.65,40,0
-    .goto Thousand Needles,18.57,24.07,40,0
-    .goto Thousand Needles,18.68,24.68,40,0
-    .goto Thousand Needles,18.64,25.90,40,0
-    .goto Thousand Needles,18.48,26.74,40,0
-    .goto Thousand Needles,17.82,27.50,40,0
-    .goto Thousand Needles,17.19,29.60,40,0
-    .goto Thousand Needles,15.67,31.56,40,0
-    .goto Thousand Needles,15.08,31.63,40,0
-    .goto Thousand Needles,14.34,30.13,40,0
-    .goto Thousand Needles,13.75,28.54,40,0
-    .goto Thousand Needles,13.36,26.97,40,0
-    .goto Thousand Needles,13.01,26.31,40,0
-    .goto Thousand Needles,11.91,25.02,40,0
-    .goto Thousand Needles,11.55,24.44,40,0
-    .goto Thousand Needles,11.49,24.07,40,0
-    .goto Thousand Needles,11.16,23.21,40,0
-    .goto Thousand Needles,11.20,22.29,40,0
+    .goto 1441/1,-1200.300,-4617.700,0
+    .goto 1441/1,-1200.300,-4617.700,50,0
+    .goto 1441/1,-1209.500,-4538.400,50,0
+    .goto 1441/1,-1132.900,-4505.800,50,0
+    .goto 1441/1,-1053.200,-4554.600,50,0
+    .goto 1441/1,-977.200,-4563.400,50,0
+    .goto 1441/1,-920.300,-4635.000,50,0
+    .goto 1441/1,-979.500,-4719.800,50,0
+    .goto 1441/1,-1088.500,-4871.300,50,0
+    .goto 1441/1,-1195.600,-4825.600,50,0
+    .goto 1441/1,-1256.300,-4693.300,50,0
     >>击杀 |cRXP_ENEMY_钢牙|r，并拾取他的 |cRXP_LOOT_钢牙的肋骨|r
     >>|cRXP_WARN_他会逆时针方向巡逻|r
     >>|cRXP_WARN_小心，有两只 |cRXP_ENEMY_土狼|r 守卫他!|r
@@ -6712,7 +6698,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_维兹罗|r 对话
     .turnin 9433 >> 交任务月亮井的水
     .accept 9434 >> 接受任务测试药剂
-    .turnin 5151 >> 交任务 超适应齿轮
+    .turnin 5151 >> 交任务超适应齿轮
     .target 维兹罗
     .isQuestComplete 5151
     .group
@@ -6830,7 +6816,7 @@ step
     .isQuestAvailable 4904,1151,5088,5147
 step
     .goto Thunder Bluff,61.53,80.92
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_梅洛|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_梅洛|r
     .turnin 1131 >> 交任务钢齿土狼
     .accept 1136 >> 接受任务 霜喉雪人
     .target 梅洛·石蹄
@@ -6875,7 +6861,7 @@ step << Warrior
     .goto Thunder Bluff,57.27,87.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_托姆|r 对话
     .train 7369 >> 训练你的职业技能
-    .accept 1718 >>接受任务 岛民
+    .accept 1718 >>接受任务岛民
     .target 托姆·暴怒图腾
     .xp <30,1
     .xp >32,1
@@ -6883,7 +6869,7 @@ step << Warrior
     .goto Thunder Bluff,57.27,87.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_托姆|r 对话
     .train 20658 >> 训练你的职业技能
-    .accept 1718 >>接受任务 岛民
+    .accept 1718 >>接受任务岛民
     .target 托姆·暴怒图腾
     .xp <32,1
 step
@@ -7265,7 +7251,7 @@ step
 step << Hunter
     .goto Thousand Needles,44.89,50.68
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_斯塔恩|r 对话
-    .vendor >>|cRXP_BUY_如果有出售的话，从他那里|r|cRXP_FRIENDLY_购买一把|r |T135495:0|t[|cRXP_BUY_致密短弓|r]
+    .vendor >>如果有出售的话，|cRXP_BUY_f从他那里|r购买|cRXP_FRIENDLY_ |T135495:0|t[|r致密短弓|cRXP_BUY_]|r
     .target 斯塔恩
     .money <2.7172
     .itemStat 18,QUALITY,<7
@@ -7276,7 +7262,7 @@ step
     .goto Thousand Needles,45.15,50.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫塔尔|r 对话
     .vendor >> |cRXP_BUY_购买|r |T134831:0|t[治疗药水]|cRXP_BUY_和|r |T134937:0|t[卷轴] |cRXP_BUY_如果有货的话从他那里购买|r << !Warrior
-    .vendor >> |cRXP_BUY_如果有出售的话，从他那里|r购买|cRXP_BUY_ |T134831:0|t[治疗药水]、|r购买|cRXP_BUY_|T134937:0|t[卷轴]和 |r购买|cRXP_BUY_|T134413:0|t[活根草]|r << Warrior
+    .vendor >> |cRXP_BUY_如果有出售的话，从他那里|r|cRXP_BUY_购买|r |T134831:0|t[治疗药水]|cRXP_BUY_、|r|T134937:0|t[卷轴] |cRXP_BUY_和|r T134413:0|t[活根草] << Warrior
     .target 莫塔尔
     .isQuestAvailable 4904,1151,5088,5147
     .subzoneskip 484,1
@@ -7513,7 +7499,7 @@ step
     .goto Thousand Needles,59.79,58.16,0
     >>击杀 |cRXP_ENEMY_砂齿勘探员|r、|cRXP_ENEMY_砂鼻掘地者|r 和 |cRXP_ENEMY_吉布尔斯尼克|r(如果他出现)。拾取他们的 |cRXP_LOOT_矿石样本|r
     .complete 1153,1 --Unrefined Ore Sample (1)
-    .unitscan 迁跃跟踪者
+    .unitscan Gravelsnout Digger;Gravelsnout Surveyor;Gibblesnik
     .isOnQuest 1153
 step
     #optional
@@ -7522,12 +7508,12 @@ step
 step
     #label ShimmeringF
     #completewith next
-    .goto Thousand Needles,70.58,62.69,200 >> 前往闪光平原
+    .goto Thousand Needles,70.58,62.69,200 >> 飞往闪光平原
     .subzoneskip 439
 step
     .goto Thousand Needles,77.79,77.26
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_克拉维尔|r 对话
-    .accept 1111 >> 接受任务码头管理员迪兹维格
+    .accept 1111 >> 接受任务 码头主管迪兹维格
 	.accept 5762 >> 接受任务赫米特·奈辛瓦里二世
 	.target 克拉维尔·浓须
 step
@@ -7589,7 +7575,7 @@ step
     .goto Thousand Needles,45.15,50.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_莫塔尔|r 对话
     .vendor >> |cRXP_BUY_购买|r |T134831:0|t[治疗药水]|cRXP_BUY_和|r |T134937:0|t[卷轴] |cRXP_BUY_如果有货的话从他那里购买|r << !Warrior
-    .vendor >> |cRXP_BUY_如果有出售的话，从他那里|r购买|cRXP_BUY_ |T134831:0|t[治疗药水]、|r购买|cRXP_BUY_|T134937:0|t[卷轴]和 |r购买|cRXP_BUY_|T134413:0|t[活根草]|r << Warrior
+    .vendor >> |cRXP_BUY_如果有出售的话，从他那里|r|cRXP_BUY_购买|r |T134831:0|t[治疗药水]|cRXP_BUY_、|r|T134937:0|t[卷轴] |cRXP_BUY_和|r T134413:0|t[活根草] << Warrior
     .target 莫塔尔
     .subzoneskip 484,1
 step << Hunter
@@ -7718,7 +7704,7 @@ step << Warrior
     #label IslanderPickUp
     .goto Orgrimmar,80.37,32.38
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_索瑞克|r 对话
-	.accept 1718 >> 接受任务 岛民
+	.accept 1718 >> 接受任务岛民
     .target 索瑞克
 step << Warrior
     #completewith WharfDizzy
@@ -8016,7 +8002,7 @@ step << Hunter
 step << Hunter
     .goto Orgrimmar,81.52,19.60
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_哈纳什|r 对话
-    .train 197 >>学习双手斧
+    .train 197 >>学习双手斧技能
     .target 哈纳什
 step << Priest
     .goto Orgrimmar,35.59,87.80
@@ -8051,7 +8037,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与奥格瑞玛西门附近的|cRXP_FRIENDLY_科尔丹|r 对话
     .turnin 1431 >> 交任务 联盟关系
     .accept 1432 >> 接受任务 联盟关系
-    .target 科尔丹
+    .target Keldran
 step << Troll
     #optional
     #completewith next

@@ -2,9 +2,9 @@ if GetLocale() ~= "deDE" then return end
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
-#name Furor von Sturmgrimm - 4 (Laubschattental)
+#name Furor von Sturmgrimm - 4 (Shadowglen)
 #title Furor von Sturmgrimm
 
 step << Druid
@@ -14,26 +14,26 @@ step << Druid
     >>Klettert auf den Aldrassil-Baum
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Mardant Strongoak|r
     .accept 77571 >> Akzeptiert die Quest Relikte der Kaldorei
-    .trainer >> Lernt eure Klassensprüche. Vergewissert euch, dass ihr |T136096:0|t[Mondfeuer] erlernt.
+    .trainer >> Erlernt eure Klassenfähigkeiten. Vergewissert euch, dass ihr |T136096:0|t[Mondfeuer] erlernt
     .target Mardant Strongoak
     .train 410061,1
 step << Druid
     #season 2
     .goto Teldrassil,55.0,43.7
-    >>Tötet |cRXP_ENEMY_Grell|r und |cRXP_ENEMY_Grellkin|r. Plündert sie für |T134903:0|t[|cRXP_FRIENDLY_Lunar Götze|r]
+    >>Tötet |cRXP_ENEMY_Grell|r und |cRXP_ENEMY_Grellkin|r. Plündert sie für |T134903:0|t[|cRXP_FRIENDLY_Mondgötze|r]
     .collect 208414,1 -- Lunar Idol (1)
     .mob Grell
     .mob Grellkin
     .train 410061,1
 step << Druid
     #season 2
-    .equip 18,208414 >> |cRXP_WARN_Legt|r |T134903:0|t[|cRXP_FRIENDLY_Mondgötze|r] an
+    .equip 18,208414 >> |cRXP_WARN_Legt den|r |T134903:0|t[|cRXP_FRIENDLY_Mondgötzen|r] an
     .use 208414
     .train 410061,1
 step << Druid
     #season 2
-    .use 208414 >>|cRXP_WARN_Tötet einen Gegner 6-mal, während sie mit|r |T136096:0|t[Mondfeuer] |cRXP_WARN_gepeinigt sind, um Stapel von|r |T237556:0|t[Inspiration] zu erhalten
-    >>|cRXP_WARN_Sobald ihr den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Buff nach 6 Tötungen, benutzt|r |T134903:0|t[|cRXP_FRIENDLY_Mondgötze|r] |cRXP_WARN_erneut, das ihr gerade angelegt habt|r
+    .use 208414 >>|cRXP_WARN_Tötet 6-mal einen Gegner, während sie mit|r |T136096:0|t[Mondfeuer] |cRXP_WARN_betroffen sind, um Stapel von|r |T237556:0|t[Inspiration] zu erhalten
+    >>|cRXP_WARN_Sobald ihr den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Buff nach 6 Tötungen habt, benutzt den|r |T134903:0|t[|cRXP_FRIENDLY_Mondgötze|r] |cRXP_WARN_erneut, den ihr gerade angelegt habt|r
     .complete 77571,1 -- Learn: Engrave Chest - Fury of Stormrage
     .train 410061,1
 step << Druid
@@ -50,7 +50,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Samenkorn des Lebens - 10 (Teldrassil)
 #title Samenkorn des Lebens
@@ -68,7 +68,7 @@ step << Druid
     .collect 208609,3 -- Glade Flower (3)
     .train 416050,1
 step << Druid
-    >>|cRXP_WARN_Benutzt den|r |T133941:0|t|cRXP_LOOT_Glade Blumen|r |cRXP_WARN_um sie zu einer|r |T132767:0|t[Glade Krone] zu kombinieren
+    >>Benutzt die|cRXP_WARN_ |T133941:0|t|rLichtungsblumen|cRXP_LOOT_ um sie zu einer|r |T132767:0|t[Lichtungskrone]|cRXP_WARN_ zu kombinieren|r
     .collect 208760,1 -- Glade Flower (3)
     .train 416050,1
 step << Druid
@@ -100,7 +100,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Blühendes Leben - 8 (Teldrassil)
 #title Blühendes Leben
@@ -127,7 +127,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Wildes Brüllen - 20 (Dunkelküste)
 #title Wildes Brüllen
@@ -163,7 +163,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Wildes Brüllen - 20 (Westfall)
 #title Wildes Brüllen
@@ -203,7 +203,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Sonnenfeuer - 6 (Teldrassil)
 #title Sonnenfeuer
@@ -228,7 +228,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Alliance Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Aufschlitzen - 10 (Loch Modan)
 #title Aufschlitzen
@@ -259,7 +259,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Furor von Sturmgrimm - 4 (Mulgore)
 #title Furor von Sturmgrimm
@@ -289,7 +289,7 @@ step << Druid
 step << Druid
     #season 2
     .use 208414 >>|cRXP_WARN_Tötet Gegner 6-mal, während sie mit|r |T136096:0|t[Mondfeuer] |cRXP_WARN_geplagt sind, um|r |T237556:0|t[Inspiration]-Stapel zu erlangen
-    >>|cRXP_WARN_Sobald ihr den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Buff nach 6 Kills habt, benutzt die|r |T134903:0|t[|cRXP_FRIENDLY_Lunar Götze|r] |cRXP_WARN_erneut, welches ihr gerade angelegt habt|r
+    >>|cRXP_WARN_Sobald ihr den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Buff nach 6 Tötungen habt, benutzt den|r |T134903:0|t[|cRXP_FRIENDLY_Mondgötze|r] |cRXP_WARN_erneut, den ihr gerade angelegt habt|r
     .complete 77648,1 -- Learn: Engrave Chest - Fury of Stormrage
     .train 410061,1
 step << Druid
@@ -304,7 +304,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Zerfleischen - 10 (Mulgore)
 #title Zerfleischen
@@ -344,7 +344,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Sonnenfeuer - 5 (Mulgore)
 #title Sonnenfeuer
@@ -371,7 +371,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Blühendes Leben - 10 (Mulgore)
 #title Blühendes Leben
@@ -398,7 +398,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Samenkorn des Lebens - 8 (Mulgore)
 #title Samenkorn des Lebens
@@ -426,7 +426,7 @@ step
     #completewith next
     .goto Mulgore,37.70,49.52
     .cast 414724 >>|cRXP_WARN_Benutzt die|r |T132767:0|t[Glade Krone] |cRXP_WARN_auf dem |cRXP_ENEMY_Hölzernen Abbild|r. Das wird einen |cRXP_ENEMY_Entfesselten Naturgeist|r erscheinen lassen
-    >>|cRXP_WARN_Ihr könntet möglicherweise ein paar Minuten warten müssen, bis es erneut respawnt|r
+    >>|cRXP_WARN_Möglicherweise müsst ihr ein paar Minuten warten, bis es respawnt|r
     .use 206466
     .mob Wooden Effigy
     .train 416050,1
@@ -450,7 +450,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Aufschlitzen - 15 (The Barrens)
 #title Aufschlitzen
@@ -487,7 +487,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Wildes Brüllen - 15 (The Barrens)
 #title Wildes Brüllen
@@ -547,7 +547,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Berserker - 28 (Tausend Nadeln)
 #title Berserker
@@ -598,7 +598,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #name Traumzustand - 33 (Desolace)
 #title Traumzustand
@@ -633,7 +633,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Pflege - 35 (Azeroth)
 #title Pflege
@@ -744,17 +744,17 @@ step << Horde
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Bunthen Plainswind|r
     .goto Moonglade,44.29,45.86
     .skipgossip 11798,1
-    .zone Thunder Bluff >>Fliege nach Donnerfels
+    .zone Thunder Bluff >>Fliegt nach Thunder Bluff
     .target Bunthen Plainswind
 step << Horde
     .train 410059,1
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
     .goto Thunder Bluff,47.00,49.82
-    .fly Ratchet >>Fliege nach Ratschet
+    .fly Ratchet >>Fliegt nach Ratchet
     .target Tal
 step << Horde
     .goto The Barrens,63.677,38.618
-    .zone Stranglethorn Vale >> Nehmt das Boot nach Beutebucht. |cRXP_WARN_LOG OUT AFTER THE BOAT STARTS MOVING. WAIT 40 SECONDS AND THEN LOG BACK IN.|r
+    .zone Stranglethorn Vale >> Nehmt das Boot nach Booty Bay. |cRXP_WARN_LOGGT AUS SOBALD SICH DAS BOOT BEWEGT. WARTET 40 SEKUNDEN UND LOGGT WIEDER EIN.|r
 step << Horde
     .train 410059,1
     >>Benutzt |T132852:0|t[Wasser von Elun'ara] auf dem |cRXP_FRIENDLY_Urtumschössling|r
@@ -779,13 +779,13 @@ step << Horde
 step << Horde
     .goto Swamp of Sorrows,46.10,54.70
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Breyk|r
-    .fly Undercity >>Fliege nach Unterstadt
+    .fly Undercity >>Fliegt nach Undercity
 	.target Breyk
 step << Horde
     .goto Tirisfal Glades,61.6,62.2,50,0
     .goto Tirisfal Glades,54.7,73.0,50,0
     .goto Silverpine Forest,66.7,8.8,50,0
-    .zone Alterac Mountains >>|cRXP_WARN_Verlasst Unterstadt, geht nach Silberwald und schwimmt durch den See zum Alteracgebirge|r
+    .zone Alterac Mountains >>|cRXP_WARN_Verlasst Undercity, geht nach Silberwald und schwimmt durch den See zum Alteracgebirge|r
 step << Horde
     .train 410059,1
     >>Benutzt |T132852:0|t[Wasser von Elun'ara] auf dem |cRXP_FRIENDLY_Urtumschössling|r
@@ -822,7 +822,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #name Erblühen - 45 (Azeroth)
 
@@ -967,7 +967,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #name Orkanwinde - 40 (Feralas)
 
@@ -992,7 +992,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #name Das Feuer Elunes - 45 (Azshara)
 
@@ -1056,7 +1056,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #name Verbesserte Baumrinde - 44 (Tanaris)
 
@@ -1094,15 +1094,15 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
-#name Verbesserter Prankenhieb - 50 (Krater von Un'Goro)
+#name Verbesserter Prankenhieb - 50 (Un'Goro-Krater)
 #title Verbesserter Prankenhieb
 
 step
     #completewith next
     .train 439765,1
-    .zone Un'Goro Crater >>Reist nach Krater von Un'Goro
+    .zone Un'Goro Crater >>Reist zum Un'Goro-Krater
 step
     .train 439765,1
     .goto Un'Goro Crater,68.0,51.4
@@ -1135,7 +1135,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #name Baum des Lebens - 50 (Teufelswald)
 #title Baum des Lebens
@@ -1165,15 +1165,15 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
-#name Sternenregen - 60 (Winterquell)
+#name Sternenregen - 60 (Winterspring)
 #title Sternenregen
 
 step
     #completewith next
     .train 439770,1
-    .zone Winterspring >>Reist nach Winterquell
+    .zone Winterspring >>Reist nach Winterspring
     >>|cRXP_WARN_Hinweis: Für diese Rune müsst ihr einen Level-58-Elite töten. Ladet Freunde ein, um euch zu helfen|r
 step
     .train 439770,1

@@ -14,7 +14,7 @@ RXPGuides.RegisterGuide([[
 
 step << Warrior
     #season 2
-    >>|cRXP_WARN_Sucht nach dem|r |cRXP_FRIENDLY_Wandernder Schwertkämpfer|r. |cRXP_WARN_Er kann überall in dem kleinen Bereich sein, der auf von Euch Karte markiert ist|r
+    >>|cRXP_WARN_Sucht nach dem|r |cRXP_FRIENDLY_Wandernder Schwertkämpfer|r. |cRXP_WARN_Er kann überall in dem kleinen Bereich sein, der auf eurer Karte markiert ist|r
     >>Findet ihn und fordert ihn zu einem Duell heraus. Nach dem Sieg wird er eine kleine Kiste spawnen, die euch die Rune der |T132334:0|t[|cRXP_FRIENDLY_Blutraserei|r] gewährt
     .goto Dun Morogh,52.6,45.0
     .goto Dun Morogh,52.4,47.4,0
@@ -29,7 +29,7 @@ step << Warrior
     #season 2
     #optional
     #completewith next
-    .train 403474 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune of Blutraserei|r] |cRXP_WARN_zum Trainieren|r |T136012:0|t[Blutraserei]
+    .train 403474 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Blutraserei|r] |cRXP_WARN_um|r |T136012:0|t[Blutraserei] zu erlernen
     .use 204441
     .itemcount 204441,1
 step
@@ -111,7 +111,7 @@ step << !Hunter
 step << Human Warrior/Paladin/Rogue
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Dank Drizzlecut|r
     .goto Dun Morogh,69.3,55.5
-    .train 2581 >>Erlernen Bergbau, wirkt Mineraliensuche
+    .train 2581 >>Erlernt Bergbau, wirkt Mineraliensuche
     .target Dank Drizzlecut
     .skill mining,1
 step

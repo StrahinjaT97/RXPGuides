@@ -4,6 +4,7 @@ if faction == "Alliance" then return end
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 << Horde
 #name 1-6 Durotar
 #version 11
@@ -12,7 +13,6 @@ RXPGuides.RegisterGuide([[
 --#groupid RXP-SRGCE-H1
 #defaultfor Troll/Orc
 #next 6-10 Durotar
-
 
 step << !Orc !Troll
     #completewith next
@@ -286,10 +286,12 @@ step
     .accept 3084 >>Acepta la misión La tablilla con runas grabadas << Troll Shaman
     .accept 3085 >>Acepta la misión Tablilla sacralizada << Troll Priest
     .accept 3086 >>Acepta la misión Tablilla glífica << Troll Mage
+    .accept 98575 >>Acepta la misión Contaminated Tablilla << Troll Warlock
     .accept 3087 >>Acepta la misión Papiro con grabados << Orc Hunter
     .accept 3088 >>Acepta la misión Papiro encriptado << Orc Rogue
     .accept 3089 >>Acepta la misión El papiro con runas grabadas << Orc Shaman
     .accept 3090 >>Acepta la misión Papiro corrupto << Orc Warlock
+    .accept 98576 >>Acepta la misión Papiro glífico << Orc Mage
     .turnin 804,1 >>Entrega la misión Sarkoth << Shaman
     .turnin 804 >>Entrega la misión Sarkoth << !Shaman
     .target Gornek
@@ -313,11 +315,16 @@ step << Rogue
     .turnin 3083 >>Entrega la misión Tablilla encriptada << Troll Rogue
     .turnin 3088 >>Entrega la misión Papiro encriptado << Orc Rogue
     .target Rwag
-step << skip
+step
+    #optional
     .goto 1411/1,-4102.400,-588.900
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kzan Latispina|r al fondo de la cueva
     .turnin 97279 >>Entrega la misión Armas extraviadas
     .target Kzan Thornslash
+    .isQuestComplete 97279
+step
+    #optional
+    .abandon 97279 >>Abandona la misión Armas extraviadas
 step << Shaman
     .goto 1411/1,-4102.600,-588.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kzan|r
@@ -352,7 +359,8 @@ step << Warlock
     #label Nartok2
     .goto 1411/1,-4111.87,-607.00
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Nartok|r
-    .turnin 3090 >>Entrega la misión Papiro corrupto
+    .turnin 3090 >>Entrega la misión Papiro corrupto << Orc Warlock
+    .turnin 98575 >>Entrega la misión Tablilla corrupta << Troll Warlock
     .train 172 >> Aprende |T136118:0|t[Corrupción]
     .target Nartok
 step
@@ -383,7 +391,8 @@ step << Mage
     #requires Galgar
     .goto 1411/1,-4210.22,-625.33
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Mai'ah|r
-    .turnin 3086 >>Entrega la misión Tablilla glífica << Troll
+    .turnin 3086 >>Entrega la misión Tablilla glífica << Troll Mage
+    .turnin 98576 >>Entrega la misión Papiro glífico << Orc Mage
     .train 1459 >> Aprende |T135932:0|t[Intelecto Arcano]
     .target Mai'ah
 step << !Warlock
@@ -842,9 +851,10 @@ step << skip
 	.link https://www.youtube.com/watch?v=7vmnvdjbUnM >> HAZ CLIC AQUÍ para un ejemplo
 step
     #softcore
-    #completewith next
+    #completewith RazorHill1
     .goto 1411/1,-4326.01,-41.23
-    .deathskip >> |cRXP_WARN_Muere y resucita en el |cRXP_FRIENDLY_Ángel de la Resurrección|r cerca de la flecha|r
+    .deathskip >>Muere y reaparece en el |cRXP_FRIENDLY_Ángel de la Resurrección|r
+    >>|cRXP_WARN_¡Asegúrate de estar en la flecha del punto de ruta cuando mueras!|r
     .target Ángel de la Resurrección
 step
     #softcore
@@ -855,6 +865,7 @@ step
     .accept 784 >>Acepta la misión Vencer a los traidores
     .target Gar'thok
 step
+    #softcore
     .goto 1411/1,-4665.400,311.900
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Cocinero Torka|r
     .accept 96825 >>Acepta la misión Esta fruta sabe cómo defenderse
@@ -905,6 +916,8 @@ step << Warrior/Rogue
     .target Dwukk
     .skill blacksmithing,1,1
 step -- (Barracks)
+    #softcore
+    #label RazorHill1
     .goto 1411/1,-4815.200,306.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Turroc|r
     .accept 96822 >>Acepta la misión Por el honor
@@ -1086,6 +1099,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 << Horde
 #name 6-10 Durotar
 #version 11
@@ -1141,13 +1155,15 @@ step
     .goto 1411/1,-4939.89,-793.12,8 >> Entra en la gran cabaña
 step << !Rogue !Warrior
     .goto 1411/1,-4960.000,-791.300
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Pa'zula|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Pa'zula|r
     >>|cRXP_WARN_Esto desbloqueará una misión. Omite este paso si ya tienes 2 profesiones|r
     .train 7411 >> Aprende |T136244:0|t[Encantamiento]
     .target Pa'zula
 step << !Rogue !Warrior
+    #optional
+step << !Rogue !Warrior
     .goto 1411/1,-4960.000,-791.300
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Pa'zula|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Pa'zula|r
     .accept 96873 >>Acepta la misión Un dolor de cuello
     .target Pa'zula
     .skill enchanting,<1,1
@@ -1158,6 +1174,7 @@ step << Rogue
     .target K'waii
     .itemStat 18,QUALITY,<7
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<2.9
+    .money <0.07
 step << Warlock/Mage/Priest
     .goto 1411/1,-4938.83,-779.37
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Habla con|r |cRXP_FRIENDLY_K'waii|r
@@ -1368,7 +1385,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Pal'juh|r
     >>|cRXP_WARN_Esto inicia una misión de escolta|r
     >>|cRXP_WARN_Si |cRXP_FRIENDLY_Pal'juh|r no está ahí, puedes saltarte este paso y suicidarte (deathskip) para reaparecer en la hoguera del Poblado Sen'jin|r
-    .accept 99123,1 >>Acepta la misión Perdido in the Sombras
+    .accept 99123,1 >>Acepta la misión Sin rumbo en las sombras
     .target Pal'juh
 step
     #hardcore
@@ -1376,7 +1393,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Pal'juh|r
     >>|cRXP_WARN_Esto inicia una misión de escolta|r
     >>|cRXP_WARN_Si |cRXP_FRIENDLY_Pal'juh|r no está ahí, puedes omitir este paso|r
-    .accept 99123,1 >>Acepta la misión Perdido in the Sombras
+    .accept 99123,1 >>Acepta la misión Sin rumbo en las sombras
     .target Pal'juh
 step
     #softcore
@@ -1411,7 +1428,7 @@ step
 step
     .goto 1411/1,-4920.900,-814.000
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Maestro Vornal|r
-    .turnin 99123 >>Entrega la misión Perdido in the Sombras
+    .turnin 99123 >>Entrega la misión Sin rumbo en las sombras
     .target Master Vornal
     .isQuestComplete 99123
 step << Shaman
@@ -1573,7 +1590,7 @@ step
     .mob +Ridgeshade Creeper
 step
     .goto 1411/1,-4565.700,-192.300
-    >>Mata a |cRXP_ENEMY_Ukorterror|r (élite). Despójalo para obtener el |T133628:0|t[|cRXP_LOOT_Paquete perdido de Ukor|r]
+    .use 275722 >>Mata a |cRXP_ENEMY_Ukorsbane|r (élite). Despójalo para |T133628:0|t[|cRXP_LOOT_Ukor's Perdido Pack|r]. Úsalo para aceptar la misión
     >>|cRXP_WARN_¡Esto es difícil! Forma un grupo si es posible. Omite este paso si no puedes matarlo|r
     .collect 275722,1,96876 --Ukor's Lost Pack (x1)
     .accept 96876 >>Acepta la misión La mochila perdida de Ukor
@@ -1641,7 +1658,13 @@ step
     .goto 1411/1,-4663.88,310.56
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Torka|r
     .train 2550 >>Aprende Cocina
-    .turnin 96655 >>Entrega la misión Campamento 101: Cocina
+    .turnin 96655 >>Entrega la misión Campamento básico: Cocina
+    .target Cook Torka
+step
+    #hardcore
+    .goto 1411/1,-4665.400,311.900
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Cocinero Torka|r
+    .accept 96825 >>Acepta la misión Esta fruta sabe cómo defenderse
     .target Cook Torka
 step
     #hardcore
@@ -1688,6 +1711,13 @@ step << Warrior/Rogue
     .train 2018 >> Aprende |T136241:0|t[Herrería]
     .target Dwukk
     .skill blacksmithing,1,1
+step -- (Barracks)
+    #hardcore
+    #label RazorHill1
+    .goto 1411/1,-4815.200,306.800
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Turroc|r
+    .accept 96822 >>Acepta la misión Por el honor
+    .target Turroc
 step << Warrior/Rogue
     #hardcore
     #completewith TravelToTiragarde
@@ -1720,8 +1750,13 @@ step
     .mob +Kul Tiras Marine
     .mob +Kul Tiras Sailor
 step --south/west of keep
-    .goto 1411/1,-4992.700,-234.400
+    #completewith next
+    .goto 1411/1,-4992.700,-234.400,0
+    .goto 1411/1,-5101.700,-178.500,0
+    .goto 1411/1,-4992.700,-234.400,25,0
+    .goto 1411/1,-5101.700,-178.500,25,0
     >>Despoja el |cRXP_PICK_Arco de asaltante|r del suelo
+    >>|cRXP_WARN_Tiene dos ubicaciones de aparición diferentes|r
     .complete 96822,1 --|1/1 Raider's Bow
 step --center in keep
     .goto 1411/1,-4994.900,-182.300
@@ -1759,6 +1794,15 @@ step
     .collect 4881,1,830 --Collect Aged Envelope (1)
     .accept 830 >>Acepta la misión Las órdenes del almirante
     .use 4881
+step --south/west of keep
+    #loop
+    .goto 1411/1,-4992.700,-234.400,0
+    .goto 1411/1,-5101.700,-178.500,0
+    .goto 1411/1,-5101.700,-178.500,25,0
+    .goto 1411/1,-4992.700,-234.400,25,0
+    >>Despoja el |cRXP_PICK_Arco de asaltante|r del suelo
+    >>|cRXP_WARN_Tiene dos ubicaciones de aparición diferentes|r
+    .complete 96822,1 --|1/1 Raider's Bow
 step  --northern tower
     #label AgedEnvelope
     .goto 1411/1,-4951.500,-59.600
@@ -1882,7 +1926,7 @@ step --camp quest
 step
     #softcore
     .goto 1411/1,-4715.200,140.100
-    >>|cRXP_WARN_Escribe /sit en la hoguera y espera un minuto hasta que obtengas el efecto "Camp Benefits"|r
+    >>|cRXP_WARN_Escribe /sit (sentarse) junto a la hoguera y espera un minuto hasta obtener la mejora de "Beneficios del campamento"|r
     .complete 96604,1 --|1/1 Use the /sit emote near the campfire
     .macro Sit,134400 >>Siéntate
     .timer 59, RP
@@ -1891,7 +1935,7 @@ step
     #softcore
     .goto 1411/1,-4713.000,140.600
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Brakk|r
-    .turnin 96604 >>Entrega la misión El gran mundo exterior
+    .turnin 96604 >>Entrega la misión Bendita naturaleza
     --.accept 97900 >>Accept Camping 101: Blacksmithing
     .accept 96655 >>Acepta la misión Campamento básico: Cocina
     --.accept 97907 >>Accept Camping 101: Mining
@@ -1925,9 +1969,17 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Gar'Thok|r
     .turnin 784 >>Entrega la misión Vencer a los traidores
     .turnin 830 >>Entrega la misión Las órdenes del almirante
+    .turnin 96821 >>Entrega la misión A pie
     .accept 825 >>Acepta la misión Los restos del naufragio...
     .accept 831 >>Acepta la misión Las órdenes del almirante
     .target +Gar'Thok
+step
+    #optional
+    .goto 1411/1,-4724.900,287.300
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Orgnil|r
+    .accept 99048 >>Acepta la misión Una mano faltante
+    .target Orgnil Soulscar
+    .xp <8,1
 step
     #softcore
     .goto 1411/1,-4663.88,310.56
@@ -2166,11 +2218,6 @@ step << Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Thotar|r dentro
     .train 5116 >> Aprende tus hechizos de clase
     .target Thotar
-step << Rogue
-    .goto 1411/1,-4710.94,268.26
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kaplak|r
-    .train 6760 >> Aprende tus hechizos de clase
-    .target Kaplak
 step << Priest
     .goto 1411/1,-4831.5,295.05
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Tai'jin|r
@@ -2201,7 +2248,35 @@ step
     >>|cRXP_BUY_Compra una|r |T133634:0|t[Faltriquera marrón pequeña] |cRXP_BUY_a|r |cRXP_BUY_este vendedor|r
     .collect 4496,1,825,1 --Small Brown Pouch (1)
     .target Jark
-    .money <0.05
+    .money <0.09
+step << Rogue
+    .goto 1411/1,-4710.94,268.26
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kaplak|r
+    .train 6760 >> Aprende tus hechizos de clase
+    .target Kaplak
+step
+    .goto 1411/1,-4724.900,287.300
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Orgnil|r
+    .accept 99048 >>Acepta la misión Una mano faltante
+    .target Orgnil Soulscar
+step
+    .goto 1411/1,-5061.700,201.700
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Heglan Sombramira|r
+    .turnin 99048 >>Entrega la misión Una mano faltante
+    .accept 99049 >>Acepta la misión Amenaza desde las profundidades
+    .target Heglan Shadeeye
+step
+    .goto 1411/1,-5073.900,244.700
+    >>Despoja la |cRXP_PICK_Daga abandonada|r del suelo
+    .complete 99049,1 --|1/1 Orcish Dagger
+step
+    .goto 1411/1,-5140.800,229.100
+    >>Despoja la |cRXP_PICK_Parte de arma|r del suelo
+    .complete 99049,3 --|1/1 Broken Bone Trident
+step
+    .goto 1411/1,-5138.000,314.100
+    >>Despoja los |cRXP_PICK_Escombros extraños|r del suelo
+    .complete 99049,2 --|1/1 Banner Scrap
 step
     #completewith next
     >>Mata a los |cRXP_ENEMY_Reptadores de espuma pigmeo|r y a los |cRXP_ENEMY_Reptadores de espuma|r. Despójalos para obtener sus |cRXP_LOOT_Mucosidades|r
@@ -2461,7 +2536,7 @@ step
     .vendor >> Vende la basura y repara
     .target Trayexir
     .isOnQuest 808
-step
+step << !Rogue !Warrior
     .goto 1411/1,-4960.100,-791.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Pa'zula|r
     .turnin 96873 >>Entrega la misión Un dolor de cuello
@@ -2532,7 +2607,7 @@ step --at low lvl razormanes
     .goto 1411/1,-4459.000,66.300,40,0
     >>Despoja el |cRXP_PICK_Fruto pera espinosa|r del suelo
     .complete 96825,1 --|8/8 Prickly Pear Fruit
-step
+step << Hunter
     #loop
     .goto 1411/1,-4312.79,407.50,0
     .goto 1411/1,-4312.79,407.50,50,0
@@ -2559,17 +2634,25 @@ step << Hunter
 	.goto 1411/1,-4208.1,98.71,50,0
 	.goto 1411/1,-4300.1,57.11,50,0
 	.goto 1411/1,-4456.61,65.57,50,0
-    .xp 9+4470 >> Mata enemigos hasta alcanzar 4470+/6500 xp
-step << Hunter
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Torka|r y |cRXP_FRIENDLY_Gar'Thok|r
+    .xp 9+4960 >> Mata enemigos hasta alcanzar 4960+/6500xp
+step
+    .goto 1411/1,-4709.36,274.960
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Gar'Thok|r
+    .turnin 825 >>Entrega la misión Los restos del naufragio...
+    .turnin 837 >>Entrega la misión Invasión << Hunter
+    .target Gar'Thok
+step
+    .goto 1411/1,-4725.000,287.200
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Orgnil Escaralma|r
+    .turnin 99049 >>Entrega la misión Amenaza desde las profundidades
+    --.accept 99051 >>Accept Threat from Below
+    .target Orgnil Soulscar
+step
+    .goto 1411/1,-4665.47,311.62
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Torka|r
     .turnin 815 >>Entrega la misión Romper huevos
     .turnin 96825 >>Entrega la misión Esta fruta sabe cómo defenderse
-    .target +Cook Torka
-    .goto 1411/1,-4665.47,311.62
-    .turnin 825 >>Entrega la misión Los restos del naufragio...
-    .turnin 837 >>Entrega la misión Invasión
-    .target +Gar'Thok
-    .goto 1411/1,-4709.36,274.960
+    .target Cook Torka
 step << Hunter
     .goto 1411/1,-4704.07,275.31
     >>Ve dentro del búnker
@@ -2577,11 +2660,6 @@ step << Hunter
     .accept 6062 >>Acepta la misión Domesticar la bestia
     .trainer >> Aprende tus hechizos de clase
     .target Thotar
-step << Hunter
-    .goto 1411/1,-4724.900,287.300
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Orgnil Escaralma|r
-    .accept 99048 >>Acepta la misión Una mano faltante
-    .target Orgnil Soulscar
 step << Hunter
     .goto 1411/1,-4763.29,361.67
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Habla con |cRXP_FRIENDLY_Ghrawt|r. Compra|r |T132382:0|t[Flechas afiladas] |cRXP_BUY_y un|r |T134410:0|t[Carcaj medio] |cRXP_BUY_a este vendedor|r
@@ -2637,30 +2715,6 @@ step << Hunter
     .mob Surf Crawler
     .isQuestTurnedIn 6062
 step << Hunter
-    .goto 1411/1,-5061.700,201.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Heglan Shadeeye|r
-    .turnin 99048 >>Entrega la misión A Missing Hand
-    .accept 99049 >>Acepta la misión Amenaza desde las profundidades
-    .target Heglan Shadeeye
-step << Hunter
-    .goto 1411/1,-5073.900,244.700
-    >>Despoja la |cRXP_PICK_Daga abandonada|r del suelo
-    .complete 99049,1 --|1/1 Orcish Dagger
-step << Hunter
-    .goto 1411/1,-5140.800,229.100
-    >>Despoja la |cRXP_PICK_Parte de arma|r del suelo
-    .complete 99049,3 --|1/1 Broken Bone Trident
-step << Hunter
-    .goto 1411/1,-5138.000,314.100
-    >>Despoja los |cRXP_PICK_Escombros extraños|r del suelo
-    .complete 99049,2 --|1/1 Banner Scrap
-step << Hunter
-    .goto 1411/1,-4725.000,287.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Orgnil Escaralma|r
-    .turnin 99049 >>Entrega la misión Amenaza desde las profundidades
-    --.accept 99051 >>Accept Threat from Below
-    .target Orgnil Soulscar
-step << Hunter
     .goto 1411/1,-4704.07,275.31
     >>Ve dentro del búnker
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Thotar|r dentro
@@ -2712,6 +2766,70 @@ step << Hunter
     .accept 840 >>Acepta la misión Nuevo recluta de la Horda
     .target Takrin Pathseeker
     .xp <10,1
+step << Warrior
+    .goto 1411/1,-4827.27,311.62
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Tarshaw|r
+    .train 6546 >> Aprende tus hechizos de clase
+    --.accept 1505 >>Accept Veteran Uzzek
+    .target Tarshaw Jaggedscar
+    .xp <10,1
+step << Shaman
+    .goto 1411/1,-4839.96,307.04
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Swart|r
+    .train 8050 >> Aprende tus hechizos de clase
+    .accept 2983 >>Acepta la misión La llamada del fuego
+    .target Swart
+    .isNotOnQuest 1522
+    .xp <10,1
+step << Shaman
+    .goto 1411/1,-4839.96,307.04
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Swart|r
+    .train 8050 >> Aprende tus hechizos de clase
+    .target Swart
+    .xp <10,1
+step << Warlock
+    .goto 1411/1,-4837.31,356.030
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Dhugru|r
+    .train 1120 >> Aprende tus hechizos de clase
+    .target Dhugru Gorelust
+    .xp <10,1
+step << Warlock
+    .goto 1411/1,-4854.76,345.81
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kitha|r y compra |T133738:0|t[Descarga de Fuego Rango 2]
+    .collect 16302,1,837,1 --Grimoire of Firebolt (Rank 2) (1)
+    .target Kitha
+    .money <0.01
+    .train 7799,1
+    .xp <10,1
+step << Priest
+    .goto 1411/1,-4831.5,295.05
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Tai'jin|r
+    .accept 5654 >> Acepta la misión Maleficio de Debilidad << Troll
+    .accept 5660 >> Acepta la misión Toque de debilidad << Undead
+    .trainer >> Aprende tus hechizos de clase
+    .target Tai'jin
+    .xp <10,1
+step << Rogue
+    .goto 1411/1,-4710.94,268.26
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kaplak|r
+    .train 674 >> Aprende tus hechizos de clase
+    .target Kaplak
+    .xp <10,1
+step << !Hunter
+    #loop
+    .goto 1411/1,-4312.79,407.50,0
+    .goto 1411/1,-4312.79,407.50,50,0
+    .goto 1411/1,-4314.91,487.52,50,0
+    .goto 1411/1,-4251.99,492.8,50,0
+    .goto 1411/1,-4167.39,500.91,50,0
+    .goto 1411/1,-4164.21,459.32,50,0
+    .goto 1411/1,-4180.08,382.12,50,0
+    .goto 1411/1,-4251.99,384.23,50,0
+    >>Mata |cRXP_ENEMY_Polvoroso Crines de Acero|r y |cRXP_ENEMY_Guardias de batalla Crines de Acero|r
+    .complete 837,3 --Razormane Dustrunner (4)
+    .mob +Razormane Dustrunner
+    .complete 837,4 --Razormane Battleguard (4)
+    .mob +Razormane Battleguard
 step << Hunter/Shaman
     .goto 1411/1,-4241.94,742.37
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Misha|r
@@ -2833,7 +2951,6 @@ step << Hunter/Shaman
     #completewith next
     .goto 1454/1,-4367.46,1405.44,50,0
     .zone Orgrimmar >> Entra en Orgrimmar
-    .zoneskip Orgrimmar
 step << Hunter/Shaman
     .goto 1454/1,-4460.600,1584.300,10,0
     .goto 1454/1,-4460.000,1598.600
@@ -2850,12 +2967,12 @@ step << Hunter/Shaman
 step << Hunter/Shaman
     .goto 1454/1,-4568.100,1855.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kamari|r
-    .turnin 96877 >>Entrega la misión Halikor's Hoof
+    .turnin 96877 >>Entrega la misión Pezuña de Halikor
     .target Kamari
     .isOnQuest 96877
 step << Hunter/Shaman
     .goto 1454/1,-4466.800,1954.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kor'geld|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kor'geld|r
     .accept 97242 >>Acepta la misión La mezcla de Yelmak
     .target Kor'geld
 step << Hunter/Shaman
@@ -2938,7 +3055,7 @@ step << Hunter/Shaman
     .target Migi
 step << Hunter/Shaman
     .goto 1454/1,-4205.800,2007.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Thra|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Thra|r
     .accept 97326 >>Acepta la misión De rocas a descansos
     .target Thra
 step << Hunter/Shaman
@@ -3008,24 +3125,12 @@ step
     .collect 2287,15,828,1 << Rogue/Warrior --Haunch of Meat (15)
     .target Innkeeper Grosk
     .money <0.0375
-step << Hunter
-    .goto 1411/1,-4724.69,287.30
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Orgnil|r
+step
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Orgnil|r y |cRXP_FRIENDLY_Gar'Thok|r
     .turnin 806 >>Entrega la misión Oscuras tormentas
     .accept 828 >>Acepta la misión Margoz
-    .target Orgnil Soulscar
-step << !Hunter
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Torka|r, |cRXP_FRIENDLY_Orgnil|r y |cRXP_FRIENDLY_Gar'Thok|r
-    .turnin 815 >>Entrega la misión Romper huevos
-    .turnin 96825 >>Entrega la misión Esta fruta sabe cómo defenderse
-    .target +Cook Torka
-    .goto 1411/1,-4665.47,311.62
-    .turnin 806 >>Entrega la misión Oscuras tormentas
-    .accept 828 >>Acepta la misión Margoz
-    .accept 99048 >>Acepta la misión A Missing Hand << Shaman
     .target +Orgnil Soulscar
     .goto 1411/1,-4724.69,287.30
-    .turnin 825 >>Entrega la misión Los restos del naufragio...
     .turnin 837 >>Entrega la misión Invasión
     .target +Gar'Thok
     .goto 1411/1,-4709.36,274.960
@@ -3081,6 +3186,7 @@ step << Rogue
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 << Horde
 #name 10-12 Durotar
 #version 11
@@ -3140,34 +3246,9 @@ step << Shaman
     .turnin 1524 >>Entrega la misión La llamada del fuego
     .accept 1525 >>Acepta la misión La llamada del fuego
     .target Telf Joolam
-step << skip --Shaman
+step << Shaman
     #completewith MargozTurnIn
     .deathskip >> Muere y reaparece en el |cRXP_FRIENDLY_Ángel de la Resurrección|r
-    --TODO: Re-add deathskip after ress timer fix
-step << Shaman
-    .goto 1411/1,-5061.700,201.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Heglan Sombramira|r
-    .turnin 99048 >>Entrega la misión A Missing Hand
-    .accept 99049 >>Acepta la misión Amenaza from Below
-    .target Heglan Shadeeye
-step << Shaman
-    .goto 1411/1,-5073.900,244.700
-    >>Despoja el |cRXP_PICK_Abandoned Dagger|r en el suelo
-    .complete 99049,1 --|1/1 Orcish Dagger
-step << Shaman
-    .goto 1411/1,-5140.800,229.100
-    >>Recoge la |cRXP_PICK_Weapon Piece|r del suelo
-    .complete 99049,3 --|1/1 Broken Bone Trident
-step << Shaman
-    .goto 1411/1,-5138.000,314.100
-    >>Recoge los |cRXP_PICK_Strange Escombros|r del suelo
-    .complete 99049,2 --|1/1 Banner Scrap
-step << Shaman
-    .goto 1411/1,-4725.000,287.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Orgnil Escaralma|r
-    .turnin 99049 >>Entrega la misión Amenaza from Below
-    --.accept 99051 >>Accept Threat from Below
-    .target Orgnil Soulscar
 step << Hunter
     #completewith MargozTurnIn
     +Domestica a un |cRXP_ENEMY_Escórpido Venocola|r
@@ -3246,12 +3327,12 @@ step
     .mob +Dustwind Storm Witch
     .collect 277661,1,97281 --Dull Storm Orb (x1)
     .accept 97281 >>Acepta la misión Una tormenta inminente
-step << skip
+step
     #softcore
     #completewith SecuringLinesTurnIn
     .deathskip >> Muere y reaparece en el |cRXP_FRIENDLY_Ángel de la Resurrección|r
 step
-    --#hardcore
+    #hardcore
     #completewith next
     .goto 1411/1,-4804.53,830.5,60,0
     .goto 1411/1,-4698.78,842.48,60,0
@@ -3292,7 +3373,7 @@ step
     >>|cRXP_WARN_¡Esto es difícil! Únete a un grupo si es posible. Tiene 800 de salud, pero su daño es manejable. Omite este paso si no puedes matarlo|r
     >>|cRXP_WARN_Tiene al menos dos ubicaciones de aparición diferentes dentro de Monte del Trueno|r
     .collect 275723,1,96877 --Halikor's Hoof (x1)
-    .accept 96877 >>Acepta la misión Halikor's Hoof
+    .accept 96877 >>Acepta la misión Pezuña de Halikor
     .mob Halikor
 step
     .goto 1411/1,-4047.300,918.400
@@ -3300,7 +3381,7 @@ step
     .complete 97282,1 --|5/5 Charged Thunder Lizard Organ
     .mob Lightning Hide
     .mob Charged Thunder Lizard Organ
-step << skip
+step
     #softcore
     #completewith next
     .deathskip >> Muere y reaparece en el |cRXP_FRIENDLY_Ángel de la Resurrección|r
@@ -3395,13 +3476,13 @@ step
     #completewith NeeruFireblade << Warrior/Shaman/Hunter
     .goto 1454/1,-4367.46,1405.44,50,0
     .zone Orgrimmar >> Entra en Orgrimmar
-step << !Rogue
+step --<< !Rogue
     .goto 1454/1,-4355.53,1520.68
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Trak'gen|r
     .vendor >> Vende tu basura
     .target Trak'gen
     .isQuestAvailable 97246
-step << Rogue
+step << skip --Rogue
     .goto 1454/1,-4355.53,1520.68
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Habla con|r |cRXP_FRIENDLY_Trak'gen|r|cRXP_BUY_. Compra un |r |T135419:0|t[Hacha arrojadiza afilada] |cRXP_BUY_a este vendedor|r
     .collect 3135,1,354,1 --Sharp Throwing Axe (200)
@@ -3409,7 +3490,8 @@ step << Rogue
     .target Trak'gen
     .itemStat 18,QUALITY,<7
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<6.3
-step << Rogue
+    .money <0.03
+step << skip --Rogue
     #optional
     #completewith ZeptoUC1
     +|cRXP_WARN_Equipa el|r |T135421:0|t[Hacha arrojadiza afilada] |cRXP_WARN_cuando tengas nivel 11|r
@@ -3419,14 +3501,14 @@ step << Rogue
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<6.3
 step << Troll Priest
     .goto 1454/1,-4179.79,1452.580
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ur'kyo|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Ur'kyo|r
     .turnin 5654 >> Entrega la misión Maleficio de Debilidad
     .trainer >> Aprende tus hechizos de clase
     .target Ur'kyo
     .isOnQuest 5654
 step << Troll Priest
     .goto 1454/1,-4179.79,1452.580
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ur'kyo|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con|r |cRXP_FRIENDLY_Ur'kyo|r
     .turnin 5652 >> Entrega la misión Maleficio de Debilidad
     .trainer >> Aprende tus hechizos de clase
     .target Ur'kyo
@@ -3462,12 +3544,12 @@ step
 step
     .goto 1454/1,-4568.100,1855.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kamari|r
-    .turnin 96877 >>Entrega la misión Halikor's Hoof
+    .turnin 96877 >>Entrega la misión Pezuña de Halikor
     .target Kamari
     .isOnQuest 96877
 step
     .goto 1454/1,-4466.800,1954.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kor'geld|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kor'geld|r
     .accept 97242 >>Acepta la misión La mezcla de Yelmak
     .target Kor'geld
 step
@@ -3522,13 +3604,12 @@ step
     .target Migi
 step
     .goto 1454/1,-4205.800,2007.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Thra|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Thra|r
     .accept 97326 >>Acepta la misión De rocas a descansos
     .target Thra
 step
     .goto 1454/1,-4293.600,1949.900
     >>Despoja las |cRXP_PICK_Rocas|r naranjas del suelo
-    >>|cRXP_WARN_¡Omite esta misión si hay mucha competencia! No hay tantas |cRXP_PICK_Rocas|r y no reaparecen rápidamente|r
     .complete 97326,1 --|8/8 Smooth Boulder
     .isOnQuest 97326
 step
@@ -3543,6 +3624,12 @@ step << !Shaman !Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Nazgrel|r
     .turnin 831 >>Entrega la misión Las órdenes del almirante
     .target Nazgrel
+step << !Shaman !Hunter
+    .goto 1454/1,-4125.79,1920.10
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Thrall|r
+    .accept 5726 >>Acepta la misión Enemigos ocultos
+    .target Thrall
+    .dungeon RFC
 step << Shaman/Hunter
     .goto 1454/1,-4125.79,1920.10
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Thrall|r
@@ -3602,33 +3689,33 @@ step
     .accept 809 >>Acepta la misión Ak'Zeloth
     .target Neeru Fireblade
     .isQuestTurnedIn 827
-step << skip --!Shaman !Hunter
+step << !Shaman !Hunter
     #softcore
     #completewith ZeptoUC1
     .goto 1454/1,-4424.40,1817.58
     .subzone 2437 >> Entra en Sima Ígnea
-step << skip --!Shaman !Hunter
+step << !Shaman !Hunter
     #softcore
     #completewith ZeptoUC1
     .goto 1411/1,-4450.27,1188.64
     .deathskip >> Muere y resucita en el |cRXP_FRIENDLY_Espíritu Ángel de la Resurrección|r
 step << !Shaman !Hunter
-    --#hardcore
+    #hardcore
     #completewith ZeptoUC1
     .zone Durotar >> Sal de Orgrimmar
     .zoneskip Durotar
-step << skip --Shaman/Hunter
+step << Shaman/Hunter
     #softcore
     #completewith FoundtheCure
     .goto 1454/1,-4424.40,1817.58
     .subzone 2437 >> Entra en Sima Ígnea
-step << skip --Shaman/Hunter
+step << Shaman/Hunter
     #softcore
     #completewith FoundtheCure
     .goto 1411/1,-4450.27,1188.64
     .deathskip >> Muere y resucita en el |cRXP_FRIENDLY_Espíritu Ángel de la Resurrección|r
 step << Shaman/Hunter
-    --#hardcore
+    #hardcore
     #completewith FoundtheCure
     .zone Durotar >> Sal de Orgrimmar
     .zoneskip Durotar
@@ -3679,7 +3766,47 @@ step << Shaman/Hunter
     >>|cRXP_WARN_Despoja la|r |T134095:0|t[Piedra de energía con imperfecciones] |cRXP_WARN_junto a|r |cRXP_FRIENDLY_Ak'Zeloth|r|cRXP_WARN_. Este objeto tiene un temporizador de 30 minutos, así que date prisa|r
     .turnin 926 >>Entrega la misión La piedra de energía con imperfecciones
     .isOnQuest 924
-step << Rogue/Mage/Priest/Warlock/Warrior
+step << !Shaman !Hunter
+    #completewith Gazzuz
+    >>Mata a los |cRXP_ENEMY_Orcos Filo Ardiente|r. Despójalos para obtener una |cRXP_LOOT_Insignia de Teniente|r
+    >>|cRXP_WARN_Esta misión es un prerrequisito para Sima Ígnea. Tiene una baja probabilidad de caída|r
+    .complete 5726,1 --Lieutenant's Insignia (1)
+    .mob Burning Blade Fanatic
+    .mob Burning Blade Apprentice
+    .dungeon RFC
+step << !Shaman !Hunter
+    #label Gazzuz
+    .goto 1411/1,-4701.42,1455.83
+    >>Mata a |cRXP_ENEMY_Gazz'uz|r. Despójalo para obtener su |T134085:0|t[|cRXP_LOOT_Ojo de la Sombra ardiente|r]
+    >>|cRXP_WARN_Ten cuidado, es MUY difícil. No dudes en omitir esta misión si no puedes conseguir un grupo o hacerlo en solitario|r
+    >>|cRXP_WARN_Usa el |T134085:0|t[|cRXP_LOOT_Ojo de la Sombra ardiente|r] para empezar la misión|r
+    >>|cRXP_WARN_Corta la línea de visión (LoS) para evitar las Descargas de las Sombras de |cRXP_ENEMY_Gazz'uz|r|r
+    >>|cRXP_WARN_Puedes correr hacia las zonas de agua que hay dentro de la cueva para evadir al|r |cRXP_ENEMY_Abisario|r |cRXP_WARN_después de matar a|r |cRXP_ENEMY_Gazz'uz|r
+    .collect 4903,1,832,1 --Collect Eye of Burning Shadow
+    .accept 832 >>Acepta la misión Sombras Ardientes
+    .use 4903
+	.unitscan Gazz'uz
+    .dungeon RFC
+step << !Shaman !Hunter
+    #loop
+    .goto 1411/1,-4805.59,1495.67,0
+    .goto 1411/1,-4855.82,1498.84,15,0
+    .goto 1411/1,-4833.08,1494.96,15,0
+    .goto 1411/1,-4805.59,1495.67,15,0
+    .goto 1411/1,-4784.44,1535.85,15,0
+    .goto 1411/1,-4750.60,1531.62,15,0
+    .goto 1411/1,-4734.21,1505.54,15,0
+    .goto 1411/1,-4693.49,1519.64,15,0
+    .goto 1411/1,-4679.75,1501.31,15,0
+    .goto 1411/1,-4684.50,1466.06,15,0
+    .goto 1411/1,-4805.59,1495.67,15,0
+    >>Mata a los |cRXP_ENEMY_Orcos Filo Ardiente|r. Despójalos para obtener una |cRXP_LOOT_Insignia de Teniente|r
+    >>|cRXP_WARN_Esta misión es un prerrequisito para Sima Ígnea. Tiene una baja probabilidad de caída|r
+    .complete 5726,1 --Lieutenant's Insignia (1)
+    .mob Burning Blade Fanatic
+    .mob Burning Blade Apprentice
+    .dungeon RFC
+step << !Shaman !Hunter
     #label ZeptoUC1
     .goto 1411/1,-4648.55,1321.88,40 >>Sube a la Torre del Zepelín
     .zone Tirisfal Glades >>Toma el zepelín hacia los Claros de Tirisfal
@@ -3693,6 +3820,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 << Horde
 #name 10-12 Tirisfal (Orco/Trol)
 #version 11
@@ -3708,7 +3836,7 @@ step
 step
     .goto 1420/0,254.600,2225.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Guardia de la Muerte Terrence|r
-    .accept 96895 >>Acepta la misión The Argent Emisario
+    .accept 96895 >>Acepta la misión El emisario Argenta
     .target Deathguard Terrence
 step << Warrior
     #optional
@@ -3817,13 +3945,21 @@ step
     .accept 356 >>Acepta la misión Patrulla de la retaguardia
     .target Deathguard Linnea
     .maxlevel 11
+    .dungeon !ROL
+step
+    .goto 1420/0,74.00,2022.47
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Linnea|r
+    .accept 356 >>Acepta la misión Patrulla de la retaguardia
+    .target Deathguard Linnea
+    .dungeon ROL
 step
     .goto 1420/0,54.600,1996.600
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Hadric Harlson|r
-    .turnin 96895 >>Entrega la misión The Argent Emisario
+    .turnin 96895 >>Entrega la misión El emisario Argenta
     .accept 96897 >>Acepta la misión El Culto de los Malditos
     .accept 96898 >>Acepta la misión Los restos de la guerra
     .target Hadric Harlson
+    .maxlevel 11
 step
     .goto 1420/0,-130.500,1907.800
     >>Mata |cRXP_ENEMY_Déspotas oscuros|r y |cRXP_ENEMY_Neófitos oscuros|r. Despójalos para obtener los |cRXP_LOOT_Trozos de cristal necrótico|r
@@ -3834,6 +3970,7 @@ step
     .complete 96897,1 --|8/8 Dark Neophyte slain
     .mob +Dark Neophyte
     .complete 96898,1 --|12/12 Necrotic Crystal Fragment
+    .isOnQuest 96897,96898
 step
     #label HorrorsandSpirits
     #loop
@@ -3858,8 +3995,24 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Hadric Harlson|r
     .turnin 96897 >>Entrega la misión El Culto de los Malditos
     .turnin 96898 >>Entrega la misión Los restos de la guerra
-    --.accept 96899 >>Accept Bandarion Keep
     .target Hadric Harlson
+    .isQuestComplete 96897
+    .isQuestComplete 96898
+step
+    #optional
+    .goto 1420/0,54.500,1996.400
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Hadric Harlson|r
+    .turnin 96897 >>Entrega la misión El Culto de los Malditos
+    .target Hadric Harlson
+    .isQuestComplete 96897
+step
+    #optional
+    .goto 1420/0,54.500,1996.400
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Hadric Harlson|r
+    .turnin 96898 >>Entrega la misión Los restos de la guerra
+    .target Hadric Harlson
+    .isQuestComplete 96898
+    .dungeon !ROL
 step
     #label LinneaTurnin
     .goto 1420/0,74.00,2022.47
@@ -3867,6 +4020,29 @@ step
     .turnin 356 >>Entrega la misión Patrulla de la retaguardia
     .target Deathguard Linnea
     .isQuestComplete 356
+step
+    #label LinneaTurnin
+    .goto 1420/0,73.800,2022.300
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con la |cRXP_FRIENDLY_Guardia de la Muerte Linnea::1495|r
+    >>|cRXP_WARN_Esta es una misión previa para "La furia de Rath'mael"|r
+    .turnin 356 >>Entrega la misión Patrulla de la retaguardia
+    .target Deathguard Linnea::1495
+    .accept 99156 >>Acepta la misión Patrulla de la retaguardia
+    .dungeon ROL
+step
+    .goto 1420/0,-765.200,2518.700
+    >>Mata al |cRXP_ENEMY_Riptear|r |cRXP_WARN_(nivel 13 élite)|r. Despójalo para obtener |T134339:0|t[|cRXP_LOOT_Riptear's Corazón|r]
+    >>|cRXP_WARN_Esta es una misión previa para "La furia de Rath'mael"|r
+    .complete 99156,1 --|1/1 Riptear's Heart
+    .mob Riptear
+    .dungeon ROL
+step
+    .goto 1420/0,74.200,2022.400
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con la |cRXP_FRIENDLY_Guardia de la Muerte Linnea::1495|r
+    >>|cRXP_WARN_Esta es una misión previa para "La furia de Rath'mael"|r
+    .turnin 99156 >>Entrega la misión Patrulla de la retaguardia
+    .target Deathguard Linnea::1495
+    .dungeon ROL
 step
     #completewith UCflightpath1
     .goto 1420/0,240.75,1877.57,20,0
@@ -3955,7 +4131,7 @@ step << Troll Warrior/Undead Warrior/Tauren Shaman/Troll Shaman/Orc Shaman
 step
     #ah
     .goto 1458/0,224.300,1648.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Subastador Cain|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Subastador Cain|r
     >>|cRXP_BUY_Compra tres|r |T133884:0|t[Ojos de múrloc] |cRXP_BUY_en la Casa de subastas|r
     >>|cRXP_WARN_Omitir esto si quieres, es solo un pequeño ahorro de tiempo|r
     .collect 730,3,91920,1 --Collect Murloc Eyes (x3)
@@ -4144,7 +4320,7 @@ step << Warrior
     .abandon 1821 >> Abandona la misión Reliquias Agamand
 step
     #optional
-    .abandon 375 >>Abandona la misión El frío de la muerte 
+    .abandon 375 >>Abandona la misión El frío de la muerte
 step
     #label LeaveUndercity3
     .goto 1458/0,419.89,1627.54,50,0

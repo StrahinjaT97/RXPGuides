@@ -2,7 +2,7 @@ if GetLocale() ~= "deDE" then return end
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warrior SoD/Horde Hunter SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine << Warrior
 #subgroup Handschuhe << Hunter
 #name Wütender Donner - 10 (Mulgore) << Warrior
@@ -23,8 +23,8 @@ step
     .goto Mulgore,48.6,16.1,90,0
     .goto Mulgore,51.8,33.8,90,0
     .goto Mulgore,56.2,32.9
-    >>Sucht nach |cRXP_ENEMY_Arra'Chea|r (großes schwarzes Kodo). Er läuft im Uhrzeigersinn. Tötet ihn und sammelt die Beute |T134419:0|t[|cRXP_FRIENDLY_Rune des wütenden Donners|r] << Warrior
-    >>Sucht nach |cRXP_ENEMY_Arra'Chea|r (großes schwarzes Kodo). Er läuft im Uhrzeigersinn. Tötet ihn und sammelt die Beute |T134419:0|t[|cRXP_FRIENDLY_Rune des Explosivschusses|r] << Hunter
+    >>Sucht nach |cRXP_ENEMY_Arra'Chea|r (großer schwarzer Kodo). Er läuft im Uhrzeigersinn. Tötet ihn und plündert ihn für die |T134419:0|t[|cRXP_FRIENDLY_Rune des wütenden Donners|r] << Warrior
+    >>Sucht nach |cRXP_ENEMY_Arra'Chea|r (großer schwarzer Kodo). Er läuft im Uhrzeigersinn. Tötet ihn und plündert ihn für die |T134419:0|t[|cRXP_FRIENDLY_Rune des Explosivschusses|r] << Hunter
     .collect 204809,1 << Warrior --Rune of Furious Thunder(1)
     .collect 206169,1 << Hunter --Rune of Explosive Shot (1)
     .mob Arra'Chea
@@ -46,11 +46,11 @@ step << Hunter
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Warrior SoD/Horde Hunter SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe << Warrior
 #subgroup Beine << Hunter
-#name Rasanter Schlag - 18 (The Barrens) << Warrior
-#name Heckenschützentraining - 16 (The Barrens) << Hunter
+#name Rasanter Schlag - 18 (Brachland) << Warrior
+#name Scharfschützentraining - 16 (Brachland) << Hunter
 #title Rasanter Schlag << Warrior
 #title Heckenschützentraining << Hunter
 
@@ -59,8 +59,8 @@ RXPGuides.RegisterGuide([[
 step
     #season 2
     #completewith next
-    +|cRXP_WARN_Diese Rune ist sehr leicht, wenn ihr in einer Gruppe seid. Falls ihr alleine seid, wird Stufe 18+ empfohlen|r << Warrior
-    +|cRXP_WARN_Diese Rune ist sehr leicht, wenn ihr in einer Gruppe seid. Falls ihr alleine seid, wird Stufe 16+ empfohlen|r << Hunter
+    +|cRXP_WARN_Diese Rune ist sehr einfach in einer Gruppe. Falls ihr alleine seid, wird Stufe 18+ empfohlen|r << Warrior
+    +|cRXP_WARN_Diese Rune ist sehr einfach in einer Gruppe. Falls ihr alleine seid, wird Stufe 16+ empfohlen|r << Hunter
 step
     #season 2
     .goto The Barrens,62.77,38.24

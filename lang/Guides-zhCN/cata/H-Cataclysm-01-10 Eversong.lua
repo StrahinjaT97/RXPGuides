@@ -8,7 +8,7 @@ RXPGuides.RegisterGuide([[
 #cata
 #mop
 << Horde
-#name 1-6 逐日者岛
+#name 1-6级 逐日者岛
 #next 6-10 永歌森林
 #version 1
 --#group RXP Cataclysm (H) << cata
@@ -398,7 +398,7 @@ step
     .use 20483
 step
     #completewith SolanianB
-    .deathskip >> 死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >> 死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
 step
     #completewith next
     >>击杀 |cRXP_ENEMY_法力浮龙|r。拾取他们的 |cRXP_LOOT_奥术薄片|r
@@ -932,7 +932,7 @@ step
     .goto Eversong Woods,27.94,59.41,20,0
     .goto Eversong Woods,28.01,61.01,20,0
     .goto Eversong Woods,26.25,60.46
-    .deathskip >>死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >>死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
     .target 灵魂医者
 step
     #xprate <1.2

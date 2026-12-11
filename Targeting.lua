@@ -1,18 +1,21 @@
 local addonName, addon = ...
 
-local fmt, tinsert, tremove, mmax, mmin, mrand = string.format, table.insert, table.remove, math.max, math.min,
-                                                 math.random
-local GetMacroInfo, CreateMacro, EditMacro, InCombatLockdown, GetNumMacros = GetMacroInfo, CreateMacro, EditMacro,
-                                                                             InCombatLockdown, GetNumMacros
-local TargetUnit, next, IsInRaid, UnitIsDead, UnitIsGroupLeader, IsInGroup, UnitOnTaxi, UnitIsPlayer,
-      UnitIsUnit = TargetUnit, next, IsInRaid, UnitIsDead, UnitIsGroupLeader, IsInGroup, UnitOnTaxi,
-                   UnitIsPlayer, UnitIsUnit
-local GetRaidTargetIndex, SetRaidTarget = GetRaidTargetIndex, SetRaidTarget
-local GetTime, FlashClientIcon, PlaySound = GetTime, FlashClientIcon, PlaySound
-local wipe = wipe
-local GetRealZoneText = GetRealZoneText
-local GetNamePlates = C_NamePlate.GetNamePlates
-local HBD = LibStub("HereBeDragons-2.0")
+local fmt = _G.string.format
+local tinsert, tremove, next, wipe = _G.table.insert, _G.table.remove, _G.next, _G.wipe
+local mmax, mmin, mrand = _G.math.max, _G.math.min, _G.math.random
+
+local GetMacroInfo, CreateMacro, EditMacro, GetNumMacros, DeleteMacro = _G.GetMacroInfo, _G.CreateMacro, _G.EditMacro,
+                                                                        _G.GetNumMacros, _G.DeleteMacro
+local TargetUnit, UnitIsDead, UnitIsPlayer, UnitIsUnit = _G.TargetUnit, _G.UnitIsDead, _G.UnitIsPlayer, _G.UnitIsUnit
+local UnitIsGroupLeader, IsInGroup, IsInRaid, UnitOnTaxi, InCombatLockdown = _G.UnitIsGroupLeader, _G.IsInGroup,
+                                                                             _G.IsInRaid, _G.UnitOnTaxi,
+                                                                             _G.InCombatLockdown
+local GetRaidTargetIndex, SetRaidTarget = _G.GetRaidTargetIndex, _G.SetRaidTarget
+local GetTime, FlashClientIcon, PlaySound = _G.GetTime, _G.FlashClientIcon, _G.PlaySound
+local GetRealZoneText, GetNamePlates = _G.GetRealZoneText, _G.C_NamePlate.GetNamePlates
+local SendMacroPing = _G.C_Ping and _G.C_Ping.SendMacroPing
+local HBD = _G.LibStub("HereBeDragons-2.0")
+local AceGUI = _G.LibStub("AceGUI-3.0")
 
 local GameTooltip = _G.GameTooltip
 
@@ -50,11 +53,11 @@ local pendingLeaderUpdate
 
 local UnitName = addon.GetUnitName
 
-function addon.targeting:ConfigureTargetButton(button, targetName, kind, index, marking)
-    local macrotext = "/cleartarget\n/targetexact " .. targetName
+function addon.targeting:ConfigureTargetButton(button, targetName, kind, index, marking, targetMacro)
+    local macrotext = targetMacro or ("/cleartarget\n/targetexact " .. targetName)
 
     -- Retail/Forever cannot SetRaidTarget automatically, leverage button
-    if (addon.game == "FOREVER" or addon.gameVersion >= 120000) and marking then
+    if not targetMacro and (addon.game == "FOREVER" or addon.gameVersion >= 120000) and marking then
         local markerIndex = self:GetMarkerIndex(kind, index)
         if markerIndex then
             -- Toggle Friendly markers
@@ -66,12 +69,33 @@ function addon.targeting:ConfigureTargetButton(button, targetName, kind, index, 
         end
     end
 
+    local pingType
+    if kind == "friendly" and addon.settings.profile.pingActiveFriendlyTarget then
+        pingType = "Assist"
+    elseif kind == "mob" and addon.settings.profile.pingActiveEnemyTarget then
+        pingType = "Attack"
+    elseif kind == "unitscan" and addon.settings.profile.pingActiveEnemyTarget then
+        pingType = "Warning"
+    end
+
+    if pingType and SendMacroPing and _G.GetCVarBool("enablePings") and
+        (not IsInGroup() or UnitIsGroupLeader("player")) then
+        macrotext = macrotext .. "\n/ping [@target,exists] " .. pingType
+    end
+
     button:SetAttribute("type", "macro")
     button:SetAttribute("macrotext", macrotext)
 end
 
 function addon.targeting:Setup()
-    if not addon.settings.profile.enableTargetMacro then DeleteMacro(self.macroName) end
+    if not InCombatLockdown() then
+        if not addon.settings.profile.enableTargetMacro and GetMacroInfo(self.macroName) then
+            DeleteMacro(self.macroName)
+        end
+        if not addon.settings.profile.createFollowMacro and GetMacroInfo(self.followMacroName) then
+            DeleteMacro(self.followMacroName)
+        end
+    end
 
     self:CreateTargetFrame()
 
@@ -87,14 +111,9 @@ function addon.targeting:Setup()
     self:RegisterEvent("PLAYER_TARGET_CHANGED")
     self:RegisterEvent("UPDATE_MOUSEOVER_UNIT")
 
-    if addon.settings.profile.createFollowMacro then
-        self:RegisterEvent("PLAYER_ENTERING_WORLD")
-        self:RegisterEvent("GROUP_FORMED")
-        self:RegisterEvent("GROUP_LEFT")
-        self:RegisterEvent("PARTY_LEADER_CHANGED")
-    else
-        DeleteMacro(self.followMacroName)
-    end
+    self:RegisterEvent("PLAYER_ENTERING_WORLD")
+    self:RegisterEvent("GROUP_ROSTER_UPDATE")
+    self:RegisterEvent("PARTY_LEADER_CHANGED")
 
     if not addon.settings.profile.enableTargetAutomation then return end
 
@@ -104,7 +123,7 @@ function addon.targeting:Setup()
     self:RegisterEvent("NAME_PLATE_UNIT_ADDED")
 
     -- If enabled, increase nameplate scanning distance to max allowed
-    if addon.settings.profile.enableMaxNameplateDistance then
+    if addon.settings.profile.enableMaxNameplateDistance and not InCombatLockdown() then
         if addon.gameVersion > 40000 then
             SetCVar("nameplateMaxDistance", "100")
         else
@@ -152,7 +171,6 @@ function addon.targeting:Setup()
     end
 
     if addon.rares then
-        self:LoadRares()
         self:RegisterEvent("ZONE_CHANGED_NEW_AREA")
     end
 end
@@ -245,9 +263,16 @@ function addon.targeting:UpdateMacro(queuedTargets)
         maxMacroSize = 223
     end
 
+    local pingCommand = ""
+    if addon.settings.profile.pingTargetMacro and SendMacroPing and
+        _G.GetCVarBool("enablePings") and (not IsInGroup() or UnitIsGroupLeader("player")) then
+        pingCommand = "\n/ping [@target,exists]"
+        maxMacroSize = maxMacroSize - #pingCommand
+    end
+
     if content then
         while #content > maxMacroSize do content = content:gsub("^\n?[^\n]*[\n]*", "") end
-        content = content .. targetMarker .. '\n/targetlasttarget [dead]'
+        content = content .. targetMarker .. pingCommand .. '\n/targetlasttarget [dead]'
     else
         content = fmt('//%s - %s', addon.title, L("current step has no configured targets")) -- TODO locale
     end
@@ -269,14 +294,27 @@ function addon.targeting:UpdateMacro(queuedTargets)
     macroTargets = {}
 end
 
--- TODO fix bug when promoting leader
-function addon.targeting:UpdateFollowMacro(leaderName)
-    if not addon.settings.profile.createFollowMacro then return end
-
+function addon.targeting:UpdateFollowMacro()
     if InCombatLockdown() then
-        pendingLeaderUpdate = leaderName
+        pendingLeaderUpdate = true
+
         return
     end
+
+    pendingLeaderUpdate = nil
+
+    if not addon.settings.profile.createFollowMacro then return end
+
+    if IsInRaid() then
+        if GetMacroInfo(self.followMacroName) then
+            EditMacro(self.followMacroName, self.followMacroName, nil, "//" .. _G.ERR_QUEST_PUSH_NOT_IN_PARTY_S)
+        end
+
+        return
+    end
+
+    local partyLeaderId
+    if IsInGroup() then _, partyLeaderId = addon.comms.grouping:GetPartyLeader() end
 
     if not GetMacroInfo(self.followMacroName) then
         if not self:CanCreateMacro() then return end
@@ -284,25 +322,20 @@ function addon.targeting:UpdateFollowMacro(leaderName)
         CreateMacro(self.followMacroName, "Inv_boots_02", "")
     end
 
-    if not IsInGroup() or leaderName == "" then
+    if not IsInGroup() then
         EditMacro(self.followMacroName, self.followMacroName, nil, "//" .. _G.ERR_QUEST_PUSH_NOT_IN_PARTY_S)
 
         return
     end
 
-    if UnitIsGroupLeader("player") then
+    if not partyLeaderId or partyLeaderId == "player" then
         EditMacro(self.followMacroName, self.followMacroName, nil, "//" .. _G.PARTY_LEADER)
 
         return
     end
 
-    if not leaderName then leaderName = addon.comms.state.group.leader end
-
-    if not leaderName then return end
-
-    EditMacro(self.followMacroName, self.followMacroName, nil, fmt('/targetexact %s\n/follow\n', leaderName))
-
-    pendingLeaderUpdate = nil
+    EditMacro(self.followMacroName, self.followMacroName, nil,
+              fmt('/target [@%s]\n/follow %s', partyLeaderId, partyLeaderId))
 end
 
 function addon.targeting:PLAYER_REGEN_ENABLED()
@@ -310,7 +343,7 @@ function addon.targeting:PLAYER_REGEN_ENABLED()
 
     self:UpdateTargetFrame()
 
-    if pendingLeaderUpdate then C_Timer.After(mrand(1), function() self:UpdateFollowMacro(pendingLeaderUpdate) end) end
+    if pendingLeaderUpdate then self:UpdateFollowMacro() end
 end
 
 function addon.targeting:CheckNameplate(nameplateID)
@@ -382,13 +415,19 @@ function addon.targeting:CheckNameplates()
     for _, nameplate in ipairs(nameplatesArray) do self:CheckNameplate(nameplate.namePlateUnitToken) end
 end
 
-function addon.targeting:PLAYER_ENTERING_WORLD() C_Timer.After(mrand(3), function() self:UpdateFollowMacro() end) end
+function addon.targeting:UpdateFollowTarget()
+    if addon.settings.profile.createFollowMacro then self:UpdateFollowMacro() end
+    if addon.settings.profile.createFollowTarget then self:UpdateTargetFrame() end
+end
 
-function addon.targeting:GROUP_FORMED() C_Timer.After(3 + mrand(2), function() self:UpdateFollowMacro() end) end
+function addon.targeting:PLAYER_ENTERING_WORLD()
+    self:LoadRares()
+    C_Timer.After(mrand(3), function() addon.targeting:UpdateFollowTarget() end)
+end
 
-function addon.targeting:GROUP_LEFT() self:UpdateFollowMacro("") end
+function addon.targeting:GROUP_ROSTER_UPDATE() self:UpdateFollowTarget() end
 
-function addon.targeting:PARTY_LEADER_CHANGED() self:UpdateFollowMacro() end
+function addon.targeting:PARTY_LEADER_CHANGED() self:UpdateFollowTarget() end
 
 function addon.targeting:NAME_PLATE_UNIT_ADDED(_, nameplateID)
     if not nameplateID or not shouldTargetCheck() then return end
@@ -539,7 +578,9 @@ addon.targeting.QUEST_GREETING = addon.targeting.GOSSIP_SHOW
 addon.targeting.QUEST_COMPLETE = addon.targeting.GOSSIP_SHOW
 
 function addon.targeting.CheckTargetProximity()
-    if not shouldTargetCheck() or not addon.settings.profile.showTargetingOnProximity or not addon.unitscanEnabled then return end
+    if not shouldTargetCheck() or not addon.settings.profile.showTargetingOnProximity or not addon.unitscanEnabled then
+        return
+    end
 
     if addon.settings.profile.enableEnemyTargeting then
         for _, name in pairs(unitscanList) do
@@ -578,7 +619,7 @@ function addon.targeting.CheckTargetProximity()
         proxmityPolling.match = false
         wipe(proxmityPolling.rareAnnounced)
         wipe(proxmityPolling.scannedTargets)
-        if not InCombatLockdown() then addon.targeting.activeTargetFrame:Hide() end
+        if not InCombatLockdown() then addon.targeting.activeTargetWindow:Hide() end
 
         -- Full reset, so don't handle per-mob checks below
         return
@@ -801,55 +842,29 @@ function addon.targeting:UpdateEnemyList(unitscan, mobs, addEntries)
     self:UpdateTargetFrame()
 end
 
-function addon.targeting:CanCreateMacro() return GetNumMacros() < 119 end
-
-local function UpdateV1IconFrameVisuals(self)
-    self:SetScale(addon.settings.profile.activeTargetScale or 1)
-
-    addon.targeting:RenderTargetFrameBackground()
-
-    self.title:ClearBackdrop()
-    self.title:SetBackdrop(addon.RXPFrame.backdrop.edge)
-    self.title:SetBackdropColor(unpack(addon.colors.background))
-
-    self.title.text:SetFont(addon.font, 9, "")
-    self.title.text:SetTextColor(unpack(addon.activeTheme.textColor))
-
-    self.title:SetSize(self.title.text:GetStringWidth() + 10, 19)
-end
-
-local function UpdateV2IconFrameVisuals(self)
-    local theme = addon.v2:GetTheme()
-
-    self:SetScale(addon.settings.profile.activeTargetScale or 1)
-
-    addon.targeting:RenderTargetFrameBackground()
-    addon.ui.v2:ApplyFrameBackdrop(self.title, theme.edge, theme.backgroundColors.common, theme.borderColors.commonEdge)
-
-    self.title.text:SetFont(addon.font, 9, "")
-    self.title.text:SetTextColor(unpack(theme.textColor.title))
-
-    self.title:SetSize(self.title.text:GetStringWidth() + 10, 19)
+function addon.targeting:CanCreateMacro(name)
+    if name and GetMacroInfo(name) then return true end
+    return GetNumMacros() < 119
 end
 
 function addon.targeting:CreateTargetFrame()
     -- Still create frame even if targeting disabled, for frame location preservation
-    if self.activeTargetFrame then return end
+    if self.activeTargetWindow then return end
 
-    self.activeTargetFrame = CreateFrame("Frame", "RXPTargetFrame", UIParent,
-                                         BackdropTemplateMixin and "BackdropTemplate" or nil)
-    local f = self.activeTargetFrame
-    f.v2 = addon.v2:IsGuideWindowEnabled()
+    local window = AceGUI:Create("RXPV2MiniFrame")
+    window.hideBackgroundSetting = "hideActiveTargetsBackground"
+    window:SetAutoAdjustHeight(false)
+    window.frame.saveSize = false
+    self.activeTargetWindow = window
+    _G.RXPTargetFrame = window.frame
 
-    f:SetClampedToScreen(true)
-    f:EnableMouse(true)
-    f:SetMovable(true)
-    f:Hide()
+    window:Hide()
 
-    addon.enabledFrames["activeTargetFrame"] = f
-    f.IsFeatureEnabled = function()
+    addon.enabledFrames["activeTargetFrame"] = window.frame
+    window.frame.IsFeatureEnabled = function()
         if not addon.settings.profile.enableTargetFrame then return nil, true end
         if (self.activeTargetCount or 0) == 0 then return nil, true end
+        if window.hasFollowTarget and addon.settings.profile.showEnabled then return true, true end
 
         if addon.settings.profile.showTargetingOnProximity then
             return proxmityPolling.match and shouldTargetCheck(), true
@@ -858,68 +873,24 @@ function addon.targeting:CreateTargetFrame()
         return shouldTargetCheck(), true
     end
 
-    self:RenderTargetFrameBackground()
+    window.friendlyTargetButtons = {}
+    window.enemyTargetButtons = {}
 
-    f.onMouseDown = function()
-        if addon.settings.profile.lockFrames and not IsAltKeyDown() then return end
-        f:StartMoving()
-    end
+    window:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
 
-    function f.onMouseUp()
-        f:StopMovingOrSizing()
-        addon.settings:SaveFramePositions()
-    end
+    window:UpdateTheme()
+    window:SetTitle(L("Active Targets"))
 
-    f:SetScript("OnMouseDown", f.onMouseDown)
-    f:SetScript("OnMouseUp", f.onMouseUp)
-    f.friendlyTargetButtons = {}
-    f.enemyTargetButtons = {}
-
-    f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
-
-    f.title = CreateFrame("Frame", "$parent_title", f, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    f.title:SetPoint("TOPLEFT", f, 5, 8)
-    f.title:SetFrameLevel(f:GetFrameLevel() + 3)
-    f.title.text = f.title:CreateFontString(nil, "OVERLAY")
-    f.title.text:ClearAllPoints()
-    f.title.text:SetPoint("CENTER", f.title, 0, 0)
-    f.title.text:SetJustifyH("CENTER")
-    f.title.text:SetJustifyV("MIDDLE")
-    f.title.text:SetFont(addon.font, 9, "")
-    f.title.text:SetText(L "Active Targets")
-
-    f.title:EnableMouse(true)
-    f.title:SetScript("OnMouseDown", f.onMouseDown)
-    f.title:SetScript("OnMouseUp", f.onMouseUp)
-
-    f.UpdateVisuals = f.v2 and UpdateV2IconFrameVisuals or UpdateV1IconFrameVisuals
-    f:SetHeight(40)
-    f:UpdateVisuals()
+    window:SetScale(addon.settings.profile.activeTargetScale or 1)
+    window:SetHeight(40)
 end
 
-function addon.targeting:RenderTargetFrameBackground()
-    if not self.activeTargetFrame then return end
+function addon.targeting:UpdateTheme()
+    if self.activeTargetWindow then self.activeTargetWindow:UpdateTheme() end
+end
 
-    local f = self.activeTargetFrame
-    if not f.v2 then
-        if addon.settings.profile.hideActiveTargetsBackground then
-            f:ClearBackdrop()
-        else
-            f:ClearBackdrop()
-            f:SetBackdrop(addon.RXPFrame.backdrop.edge)
-            f:SetBackdropColor(unpack(addon.colors.background))
-        end
-        return
-    end
-
-    if addon.settings.profile.hideActiveTargetsBackground then
-        addon.ui.v2:SetFrameBackdropShown(f, false)
-    else
-        local theme = addon.v2:GetTheme()
-        addon.ui.v2:ApplyFrameBackdrop(f, theme.edge, theme.backgroundColors.common, theme.borderColors.commonEdge)
-        addon.ui.v2:AddFrameShadow(f)
-        addon.ui.v2:SetFrameBackdropShown(f, true)
-    end
+function addon.targeting:SetScale(scale)
+    if self.activeTargetWindow then self.activeTargetWindow:SetScale(scale) end
 end
 
 local fOnEnter = function(self)
@@ -1001,7 +972,7 @@ local function GetIcon(unit)
 
     if not texture then
         if iconCounter < 30 then
-            texture = addon.targeting.activeTargetFrame:CreateTexture()
+            texture = addon.targeting.activeTargetWindow.frame:CreateTexture()
             iconCounter = iconCounter + 1
         else
             local lastActive = time
@@ -1066,74 +1037,63 @@ local function GetUnitTexture(self, name, unit)
 end
 
 local buttonsPerRow = 4
-local function GetTargetGridMetrics(count, rightPadding)
-    return count > 0 and mmin(count, buttonsPerRow) * 27 + rightPadding or 0, ceil(count / buttonsPerRow)
+local function GetTargetGridMetrics(count)
+    return count > 0 and mmin(count, buttonsPerRow) * 27 + 10 or 0, ceil(count / buttonsPerRow)
 end
 
-local function RowifyTargets(targetFrame, btn, buttons, kind)
-    local buttonKindCount = #buttons
+local function RowifyTargets(btn, buttons, isEnemy)
+    local count = #buttons
+    if count == 1 then return end -- ResizeTargetsFrame anchors the first button.
 
-    btn:ClearAllPoints()
-
-    -- isNewRow == 0 when new row
-    local isNewRow = (buttonKindCount - 1) % buttonsPerRow
-
-    if buttonKindCount == 1 then
-        if kind == "enemy" then
-            btn:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", 6, -15)
-        else -- Friendly
-            btn:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", 6, 6)
-        end
-
-        return
-    end
-
-    if kind == "enemy" then
-        if isNewRow == 0 then
-            btn:SetPoint("TOP", buttons[buttonKindCount - buttonsPerRow], "BOTTOM", 0, 0)
-        else
-            btn:SetPoint("CENTER", buttons[buttonKindCount - 1], "CENTER", 27, 0)
-        end
-    else -- Friendly, build from bottom up to simplify height logic
-        if isNewRow == 0 then
-            btn:SetPoint("BOTTOM", buttons[buttonKindCount - buttonsPerRow], "TOP", 0, 0)
-        else
-            btn:SetPoint("CENTER", buttons[buttonKindCount - 1], "CENTER", 27, 0)
-        end
+    if (count - 1) % buttonsPerRow ~= 0 then
+        btn:SetPoint("CENTER", buttons[count - 1], "CENTER", 27, 0)
+    elseif isEnemy then
+        btn:SetPoint("TOP", buttons[count - buttonsPerRow], "BOTTOM", 0, 0)
+    else
+        btn:SetPoint("BOTTOM", buttons[count - buttonsPerRow], "TOP", 0, 0)
     end
 end
 
-local function ResizeTargetsFrame(targetFrame, friendlyCount, enemyCount)
-    local enemyWidth, enemyRows = GetTargetGridMetrics(enemyCount, 10)
-    local friendlyWidth, friendlyRows = GetTargetGridMetrics(friendlyCount, 10)
+local function ResizeTargetsFrame(window, friendlyCount, enemyCount)
+    local enemyWidth, enemyRows = GetTargetGridMetrics(enemyCount)
+    local friendlyWidth, friendlyRows = GetTargetGridMetrics(friendlyCount)
     local soloFriendlyRow = enemyRows == 0 and friendlyRows == 1
-    local contentOffset = targetFrame.v2 and 0 or 3
 
-    targetFrame:SetWidth(mmax(targetFrame.title:GetWidth() + 10, friendlyWidth, enemyWidth))
-    targetFrame:SetHeight(18 + (enemyRows + friendlyRows) * 25 + (enemyRows > 0 and friendlyRows > 0 and 5 or 0))
+    window:SetWidth(mmax(window.title:GetWidth() + 10, friendlyWidth, enemyWidth))
+    window:SetHeight(18 + (enemyRows + friendlyRows) * 25 + (enemyRows > 0 and friendlyRows > 0 and 5 or 0))
 
     if enemyRows > 0 then
-        local firstEnemyButton = targetFrame.enemyTargetButtons[1]
+        local firstEnemyButton = window.enemyTargetButtons[1]
         firstEnemyButton:ClearAllPoints()
-        firstEnemyButton:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", 6, -15 + contentOffset)
+        firstEnemyButton:SetPoint("TOPLEFT", window.frame, "TOPLEFT", 6, -15)
     end
 
     if friendlyRows > 0 then
-        local firstFriendlyButton = targetFrame.friendlyTargetButtons[1]
+        local firstFriendlyButton = window.friendlyTargetButtons[1]
         firstFriendlyButton:ClearAllPoints()
-        firstFriendlyButton:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", 6,
-                                    (soloFriendlyRow and 4 or 6) + contentOffset)
+        firstFriendlyButton:SetPoint("BOTTOMLEFT", window.frame, "BOTTOMLEFT", 6, soloFriendlyRow and 4 or 6)
     end
 end
 
 function addon.targeting:UpdateTargetFrame(selector)
-    if not addon.settings.profile.enableTargetFrame then return end
+    if not self.activeTargetWindow then return end
 
-    local targetFrame = self.activeTargetFrame
+    if not addon.settings.profile.enableTargetFrame then
+        if not InCombatLockdown() then self.activeTargetWindow:Hide() end
+
+        return
+    end
 
     if InCombatLockdown() then return end
 
-    local enemyTargetButtons = targetFrame.enemyTargetButtons
+    local partyLeader, partyLeaderId
+    if addon.settings.profile.createFollowTarget then
+        partyLeader, partyLeaderId = addon.comms.grouping:GetPartyLeader()
+        if partyLeaderId == "player" then partyLeader, partyLeaderId = nil, nil end
+    end
+    local followMacro = partyLeader and fmt("/cleartarget\n/target [@%s]\n/follow %s", partyLeaderId, partyLeaderId)
+    self.activeTargetWindow.hasFollowTarget = partyLeader ~= nil
+
     local enemyTargetButtonIndex = 0
     local enemiesList = {}
 
@@ -1168,10 +1128,10 @@ function addon.targeting:UpdateTargetFrame(selector)
     for targetName, enemyKind in pairs(enemiesList) do
 
         enemyTargetButtonIndex = enemyTargetButtonIndex + 1
-        btn = enemyTargetButtons[enemyTargetButtonIndex]
+        btn = self.activeTargetWindow.enemyTargetButtons[enemyTargetButtonIndex]
 
         if not btn then
-            btn = CreateFrame("Button", "RXPTargetFrame_EnemyButton" .. enemyTargetButtonIndex, targetFrame,
+            btn = CreateFrame("Button", "RXPTargetFrame_EnemyButton" .. enemyTargetButtonIndex, self.activeTargetWindow.frame,
                               "SecureActionButtonTemplate")
 
             btn:SetAttribute("type", "macro")
@@ -1179,9 +1139,9 @@ function addon.targeting:UpdateTargetFrame(selector)
 
             if btn.RegisterForClicks then btn:RegisterForClicks("AnyUp", "AnyDown") end
 
-            tinsert(enemyTargetButtons, btn)
+            tinsert(self.activeTargetWindow.enemyTargetButtons, btn)
 
-            RowifyTargets(targetFrame, btn, enemyTargetButtons, "enemy")
+            RowifyTargets(btn, self.activeTargetWindow.enemyTargetButtons, true)
 
             btn.icon = btn:CreateTexture(nil, "BACKGROUND")
             btn.placeholder = btn.icon
@@ -1205,7 +1165,7 @@ function addon.targeting:UpdateTargetFrame(selector)
         end
 
         self:ConfigureTargetButton(btn, targetName, enemyKind, enemyTargetButtonIndex,
-            addon.settings.profile.enableEnemyMarking)
+                                   addon.settings.profile.enableEnemyMarking)
 
         if btn.targetData and btn.targetData.name ~= targetName then
             btn.placeholder:SetTexture(mobPlaceholder)
@@ -1224,32 +1184,44 @@ function addon.targeting:UpdateTargetFrame(selector)
         btn:Show()
     end
 
-    local friendlyTargetButtons = targetFrame.friendlyTargetButtons
     local friendlyTargetButtonIndex = 0
-    -- If proximity disabled, show all
     local friendlyList = addon.settings.profile.showTargetingOnProximity and {} or targetList
 
     if addon.settings.profile.showTargetingOnProximity then
         for name, data in pairs(proxmityPolling.scannedTargets) do
             if data.kind == 'friendly' then tinsert(friendlyList, name) end
         end
+    elseif partyLeader then
+        friendlyList = {}
+        for _, name in ipairs(targetList) do tinsert(friendlyList, name) end
     end
 
+    if partyLeader then
+        for index, name in ipairs(friendlyList) do
+            if name == partyLeader then
+                tremove(friendlyList, index)
+                break
+            end
+        end
+        tinsert(friendlyList, 1, partyLeader)
+    end
+
+    local isLeaderTarget
     for _, targetName in ipairs(friendlyList) do
         friendlyTargetButtonIndex = friendlyTargetButtonIndex + 1
-        btn = friendlyTargetButtons[friendlyTargetButtonIndex]
+        btn = self.activeTargetWindow.friendlyTargetButtons[friendlyTargetButtonIndex]
 
         if not btn then
-            btn = CreateFrame("Button", "RXPTargetFrame_FriendlyButton" .. friendlyTargetButtonIndex, targetFrame,
+            btn = CreateFrame("Button", "RXPTargetFrame_FriendlyButton" .. friendlyTargetButtonIndex, self.activeTargetWindow.frame,
                               "SecureActionButtonTemplate")
             btn:SetAttribute("type", "macro")
             btn:SetSize(25, 25)
 
             if btn.RegisterForClicks then btn:RegisterForClicks("AnyUp", "AnyDown") end
 
-            tinsert(friendlyTargetButtons, btn)
+            tinsert(self.activeTargetWindow.friendlyTargetButtons, btn)
 
-            RowifyTargets(targetFrame, btn, friendlyTargetButtons, "friendly")
+            RowifyTargets(btn, self.activeTargetWindow.friendlyTargetButtons, false)
 
             btn.icon = btn:CreateTexture(nil, "BACKGROUND")
 
@@ -1272,15 +1244,17 @@ function addon.targeting:UpdateTargetFrame(selector)
             ht:SetBlendMode("ADD")
         end
 
+        isLeaderTarget = partyLeader and targetName == partyLeader
         self:ConfigureTargetButton(btn, targetName, "friendly", friendlyTargetButtonIndex,
-            addon.settings.profile.enableTargetMarking)
+                                   addon.settings.profile.enableTargetMarking and not isLeaderTarget,
+                                   isLeaderTarget and followMacro)
 
         if btn.targetData and btn.targetData.name ~= targetName then
             btn.placeholder:SetTexture(targetPlaceholder)
             btn.placeholder.isDefault = true
         end
 
-        btn:GetUnitTexture(targetName, selector)
+        btn:GetUnitTexture(targetName, isLeaderTarget and partyLeaderId or selector)
 
         btn.targetData = {name = targetName, kind = "friendly"}
 
@@ -1293,42 +1267,44 @@ function addon.targeting:UpdateTargetFrame(selector)
         btn:Show()
     end
 
-    if friendlyTargetButtonIndex > 0 or enemyTargetButtonIndex > 0 then targetFrame:SetAlpha(1) end
+    if friendlyTargetButtonIndex > 0 or enemyTargetButtonIndex > 0 then self.activeTargetWindow:SetAlpha(1) end
 
-    for f = friendlyTargetButtonIndex + 1, #friendlyTargetButtons do
-        friendlyTargetButtons[f]:Hide()
-        friendlyTargetButtons[f].placeholder:SetTexture(targetPlaceholder)
-        friendlyTargetButtons[f].icon.isDefault = true
+    for f = friendlyTargetButtonIndex + 1, #self.activeTargetWindow.friendlyTargetButtons do
+        self.activeTargetWindow.friendlyTargetButtons[f]:Hide()
+        self.activeTargetWindow.friendlyTargetButtons[f].placeholder:SetTexture(targetPlaceholder)
+        self.activeTargetWindow.friendlyTargetButtons[f].icon.isDefault = true
     end
 
-    for e = enemyTargetButtonIndex + 1, #enemyTargetButtons do
-        enemyTargetButtons[e]:Hide()
-        enemyTargetButtons[e].placeholder:SetTexture(mobPlaceholder)
-        enemyTargetButtons[e].icon.isDefault = true
+    for e = enemyTargetButtonIndex + 1, #self.activeTargetWindow.enemyTargetButtons do
+        self.activeTargetWindow.enemyTargetButtons[e]:Hide()
+        self.activeTargetWindow.enemyTargetButtons[e].placeholder:SetTexture(mobPlaceholder)
+        self.activeTargetWindow.enemyTargetButtons[e].icon.isDefault = true
     end
 
     self.activeTargetCount = friendlyTargetButtonIndex + enemyTargetButtonIndex
 
-    ResizeTargetsFrame(targetFrame, friendlyTargetButtonIndex, enemyTargetButtonIndex)
+    ResizeTargetsFrame(self.activeTargetWindow, friendlyTargetButtonIndex, enemyTargetButtonIndex)
 
     if (friendlyTargetButtonIndex == 0 and enemyTargetButtonIndex == 0) or not addon.settings.profile.showEnabled then
-        targetFrame:Hide()
+        self.activeTargetWindow:Hide()
     elseif addon.settings.profile.showTargetingOnProximity then
-        if proxmityPolling.match then
-            targetFrame:Show()
+        if proxmityPolling.match or self.activeTargetWindow.hasFollowTarget then
+            self.activeTargetWindow:Show()
         else
-            targetFrame:Hide()
+            self.activeTargetWindow:Hide()
         end
     else
-        targetFrame:Show()
+        self.activeTargetWindow:Show()
     end
 end
 
 function addon.targeting:ZONE_CHANGED_NEW_AREA() self:LoadRares() end
 
 function addon.targeting:LoadRares()
-    if not addon.settings.profile.scanForRares or not addon.settings.profile.showTargetingOnProximity or
-        not addon.settings.profile.enableTargetFrame or not addon.rares then return end
+    local profile = addon.settings.profile
+    if not addon.rares or not profile.showTargetingOnProximity then return end
+
+    if not profile.enableTargetAutomation or not profile.enableTargetFrame or not profile.scanForRares then return end
 
     -- Reset found rares
     for name, data in pairs(proxmityPolling.scannedTargets) do

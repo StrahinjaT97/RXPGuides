@@ -11,7 +11,7 @@ RXPGuides.RegisterGuide([[
 #version 1
 #group RestedXP Überlebens-Guide (H)
 #subgroup RXP Überlebens-Guide 1-20
-#next 19-23 Steinkrallengebirge/Brachland/Eschental
+#next 19-23 Steinkrallengebirge/Brachland/Ashenvale
 
 
 step << !Tauren !Hunter !Shaman
@@ -120,7 +120,7 @@ step << !Tauren !Hunter !Shaman
     .group
 step << !Tauren !Hunter !Shaman
     #completewith next
-    .goto The Barrens,52.34,29.27,150 >> Reist zum Wegekreuz
+    .goto The Barrens,52.34,29.27,150 >> Reist nach Crossroads
     .subzoneskip 380
 step << !Undead !Tauren
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Zargh|r, |cRXP_FRIENDLY_Gazrog|r, |cRXP_FRIENDLY_Sergra|r, |cRXP_FRIENDLY_Tonga|r, |cRXP_FRIENDLY_Mankrik|r und |cRXP_FRIENDLY_Thork|r
@@ -130,7 +130,7 @@ step << !Undead !Tauren
     .accept 869 >>Akzeptiert die Quest Raptordiebe
     .target +Gazrog
     .goto The Barrens,51.93,30.32
-    .turnin 842 >>Gebt die Quest Wegekreuz-Wehrpflicht ab
+    .turnin 842 >>Gebt die Quest Crossroads-Wehrpflicht ab
     .accept 844 >>Akzeptiert die Quest Ebenenschreiter-Bedrohung
     .target +Sergra Darkthorn
     .goto The Barrens,52.23,31.00
@@ -155,7 +155,7 @@ step << !Undead !Tauren
     .accept 869 >>Akzeptiert die Quest Raptordiebe
     .target +Gazrog
     .goto The Barrens,51.93,30.32
-    .turnin 842 >>Gebt die Quest Wegekreuz-Wehrpflicht ab
+    .turnin 842 >>Gebt die Quest Crossroads-Wehrpflicht ab
     .accept 844 >>Akzeptiert die Quest Ebenenschreiter-Bedrohung
     .target +Sergra Darkthorn
     .goto The Barrens,52.23,31.00
@@ -171,7 +171,7 @@ step
     .accept 869 >>Akzeptiert die Quest Raptordiebe
     .target +Gazrog
     .goto The Barrens,51.93,30.32
-    .turnin 842 >>Gebt die Quest Wegekreuz-Wehrpflicht ab
+    .turnin 842 >>Gebt die Quest Crossroads-Wehrpflicht ab
     .accept 844 >>Akzeptiert die Quest Ebenenschreiter-Bedrohung
     .target +Sergra Darkthorn
     .goto The Barrens,52.23,31.00
@@ -193,7 +193,7 @@ step
     .accept 869 >>Akzeptiert die Quest Raptordiebe
     .target +Gazrog
     .goto The Barrens,51.93,30.32
-    .turnin 842 >>Gebt die Quest Wegekreuz-Wehrpflicht ab
+    .turnin 842 >>Gebt die Quest Crossroads-Wehrpflicht ab
     .accept 844 >>Akzeptiert die Quest Ebenenschreiter-Bedrohung
     .target +Sergra Darkthorn
     .goto The Barrens,52.23,31.00
@@ -339,18 +339,18 @@ step
 step << !Tauren !Undead
     .goto The Barrens,52.62,29.85
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Zargh|r
-    .turnin 6386 >>Kehrt zum Wegekreuz zurück
+    .turnin 6386 >>Gebt die Quest Kehrt nach Crossroads zurück ab
     .target Zargh
     .isOnQuest 6386
 step
     #sticky
     #completewith EnterRFC
-    .subzone 2437 >> Jetzt solltet ihr eine Gruppe für Flammenschlund suchen
+    .subzone 2437 >> Jetzt solltet ihr nach einer Gruppe für Ragefireabgrund suchen
     .dungeon RFC
 step
     .goto The Barrens,51.99,29.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Boorand|r
-    .home >> Setzt euren Ruhestein im Wegekreuz
+    .home >> Setzt euren Ruhestein in Crossroads
     .target Innkeeper Boorand Plainswind
     .bindlocation 380
     .isQuestAvailable 845
@@ -373,20 +373,20 @@ step << skip --!Tauren
     .dungeon RFC
 step << skip --!Tauren
     #completewith RFCPickups
-    .goto Thunder Bluff,50.75,37.07,40 >> Nehmt den Aufzug nach Donnerfels
+    .goto Thunder Bluff,50.75,37.07,40 >> Nehmt den Aufzug nach Thunder Bluff
     .dungeon RFC
 step << Tauren
     #completewith RFCPickups
     .goto The Barrens,51.50,30.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
-    .fly Thunder Bluff >>Fliege nach Donnerfels
+    .fly Thunder Bluff >>Fliegt nach Thunder Bluff
     .zoneskip Thunder Bluff
     .dungeon RFC
 step << !Tauren
     #completewith RFCPickups
     .goto Mulgore,68.68,60.34,120,0
-    .zone Thunder Bluff >>Reist südlich zu Camp Taurajo und betretet Mulgore. Reist von dort zu Donnerfels
-    >>|cRXP_WARN_Wenn ihr die Donnerfels Flugroute habt, fliegt stattdessen dorthin|r
+    .zone Thunder Bluff >>Reist südlich zu Camp Taurajo und betretet Mulgore. Reist von dort nach Thunder Bluff
+    >>|cRXP_WARN_Wenn ihr die Thunder Bluff Flugroute habt, fliegt stattdessen dorthin|r
     .dungeon RFC
 step
     #completewith next
@@ -404,7 +404,7 @@ step
     #completewith next
     .goto Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
-    .fp Thunder Bluff >> Erlernt die Flugroute nach Donnerfels << !Tauren
+    .fp Thunder Bluff >> Erlernt die Flugroute nach Thunder Bluff << !Tauren
     .fly Orgrimmar >> Fliege nach Orgrimmar
     .zoneskip Orgrimmar
     .target Tal
@@ -449,12 +449,12 @@ step
     .dungeon RFC
 step
     #completewith EnterRFC
-    .destroy 14544 >>|cRXP_WARN_Zerstört|r |T134417:0|tInsignien des Lieutenants] |cRXP_WARN_da ihr es nicht mehr braucht|r
+    .destroy 14544 >>|cRXP_WARN_Destroy|r |T134417:0|t[Lieutenant's Insignia] |cRXP_WARN_as you no longer need it|r
     .dungeon RFC
 step
     #label EnterRFC
     .goto Orgrimmar,52.77,48.97
-    .subzone 2437 >> BETRETET Das Flammenschlund Instanzportal. Betretet die Zone
+    .subzone 2437 >> Betretet das Ragefireabgrund-Instanzportal
     .dungeon RFC
 step
     #completewith next
@@ -572,7 +572,7 @@ step
 step
     #completewith Varimathras
     .goto Tirisfal Glades,61.80,65.06,20,0
-    .zone Undercity >> Betrete Unterstadt
+    .zone Undercity >> Betrete Undercity
     .zoneskip Undercity
     .dungeon RFC
 step
@@ -582,7 +582,7 @@ step
     .goto Undercity,65.93,26.71,10,0
     .goto Undercity,65.89,34.03,10,0
     .goto Undercity,64.22,39.77,10,0
-    .goto Undercity,65.53,43.62,15 >> Nehmt den Aufzug hinab nach Unterstadt
+    .goto Undercity,65.53,43.62,15 >> Nehmt den Aufzug hinab nach Undercity
     .goto Undercity,56.2,96.2
     .dungeon RFC
 step
@@ -594,7 +594,7 @@ step
     .dungeon RFC
 step
     #completewith next
-    .hs >> Ruhestein nach Das Wegekreuz
+    .hs >> Ruhestein nach Crossroads
     .use 6948
     .bindlocation 380,1
     .subzoneskip 380
@@ -603,7 +603,7 @@ step
     #completewith FinalRFCTurnin
     .goto The Barrens,51.50,30.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
-    .fly Thunder Bluff >> Fliege nach Donnerfels
+    .fly Thunder Bluff >> Fliegt nach Thunder Bluff
     .target Devrak
     .zoneskip Thunder Bluff
     .dungeon RFC
@@ -633,7 +633,7 @@ step
     .isQuestComplete 5723
 step
     #completewith RatchetArrive
-    .hs >> Ruhestein nach Das Wegekreuz
+    .hs >> Ruhestein nach Crossroads
     .cooldown item,6948,>0
     .use 6948
     .dungeon RFC
@@ -642,7 +642,7 @@ step
     #completewith RatchetArrive
     .goto Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
     .target Tal
     .cooldown item,6948,<0
     .zoneskip The Barrens
@@ -653,7 +653,7 @@ step
     .dungeon RFC
 step
     #optional
-    .abandon 5725 >> Brecht die Quest Die Macht zu Zerstören... ab
+    .abandon 5725 >> Brecht die Quest Die Macht der Zerstörung... ab
     .dungeon RFC
 step
     #optional
@@ -749,7 +749,7 @@ step
     .complete 845,1 --Zhevra Hooves (4)
     .mob Zhevra Runner
 step
-    .goto The Barrens,63.08,36.56,120 >> Reisen toward Ratschet
+    .goto The Barrens,63.08,36.56,120 >> Reist nach Ratchet
     .subzoneskip 392
 step
     #label RatchetArrive
@@ -761,7 +761,7 @@ step
     #completewith next
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fp Ratchet >> Erlernt die Flugroute nach Ratschet
+    .fp Ratchet >> Erlernt die Flugroute nach Ratchet
     .target Bragok
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Sputtervalve|r und |cRXP_FRIENDLY_Wanted poster|r
@@ -864,7 +864,7 @@ step
     .vendor >> Verkauft Müll
     .collect 4592,40,895,1 --Longjaw Mud Snapper (40)
     .collect 1205,20,895,1 << Mage/Warlock/Priest/Shaman/Druid --Melon Juice (20)
-    .home >>Setzt euren Ruhestein in Ratschet
+    .home >>Setzt euren Ruhestein in Ratchet
     .target Innkeeper Wiley
     .bindlocation 392
     .isQuestAvailable 887
@@ -1027,7 +1027,7 @@ step
     #completewith XroadsTurnins3
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 380
     .isQuestComplete 845
@@ -1046,7 +1046,7 @@ step
     .goto The Barrens,52.63,38.07,80,0
     .goto The Barrens,49.49,37.20,80,0
     .goto The Barrens,48.33,36.75,80,0
-    >>Beenden das töten von |cRXP_ENEMY_Zhevras|r. Plündert sie für ihre |cRXP_LOOT_Hufe|r
+    >>Beenden das Töten von |cRXP_ENEMY_Zhevras|r. Plündert sie für ihre |cRXP_LOOT_Hufe|r
     .complete 845,1 --Zhevra Hooves (4)
     .mob Zhevra Runner
 step
@@ -1186,7 +1186,7 @@ step
     .goto The Barrens,43.80,12.22
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Vrang|r
 	.vendor	>> Verkauft trash und repariert
-    .target Vrang Wildgore
+    .target Vrang Wildblut
 step
 	#label Samophlange
     .goto The Barrens,52.40,11.65
@@ -1243,7 +1243,7 @@ step << Druid
     .xp <18,1
 step
     #completewith next
-    .hs >>Ruhestein nach Ratschet
+    .hs >>Ruhestein nach Ratchet
     .bindlocation 392,1
     .subzoneskip 392
     .use 6948
@@ -1269,7 +1269,7 @@ step
     #completewith Crossroadsturnins2
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 380
 step
@@ -1322,7 +1322,7 @@ step << Hunter
 step
     .goto The Barrens,51.99,29.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Boorand|r
-    .home >>Setzt euren Ruhestein im Wegekreuz
+    .home >>Setzt euren Ruhestein in Crossroads
     .target Innkeeper Boorand Plainswind
     .bindlocation 380
     .isQuestAvailable 881
@@ -1383,7 +1383,7 @@ step << Rogue
     .goto Orgrimmar,42.72,52.95
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Zando'zan|r
     .turnin 2379 >>Gebt die Quest Zando'zan ab
-    .accept 2382 >>Akzeptiert die Quest Wrenix aus Ratschet
+    .accept 2382 >>Akzeptiert die Quest Wrenix aus Ratchet
     .target Zando'zan
 step << Orc Rogue/Troll Rogue
     #completewith next
@@ -1750,15 +1750,15 @@ step
     .mob Witchwing Ambusher
 step
     #completewith FoodandWater1
-    .hs >> Ruhestein nach Das Wegekreuz
+    .hs >> Ruhestein nach Crossroads
     .use 6948
     .cooldown item,6948,>0
     .bindlocation 380,1
     .subzoneskip 380
 step
     #completewith FoodandWater1
-    .goto The Barrens,52.09,30.43,120 >>Reist zum Wegekreuz
-    >>|cRXP_WARN_Ihr könnt auch grind until von Euch|r |T134414:0|t[Ruhestein] |cRXP_WARN_is back up|r
+    .goto The Barrens,52.09,30.43,120 >>Reist nach Crossroads
+    >>|cRXP_WARN_Ihr könnt auch farmen bis euer|r |T134414:0|t[Ruhestein] |cRXP_WARN_wieder up ist|r
     .cooldown item,6948,<0
     .subzoneskip 380
 step
@@ -1780,7 +1780,7 @@ step << !Tauren !Undead
     .accept 3281 >>Akzeptiert die Quest Gestohlenes Silber
     .target +Gazrog
     .goto The Barrens,51.93,30.32
-    .turnin 6386 >> Kehrt zum Wegekreuz zurück
+    .turnin 6386 >> Gebt die Quest Kehrt nach Crossroads zurück ab
     .target +Zargh
     .goto The Barrens,52.62,29.84
     .turnin 881 >>Gebt die Quest Echeyakee ab
@@ -1819,13 +1819,13 @@ step
     #completewith TheEscapeTurnIn
     .goto The Barrens,51.50,30.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
-    .fly Ratchet >> Fliege nach Ratschet
+    .fly Ratchet >> Fliegt nach Ratchet
     .target Devrak
     .subzoneskip 392
 step << Rogue
     .goto The Barrens,63.07,36.31
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Wrenix|r
-    .turnin 2382 >>Gebt die Quest Wrenix aus Ratschet ab
+    .turnin 2382 >>Gebt die Quest Wrenix aus Ratchet ab
     .accept 2381 >>Akzeptiert die Quest Das Ausplündern der Plünderer
     .target Wrenix the Wretched
 step << Rogue
@@ -2039,7 +2039,7 @@ step
     .goto The Barrens,44.45,59.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Omusa|r
     .fp Camp Taurajo >> Erlernt die Camp Taurajo-Flugroute << !Tauren
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
     .subzoneskip 380
     .target Omusa Thunderhorn
 step
@@ -2114,11 +2114,11 @@ RXPGuides.RegisterGuide([[
 #classic
 #tbc
 << Horde
-#name 19-23 Steinkrallengebirge/Brachland/Eschental
+#name 19-23 Steinkrallengebirge/Brachland/Ashenvale
 #version 1
 #group RestedXP Überlebens-Guide (H)
 #subgroup RXP Überlebens-Guide 1-20
-#next 23-25 Vorgebirge des Hügellands
+#next 23-25 Vorgebirge von Hillsbrad
 
 step
     #optional
@@ -2615,7 +2615,7 @@ step
     .mob Ishamuhale
 step
     #completewith BootyTurnin
-    .subzone 392 >> Reist nach Ratschet
+    .subzone 392 >> Reist nach Ratchet
 step << Rogue
     .goto The Barrens,63.07,36.31
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Wrenix|r
@@ -2676,7 +2676,7 @@ step << Rogue/Hunter/Warrior/Shaman/Druid
 step
     .goto The Barrens,62.05,39.41
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Wiley|r
-    .home >>Setzt euren Ruhestein in Ratschet
+    .home >>Setzt euren Ruhestein in Ratchet
     .target Innkeeper Wiley
     .bindlocation 392
     .isQuestAvailable 959
@@ -2708,7 +2708,7 @@ step
     #completewith XroadsHS2
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 380
 step
@@ -2728,7 +2728,7 @@ step
     #label XroadsHS2
     .goto The Barrens,51.99,29.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Boorand|r
-    .home >>Setzt euren Ruhestein im Wegekreuz
+    .home >>Setzt euren Ruhestein in Crossroads
 	.vendor >>|cRXP_BUY_Verkauft euren trash, dann füllt euer Essen und Trinken auf, wenn nötig|r << !Rogue !Warrior
     .vendor >>|cRXP_BUY_Verkauft euren trash, dann füllt eure Nahrung auf, falls nötig|r << Rogue/Warrior
     .target Innkeeper Boorand Plainswind
@@ -3025,7 +3025,7 @@ step << Warlock
     #completewith TurninDogran
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 392,1
     .dungeon WC
@@ -3033,7 +3033,7 @@ step << Warlock
     #completewith TurninDogran
     .goto Orgrimmar,45.13,63.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Doras|r
-	.fly Crossroads >> Fliege nach Das Wegekreuz
+	.fly Crossroads >> Fliegt nach Crossroads
     .zoneskip Orgrimmar,1
     .target Doras
 step << Warlock
@@ -3048,7 +3048,7 @@ step << Shaman
     #completewith CallofWater01
     .goto Orgrimmar,45.13,63.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Doras|r
-    .fly Ratchet >> Fliege nach Ratschet
+    .fly Ratchet >> Fliegt nach Ratchet
     .target Doras
     .zoneskip Orgrimmar,1
 step << Shaman
@@ -3056,7 +3056,7 @@ step << Shaman
     #completewith CallofWater01
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Ratchet >> Fliege nach Ratschet
+    .fly Ratchet >> Fliegt nach Ratchet
     .target Bragok
     .subzoneskip 392,1
     .dungeon DM
@@ -3071,14 +3071,14 @@ step << Shaman
     #completewith next
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 380
 step << !Shaman
     #completewith next
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 392,1
 step
@@ -3118,7 +3118,7 @@ step << !Shaman
     .subzoneskip 380,1
 step
     .goto The Barrens,44.55,59.27
-    >>Tötet |cRXP_ENEMY_Stacheleber der Borstennacken|r. Plündert sie für einen |T134128:0|t[|cRXP_LOOT_Blutsplitter|r
+    >>Kill |cRXP_ENEMY_Bristleback Quilboars|r. Loot them for a |T134128:0|t[|cRXP_LOOT_Blood Shard|r]
     .collect 5075,1,5052,1 --Blood Shard (1)
     .mob Bristleback Water Seeker
     .mob Bristleback Thornweaver
@@ -3233,8 +3233,8 @@ step
     .target Jorn Skyseer
 step << !Tauren
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Quetschzahn|r
-    .aura 16618 >>|cRXP_WARN_Falls ihr 10|r |T134128:0|t[|cRXP_LOOT_Blutsplitter|r übrig habt, benutzt sie, um|cRXP_WARN_ |T136022:0|t[Geist des Windes] |rvon|cRXP_WARN_ Quetschzahn|r |cRXP_FRIENDLY_zu erhalten|r
-    >>|cRXP_WARN_Überspringen diesen Schritt, falls ihr die Donnerfels-Flugroute habt|r
+    .aura 16618 >>|cRXP_WARN_Falls ihr 10|r |T134128:0|t[|cRXP_LOOT_Blutsplitter|r] |cRXP_WARN_übrig habt, benutzt sie, um|r |T136022:0|t[Geist des Windes] |cRXP_WARN_von|r |cRXP_FRIENDLY_Quetschzahn|r zu erhalten
+    >>|cRXP_WARN_Überspringt diesen Schritt, falls ihr die Thunder Bluff Flugroute habt|r
     .itemcount 5075,10
     .target Mangletooth
 step << !Tauren
@@ -3244,13 +3244,13 @@ step << !Tauren
 step << !Tauren
     #completewith DeathDUPpickup
     .goto Thunder Bluff,31.78,65.92
-    .zone Thunder Bluff >>Nehmt den Aufzug nach Donnerfels
-    >>|cRXP_WARN_Wenn ihr die Donnerfels Flugroute habt, fliegt stattdessen dorthin|r
+    .zone Thunder Bluff >>Nehmt den Aufzug nach Thunder Bluff
+    >>|cRXP_WARN_Wenn ihr die Thunder Bluff Flugroute habt, fliegt stattdessen dorthin|r
 step << Tauren
     #completewith DeathDUPpickup
     .goto The Barrens,44.45,59.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Omusa|r
-    .fly Thunder Bluff >>Fliege nach Donnerfels
+    .fly Thunder Bluff >>Fliegt nach Thunder Bluff
     .target Omusa Thunderhorn
 step << Undead Warrior/Orc Warrior/Troll Warrior
     .goto Thunder Bluff,40.93,62.73
@@ -3281,7 +3281,7 @@ step
 step
     .goto Thunder Bluff,45.83,64.74
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirtin Pala|r
-    .home >>Setzt euren Ruhestein in Donnerfels
+    .home >>Setzt euren Ruhestein in Thunder Bluff
     .target Innkeeper Pala
     .bindlocation 1638
     .dungeon !WC
@@ -3364,7 +3364,7 @@ step
     .skill firstaid,<1,1
 step
     .goto Thunder Bluff,29.68,21.19
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit|r |cRXP_FRIENDLY_Pand|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |r |cRXP_FRIENDLY_Pand|r
     >>|cRXP_WARN_Überspringt diesen Schritt, wenn ihr nicht genug|r |T132889:0|t[Leinenstoff] |cRXP_WARN_hattet, um Skill 80 zu erreichen|r
     .train 3277 >> Erlernt |T133684:0|t[Wollverband]
     .train 7934 >> Erlernt |T134437:0|t[Gegengift] << Rogue
@@ -3430,7 +3430,7 @@ step << Druid
     .target Tajarri
 step << Druid
     #completewith FlyXroads2
-    .hs >> Ruhestein nach Donnerfels
+    .hs >> Ruhestein nach Thunder Bluff
     .use 6948
     .cooldown item,6948,>0
     .dungeon !WC
@@ -3438,7 +3438,7 @@ step << Druid
     #completewith FlyXroads2
     .goto Moonglade,44.29,45.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Bunthen|r
-    .fly Thunder Bluff >> Fliege nach Donnerfels
+    .fly Thunder Bluff >> Fliegt nach Thunder Bluff
     .target Bunthen Plainswind
     .zoneskip Thunder Bluff
     .dungeon WC
@@ -3446,7 +3446,7 @@ step << Druid
     #completewith FlyXroads2
     .goto Moonglade,44.29,45.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Bunthen|r
-    .fly Thunder Bluff >> Fliege nach Donnerfels
+    .fly Thunder Bluff >> Fliegt nach Thunder Bluff
     .target Bunthen Plainswind
     .cooldown item,6948,<0
     .zoneskip Thunder Bluff
@@ -3585,7 +3585,7 @@ step
     #label FlyXroads2
     .goto Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
     .target Tal
     .zoneskip The Barrens
 step
@@ -3811,7 +3811,7 @@ step
     .dungeon WC
 step
     #optional
-    >>Tötet |cRXP_ENEMY_Deviatverheerer|r, |cRXP_ENEMY_Deviatviper|r, |cRXP_ENEMY_Deviatschlurfer|r und |cRXP_ENEMY_Deviatschreckensfang|r .Plündert sie für ihre|cRXP_ENEMY_Balg|r
+    >>Tötet |cRXP_ENEMY_Deviatverheerer|r, |cRXP_ENEMY_Deviatviper|r, |cRXP_ENEMY_Deviatschlurfer|r und |cRXP_ENEMY_Deviatschreckensfang|r. Plündert sie für |cRXP_ENEMY_Bälge|r
     .complete 1487,1 --Deviate Ravager (7)
     .mob +Deviate Ravager
     .complete 1487,2 --Deviate Viper (7)
@@ -3892,7 +3892,7 @@ step
     .dungeon WC
 step
     #completewith GlowingShardRP
-    .hs >> Ruhestein nach Ratschet
+    .hs >> Ruhestein nach Ratchet
     .bindlocation 392,1
     .subzoneskip 392
     .use 6948
@@ -3928,7 +3928,7 @@ step
 step
     .goto The Barrens,63.09,37.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 380
     .isOnQuest 6981
@@ -3987,7 +3987,7 @@ step
     #completewith WCEnd
     .goto The Barrens,51.50,30.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
-    .fly Thunder Bluff >>Fliege nach Donnerfels
+    .fly Thunder Bluff >>Fliegt nach Thunder Bluff
     .target Devrak
     .zoneskip Thunder Bluff
     .dungeon WC
@@ -4022,7 +4022,7 @@ step
     #label WCEnd
     .goto Thunder Bluff,45.83,64.74
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirtin Pala|r
-    .home >>Setzt euren Ruhestein in Donnerfels
+    .home >>Setzt euren Ruhestein in Thunder Bluff
     .target Innkeeper Pala
     .bindlocation 1638
     .isQuestAvailable 6442
@@ -4031,7 +4031,7 @@ step
     #completewith SerenaKill
     .goto Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
     .target Tal
     .zoneskip Thunder Bluff,1
     .dungeon WC
@@ -4092,7 +4092,7 @@ step
     .mob Serena Bloodfeather
 step
     #completewith next
-    .subzone 380 >>Reist zum Wegekreuz
+    .subzone 380 >>Reist nach Crossroads
 step
     #label ApothecaryPickup
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Darsok|r und |cRXP_FRIENDLY_Korran|r
@@ -4243,7 +4243,7 @@ step
     .goto Stonetalon Mountains,52.46,71.67,50,0
     .goto Stonetalon Mountains,54.80,71.95,50,0
     >>Tötet |cRXP_ENEMY_Besseleth|r. Plündert sie für ihren |cRXP_LOOT_Fangzahn|r
-    >>|cRXP_WARN_Räumt das Gebiet auf, bevor ihr sie pullt. Seid vorsichtig, sie kann euch für 10 Sek. in Netze einwickeln!|r
+    >>|cRXP_WARN_Räumt das Gebiet , bevor ihr sie pullt. Seid vorsichtig, sie kann euch für 10 Sek. in Netze einwickeln!|r
     .complete 6284,1 --Collect Besseleth's Fang (x1)
 	.unitscan Besseleth
     .group 3
@@ -4331,7 +4331,7 @@ step
     .goto Stonetalon Mountains,70.82,55.25,50,0
     .goto Stonetalon Mountains,59.66,52.14,0
     >>Tötet |cRXP_ENEMY_XT:9|r. Er patrouilliert auf der südlichen Seite des Flusses
-    >>|cRXP_WARN_Diese Quest muss nicht jetzt abgeschlossen werden|r
+    >>|cRXP_WARN_Diese Quest muss jetzt nicht abgeschlossen werden|r
     .complete 1068,2 --XT:9 (1)
     .unitscan XT:9
 step
@@ -4360,7 +4360,7 @@ step
     .goto Stonetalon Mountains,64.82,47.23,50,0
     .goto Stonetalon Mountains,64.82,47.23,0
     >>Tötet |cRXP_ENEMY_XT:4|r. Er patrouilliert auf der nördlichen Seite des Flusses
-    >>|cRXP_WARN_Diese Quest muss nicht jetzt abgeschlossen werden|r
+    >>|cRXP_WARN_Diese Quest muss jetzt nicht abgeschlossen werden|r
     .complete 1068,1 --XT:4 (1)
     .unitscan XT:4
 step
@@ -4539,7 +4539,7 @@ step
     .mob Wrathtail Myrmidon
     .mob Lady Vespia
 step
-    .goto Kalimdor,43.89,35.23,100 >> Reist zum Eingang der Tiefschwarzen Grotte
+    .goto Kalimdor,43.89,35.23,100 >> Reist zum Eingang der Blackfathom-Tiefe
     .isOnQuest 6563
     .group
 step
@@ -4652,7 +4652,7 @@ step
     .target Karang Amakkar
 step
     #completewith flytoORG
-    .hs >> Ruhestein nach Donnerfels
+    .hs >> Ruhestein nach Thunder Bluff
     .use 6948
     .bindlocation 1638,1
     .zoneskip Thunder Bluff
@@ -4662,7 +4662,7 @@ step
     .goto Ashenvale,12.24,33.80
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Andruk|r
     .zoneskip Thunder Bluff
-    .fly Thunder Bluff >> Fliege nach Donnerfels
+    .fly Thunder Bluff >> Fliegt nach Thunder Bluff
     .target Andruk
     .cooldown item,6948,<0
 step

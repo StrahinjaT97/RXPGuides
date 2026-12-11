@@ -796,7 +796,7 @@ step << Troll
     .itemcount 205932,1
 step << Undead
     >>你现在必须获得两个|T237569:0|t|T136077:0|t[冥想] buff
-    >>你必须在以下地点之一的祭坛前|cRXP_WARN_/kneel|r，然后与出现的灵魂交谈：森金村或十字路口
+    >>你必须在以下地点之一的祭坛前|cRXP_WARN_/kneel|r，然后与出现的灵魂对话：森金村或十字路口
     .emote KNEEL,208309
     .goto The Barrens,51.5,29.5,0
     .goto The Barrens,50.7,32.7,0
@@ -835,7 +835,7 @@ step << Troll
     .itemcount 205932,1
 step << Undead
     >>你现在必须获得两个|T237569:0|t|T136077:0|t[冥想] buff
-    >>你必须在以下地点之一的祭坛前|cRXP_WARN_/kneel|r，然后与出现的灵魂交谈：森金村或十字路口
+    >>你必须在以下地点之一的祭坛前|cRXP_WARN_/kneel|r，然后与出现的灵魂对话：森金村或十字路口
     .emote KNEEL,208309
     .goto Durotar,55.32,72.66,0
     .goto The Barrens,51.5,29.5,0
@@ -958,7 +958,7 @@ step << Priest
     .train 425216,1
 step << Priest
     #season 2
-    .train 425216 >>|cRXP_WARN_使用|r |T136222:0|t[|cRXP_FRIENDLY_黑暗意图的回忆|r] |cRXP_WARN_训练|r |T237514:0|t[虚空疫病]
+    .train 425216 >>|cRXP_WARN_使用|r |T136222:0|t|T237514:0|t[|cRXP_FRIENDLY_黑暗意图的回忆|r] |cRXP_WARN_训练|r |T237514:0|t|T237514:0|t[虚空疫病]
     .use 205940
 ]])
 
@@ -1193,7 +1193,7 @@ step
     .collect 215425,1
 step
     .train 402855,1
-    .zone Tirisfal Glades >>前往 |cFFfa9602提瑞斯法林地|r
+    .zone Tirisfal Glades >>前去 |cFFfa9602提瑞斯法林地|r
 step
     .train 402855,1
     .goto 1415,47.44,19.75,10,0

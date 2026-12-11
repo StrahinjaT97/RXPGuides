@@ -376,7 +376,7 @@ step << Warrior
     .turnin 77655 >> Entregue A Runa Perdida << Dwarf
     .accept 77656 >> Aceite A Runa Perdida << Gnome
     .turnin 77656 >> Entregue A Runa Perdida << Gnome
-    .train 6673 >>Treine |T132333:0|t[Brado de Batalha]
+    .train 6673 >>Aprenda |T132333:0|t[Brado de Batalha]
     .target Thran Khorman
 step << Rogue
     #season 2
@@ -385,7 +385,7 @@ step << Rogue
     .turnin 3109 >> Entregue Runa Cifrada << Dwarf
     .turnin 3113 >> Entregue Memorando Criptografado << Gnome
     .accept 77658 >> Aceite Três Vezes Roubado << Dwarf
-    .turn in 77658 >> Entregue Três Vezes Roubado << Dwarf
+    .turnin 77658 >> Entregue Três Vezes Roubado << Dwarf
     .accept 77659 >> Aceite Três Vezes Roubado << Gnome
     .turnin 77659 >> Entregue Três Vezes Roubado << Gnome
     .train 1784 >>Treine |T132320:0|t [Furtividade]
@@ -548,7 +548,7 @@ step
     .goto 1426,25.077,75.711
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grolin Barbabranca|r
     .turnin 234 >> Entregue Coldridge Valley Malha Entrega
-    .accept 182 >> Aceite The Trolls Cave
+    .accept 182 >> Aceite A Caverna dos Trolls
     .target Grelin Whitebeard
 step << Paladin/Warlock/Hunter
     .goto Dun Morogh,24.980,75.963
@@ -575,7 +575,7 @@ step << Hunter
     .goto 1426,25.861,78.197,0
     .goto 1426,23.716,80.257,0
     .goto 1426,20.671,75.838,0
-    .xp 4 >> Farme até o nível 4
+    .xp 4 >> Mate inimigos até atingir o nível 4
 step << Warlock
 #season 2
 #completewith next
@@ -938,7 +938,7 @@ step << Mage
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Marryk Nurribit|r dentro
     .turnin 3114 >> Entregue Glyphic Memorandum << Gnome
     .train 1459 >> Aprenda |T135932:0|t[Inteligência Arcana]
-    .train 116 >> Treine |T135846:0|t[Seta de Gelo]
+    .train 116 >> Aprenda |T135846:0|t[Seta de Gelo]
     .target Marryk Nurribit
 step << Mage
     #xprate <1.59
@@ -948,7 +948,7 @@ step << Mage
     .turnin 3114 >> Entregue Glyphic Memorandum << Gnome
     .accept 77667 >> Aceite Pesquisa de Feitiços << Gnome
     .train 1459 >> Aprenda |T135932:0|t[Inteligência Arcana]
-    .train 116 >> Treine |T135846:0|t[Seta de Gelo]
+    .train 116 >> Aprenda |T135846:0|t[Seta de Gelo]
     .target Marryk Nurribit
 step << Gnome Mage
     #xprate <1.59
@@ -1002,7 +1002,7 @@ step << Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Thran Khorman|r
     .turnin 3106 >> Entregue Runa Simples << Dwarf
     .turnin 3112 >> Entregue Memorando Simples << Gnome
-    .train 100 >> Treine |T132337:0|t[Carga]
+    .train 100 >> Aprenda |T132337:0|t[Investida]
     .train 772 >> Aprenda |T132155:0|t[Dilacerar]
     .target Thran Khorman
 step << Warrior
@@ -1012,7 +1012,7 @@ step << Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Thran Khorman|r
     .turnin 77655 >> Entregue A Runa Perdida << Dwarf
     .turnin 77656 >> Entregue A Runa Perdida << Gnome
-    .train 100 >> Treine |T132337:0|t[Carga]
+    .train 100 >> Aprenda |T132337:0|t[Investida]
     .train 772 >> Aprenda |T132155:0|t[Dilacerar]
     .target Thran Khorman
 
@@ -1277,7 +1277,7 @@ step << Rogue
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.3
 step << Rogue
     #completewith next
-    +|cRXP_WARN_Equipe o|r |T135641:0|t[Estilete]
+    +|cRXP_WARN_Equipe o|r |T135641:0|t [Estilete]
     .use 2494
     .itemcount 2494,1
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.29
@@ -1566,7 +1566,7 @@ step << Rogue
 step << Rogue
 #optional
     #completewith next
-    +|cRXP_WARN_Equipe o|r |T135641:0|t[Estilete]
+    +|cRXP_WARN_Equipe o|r |T135641:0|t [Estilete]
     .use 2494
     .itemcount 2494,1
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.29
@@ -1856,7 +1856,7 @@ step << Hunter
     .goto Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Selvacuore|r
     .trainer >> Treine suas magias de classe
-    .accept 6064 >>Aceite Adestramento da Fera - Missão << Dwarf
+    .accept 6064 >>Aceite Domando a fera << Dwarf
     .target Grif Wildheart
 step << Dwarf Hunter
     .goto Dun Morogh,48.3,56.9
@@ -1867,8 +1867,8 @@ step << Dwarf Hunter
 step << Dwarf Hunter
     .goto Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Selvacuore|r
-    .turnin 6064 >>Entregue Adestramento da Fera - Missão
-    .accept 6084 >>Aceite Adestramento da Fera - Missão
+    .turnin 6064 >>Entregue Domando a fera
+    .accept 6084 >>Aceite Domando a fera
     .target Grif Wildheart
 step << Dwarf Hunter
     .goto Dun Morogh,49.4,59.4
@@ -1879,8 +1879,8 @@ step << Dwarf Hunter
 step << Dwarf Hunter
     .goto Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Selvacuore|r
-    .turnin 6084 >>Entregue Adestramento da Fera - Missão
-    .accept 6085 >>Aceite Adestramento da Fera - Missão
+    .turnin 6084 >>Entregue Domando a fera
+    .accept 6085 >>Aceite Domando a fera
     .target Grif Wildheart
 step << Dwarf Hunter
     .goto Dun Morogh,50.4,59.7
@@ -1891,15 +1891,15 @@ step << Dwarf Hunter
 step << Dwarf Hunter
     .goto Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Selvacuore|r
-    .turnin 6085 >>Entregue Adestramento da Fera - Missão
-    .accept 6086 >>Aceite Treinamento da Fera - Missão
+    .turnin 6085 >>Entregue Domando a fera
+    .accept 6086 >>Aceite Treinando a fera
     .target Grif Wildheart
 step << Rogue
     .goto Dun Morogh,47.563,52.608
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Hogral Bakkan|r na sala de trás
     >>|cRXP_WARN_apenas treine|r |T132147:0|t[Empunhar Duas Armas] |cRXP_WARN_e|r |T132307:0|t[Disparada]|cRXP_WARN_. Não treine outros feitiços para economizar dinheiro para depois|r
-    .train 674 >> Treine |T132147:0|t[Empunhar Duas Armas]
-    .train 2983 >> Treine |T132307:0|t[Disparada]
+    .train 674 >> Aprenda |T132147:0|t[Empunhar Duas Armas]
+    .train 2983 >> Aprenda |T132307:0|t[Disparada]
     .accept 2218 >> Aceite Estrada para a Salvação
     .target Hogral Bakkan
 step << Paladin
@@ -1915,7 +1915,7 @@ step << Warrior
 step << Mage
     .goto Dun Morogh,47.498,52.076
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Magis Fagulhamanto|r dentro no andar de cima
-    .train 118 >> Treine |T136071:0|t[Polimorfia]
+    .train 118 >> Aprenda |T136071:0|t[Polimorfia]
     .target Magis Sparkmantle
 step << Priest
     .goto Dun Morogh,47.342,52.190

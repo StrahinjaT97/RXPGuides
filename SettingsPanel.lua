@@ -3,6 +3,7 @@ local addonName, addon = ...
 local _G = _G
 
 local AceConfig = LibStub("AceConfig-3.0")
+local AceConfigRegistry = LibStub("AceConfigRegistry-3.0")
 local LibDBIcon = LibStub("LibDBIcon-1.0")
 local LibDataBroker = LibStub("LibDataBroker-1.1")
 local AceConfigDialog = LibStub("AceConfigDialog-3.0")
@@ -11,8 +12,6 @@ local EasyMenu = function(...) addon:ShowMenu(...) end
 local IsAddOnLoaded = C_AddOns and C_AddOns.IsAddOnLoaded or _G.IsAddOnLoaded
 local GetNumAddOns =  C_AddOns and C_AddOns.GetNumAddOns or _G.GetNumAddOns
 local GetAddOnInfo = C_AddOns and C_AddOns.GetAddOnInfo or _G.GetAddOnInfo
-
-local GetItemInfo = C_Item and C_Item.GetItemInfo or _G.GetItemInfo
 
 local fmt, tostr, next, GetTime = string.format, tostring, next, GetTime
 
@@ -41,7 +40,6 @@ local L = addon.locale.Get
 addon.settings = addon:NewModule("Settings", "AceConsole-3.0")
 if not addon.settings.gui then addon.settings.gui = {} end
 addon.settings.enabledBetaFeatures = {
-    ["Guide Window v2"] = "Allow the Guide Window and Active Steps v2", --GuideWindow/addon.v2
     ["Standby Mode"] = "Pause guide processing when addon is hidden.",
 }
 
@@ -88,6 +86,18 @@ function addon.settings.OpenSettings(panelName)
     _G.Settings.OpenToCategory(category.ID)
 end
 
+function addon.settings.CloseSettings()
+    AceConfigDialog:CloseAll()
+
+    if _G.InterfaceOptionsFrame and _G.InterfaceOptionsFrame:IsShown() then
+        _G.InterfaceOptionsFrame:Hide()
+    end
+
+    if _G.SettingsPanel and _G.SettingsPanel:IsShown() then
+        _G.SettingsPanel:Hide()
+    end
+end
+
 function addon.settings.ChatCommand(input)
     if not input then addon.settings.OpenSettings() end
 
@@ -97,7 +107,7 @@ function addon.settings.ChatCommand(input)
     elseif input == "debug" then
         addon.settings.profile.debug = not addon.settings.profile.debug
     elseif input == "splits" then
-        addon.tracker:ToggleLevelSplits()
+        addon.tracker.splits:Toggle()
     elseif input == "show" or input == "hide" or input == "toggle" then
         addon.settings.ToggleActive()
     elseif input == "bug" or input == "feedback" then
@@ -121,9 +131,12 @@ local settingsDBDefaults = {
         alwaysSendBranded = true,
         checkVersions = true,
         enableLevelingReportInspections = true,
+        showLevelSplitsHistory = true,
         levelSplitsHistory = 10,
         levelSplitsFontSize = 11,
         levelSplitsOpacity = 0.9,
+        levelSplitsScale = 1,
+        compareNextLevelSplit = true,
         compareTotalTimeSplit = true,
         enableMinimapButton = true,
         enableWorldMapButton = true,
@@ -186,6 +199,8 @@ local settingsDBDefaults = {
         enableAddonIncompatibilityCheck = true,
         enableVendorTreasure = true,
         enableInventoryManager = true,
+        enableBankAutomation = true,
+        showGuideItemTooltips = true,
 
         -- Themes
         activeTheme = 'RXP Blue',
@@ -313,14 +328,14 @@ function addon.settings:SetStepListShown(value)
     self.profile.frameHeight = value and addon.height or 10
     addon.updateBottomFrame = true
 
-    if addon.v2:IsGuideWindowEnabled() then addon.v2:UpdateGuideWindow(value) end
+    if addon.v2:IsEnabled() then addon.v2:UpdateGuideWindow(value) end
 end
 
 function addon.settings:SetHideCompletedSteps(value)
     self.profile.hideCompletedSteps = value
     addon.RXPFrame.ScrollFrame.ScrollBar:SetValue(0)
 
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         addon.v2:UpdateGuideWindow()
 
         local window = addon.v2:GetGuideWindow()
@@ -525,20 +540,17 @@ end
 
 if GetLocale() ~= "enUS" then
     addon.locale.AddGenericTranslation("Enable Group Settings",fmt("%s %s", _G.ENABLE, _G.COMMUNITIES_SETTINGS_LABEL))
-    addon.locale.AddGenericTranslation("Interface Version 2 (Beta)",fmt("%s %s %d", _G.INTERFACE_LABEL or "", _G.GAME_VERSION_LABEL or "", 2) .. L(" (Beta)"))
     addon.locale.AddGenericTranslation("Enable Active Step v2",fmt("%s %s %sv2", _G.ENABLE, _G.ACTIVE_PETS, L("Step ")))
     addon.locale.AddGenericTranslation("Enable Targeting",fmt("%s %s", _G.ENABLE, _G.BINDING_HEADER_TARGETING))
     addon.locale.AddGenericTranslation("Enable Target Markers (Group)",fmt("%s %s (%s)", _G.ENABLE, _G.BINDING_HEADER_RAID_TARGET, _G.GROUP))
     addon.locale.AddGenericTranslation("You are not a group leader. Enable Target Markers",fmt("%s %s %s", _G.ERR_TRAVEL_PASS_NOT_LEADER, _G.ENABLE, _G.BINDING_HEADER_RAID_TARGET))
-    addon.locale.AddGenericTranslation("Follow Party Leader Macro",fmt("%s %s %s", _G.FOLLOW, _G.PARTY_LEADER, _G.MACRO))
-    addon.locale.AddGenericTranslation("Enable follow party leader macro",fmt("%s %s %s %s", _G.ENABLE, strlower(_G.FOLLOW), strlower(_G.PARTY_LEADER), strlower(_G.MACRO)))
     addon.locale.AddGenericTranslation("Active Target Frame",fmt("%s %s",_G.ACTIVE_PETS, _G.HELPFRAME_REPORT_PLAYER_EXAMPLE_TARGET_CLICK_LOCATION))
     addon.locale.AddGenericTranslation("Enable Active Target Frame",fmt("%s %s %s", _G.ENABLE, _G.ACTIVE_PETS, _G.HELPFRAME_REPORT_PLAYER_EXAMPLE_TARGET_CLICK_LOCATION))
     addon.locale.AddGenericTranslation("Show Enemy Target",fmt("%s %s %s", _G.SHOW, _G.ENEMY, _G.TARGET))
     addon.locale.AddGenericTranslation("Show Friendly Target",fmt("%s %s %s", _G.SHOW, _G.FRIENDLY, _G.TARGET))
     addon.locale.AddGenericTranslation("Follow Party Leader Target",fmt("%s %s %s", _G.FOLLOW, _G.PARTY_LEADER, _G.TARGET))
     addon.locale.AddGenericTranslation("Show party leader target",fmt("%s %s %s", _G.SHOW, strlower(_G.PARTY_LEADER), strlower(_G.TARGET)))
-    addon.locale.AddGenericTranslation("Active Party Step v2 (Beta)",fmt("%s %s %sv2", _G.ACTIVE_PETS, _G.PARTY, L("Step ")) .. L(" (Beta)"))
+    addon.locale.AddGenericTranslation("Active Party Step v2",fmt("%s %s %sv2", _G.ACTIVE_PETS, _G.PARTY, L("Step ")))
     addon.locale.AddGenericTranslation("Enable Active Party Step v2",fmt("%s %s %s %sv2", _G.ENABLE, _G.ACTIVE_PETS, _G.PARTY, L("Step ")))
     addon.locale.AddGenericTranslation("Hide Party Background",fmt("%s %s %s", _G.HIDE, _G.PARTY, _G.BACKGROUND))
     addon.locale.AddGenericTranslation("Share Active Step ",fmt("%s %s %s", _G.SHARE_QUEST_ABBREV, _G.ACTIVE_PETS, L("Step ")))
@@ -570,7 +582,7 @@ function addon.settings:CreateAceOptionsPanel()
     end
 
     local optionsWidth = 1.08
-    local settingsCache = {invertedOrphans = {}}
+    local settingsCache = {}
 
     local optionsTable = {
         type = "group",
@@ -581,14 +593,10 @@ function addon.settings:CreateAceOptionsPanel()
         args = {
             discordButton = {
                 order = 1.0,
-                name = L("Join Discord"), -- TODO locale
+                name = L("Join Discord"),
                 type = "execute",
                 width = "normal",
-                func = function()
-                    addon.url = "https://discord.gg/restedxp"
-                    _G.StaticPopup_Show("RXP_Link")
-                    addon.url = nil
-                end
+                func = function() addon.comms.OpenLink("https://discord.gg/restedxp") end
             },
             importGuidesButton = {
                 order = 1.05,
@@ -597,7 +605,7 @@ function addon.settings:CreateAceOptionsPanel()
                 width = "normal",
                 func = function()
                     _G.RunNextFrame(function()
-                        AceConfigDialog:CloseAll()
+                        addon.settings.CloseSettings()
                         addon.guideImporter:Open()
                     end)
                 end
@@ -607,20 +615,25 @@ function addon.settings:CreateAceOptionsPanel()
                 name = L("Open Feedback Form"),
                 type = "execute",
                 width = "normal",
-                func = addon.comms.OpenBugReport
+                func = function()
+                    C_Timer.After(0, function()
+                        addon.settings.CloseSettings()
+                        addon.comms.OpenBugReport()
+                    end)
+                end
             },
             splashUI = {
                 order = 1.1,
                 name = L("Run Guide Configurator"),
                 type = "execute",
                 width = 1.2,
-                func = function ()
-                    if addon.ui and addon.ui.v2 and addon.ui.v2.LaunchConfigurator then
-                        addon.ui.v2.LaunchConfigurator()
-                    end
-                end,
-                hidden = not (addon.ui and addon.ui.v2 and
-                    addon.ui.v2.LaunchConfigurator)
+                hidden = not addon.ui.v2.configurator.IsSupportedClient(),
+                func = function()
+                    C_Timer.After(0, function()
+                        addon.settings.CloseSettings()
+                        addon.ui.v2.configurator:Open()
+                    end)
+                end
             },
             resetGuideProgressTop = {
                 name = L("Reset Guide Progress"),
@@ -719,6 +732,7 @@ function addon.settings:CreateAceOptionsPanel()
                         type = "toggle",
                         width = optionsWidth,
                         order = 2.11,
+                        hidden = not (WorldMapFrame and WorldMapFrame.MaximizeMinimizeFrame),
                         set = function(info, value)
                             SetProfileOption(info, value)
                             self:SetupMapButton()
@@ -745,7 +759,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 2.3,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.DrawArrow(addon.arrowFrame)
+                            addon.UpdateArrowData()
                         end
                     },
                     disableItemWindow = {
@@ -822,6 +836,43 @@ function addon.settings:CreateAceOptionsPanel()
                             --_G.ReloadUI()
                         end
                     },
+                    lootSparkle = {
+                        name = L("Show Object Sparkles"),
+                        type = "toggle",
+                        width = optionsWidth,
+                        order = 2.8,
+                        hidden = addon.game ~= "FOREVER",
+                        confirm = requiresReload,
+                        set = function(info, value)
+                            if value then
+                                SetCVar("outlineModeShowLootEffectWhenDisabled", 1)
+                                SetCVar("graphicsOutlineMode", 0)
+                                SetCVar("OutlineEngineMode", 0)
+                                SetCVar("raidGraphicsOutlineMode", 0)
+                                SetCVar("RAIDOutlineEngineMode", 0)
+                                addon.settings.profile.lootSparkle = true
+                            else
+                                local default = _G.GetCVarDefault or C_CVar.GetCVarDefault
+                                SetCVar("outlineModeShowLootEffectWhenDisabled", default("outlineModeShowLootEffectWhenDisabled"))
+                                SetCVar("graphicsOutlineMode", default("graphicsOutlineMode"))
+                                SetCVar("OutlineEngineMode", default("OutlineEngineMode"))
+                                SetCVar("raidGraphicsOutlineMode", default("raidGraphicsOutlineMode"))
+                                SetCVar("RAIDOutlineEngineMode", default("RAIDOutlineEngineMode"))
+                                addon.settings.profile.lootSparkle = false
+                            end
+                        end,
+                        get = function()
+                            local enabled = GetCVarBool("outlineModeShowLootEffectWhenDisabled") and
+                                            not GetCVarBool("graphicsOutlineMode") and
+                                            not GetCVarBool("OutlineEngineMode") and
+                                            not GetCVarBool("raidGraphicsOutlineMode") and
+                                            not GetCVarBool("RAIDOutlineEngineMode")
+                            if enabled then
+                                addon.settings.profile.lootSparkle = true
+                            end
+                            return enabled
+                        end
+                    },
                     automationHeader = {
                         name = L("Automation"), -- TODO locale
                         type = "header",
@@ -877,11 +928,10 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 4.7
                     },
                     v2UIHeader = {
-                        name = L("Interface Version 2 (Beta)"),
+                        name = L("Interface Version 2"),
                         type = "header",
                         width = "full",
                         order = 5.0,
-                        hidden = isNotAdvanced,
                     },
                     enableV2Interface = {
                         name = L("Enable V2 Interface"),
@@ -894,7 +944,6 @@ function addon.settings:CreateAceOptionsPanel()
                             SetProfileOption(info, value)
                             _G.ReloadUI()
                         end,
-                        hidden = isNotAdvanced
                     },
                     activeStepsV2RenderQuestName = {
                         name = L("Display Quest Link"),
@@ -906,20 +955,18 @@ function addon.settings:CreateAceOptionsPanel()
                             SetProfileOption(info, value)
                             addon.v2:UpdateActiveStepTheme()
                         end,
-                        hidden = isNotAdvanced,
                         disabled = function()
-                            return not addon.v2:IsGuideWindowEnabled()
+                            return not addon.v2:IsEnabled()
                         end
                     },
                     enableV2MenuTheme = {
-                        name = L("Brand Menus"),
+                        name = L("Theme Menus"),
                         desc = L("Apply the V2 style to RestedXP menus"),
                         type = "toggle",
                         width = optionsWidth,
                         order = 5.3,
-                        hidden = isNotAdvanced,
                         disabled = function()
-                            return not addon.v2:IsGuideWindowEnabled()
+                            return not addon.v2:IsEnabled()
                         end
                     },
                     inventoryHeader = {
@@ -927,14 +974,27 @@ function addon.settings:CreateAceOptionsPanel()
                         type = "header",
                         width = "full",
                         order = 6.1,
-                        hidden = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable()),
+                    },
+                    enableBankAutomation = {
+                        name = L("Enable Bank Automation"),
+                        desc = L("Allow bank deposit and withdrawl automation"),
+                        type = "toggle",
+                        width = optionsWidth * 1.5,
+                        order = 6.110,
+                    },
+                    showGuideItemTooltips = {
+                        name = L("Enable Guide Item Tooltips"),
+                        desc = L("Show which guides use an item"),
+                        type = "toggle",
+                        width = optionsWidth * 1.5,
+                        order = 6.111,
                     },
                     enableInventoryManager = {
                         name = L("Enable Inventory Manager"),
                         type = "toggle",
                         width = optionsWidth * 3,
-                        order = 6.105,
-                        hidden = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable()),
+                        order = 6.120,
+                        disabled = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable()),
                         set = function(info, value)
                             SetProfileOption(info, value)
                             addon.inventoryManager:Setup()
@@ -945,7 +1005,7 @@ function addon.settings:CreateAceOptionsPanel()
                         desc = L("Any items marked as junk will display a gold coin icon on the top left corner of the item icon within your bags"),
                         type = "toggle",
                         width = optionsWidth * 1.5,
-                        order = 6.11,
+                        order = 6.121,
                         hidden = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable()),
                         disabled = function()
                             return not self.profile.enableInventoryManager
@@ -956,7 +1016,7 @@ function addon.settings:CreateAceOptionsPanel()
                         desc = L("Automatically attempts to discard the cheapest junk item from your bags if your inventory is full"),
                         type = "toggle",
                         width = optionsWidth * 1.5,
-                        order = 6.12,
+                        order = 6.122,
                         hidden = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable()),
                         disabled = function()
                             return not self.profile.enableInventoryManager
@@ -967,7 +1027,7 @@ function addon.settings:CreateAceOptionsPanel()
                         desc = L("Allows you to toggle items as junk by clicking on it with CTRL+RightClick or ALT+RightClick"),
                         type = "toggle",
                         width = optionsWidth * 1.5,
-                        order = 6.13,
+                        order = 6.123,
                         hidden = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable()),
                         disabled = function()
                             return not self.profile.enableInventoryManager or addon.IsGamePadEnabled()
@@ -977,7 +1037,7 @@ function addon.settings:CreateAceOptionsPanel()
                         name = L("Right Click Modifier"), -- TODO locale
                         type = "select",
                         width = optionsWidth*0.6,
-                        order = 6.14,
+                        order = 6.124,
                         get = function()
                             return
                                 self.profile.rightClickMod or 1
@@ -998,7 +1058,7 @@ function addon.settings:CreateAceOptionsPanel()
                         desc = L("Automatically sell all gray items and all other items that you set as junk"),
                         type = "toggle",
                         width = optionsWidth * 3,
-                        order = 6.15,
+                        order = 6.125,
                         hidden = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable()),
                         disabled = function()
                             return not self.profile.enableInventoryManager or addon.IsGamePadEnabled()
@@ -1015,7 +1075,7 @@ function addon.settings:CreateAceOptionsPanel()
                         pattern = "^%d+$",
                         usage = L"You must input an integer number",
                         width = optionsWidth * 0.7,
-                        order = 6.16,
+                        order = 6.126,
                         hidden = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable() and addon.player.class == "WARLOCK" and addon.gameVersion < 40000),
                         disabled = function()
                             return not self.profile.enableInventoryManager
@@ -1026,7 +1086,7 @@ function addon.settings:CreateAceOptionsPanel()
                         desc = L("Click to set a keybind"),
                         type = "keybinding",
                         width = optionsWidth * 1.25,
-                        order = 6.17,
+                        order = 6.127,
                         hidden = not (addon.inventoryManager and addon.inventoryManager.bagManager and addon.inventoryManager.bagManager:IsAvailable()),
                         disabled = function()
                             return not self.profile.enableInventoryManager or addon.IsGamePadEnabled()
@@ -1041,7 +1101,7 @@ function addon.settings:CreateAceOptionsPanel()
                     resetDiscardItems = {
                         name = L("Reset Junk List"),
                         desc = L("Click to reset the discard list for this character"),
-                        order = 6.18,
+                        order = 6.128,
                         type = "execute",
                         width = optionsWidth,
                         func = function()
@@ -1141,6 +1201,17 @@ function addon.settings:CreateAceOptionsPanel()
                 name = L("Guide Routing"),
                 order = 3,
                 args = {
+                    abandonOrphanedQuests = {
+                        name = L("Cleanup Orphaned Quests"),
+                        desc = L("Cleanup obsolete or leftover quests"),
+                        order = 0.1,
+                        type = "execute",
+                        width = optionsWidth * 1.5,
+                        hidden = function()
+                            return addon.player.hardcore
+                        end,
+                        func = function() addon.orphans:ShowCleanup() end
+                    },
                     experienceHeader = {
                         name = _G.POWER_TYPE_EXPERIENCE,
                         type = "header",
@@ -1329,7 +1400,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 2.4,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.RenderFrame()
+                            addon:UpdateTheme()
                         end,
                         hidden = addon.game ~= "CLASSIC"
                     },
@@ -1376,7 +1447,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 2.4,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.RenderFrame()
+                            addon:UpdateTheme()
                         end,
                         hidden = addon.game ~= "RETAIL" or not next(RXPCData.guideMetaData.multibox)
                     },
@@ -1480,7 +1551,7 @@ function addon.settings:CreateAceOptionsPanel()
                     },
                     professions = {
                         hidden = function()
-                            return addon.game ~= "CLASSIC" or not next(addon.professions)
+                            return not next(addon.professions)
                         end,
                         --[[disabled = function()
                             return addon.settings.profile.enableAutomaticXpRate
@@ -1505,66 +1576,6 @@ function addon.settings:CreateAceOptionsPanel()
                             addon.ReloadGuide()
                             addon.RXPFrame.GenerateMenuTable()
                         end,
-                    },
-                    questCleanupHeader = {
-                        name = L("Quest Cleanup"),
-                        type = "header",
-                        width = "full",
-                        order = 10.0,
-                        hidden = function()
-                            return addon.player.hardcore
-                        end
-                    },
-                    abandonOrphanedQuests = {
-                        name = L("Cleanup Orphaned Quests"), -- TODO locale
-                        desc = L("Cleanup obsolete or leftover quests"),
-                        order = 10.1,
-                        type = "execute",
-                        width = optionsWidth,
-                        hidden = function()
-                            return addon.player.hardcore
-                        end,
-                        func = function()
-                            addon.AbandonOrphanedQuests(settingsCache.invertedOrphans)
-                            wipe(settingsCache.invertedOrphans)
-                        end,
-                        confirm = function()
-                            local result = L("Abandon the following quests?")
-
-                            for _, d in ipairs(settingsCache.invertedOrphans) do
-                                result =
-                                    fmt("%s\n%s (level %d)", result,
-                                        d.questLogTitleText, d.level)
-                            end
-
-                            return result
-                        end,
-                        disabled = function()
-                            return #settingsCache.invertedOrphans == 0
-                        end
-                    },
-                    orphanedQuestBox = {
-                        order = 10.2,
-                        type = 'description',
-                        hidden = function()
-                            return addon.player.hardcore
-                        end,
-                        name = function()
-                            -- TODO prevent double call on settings frame load, optimization
-                            -- Explicity not using addon.orphanedList to reduce chance of outdated results
-                            local result = ""
-                            local invertedOrphans = addon.GetOrphanedQuests()
-                            for _, d in ipairs(invertedOrphans) do
-                                result =
-                                    fmt("%s\n%s (level %d)", result,
-                                        d.questLogTitleText, d.level)
-                            end
-
-                            settingsCache.invertedOrphans = invertedOrphans
-
-                            return result
-                        end,
-                        width = optionsWidth
                     }
                 }
             },
@@ -1581,10 +1592,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 0,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            if addon.targeting.activeTargetFrame and
-                                not InCombatLockdown() then
-                                addon.targeting.activeTargetFrame:Hide()
-                            end
+                            addon.targeting:UpdateTargetFrame()
                         end
                     },
                     enableMaxNameplateDistance = {
@@ -1659,26 +1667,41 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 2.1,
                         disabled = not addon.targeting:CanCreateMacro()
                     },
+                    pingTargetMacro = {
+                        name = L("Ping Macro Target"),
+                        desc = L("Ping target while solo or party leader"),
+                        type = "toggle",
+                        width = optionsWidth,
+                        order = 2.2,
+                        hidden = not (_G.C_Ping and _G.C_Ping.SendMacroPing),
+                        disabled = function()
+                            return not self.profile.enableTargetMacro
+                        end,
+                        set = function(info, value)
+                            SetProfileOption(info, value)
+                            addon.targeting:UpdateMacro()
+                        end
+                    },
                     notifyOnTargetUpdates = {
                         name = L("Notify on new target"), -- TODO locale
                         desc = L("Notify when a new target is loaded"),
                         type = "toggle",
                         width = optionsWidth,
-                        order = 2.2,
+                        order = 2.3,
                         disabled = not addon.targeting:CanCreateMacro() or
                             not self.profile.enableTargetMacro
                     },
                     createFollowMacro = {
-                        name = L("Follow Party Leader Macro"),
+                        name = L("Create Party Leader Macro"),
                         desc = L("Enable follow party leader macro"),
                         type = "toggle",
                         width = optionsWidth * 1.5,
-                        order = 2.3,
+                        order = 2.4,
                         set = function(info, value)
                             SetProfileOption(info, value)
                             addon.targeting:UpdateFollowMacro()
                         end,
-                        disabled = not addon.targeting:CanCreateMacro()
+                        disabled = not addon.targeting:CanCreateMacro(addon.targeting.followMacroName)
                     },
                     activeTargetsHeader = {
                         name = L("Active Target Frame"),
@@ -1694,10 +1717,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 3.10,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            if addon.targeting.activeTargetFrame and
-                                not InCombatLockdown() then
-                                addon.targeting.activeTargetFrame:Hide()
-                            end
+                            addon.targeting:UpdateTargetFrame()
                         end
                     },
                     showTargetingOnProximity = {
@@ -1737,15 +1757,49 @@ function addon.settings:CreateAceOptionsPanel()
                             return not self.profile.enableTargetFrame
                         end
                     },
-                    createFollowTarget = { --TODO implement /target + /follow
+                    createFollowTarget = {
                         name = L("Follow Party Leader Target"),
-                        desc = "TODO" .. L("Show party leader target"),
+                        desc = L("Show party leader target"),
                         type = "toggle",
                         width = optionsWidth,
                         order = 3.14,
+                        set = function(info, value)
+                            SetProfileOption(info, value)
+                            addon.targeting:UpdateTargetFrame()
+                        end,
                         disabled = function()
                             return not self.profile.enableTargetFrame
                         end,
+                    },
+                    pingActiveEnemyTarget = {
+                        name = L("Ping Enemy Target"),
+                        desc = L("Ping target while solo or party leader"),
+                        type = "toggle",
+                        width = optionsWidth,
+                        order = 3.15,
+                        hidden = not (_G.C_Ping and _G.C_Ping.SendMacroPing),
+                        set = function(info, value)
+                            SetProfileOption(info, value)
+                            addon.targeting:UpdateTargetFrame()
+                        end,
+                        disabled = function()
+                            return not self.profile.enableTargetFrame or not self.profile.enableEnemyTargeting
+                        end
+                    },
+                    pingActiveFriendlyTarget = {
+                        name = L("Ping Friendly Target"),
+                        desc = L("Ping target while solo or party leader"),
+                        type = "toggle",
+                        width = optionsWidth * 1.5,
+                        order = 3.16,
+                        hidden = not (_G.C_Ping and _G.C_Ping.SendMacroPing),
+                        set = function(info, value)
+                            SetProfileOption(info, value)
+                            addon.targeting:UpdateTargetFrame()
+                        end,
+                        disabled = function()
+                            return not self.profile.enableTargetFrame or not self.profile.enableFriendlyTargeting
+                        end
                     },
                     scanForRares = {
                         name = L("Scan for Nearby Rares"), -- TODO locale
@@ -1780,7 +1834,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 3.3,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.targeting:RenderTargetFrameBackground()
+                            addon.targeting:UpdateTheme()
                         end,
                         disabled = function()
                             return not self.profile.enableTargetFrame
@@ -1798,7 +1852,7 @@ function addon.settings:CreateAceOptionsPanel()
                         isPercent = true,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.targeting.activeTargetFrame:SetScale(value)
+                            addon.targeting:SetScale(value)
                         end
                     },
                     resetTargetPosition = {
@@ -1809,6 +1863,12 @@ function addon.settings:CreateAceOptionsPanel()
                         func = function()
                             addon.ResetTargetPosition()
                         end
+                    },
+                    targetKeybindSpacer = {
+                        name = "",
+                        type = "description",
+                        width = "full",
+                        order = 3.33,
                     },
 
                     alertHeader = {
@@ -1918,20 +1978,6 @@ function addon.settings:CreateAceOptionsPanel()
                             _G.ReloadUI()
                         end
                     },
-                    openTrackerReportOnCharOpen = {
-                        name =
-                            L"Always Open Leveling Report With Character Panel",
-                        desc =
-                            L"Enables the RestedXP Leveling Report when you open your character panel",
-                        type = "toggle",
-                        width = "full",
-                        order = 1.1,
-                        confirm = requiresReload,
-                        set = function(info, value)
-                            SetProfileOption(info, value)
-                            _G.ReloadUI()
-                        end
-                    },
                     enableLevelingReportInspections = {
                         name = L("Enable Leveling Report Inspections") ..
                             L(" (Beta)"),
@@ -1939,7 +1985,7 @@ function addon.settings:CreateAceOptionsPanel()
                             L"Send or receive inspection requests for other Leveling Reports",
                         type = "toggle",
                         width = "full",
-                        order = 1.2,
+                        order = 1.1,
                         set = function(info, value)
                             SetProfileOption(info, value)
                             addon.tracker:SetupInspections()
@@ -1962,15 +2008,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 2.1,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            if value then
-                                addon.tracker:CreateLevelSplits()
-                                addon.tracker.levelSplits:Show()
-                            else
-                                if addon.tracker.levelSplits and
-                                    addon.tracker.levelSplits:IsShown() then
-                                    addon.tracker.levelSplits:Hide()
-                                end
-                            end
+                            addon.tracker.splits:SetShown(value)
                         end,
                         disabled = function()
                             return not self.profile.enableTracker
@@ -1984,11 +2022,10 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 2.2,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.tracker:UpdateLevelSplits("full")
+                            addon.tracker.splits:Update("full")
                         end,
                         disabled = function()
-                            return not self.profile.enableTracker or
-                                       not self.profile.enablelevelSplits
+                            return not self.profile.enableTracker or not self.profile.enablelevelSplits
                         end
                     },
                     compareTotalTimeSplit = {
@@ -1999,7 +2036,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 2.3,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.tracker:UpdateLevelSplits("full")
+                            addon.tracker.splits:Update("full")
                         end,
                         disabled = function()
                             return not addon.settings.profile.enableTracker or
@@ -2014,7 +2051,22 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 2.4,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.tracker:RenderSplitsBackground()
+                            addon.tracker:UpdateTheme()
+                        end,
+                        disabled = function()
+                            return not self.profile.enableTracker or
+                                       not self.profile.enablelevelSplits
+                        end
+                    },
+                    showLevelSplitsHistory = {
+                        name = L("Show History"),
+                        desc = L("Show historical level splits"),
+                        type = "toggle",
+                        width = optionsWidth,
+                        order = 2.5,
+                        set = function(info, value)
+                            SetProfileOption(info, value)
+                            addon.tracker.splits:Update("full", true)
                         end,
                         disabled = function()
                             return not self.profile.enableTracker or
@@ -2026,30 +2078,31 @@ function addon.settings:CreateAceOptionsPanel()
                         desc = L("Historical levels to show"),
                         type = "range",
                         width = optionsWidth,
-                        order = 2.5,
+                        order = 2.6,
                         min = 1,
                         max = GetMaxPlayerLevel(),
                         step = 1,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.tracker:UpdateLevelSplits("full")
+                            addon.tracker.splits:Update("full")
                         end,
                         disabled = function()
                             return not self.profile.enableTracker or
-                                       not self.profile.enablelevelSplits
+                                       not self.profile.enablelevelSplits or
+                                       not self.profile.showLevelSplitsHistory
                         end
                     },
                     levelSplitsFontSize = {
                         name = L("Level Splits Font Size"),
                         type = "range",
                         width = optionsWidth,
-                        order = 2.6,
+                        order = 2.7,
                         min = 9,
                         max = 17, -- Formatting gets wonky >=18
                         step = 1,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.tracker:UpdateLevelSplits("full")
+                            addon.tracker.splits:Update("full")
                         end,
                         disabled = function()
                             return not self.profile.enableTracker or
@@ -2062,18 +2115,92 @@ function addon.settings:CreateAceOptionsPanel()
                             L"Lower number to make Level Splits more transparent",
                         type = "range",
                         width = optionsWidth,
-                        order = 2.7,
+                        order = 2.8,
                         min = 0.1,
                         max = 1,
                         step = 0.1,
                         isPercent = true,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.tracker:UpdateLevelSplits("full")
+                            addon.tracker.splits:Update("full")
                         end,
                         disabled = function()
                             return not self.profile.enableTracker or
                                        not self.profile.enablelevelSplits
+                        end
+                    },
+                    levelSplitsScale = {
+                        name = L("Level Splits Scale"),
+                        desc = L("Scale of the Level Splits frame"),
+                        type = "range",
+                        width = optionsWidth,
+                        order = 2.9,
+                        min = 0.5,
+                        max = 2,
+                        step = 0.05,
+                        isPercent = true,
+                        set = function(info, value)
+                            SetProfileOption(info, value)
+                            addon.tracker.splits:SetScale(value)
+                        end,
+                        disabled = function()
+                            return not self.profile.enableTracker or
+                                       not self.profile.enablelevelSplits
+                        end
+                    },
+                    levelSplitsComparisonToDelete = {
+                        name = L("Saved Comparisons"),
+                        desc = L("Select a saved comparison to delete"),
+                        type = "select",
+                        width = optionsWidth,
+                        order = 3.0,
+                        get = function() return settingsCache.selectedSplitsComparison end,
+                        set = function(_, value)
+                            settingsCache.selectedSplitsComparison = value
+                        end,
+                        values = function()
+                            local comparisons = {}
+                            for key, comparison in pairs(addon.db.profile.reports.splits) do
+                                if key ~= addon.tracker.reportKey then
+                                    comparisons[key] = addon.tracker.splits:FormatReportTitle(key, comparison.title)
+                                end
+                            end
+                            return comparisons
+                        end
+                    },
+                    deleteLevelSplitsComparison = {
+                        name = L("Delete"),
+                        desc = L("Delete the selected saved comparison"),
+                        type = "execute",
+                        width = optionsWidth,
+                        order = 3.1,
+                        confirm = function()
+                            local comparison = addon.db.profile.reports.splits[settingsCache.selectedSplitsComparison]
+                            if comparison then
+                                return fmt("%s %s?", L("Delete"),
+                                           addon.tracker.splits:FormatReportTitle(
+                                               settingsCache.selectedSplitsComparison, comparison.title))
+                            end
+                        end,
+                        func = function()
+                            local comparisonKey = settingsCache.selectedSplitsComparison
+                            local comparisons = addon.db.profile.reports.splits
+                            if not comparisonKey or comparisonKey == addon.tracker.reportKey or
+                                not comparisons[comparisonKey] then
+                                return
+                            end
+
+                            comparisons[comparisonKey] = nil
+                            if addon.tracker.splits.comparisonKey == comparisonKey then
+                                addon.tracker.splits.comparisonKey = nil
+                                addon.tracker.splits:Update("full")
+                            end
+                            AceConfigRegistry:NotifyChange(addon.title)
+                        end,
+                        disabled = function()
+                            local comparisonKey = settingsCache.selectedSplitsComparison
+                            return not comparisonKey or comparisonKey == addon.tracker.reportKey or
+                                       not addon.db.profile.reports.splits[comparisonKey]
                         end
                     }
                 }
@@ -2167,11 +2294,10 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 3.2
                     },
                     activePartyStepsV2Header = {
-                        name = L("Active Party Step v2 (Beta)"),
+                        name = L("Active Party Step v2"),
                         type = "header",
                         width = "full",
                         order = 4.0,
-                        hidden = isNotAdvanced
                     },
                     enableV2ActivePartyStepsFrame = {
                         name = L("Enable Active Party Step v2"),
@@ -2184,7 +2310,6 @@ function addon.settings:CreateAceOptionsPanel()
                             SetProfileOption(info, value)
                             _G.ReloadUI()
                         end,
-                        hidden = isNotAdvanced
                     },
                     activePartyStepsV2WindowScale = {
                         name = L("Window Scale"),
@@ -2200,7 +2325,6 @@ function addon.settings:CreateAceOptionsPanel()
                             SetProfileOption(info, value)
                             addon.v2:UpdateActiveStepTheme()
                         end,
-                        hidden = isNotAdvanced,
                         disabled = function()
                             return not self.profile.enableV2ActivePartyStepsFrame
                         end
@@ -2215,7 +2339,6 @@ function addon.settings:CreateAceOptionsPanel()
                             SetProfileOption(info, value)
                             addon.v2:UpdateActiveStepTheme()
                         end,
-                        hidden = isNotAdvanced,
                         disabled = function()
                             return not self.profile.enableV2ActivePartyStepsFrame
                         end
@@ -2226,7 +2349,6 @@ function addon.settings:CreateAceOptionsPanel()
                         type = "toggle",
                         width = optionsWidth,
                         order = 4.4,
-                        hidden = isNotAdvanced
                     }
                 }
             },
@@ -2588,13 +2710,28 @@ function addon.settings:CreateAceOptionsPanel()
                                        addon.player.level == addon.player.maxlevel
                         end
                     },
+                    allowUntrainedWeaponRecommendations = {
+                        name = L("Allow Untrained Recommendations"),
+                        desc = L("Include untrained weapon recommendations"),
+                        type = "toggle",
+                        width = optionsWidth * 1.5,
+                        order = 5.7,
+                        hidden = function()
+                            return not addon.itemUpgrades
+                        end,
+                        disabled = function()
+                            return not (self.profile.enableTips and
+                                       self.profile.enableItemUpgrades) or
+                                       addon.player.level == addon.player.maxlevel
+                        end
+                    },
                     enableItemUpgradesAH = {
                         name = fmt("%s %s", _G.ENABLE,
                                    _G.MINIMAP_TRACKING_AUCTIONEER),
                         desc = L("Auction Item Search"),
                         type = "toggle",
                         width = optionsWidth,
-                        order = 5.6,
+                        order = 5.8,
                         hidden = function()
                             return not addon.itemUpgrades or addon.game == "CATA"
                         end,
@@ -2627,7 +2764,6 @@ function addon.settings:CreateAceOptionsPanel()
                         type = "select",
                         width = optionsWidth,
                         order = 1.1,
-                        get = function() return self.profile.activeTheme end,
                         set = function(info, value)
                             SetProfileOption(info, value)
                             addon:ReloadTheme()
@@ -2654,7 +2790,6 @@ function addon.settings:CreateAceOptionsPanel()
                             self.profile.customTheme.background = {
                                 r, g, b, a or 1
                             }
-                            addon:RegisterTheme(self.profile.customTheme)
                             addon:ReloadTheme()
                         end,
                         hidden = function()
@@ -2676,7 +2811,6 @@ function addon.settings:CreateAceOptionsPanel()
                             self.profile.customTheme.bottomFrameBG = {
                                 r, g, b, a or 1
                             }
-                            addon:RegisterTheme(self.profile.customTheme)
                             addon:ReloadTheme()
                         end,
                         hidden = function()
@@ -2699,13 +2833,12 @@ function addon.settings:CreateAceOptionsPanel()
                             self.profile.customTheme.bottomFrameHighlight = {
                                 r, g, b, a or 1
                             }
-                            addon:RegisterTheme(self.profile.customTheme)
                             addon:ReloadTheme()
                         end,
                         hidden = function()
                             return self.profile.activeTheme ~= 'Custom'
                         end,
-                        disabled = function() return addon.v2:IsGuideWindowEnabled() end,
+                        disabled = function() return addon.v2:IsEnabled() end,
                     },
                     customThemeMapPins = {
                         name = L("Map Pins"), -- TODO locale
@@ -2719,13 +2852,12 @@ function addon.settings:CreateAceOptionsPanel()
                         end,
                         set = function(_, r, g, b, a)
                             self.profile.customTheme.mapPins = {r, g, b, a or 1}
-                            addon:RegisterTheme(self.profile.customTheme)
                             addon:ReloadTheme()
                         end,
                         hidden = function()
                             return self.profile.activeTheme ~= 'Custom'
                         end,
-                        disabled = function() return addon.v2:IsGuideWindowEnabled() end,
+                        disabled = function() return addon.v2:IsEnabled() end,
                     },
                     customThemeTooltip = {
                         name = L("Tooltip"), -- TODO locale
@@ -2740,13 +2872,12 @@ function addon.settings:CreateAceOptionsPanel()
                         set = function(_, value)
                             self.profile.customTheme.tooltip = fmt('|c%sFF',
                                                                    value)
-                            addon:RegisterTheme(self.profile.customTheme)
                             addon:ReloadTheme()
                         end,
                         hidden = function()
                             return self.profile.activeTheme ~= 'Custom'
                         end,
-                        disabled = function() return addon.v2:IsGuideWindowEnabled() end,
+                        disabled = function() return addon.v2:IsEnabled() end,
                     },
                     customThemeFont = {
                         name = L("Font"), -- TODO locale
@@ -2773,8 +2904,6 @@ function addon.settings:CreateAceOptionsPanel()
                             self.profile.customTheme.font = value
                             -- TODO replace \ with \\
 
-                            addon:RegisterTheme(self.profile.customTheme)
-
                             addon:ReloadTheme()
                         end,
                         hidden = function()
@@ -2794,7 +2923,6 @@ function addon.settings:CreateAceOptionsPanel()
                             self.profile.customTheme.textColor = {
                                 r, g, b, a or 1
                             }
-                            addon:RegisterTheme(self.profile.customTheme)
                             addon:ReloadTheme()
                         end,
                         hidden = function()
@@ -2815,8 +2943,7 @@ function addon.settings:CreateAceOptionsPanel()
                         width = optionsWidth,
                         order = 1.91,
                         func = function()
-                            self.profile.customTheme = addon.customThemeBase
-                            addon:RegisterTheme(self.profile.customTheme)
+                            self.profile.customTheme = CopyTable(addon.customThemeBase)
                             addon:ReloadTheme()
                         end,
                         hidden = function()
@@ -2829,6 +2956,10 @@ function addon.settings:CreateAceOptionsPanel()
                         type = "toggle",
                         width = optionsWidth,
                         order = 1.92,
+                        set = function(info, value)
+                            SetProfileOption(info, value)
+                            if value then addon:ReloadTheme() end
+                        end,
                     },
                     previewFramePositions = {
                         name = fmt(L("%s Frame Positions"), _G.PREVIEW),
@@ -2842,7 +2973,7 @@ function addon.settings:CreateAceOptionsPanel()
                         func = function()
                             addon.settings:EnableFramePreviews()
                         end,
-                        disabled = function() return addon.v2:IsGuideWindowEnabled() end,
+                        disabled = function() return addon.v2:IsEnabled() end,
                     },
                     textColorsHeader = {
                         name = _G.LOCALE_TEXT_LABEL,
@@ -2980,8 +3111,9 @@ function addon.settings:CreateAceOptionsPanel()
                         set = function(info, value)
                             SetProfileOption(info, value)
                             addon.RXPFrame:SetScale(value)
+                            addon.ui.v2.configurator:SetScale(value)
 
-                            if addon.v2:IsGuideWindowEnabled() then
+                            if addon.v2:IsEnabled() then
                                 local window = addon.v2:GetGuideWindowAnchorFrame()
 
                                 if window then window:SetScale(value) end
@@ -3117,7 +3249,7 @@ function addon.settings:CreateAceOptionsPanel()
                         isPercent = true,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            addon.activeItemFrame:SetScale(value)
+                            if addon.activeItemWindow then addon.activeItemWindow:SetScale(value) end
                         end
                     },
                     activeItemHideBG = {
@@ -3128,9 +3260,7 @@ function addon.settings:CreateAceOptionsPanel()
                         order = 6.2,
                         set = function(info, value)
                             SetProfileOption(info, value)
-                            if addon.activeItemFrame then
-                                addon.activeItemFrame:UpdateVisuals()
-                            end
+                            if addon.activeItemWindow then addon.activeItemWindow:UpdateTheme() end
                         end
                     },
                     resetItemPosition = {
@@ -3301,9 +3431,7 @@ function addon.settings:CreateAceOptionsPanel()
                             else
                                 return
                             end
-                            addon.url = out:sub(1,-2)
-                            _G.StaticPopup_Show("RXP_Link")
-                            addon.url = nil
+                            addon.comms.OpenLink(out:sub(1,-2))
                         end,
                         hidden = function()
                             return not addon.settings.profile.debug
@@ -3510,6 +3638,56 @@ function addon.settings:CreateAceOptionsPanel()
         }
     }
 
+    local activeTargetBindings = {
+        "FriendlyButton1", "FriendlyButton2", "FriendlyButton3", "FriendlyButton4",
+        "EnemyButton1", "EnemyButton2", "EnemyButton3", "EnemyButton4",
+    }
+    local targetingOptions = optionsTable.args.targeting.args
+    local command
+    for index, button in _G.ipairs(activeTargetBindings) do
+        command = "CLICK RXPTargetFrame_" .. button .. ":LeftButton"
+
+        targetingOptions[button] = {
+            name = _G["BINDING_NAME_" .. command],
+            type = "description",
+            fontSize = "medium",
+            width = "relative",
+            relWidth = optionsWidth * 0.35,
+            order = 3.32 + index * 0.02,
+        }
+
+        targetingOptions[button .. "Keybind"] = {
+            name = "",
+            desc = _G["BINDING_NAME_" .. command],
+            type = "keybinding",
+            width = "relative",
+            relWidth = optionsWidth * 0.25,
+            order = targetingOptions[button].order + 0.01,
+            arg = command,
+            disabled = function()
+                return _G.InCombatLockdown()
+            end,
+            get = function(info)
+                return _G.GetBindingKey(info.arg)
+            end,
+            set = function(info, key)
+                if _G.InCombatLockdown() then return end
+
+                local currentKey = _G.GetBindingKey(info.arg)
+
+                if key == "" then
+                    if not currentKey then return end
+                elseif _G.GetBindingAction(key) == info.arg or not _G.SetBinding(key, info.arg) then
+                    return
+                end
+
+                if currentKey then _G.SetBinding(currentKey) end
+
+                _G.SaveBindings(_G.GetCurrentBindingSet())
+            end,
+        }
+    end
+
     -- Build FAQ items
     local helpBatch = 2
     for q, a in pairs(addon.help) do
@@ -3557,12 +3735,13 @@ function addon.settings:CreateAceOptionsPanel()
 
     AceConfig:RegisterOptionsTable(addon.title, optionsTable)
 
-    optionsTable.args.profiles = LibStub("AceDBOptions-3.0"):GetOptionsTable(
-                                     settingsDB)
-    optionsTable.args.profiles.order = 20
+    local profileOptions = LibStub("AceDBOptions-3.0"):GetOptionsTable(settingsDB)
+    profileOptions.args = copy(profileOptions.args)
+    profileOptions.order = 20
+    optionsTable.args.profiles = profileOptions
 
     -- Add in reload prompt to Ace default pane
-    optionsTable.args.profiles.args["reloadUI"] = {
+    profileOptions.args["reloadUI"] = {
         order = 0,
         name = L("Reload guides and UI"),
         type = 'execute',
@@ -3571,7 +3750,8 @@ function addon.settings:CreateAceOptionsPanel()
             return loadedProfileKey == settingsDB.keys.profile and not settingsDB.isResetting
         end
     }
-    optionsTable.args.profiles.args["resetGuideProgress"] = {
+
+    profileOptions.args["resetGuideProgress"] = {
         order = 0.1,
         name = L("Reset Guide Progress"),
         desc = L("Clear guide progress for current character"),
@@ -3583,14 +3763,14 @@ function addon.settings:CreateAceOptionsPanel()
         end
     }
 
-    optionsTable.args.profiles.args.defaultProfileHeader = {
+    profileOptions.args.defaultProfileHeader = {
         name = "",
         type = "header",
         width = "full",
         order = 900
     }
 
-    optionsTable.args.profiles.args["setDefaultProfile"] = {
+    profileOptions.args["setDefaultProfile"] = {
         order = 910,
         name = L("Set current profile as default"),
         type = 'execute',
@@ -3643,9 +3823,8 @@ function addon.settings:UpdateMinimapButton()
     end
 
     local icon = addon.GetV1Texture("rxp_logo-64")
-    if addon.v2:IsGuideWindowEnabled() then
-        icon = "Interface/AddOns/" .. addonName ..
-                   "/Textures/v2/rxp-minimap-icon"
+    if addon.v2:IsEnabled() then
+        icon = addon.ui.v2:GetTexture("rxp-minimap-icon")
     end
 
     local minimapButton = LibDataBroker:NewDataObject(addonName, {
@@ -3679,10 +3858,15 @@ function addon.settings.ToggleActive()
         addon.HideTimers()
     end
 
+    local shown, isSecure
     for _, frame in pairs(addon.enabledFrames) do
-        local shown, isSecure = frame.IsFeatureEnabled()
-        if not (isSecure and InCombatLockdown()) and shown then
-            frame:SetShown(addon.settings.profile.showEnabled)
+        if frame.IsFeatureEnabled then
+            shown, isSecure = frame.IsFeatureEnabled()
+            if not (isSecure and InCombatLockdown()) and shown then
+                frame:SetShown(addon.settings.profile.showEnabled)
+            end
+        elseif not addon.settings.profile.showEnabled then
+            frame:Hide()
         end
     end
 
@@ -3718,7 +3902,6 @@ function addon.GetXPBonuses(ignoreBuffs,playerLevel)
     end
     local calculatedRate = not ignoreBuffs and CheckBuff(377749) and 1.5 or 1.0 -- Joyous Journeys
 
-    local GetInventoryItemLink = GetInventoryItemLink
 
     --Fast track guild perk
     if addon.IsPlayerSpell(78632) then
@@ -3764,42 +3947,26 @@ function addon.GetXPBonuses(ignoreBuffs,playerLevel)
         calculatedRate = calculatedRate + (cloakBonus + warModeBonus + warbandBonus + legionRemix)/100
         return calculatedRate
     elseif addon.game == "WOTLK" then
-        local itemQuality
-        local itemLink = GetInventoryItemLink("player", 3) -- Shoulder
-
-        if itemLink then
-            itemQuality = select(3, GetItemInfo(itemLink))
-
-            if itemQuality == INV_HEIRLOOM then
-                calculatedRate = calculatedRate + 0.1
-
-                addon.comms.PrettyDebug("Heirloom detected in Shoulder slot")
-            end
+        local itemData = addon.GetEquippedItemData(3) -- Shoulder
+        if itemData and itemData.quality == INV_HEIRLOOM then
+            calculatedRate = calculatedRate + 0.1
+            addon.comms.PrettyDebug("Heirloom detected in Shoulder slot")
         end
 
-        itemLink = GetInventoryItemLink("player", 5) -- Chest
-
-        if itemLink then
-            itemQuality = select(3, GetItemInfo(itemLink))
-
-            if itemQuality == INV_HEIRLOOM then
-                calculatedRate = calculatedRate + 0.1
-
-                addon.comms.PrettyDebug("Heirloom detected in Chest slot")
-            end
+        itemData = addon.GetEquippedItemData(5) -- Chest
+        if itemData and itemData.quality == INV_HEIRLOOM then
+            calculatedRate = calculatedRate + 0.1
+            addon.comms.PrettyDebug("Heirloom detected in Chest slot")
         end
     else
         --Parses tooltips to figure out heirloom xp bonuses
         local tooltipShown
         local heirloomSlots = {}
         local lastScan = addon.settings.heirloomSlots
+        local itemData
         for i = 1, _G.INVSLOT_LAST_EQUIPPED do
-            local itemLink = GetInventoryItemLink("player", i)
-            local itemQuality
-            if itemLink then
-                itemQuality = select(3, GetItemInfo(itemLink))
-            end
-            if itemQuality == INV_HEIRLOOM then
+            itemData = addon.GetEquippedItemData(i)
+            if itemData and itemData.quality == INV_HEIRLOOM then
                 heirloomSlots[i] = 0
             end
         end
@@ -4044,7 +4211,7 @@ end
 function addon.settings:RefreshTextColors()
     self:LoadTextColors()
 
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         addon.v2:UpdateGuideWindow()
 
         if addon.RXPFrame.activeSteps then
@@ -4052,6 +4219,8 @@ function addon.settings:RefreshTextColors()
                                     addon.player.name)
         end
     end
+
+    if addon.tracker then addon.tracker:UpdateTheme() end
 end
 
 function addon.settings:ResetTextColors()
@@ -4240,7 +4409,7 @@ function addon.settings:SetupMapButton()
                                          "TOPRIGHT", -10, -26)
         else
             self.worldMapButton:SetSize(20, 20)
-            self.worldMapButton:SetPoint("TOPRIGHT", ref or _G.WorldMapFrameCloseButton, "TOPLEFT", 0, -5.5)
+            self.worldMapButton:SetPoint("TOPRIGHT", ref or _G.WorldMapFrameCloseButton, "TOPLEFT", 0, -6)
         end
     end
 
@@ -4314,14 +4483,16 @@ function addon.settings:SaveFramePositions()
         addon.settings.profile.frameSizes = {}
     end
 
-    local point, relativeToFrameOrPoint, relativePointOrX, offsetXOrY,
-          offsetYOrNil
+    local point, relativeToFrameOrPoint, relativePointOrX, offsetXOrY, offsetYOrNil
 
     for frameName, frame in pairs(addon.enabledFrames) do
         if frame.savePosition ~= false then
-            addon.settings.profile.frameSizes[frameName] = {
-                frame:GetWidth(), frame:GetHeight()
-            }
+            if frame.saveSize == false then
+                addon.settings.profile.frameSizes[frameName] = nil
+            else
+                addon.settings.profile.frameSizes[frameName] = frame.GetSavedSize and
+                    {frame:GetSavedSize()} or {frame:GetWidth(), frame:GetHeight()}
+            end
 
             addon.settings.profile.framePositions[frameName] = {}
 
@@ -4362,8 +4533,16 @@ function addon.settings:LoadFramePosition(frameName, frame)
         end
     end
 
-    local size = p.frameSizes and p.frameSizes[frameName]
-    if size then frame:SetSize(unpack(size)) end
+    if frame.saveSize == false then
+        if p.frameSizes then p.frameSizes[frameName] = nil end
+    else
+        local size = p.frameSizes and p.frameSizes[frameName]
+        if frame.RestoreSavedSize then
+            frame:RestoreSavedSize(size)
+        elseif size then
+            frame:SetSize(unpack(size))
+        end
+    end
 end
 
 function addon.settings:LoadFramePositions()
@@ -4376,20 +4555,18 @@ end
 
 function addon.settings:LoadScales()
     addon.RXPFrame:SetScale(self.profile.windowScale)
+    addon.ui.v2.configurator:SetScale(self.profile.windowScale)
+
+    addon.tracker.splits:SetScale(self.profile.levelSplitsScale)
 
     if addon.arrowFrame then
         addon.arrowFrame:SetSize(32 * self.profile.arrowScale,
                                  32 * self.profile.arrowScale)
     end
 
-    if addon.activeItemFrame then
-        addon.activeItemFrame:SetScale(self.profile.activeItemsScale)
-    end
+    if addon.activeItemWindow then addon.activeItemWindow:SetScale(self.profile.activeItemsScale) end
 
-    if addon.targeting and addon.targeting.activeTargetFrame then
-        addon.targeting.activeTargetFrame:SetScale(self.profile
-                                                       .activeTargetScale)
-    end
+    addon.targeting:SetScale(self.profile.activeTargetScale)
 end
 
 function addon.settings:IsEnabled(...)
@@ -4497,4 +4674,25 @@ function addon.settings.dungeons:SetNone()
     for key, name in pairs(self:GetDungeons()) do
         addon.settings.profile.dungeons[key] = false
     end
+end
+
+function addon.settings.dungeons:GetAllEnabledDungeons(group)
+    group = group or (addon.currentGuide and addon.currentGuide.group)
+    local active = {}
+    local locked = {}
+    if group and addon.dungeonOverride[group] then
+        for dungeon,enabled in pairs(addon.dungeonOverride[group]) do
+            if enabled then
+                local name = addon.GetDungeonName(dungeon)
+                active[dungeon] = name
+                locked[dungeon] = true
+            end
+        end
+    end
+    for dungeon,name in pairs(addon.settings.dungeons:GetDungeons()) do
+        if not active[dungeon] then
+            active[dungeon] = name
+        end
+    end
+    return active,locked
 end

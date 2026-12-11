@@ -95,7 +95,7 @@ step
     .xp 3+1110 >>在回城的路上刷到1110+/1400经验值
 step
     .goto Elwynn Forest,47.7,41.4
-    .vendor >>把垃圾物品卖给商人
+    .vendor >>垃圾卖店
 step
     .goto Elwynn Forest,48.923,41.606
 >>与|cRXP_FRIENDLY_治安官玛克布莱德|r 对话
@@ -231,7 +231,7 @@ step
 step
     .goto Elwynn Forest,43.771,65.803
 .target 旅店老板法雷
->>与|cRXP_FRIENDLY_旅店老板法雷|r交谈
+>>与|cRXP_FRIENDLY_旅店老板法雷|r 对话
     .turnin 2158 >> 交任务 休息和放松
     .home >> 将你的炉石设置为闪金镇
 step
@@ -641,7 +641,7 @@ step
     .turnin 109 >> 交任务 向格里安·斯托曼报到
 step
     .goto Westfall,57.002,47.169
-    .vendor >>把垃圾物品卖给商人
+    .vendor >>垃圾卖店
 .target 军需官刘易斯
 >>与|cRXP_FRIENDLY_军需官刘易斯|r 对话
     .accept 6181 >> 接受任务 快捷的消息
@@ -797,7 +797,7 @@ step
     .turnin 419 >> 交任务 失踪的驾驶员
     .accept 417 >> 接受任务 驾驶员的复仇
 step
-    >>击杀癞爪，拾取它的爪子
+    >>击杀癞爪。拾取它的爪子
     .goto Dun Morogh,80.0,36.4
     .complete 417,1 --Collect Mangy Claw (x1)
 step
@@ -939,7 +939,7 @@ step
     .turnin 3364 >> 交任务 热酒快递
 .target 德南·弗卡特
     .accept 3365 >> 接受任务 归还酒杯
-    .vendor >> 把垃圾物品卖给商人
+    .vendor >> 垃圾卖店
 step
     .goto Dun Morogh,28.709,66.366
 .target 玛瑞克·斯托纳尔
@@ -1035,7 +1035,7 @@ step
 step
     #completewith next
     .goto Dun Morogh,46.7,53.5
-    .vendor >>把垃圾物品卖给商人
+    .vendor >>垃圾卖店
 step
     .goto Dun Morogh,46.8,52.4
 .target 拉格纳·雷酒
@@ -1144,7 +1144,7 @@ step
     >> 进入洞穴，击杀宰杀雪怪，从它们身上拾取鬃毛
     .complete 313,1 --Collect Wendigo Mane (x8)
 step
-    >>拾取箱子中的物品
+    >>拾取箱子
     .goto Dun Morogh,44.1,56.9
     .complete 5541,1 --Collect Rumbleshot's Ammo (x1)
 step

@@ -205,6 +205,112 @@ function addon.AddGuide(guide)
     return true
 end
 
+function addon.GetActiveGuidesInGroup(groupName)
+    local group = addon.guideList[groupName]
+    if not group or not group.names_ then return {} end
+
+    local guides = {}
+    local guide
+    for _, identity in ipairs(group.names_) do
+        guide = addon.GetGuideTable(identity.group, identity.name)
+        if guide and addon.IsGuideActive(guide) and not guide.chapter then
+            guides[#guides + 1] = guide
+        end
+    end
+    return guides
+end
+
+function addon.GetActiveGuidesByGroupId(groupId)
+    local guides = {}
+    for _, guide in pairs(addon.guides) do
+        if guide.groupid == groupId and addon.IsGuideActive(guide) and not guide.chapter then
+            guides[#guides + 1] = guide
+        end
+    end
+    return guides
+end
+
+function addon.GetActiveGuidesByGroupNameOrId(groupName, groupId)
+    local guides, seen = {}, {}
+    if not groupName then return guides end
+
+    local function addGuide(guide)
+        if guide and not seen[guide] then
+            seen[guide] = true
+            guides[#guides + 1] = guide
+        end
+    end
+
+    local translatedName = L(groupName)
+    local unmarkedName
+    for displayName in pairs(addon.guideList) do
+        unmarkedName = displayName:gsub("^%*", "")
+        if unmarkedName == groupName or unmarkedName == translatedName then
+            for _, guide in ipairs(addon.GetActiveGuidesInGroup(displayName)) do
+                addGuide(guide)
+            end
+        end
+    end
+
+    if groupId then
+        for _, guide in ipairs(addon.GetActiveGuidesByGroupId(groupId)) do
+            addGuide(guide)
+        end
+    end
+
+    return guides
+end
+
+function addon.GetGuideSubgroups(guides)
+    local categories, byName = {}, {}
+    local category
+    for _, guide in ipairs(guides) do
+        if guide.subgroup then
+            category = byName[guide.subgroup]
+            if not category then
+                category = {subgroup = guide.subgroup, subweight = tonumber(guide.subweight) or 0}
+                byName[guide.subgroup] = category
+                categories[#categories + 1] = category
+            else
+                category.subweight = tonumber(guide.subweight) or category.subweight
+            end
+        end
+    end
+
+    table.sort(categories, function(first, second)
+        if first.subweight == second.subweight then
+            return first.subgroup:gsub("^(%d)-(%d%d?)", addon.affix) <
+                second.subgroup:gsub("^(%d)-(%d%d?)", addon.affix)
+        end
+        return first.subweight > second.subweight
+    end)
+
+    return categories
+end
+
+function addon.IsGuideSelectable(guide, subgroup, includeUnusedGuides)
+    local profile = addon.settings.profile
+    return not guide.disabled and
+        not ((addon.player.hardcore or profile.hardcore) and guide.softcore) and
+        (includeUnusedGuides or profile.showUnusedGuides or not guide.lowPrio) and
+        (not subgroup or guide.subgroup == subgroup or guide.subgroup == L(subgroup))
+end
+
+function addon.GetSelectableGuidesInGroup(groupName, subgroup, includeUnusedGuides)
+    local guides = {}
+    for _, guide in ipairs(addon.GetActiveGuidesByGroupNameOrId(groupName, groupName)) do
+        if addon.IsGuideSelectable(guide, subgroup, includeUnusedGuides) then
+            guides[#guides + 1] = guide
+        end
+    end
+
+    return guides
+end
+
+function addon.GroupHasGuides(groupName, subgroup, includeUnusedGuides)
+    return #addon.GetSelectableGuidesInGroup(groupName, subgroup, includeUnusedGuides) > 0
+end
+
 function addon.RemoveGuide(guideKey)
     if not guideKey then return false end
 
@@ -570,7 +676,7 @@ local function LoadGuide(guideData,n)
                     if not enabled then
                         local u = strupper(line)
                         if u:find("#" .. addon.game) or
-                            (addon.game == "RETAIL" and u:find("#DF")) then
+                            (addon.game == "RETAIL" and u:find("#DF")) or (addon.game == "CLASSIC" and u:find("#FOREVER")) then
                             enabled = true
                         end
                     end
@@ -857,6 +963,108 @@ function addon.LoadAllGuides()
     print('L-total time: ', debugprofilestop() - addon.startTime)
 end
 
+function addon.SelectDefaultGuide()
+    if addon.player.level > 1 then return end
+    if addon.currentGuide and not addon.currentGuide.empty then return end
+
+    if addon.settings.profile.hardcore then
+        addon:LoadGuideTable(addon.defaultGroupHC, addon.defaultGuideHC)
+    else
+        addon:LoadGuideTable(addon.defaultGroup, addon.defaultGuide)
+    end
+end
+
+function addon.ResolveNextGuide(guide, links)
+    local seen = {}
+    local group, name, guideSkip, nextGuide
+    local condensedGroup, key, faction
+    local hardcore = addon.settings.profile.hardcore
+
+    while links do
+        group = guide and guide.group or ""
+        name = links
+        guideSkip, nextGuide = nil, nil
+
+        for guideName in string.gmatch(links, "%s*([^;]+)%s*") do
+            name = guideName:gsub("^%s*(.+)\\%s*", function(groupName)
+                group = groupName
+                return ""
+            end)
+            name = name:gsub("^(%d)-(%d%d?)", addon.affix)
+
+            guideSkip = addon.GetGuideTable(group, name)
+            if not guideSkip then
+                condensedGroup = addon.condenseGroups[group]
+
+                if condensedGroup then
+                    for candidate, displayName in pairs(addon.condenseGroups) do
+                        if displayName == condensedGroup then
+                            guideSkip = addon.GetGuideTable(candidate, name)
+
+                            if guideSkip then
+                                group = candidate
+                                break
+                            end
+                        end
+                    end
+                end
+            end
+
+            if guideSkip and addon.IsGuideActive(guideSkip) then
+                nextGuide = guideSkip
+                break
+            end
+        end
+
+        if addon.game ~= "CLASSIC" then
+            faction = name:match("Aldor") or name:match("Scryer")
+
+            if not addon.stepLogic.AldorScryerCheck(faction) then
+                if faction == "Aldor" then
+                    name = name:gsub("Scryer", "Aldor")
+                elseif faction == "Scryer" then
+                    name = name:gsub("Aldor", "Scryer")
+                end
+            end
+        else
+            if addon.settings.profile.season == 1 then
+                name = name:gsub("%(Era%)", "(SoM)")
+            else
+                name = name:gsub("%(SoM%)", "(Era)")
+            end
+        end
+
+        nextGuide = nextGuide or addon.GetGuideTable(group, name)
+
+        if nextGuide then
+            if addon.stepLogic.SeasonCheck(nextGuide)
+                and (not nextGuide.hardcore or hardcore)
+                and (not nextGuide.softcore or not hardcore)
+            then
+                return nextGuide, group, name
+            end
+
+            key = nextGuide.key or nextGuide
+            if seen[key] then
+                return
+            end
+
+            seen[key] = true
+            guide, links = nextGuide, nextGuide.next
+        elseif guideSkip then
+            key = guideSkip.key or guideSkip
+            if seen[key] then
+                return
+            end
+
+            seen[key] = true
+            guide, links = guideSkip, guideSkip.next
+        else
+            return
+        end
+    end
+end
+
 local function parseLine(linetext,step,parsingLogic)
     if not parsingLogic then
         parsingLogic = addon.functions
@@ -1050,8 +1258,8 @@ function addon.ParseGuide(groupOrContent, text, defaultFor, isEmbedded, group, k
             if currentStep == 0 then
                 if guide.df then guide.retail = true end
 
-                hasGameTag = guide.classic or guide.tbc or guide.wotlk or guide.df or guide.retail or guide.cata
-                isGameCompatible = guide[game] or (addon.game == "FOREVER" and guide.classic)
+                hasGameTag = guide.classic or guide.tbc or guide.wotlk or guide.df or guide.retail or guide.cata or guide.forever
+                isGameCompatible = guide[game] or (addon.game == "FOREVER" and guide.classic or addon.game == "CLASSIC" and guide.forever)
                 hasGuideMetadata = guide.name and guide.group
 
                 if (hasGameTag and not isGameCompatible) or not hasGuideMetadata then

@@ -4,10 +4,11 @@ if faction == "Horde" then return end
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 #version 1
 << Alliance
-#group Guia Forever (A)
+#group Guia RestedXP Forever (A)
 #subgroup Guia Speedrun 1-20
 --#groupid RXP-SRGCE-A1
 #name 1-5 Coldridge Valley
@@ -30,8 +31,8 @@ step
 step << Warrior/Warlock/Shaman
     #season 0,1
     #completewith next
-    .goto 1426,28.533,72.587,50,0
-    .goto 1426,28.239,71.707,50,0
+    .goto 1426/0,396.83,-6260.36,50,0--c:1426,28.533,72.587
+    .goto 1426/0,411.31,-6231.46,50,0--c:1426,28.239,71.707
     +|cRXP_WARN_abate e saque os |cRXP_ENEMY_Ragged Young Wolves|r até ter 10 cobre ou mais de lixo de vendedor|r
     >>|cRXP_WARN_Desequipar suas|r |T132665:0|t[Veste do Acólito]|cRXP_WARN_,|r |T135005:0|t[Camisa do Acólito]|cRXP_WARN_,|r |T134581:0|t[Calças do Acólito]|cRXP_WARN_, e|r |T132535:0|t[Sapatos do Acólito] |cRXP_WARN_para que você possa vendê-los por 4 cobre|r << Warlock
     >>|cRXP_WARN_Desequipar suas|r |T135009:0|t[Camisa do Recruta]|cRXP_WARN_,|r |T134582:0|t[Calças do Recruta]|cRXP_WARN_, e|r |T132540:0|t[Botas do Recruta] |cRXP_WARN_para que você possa vendê-los por 3 cobre|r << Warrior
@@ -43,11 +44,11 @@ step << Warrior/Warlock/Shaman
     #season 0,1
     #optional
     #completewith next
-    .goto 1426,28.792,68.804,12,0
-    .goto 1426,28.939,68.387,12 >> Entre em Anvilmar
+    .goto 1426/0,384.08,-6136.15,12,0--c:1426,28.792,68.804
+    .goto 1426/0,376.84,-6122.46,12 >> Entre em Anvilmar--c:1426,28.939,68.387
 step << Warrior/Warlock/Shaman
     #season 0,1
-    .goto 1426,28.792,67.837
+    .goto 1426/0,384.08,-6104.40--c:1426,28.792,67.837
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grundel Harkin|r dentro
     .vendor >> Venda os itens de lixo
     .target Grundel Harkin
@@ -56,9 +57,9 @@ step << Warrior/Warlock/Shaman
     .train 8017,1 << Shaman
 step << Warrior
     #season 0,1
-    .goto 1426,28.831,67.238
+    .goto 1426/0,382.16,-6084.73--c:1426,28.831,67.238
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Thran Khorman|r dentro
-    .train 6673 >>Treine |T132333:0|t[Brado de Batalha]
+    .train 6673 >>Aprenda |T132333:0|t[Brado de Batalha]
     .target Thran Khorman
 step << Warlock
     #season 0,1
@@ -89,31 +90,31 @@ step << Warrior/Warlock
 
 step
     #label WolfMeat
-    .goto 1426,29.529,73.286,0
-    .goto 1426,28.117,75.088,0
-    .goto 1426,28.557,72.487,0
-    .goto 1426,29.529,73.286,60,0
-    .goto 1426,29.054,74.608,60,0
-    .goto 1426,28.558,75.781,60,0
-    .goto 1426,28.117,75.088,60,0
-    .goto 1426,27.562,74.331,60,0
-    .goto 1426,27.793,73.123,60,0
-    .goto 1426,28.557,72.487,60,0
+    .goto 1426/0,347.78,-6283.31,0--c:1426,29.529,73.286
+    .goto 1426/0,417.32,-6342.47,0--c:1426,28.117,75.088
+    .goto 1426/0,395.65,-6257.07,0--c:1426,28.557,72.487
+    .goto 1426/0,347.78,-6283.31,60,0--c:1426,29.529,73.286
+    .goto 1426/0,371.17,-6326.71,60,0--c:1426,29.054,74.608
+    .goto 1426/0,395.60,-6365.23,60,0--c:1426,28.558,75.781
+    .goto 1426/0,417.32,-6342.47,60,0--c:1426,28.117,75.088
+    .goto 1426/0,444.65,-6317.62,60,0--c:1426,27.562,74.331
+    .goto 1426/0,433.28,-6277.96,60,0--c:1426,27.793,73.123
+    .goto 1426/0,395.65,-6257.07,60,0--c:1426,28.557,72.487
     >>Mate os |cRXP_ENEMY_Ragged Young Wolves|r. Saqueie-os para obter |cRXP_LOOT_Tough Lobo Carne|r
     .complete 179,1 --Collect Tough Wolf Meat (x8)
     .mob Ragged Young Wolf
 step
     #optional
-    .goto 1426,29.529,73.286,0
-    .goto 1426,28.117,75.088,0
-    .goto 1426,28.557,72.487,0
-    .goto 1426,29.529,73.286,60,0
-    .goto 1426,29.054,74.608,60,0
-    .goto 1426,28.558,75.781,60,0
-    .goto 1426,28.117,75.088,60,0
-    .goto 1426,27.562,74.331,60,0
-    .goto 1426,27.793,73.123,60,0
-    .goto 1426,28.557,72.487,60,0
+    .goto 1426/0,347.78,-6283.31,0--c:1426,29.529,73.286
+    .goto 1426/0,417.32,-6342.47,0--c:1426,28.117,75.088
+    .goto 1426/0,395.65,-6257.07,0--c:1426,28.557,72.487
+    .goto 1426/0,347.78,-6283.31,60,0--c:1426,29.529,73.286
+    .goto 1426/0,371.17,-6326.71,60,0--c:1426,29.054,74.608
+    .goto 1426/0,395.60,-6365.23,60,0--c:1426,28.558,75.781
+    .goto 1426/0,417.32,-6342.47,60,0--c:1426,28.117,75.088
+    .goto 1426/0,444.65,-6317.62,60,0--c:1426,27.562,74.331
+    .goto 1426/0,433.28,-6277.96,60,0--c:1426,27.793,73.123
+    .goto 1426/0,395.65,-6257.07,60,0--c:1426,28.557,72.487
     .xp 2 >> Farme até o nível 2
     .mob Ragged Young Wolf
 step << Priest/Mage/Warlock/Shaman
@@ -156,6 +157,11 @@ step
     .target Sten Stoutarm
 
 step << Warlock
+    .goto 1426/0,567.04,-6362.93--c:1426,25.077,75.711
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grolin Barbabranca|r
+    .accept 182 >> Aceite A Caverna dos Trolls
+    .target Grelin Whitebeard
+step << Warlock
     #season 0,1
     #optional
     #requires FrostmaneC1
@@ -167,22 +173,22 @@ step << Warlock
     #optional
     #requires FrostmaneC
     #completewith Feathers
-    .goto 1426,27.095,80.702,20,0
-    .goto 1426,27.265,80.848,20,0
-    .goto 1426,27.857,81.067,20,0
-    .goto 1426,28.696,83.148,50 >> Vá para os |cRXP_ENEMY_Frostmane Novices|r dentro
+    .goto 1426/0,467.65,-6526.80,20,0--c:1426,27.095,80.702
+    .goto 1426/0,459.28,-6531.59,20,0--c:1426,27.265,80.848
+    .goto 1426/0,430.13,-6538.78,20,0--c:1426,27.857,81.067
+    .goto 1426/0,388.81,-6607.11,50 >> Vá para os |cRXP_ENEMY_Frostmane Novices|r dentro--c:1426,28.696,83.148
 step << Warlock
     #season 0,1
     #label Feathers
-    .goto 1426,28.696,83.148,0
-    .goto 1426,30.216,80.254,0
-    .goto 1426,28.696,83.148,40,0
-    .goto 1426,28.999,82.504,40,0
-    .goto 1426,29.298,81.579,15,0
-    .goto 1426,29.041,81.168,40,0
-    .goto 1426,30.055,82.385,40,0
-    .goto 1426,30.381,80.766,40,0
-    .goto 1426,30.216,80.254,40,0
+    .goto 1426/0,388.81,-6607.11,0--c:1426,28.696,83.148
+    .goto 1426/0,313.95,-6512.09,0--c:1426,30.216,80.254
+    .goto 1426/0,388.81,-6607.11,40,0--c:1426,28.696,83.148
+    .goto 1426/0,373.88,-6585.96,40,0--c:1426,28.999,82.504
+    .goto 1426/0,359.16,-6555.59,15,0--c:1426,29.298,81.579
+    .goto 1426/0,371.81,-6542.10,40,0--c:1426,29.041,81.168
+    .goto 1426/0,321.87,-6582.06,40,0--c:1426,30.055,82.385
+    .goto 1426/0,305.82,-6528.90,40,0--c:1426,30.381,80.766
+    .goto 1426/0,313.95,-6512.09,40,0--c:1426,30.216,80.254
     >>Mate os |cRXP_ENEMY_Frostmane Novices|r dentro. Saqueie-os por seu |cRXP_LOOT_Feather Charms|r
     .complete 1599,1 --Collect Feather Charm (x3)
     .mob Frostmane Novice
@@ -208,14 +214,15 @@ step << Warlock
     #label BeginningsHS
     #completewith BeginningsEnd
     .deathskip >> Morra e reviva no |cRXP_FRIENDLY_Anjo da Cura|r
+    >>|cRXP_WARN_Certifique-se de que sua subzona seja Coldridge Valley quando você morrer! Caso contrário, você será enviado para o cemitério Kharanos|r
     .target Anjo da Cura
 step << Warlock
     #season 0,1
     #optional
     #requires BeginningsHS
     #completewith next
-    .goto 1426,28.792,68.804,12,0
-    .goto 1426,28.939,68.387,12 >> Entre em Anvilmar << Warlock
+    .goto 1426/0,384.08,-6136.15,12,0--c:1426,28.792,68.804
+    .goto 1426/0,376.84,-6122.46,12 >> Entre em Anvilmar << Warlock--c:1426,28.939,68.387
 step << Warlock
     #season 0,1
     #label BeginningsEnd
@@ -238,21 +245,21 @@ step
 step
 #season 0,1
     #loop
-    .goto 1426,22.276,72.549,0
-    .goto 1426,20.924,70.393,0
-    .goto 1426,22.662,69.331,0
-    .goto 1426,24.358,72.591,0
-    .goto 1426,22.276,72.549,45,0
-    .goto 1426,21.209,72.266,45,0
-    .goto 1426,20.880,71.470,45,0
-    .goto 1426,20.924,70.393,45,0
-    .goto 1426,21.330,69.261,45,0
-    .goto 1426,22.035,69.231,45,0
-    .goto 1426,22.662,69.331,45,0
-    .goto 1426,24.317,68.026,45,0
-    .goto 1426,24.754,69.257,45,0
-    .goto 1426,24.878,71.191,45,0
-    .goto 1426,24.358,72.591,45,0
+    .goto 1426/0,704.99,-6259.11,0--c:1426,22.276,72.549
+    .goto 1426/0,771.58,-6188.32,0--c:1426,20.924,70.393
+    .goto 1426/0,685.98,-6153.45,0--c:1426,22.662,69.331
+    .goto 1426/0,602.45,-6260.49,0--c:1426,24.358,72.591
+    .goto 1426/0,704.99,-6259.11,45,0--c:1426,22.276,72.549
+    .goto 1426/0,757.54,-6249.82,45,0--c:1426,21.209,72.266
+    .goto 1426/0,773.74,-6223.68,45,0--c:1426,20.880,71.470
+    .goto 1426/0,771.58,-6188.32,45,0--c:1426,20.924,70.393
+    .goto 1426/0,751.58,-6151.15,45,0--c:1426,21.330,69.261
+    .goto 1426/0,716.86,-6150.17,45,0--c:1426,22.035,69.231
+    .goto 1426/0,685.98,-6153.45,45,0--c:1426,22.662,69.331
+    .goto 1426/0,604.47,-6110.60,45,0--c:1426,24.317,68.026
+    .goto 1426/0,582.95,-6151.02,45,0--c:1426,24.754,69.257
+    .goto 1426/0,576.84,-6214.52,45,0--c:1426,24.878,71.191
+    .goto 1426/0,602.45,-6260.49,45,0--c:1426,24.358,72.591
     >>Mate os |cRXP_ENEMY_Javalis Pequenos do Penhasco|r
     .complete 183,1 --Kill Small Crag Boar (x12)
     .mob Small Crag Boar
@@ -265,44 +272,44 @@ step
 
 step << Paladin/Warlock/Shaman
     #loop
-    .goto 1426,23.595,72.462,0
-    .goto 1426,26.117,74.469,0
-    .goto 1426,26.832,74.649,0
-    .goto 1426,26.884,72.733,0
-    .goto 1426,23.595,72.462,50,0
-    .goto 1426,24.290,73.406,50,0
-    .goto 1426,24.642,74.138,50,0
-    .goto 1426,26.117,74.469,50,0
-    .goto 1426,26.832,74.649,50,0
-    .goto 1426,26.884,72.733,50,0
+    .goto 1426/0,640.03,-6256.25,0--c:1426,23.595,72.462
+    .goto 1426/0,515.82,-6322.15,0--c:1426,26.117,74.469
+    .goto 1426/0,480.61,-6328.06,0--c:1426,26.832,74.649
+    .goto 1426/0,478.05,-6265.15,0--c:1426,26.884,72.733
+    .goto 1426/0,640.03,-6256.25,50,0--c:1426,23.595,72.462
+    .goto 1426/0,605.80,-6287.25,50,0--c:1426,24.290,73.406
+    .goto 1426/0,588.46,-6311.28,50,0--c:1426,24.642,74.138
+    .goto 1426/0,515.82,-6322.15,50,0--c:1426,26.117,74.469
+    .goto 1426/0,480.61,-6328.06,50,0--c:1426,26.832,74.649
+    .goto 1426/0,478.05,-6265.15,50,0--c:1426,26.884,72.733
     .xp 3+1130 >> Farme até 1130+/1400xp
 step
-    .goto 1426,25.077,75.711
+    .goto 1426/0,567.04,-6362.93--c:1426,25.077,75.711
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grolin Barbabranca|r
     .turnin 234 >> Entregue Coldridge Valley Malha Entrega
-    .accept 182 >> Aceite The Trolls Cave
+    .accept 182 >> Aceite A Caverna dos Trolls << !Warlock
     .target Grelin Whitebeard
 step << Hunter
     #completewith next
-    .goto 1426,25.861,78.197,0
-    .goto 1426,23.716,80.257,0
-    .goto 1426,20.671,75.838,0
-    .goto 1426,25.861,78.197,45,0
-    .goto 1426,26.382,78.409,45,0
-    .goto 1426,26.031,79.854,45,0
-    .goto 1426,23.716,80.257,45,0
-    .goto 1426,22.836,79.962,45,0
-    .goto 1426,22.684,78.888,45,0
-    .goto 1426,21.029,76.459,45,0
-    .goto 1426,20.671,75.838,45,0
+    .goto 1426/0,528.43,-6444.55,0--c:1426,25.861,78.197
+    .goto 1426/0,634.07,-6512.19,0--c:1426,23.716,80.257
+    .goto 1426/0,784.04,-6367.10,0--c:1426,20.671,75.838
+    .goto 1426/0,528.43,-6444.55,45,0--c:1426,25.861,78.197
+    .goto 1426/0,502.77,-6451.51,45,0--c:1426,26.382,78.409
+    .goto 1426/0,520.06,-6498.96,45,0--c:1426,26.031,79.854
+    .goto 1426/0,634.07,-6512.19,45,0--c:1426,23.716,80.257
+    .goto 1426/0,677.41,-6502.50,45,0--c:1426,22.836,79.962
+    .goto 1426/0,684.90,-6467.24,45,0--c:1426,22.684,78.888
+    .goto 1426/0,766.41,-6387.49,45,0--c:1426,21.029,76.459
+    .goto 1426/0,784.04,-6367.10,45,0--c:1426,20.671,75.838
     >>Mate os |cRXP_ENEMY_Frostmane Trolls Whelps|r
     .complete 182,1 --Kill Frostmane Troll Whelp (x14)
     .mob Frostmane Troll Whelp
 step << Hunter
-    .goto 1426,25.861,78.197,0
-    .goto 1426,23.716,80.257,0
-    .goto 1426,20.671,75.838,0
-    .xp 4 >> Farme até o nível 4
+    .goto 1426/0,528.43,-6444.55,0--c:1426,25.861,78.197
+    .goto 1426/0,634.07,-6512.19,0--c:1426,23.716,80.257
+    .goto 1426/0,784.04,-6367.10,0--c:1426,20.671,75.838
+    .xp 4 >> Mate inimigos até atingir o nível 4
 step << Paladin/Warlock/Hunter/Shaman
     .goto 1426/0,571.82,-6371.20--c:Dun Morogh,24.980,75.963
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Nóri Fluiorgulho|r
@@ -312,9 +319,9 @@ step << Paladin/Warlock/Hunter/Shaman
 step << Paladin/Warlock/Hunter/Shaman
     #optional
     #completewith next
-    .goto 1426,28.792,68.804,12,0
+    .goto 1426/0,384.08,-6136.15,12,0--c:1426,28.792,68.804
     >>|cRXP_WARN_Você tem 5 minutos para retornar a Anvilmar antes que|r |T132791:0|t[Rabo-de-galo Escaldante de Durnan] |cRXP_WARN_expire|r
-    .goto 1426,28.939,68.387,12 >> Entre em Anvilmar
+    .goto 1426/0,376.84,-6122.46,12 >> Entre em Anvilmar--c:1426,28.939,68.387
 step << Paladin/Warlock/Hunter/Shaman
     .goto 1426/0,385.21,-6056.46
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Durnan Cortapelo|r dentro
@@ -334,7 +341,7 @@ step << Warlock
     .goto 1426/0,391.07,-6048.84--c:Dun Morogh,28.650,66.145
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Alamar Carranca|r acima
     .turnin 3115 >> Entregue Memorando Conspurcado
-    .train 172 >>Treine |T136118:0|t[Corrupção]
+    .train 172 >>Treine |T136118:0|t [Corrupção]
     .target Alamar Grimm
 step << Shaman
     .goto 1426/0,384.000,-6050.200
@@ -384,17 +391,17 @@ step << Paladin/Warlock/Hunter/Shaman
     .target Nori Pridedrift
 step
     #loop
-    .goto 1426,25.861,78.197,0
-    .goto 1426,23.716,80.257,0
-    .goto 1426,20.671,75.838,0
-    .goto 1426,25.861,78.197,45,0
-    .goto 1426,26.382,78.409,45,0
-    .goto 1426,26.031,79.854,45,0
-    .goto 1426,23.716,80.257,45,0
-    .goto 1426,22.836,79.962,45,0
-    .goto 1426,22.684,78.888,45,0
-    .goto 1426,21.029,76.459,45,0
-    .goto 1426,20.671,75.838,45,0
+    .goto 1426/0,528.43,-6444.55,0--c:1426,25.861,78.197
+    .goto 1426/0,634.07,-6512.19,0--c:1426,23.716,80.257
+    .goto 1426/0,784.04,-6367.10,0--c:1426,20.671,75.838
+    .goto 1426/0,528.43,-6444.55,45,0--c:1426,25.861,78.197
+    .goto 1426/0,502.77,-6451.51,45,0--c:1426,26.382,78.409
+    .goto 1426/0,520.06,-6498.96,45,0--c:1426,26.031,79.854
+    .goto 1426/0,634.07,-6512.19,45,0--c:1426,23.716,80.257
+    .goto 1426/0,677.41,-6502.50,45,0--c:1426,22.836,79.962
+    .goto 1426/0,684.90,-6467.24,45,0--c:1426,22.684,78.888
+    .goto 1426/0,766.41,-6387.49,45,0--c:1426,21.029,76.459
+    .goto 1426/0,784.04,-6367.10,45,0--c:1426,20.671,75.838
     >>Mate os |cRXP_ENEMY_Frostmane Trolls Whelps|r << !Shaman
     >>Mate os |cRXP_ENEMY_Frostmane Trolls Whelps|r. Saqueie-os pelos |cRXP_LOOT_Iceclaw Urso Pendants|r << Shaman
     .complete 182,1 --Kill Frostmane Troll Whelp (x14)
@@ -422,17 +429,17 @@ step
     #optional
     #label FrostMCave1
     #completewith Grelin
-    .goto 1426,27.098,80.707,20 >> Entre na Frostmane Cave
+    .goto 1426/0,467.51,-6526.96,20 >> Entre na Frostmane Cave--c:1426,27.098,80.707
 step
     #optional
     #requires FrostMCave1
     #completewith Grelin
-    .goto 1426,28.298,79.836,15,0
-    .goto 1426,29.252,79.043,15,0
-    .goto 1426,30.489,80.165,50 >> Viaje para |cRXP_ENEMY_Grik'nir o Frio|r dentro
+    .goto 1426/0,408.41,-6498.37,15,0--c:1426,28.298,79.836
+    .goto 1426/0,361.42,-6472.33,15,0--c:1426,29.252,79.043
+    .goto 1426/0,300.50,-6509.17,50 >> Viaje para |cRXP_ENEMY_Grik'nir o Frio|r dentro--c:1426,30.489,80.165
 step
     #label Grelin
-    .goto 1426,30.489,80.165,0,0
+    .goto 1426/0,300.50,-6509.17,0,0--c:1426,30.489,80.165
     >>Mate o |cRXP_ENEMY_Grik'nir o Frio|r dentro. Saqueie-o pelos |cRXP_LOOT_Diário de Grolin Barbabranca|r
     .complete 218,1 --Collect Grelin Whitebeard's Journal (x1)
     .mob Grik'nir the Cold
@@ -445,9 +452,9 @@ step
     #hardcore << !Paladin !Warlock !Hunter !Shaman
     #optional
     #completewith Stolen
-    .goto 1426,29.252,79.043,15,0
-    .goto 1426,28.298,79.836,15,0
-    .goto 1426,27.098,80.707,20 >> Saia da Frostmane Cave
+    .goto 1426/0,361.42,-6472.33,15,0--c:1426,29.252,79.043
+    .goto 1426/0,408.41,-6498.37,15,0--c:1426,28.298,79.836
+    .goto 1426/0,467.51,-6526.96,20 >> Saia da Frostmane Cave--c:1426,27.098,80.707
     .subzoneskip 132
 step << !Paladin !Warlock !Hunter !Shaman
     #hardcore
@@ -520,7 +527,7 @@ step << Mage
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Marryk Nurribit|r dentro
     .turnin 3114 >> Entregue Glyphic Memorandum << Gnome
     .train 1459 >> Aprenda |T135932:0|t[Inteligência Arcana]
-    .train 116 >> Treine |T135846:0|t[Seta de Gelo]
+    .train 116 >> Aprenda |T135846:0|t[Seta de Gelo]
     .target Marryk Nurribit
 step << Rogue
     #season 0,1
@@ -544,7 +551,7 @@ step << Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Thran Khorman|r
     .turnin 3106 >> Entregue Runa Simples << Dwarf
     .turnin 3112 >> Entregue Memorando Simples << Gnome
-    .train 100 >> Treine |T132337:0|t[Carga]
+    .train 100 >> Aprenda |T132337:0|t[Investida]
     .train 772 >> Aprenda |T132155:0|t[Dilacerar]
     .target Thran Khorman
 step << Shaman
@@ -566,7 +573,7 @@ step << !Paladin !Warlock !Hunter !Shaman
 step << !Paladin !Warlock !Hunter
     #optional
     #completewith Stolen
-    .goto 1426,28.831,68.698,12 >> Saia de Anvilmar
+    .goto 1426/0,382.16,-6132.67,12 >> Saia de Anvilmar--c:1426,28.831,68.698
     .subzoneskip 77,1
 step << !Paladin !Warlock !Hunter
     #completewith next
@@ -648,10 +655,11 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 #version 1
 << Alliance
-#group Guia Forever (A)
+#group Guia RestedXP Forever (A)
 #subgroup Guia Speedrun 1-20
 --#groupid RXP-SRGCE-A1
 #name 5-11 Dun Morogh
@@ -665,16 +673,16 @@ step
     >>Mate os |cRXP_ENEMY_Crag Boars|r. Saqueie-os para |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r e |cRXP_LOOT_Crag Javali Ribs|r
     >>|cRXP_WARN_Guarde todos os|r |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r |cRXP_WARN_que você conseguir para Provisões para a Vaporeta e depois para subir seu|r |T133971:0|t[Culinária] |cRXP_WARN_depois|r
     >>|cRXP_WARN_Você precisa de 10|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Auberdine depois|r
-    >>|cRXP_WARN_Você precisa de 50|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Darkshire mais tarde|r
+    >>|cRXP_WARN_Você precisará de 50 em|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Vila Sombria mais tarde|r
     .collect 769,4,317,1 --Collect Chunk of Boar Meat (x4)
     .collect 2886,6,384,1 --Collect Crag Boar Rib (x6)
     .mob Crag Boar
     .subzoneskip 131 --Kharanos
 step
     #optional
-    .goto 1426,43.316,56.283,60,0
-    .goto 1426,43.949,52.524,60,0
-    .goto 1426,38.677,60.561,60,0
+    .goto 1426/0,-331.23,-5725.04,60,0--c:1426,43.316,56.283
+    .goto 1426/0,-362.40,-5601.62,60,0--c:1426,43.949,52.524
+    .goto 1426/0,-102.76,-5865.50,60,0--c:1426,38.677,60.561
     .goto 1426/0,-499.17,-5644.37
     .xp 5+1325 >> Vá para Kharanos. Farme até 1325+/2800xp matando |cRXP_ENEMY_Crag Boars|r no caminho << Priest
     .xp 5+1595 >> Vá para Kharanos. Farme até 1595+/2800xp matando |cRXP_ENEMY_Crag Boars|r no caminho << !Priest
@@ -738,8 +746,8 @@ step
 step
     #optional
     #completewith next
-    .goto 1426,46.952,52.050,8,0
-    .goto 1426,47.153,51.939,8 >> Entre em Cervaforte Distillery
+    .goto 1426/0,-510.30,-5586.06,8,0--c:1426,46.952,52.050
+    .goto 1426/0,-520.20,-5582.41,8 >> Entre em Cervaforte Distillery--c:1426,47.153,51.939
 step
     .goto 1426/0,-523.35,-5590.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Tannok Marrãogélido|r
@@ -748,7 +756,7 @@ step
     .target Tannok Frosthammer
 step
     .goto 1426/0,-529.600,-5590.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Maxan Begurno::1226|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Maxan Begurno::1226|r
     .target Maxan Anvol::1226
     .accept 5625 >> Aceite Vestimentas da Luz << Priest
     .accept 99158 >>Aceite Amanhecer nas Montanhas
@@ -844,9 +852,9 @@ step
 step << Paladin/Warrior/Rogue
     #optional
     #completewith Blacksmithing1
-    .goto 1426,45.695,51.911,20 >> Entre no edifício Ferraria
+    .goto 1426/0,-448.40,-5581.49,20 >> Entre no edifício Ferraria--c:1426,45.695,51.911
 step << Gnome Warrior
-    .goto 1426,45.288,52.193
+    .goto 1426/0,-428.35,-5590.75--c:1426,45.288,52.193
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grawn Thromwyn|r
     >>|cRXP_BUY_Compre um|r |T135321:0|t[Gládio]
     .target Grawn Thromwyn
@@ -860,7 +868,7 @@ step << Gnome Warrior
     .itemcount 2488,1
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.79
 step << Dwarf Warrior
-    .goto 1426,45.288,52.193
+    .goto 1426/0,-428.35,-5590.75--c:1426,45.288,52.193
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grawn Thromwyn|r
     >>|cRXP_BUY_Compre um|r |T132401:0|t[Machado Largo]
     .target Grawn Thromwyn
@@ -874,7 +882,7 @@ step << Dwarf Warrior
     .itemcount 2491,1
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<4.29
 step << Rogue
-    .goto 1426,45.288,52.193
+    .goto 1426/0,-428.35,-5590.75--c:1426,45.288,52.193
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grawn Thromwyn|r
     >>|cRXP_BUY_Compre um|r |T135641:0|t[Estilete]
     .target Grawn Thromwyn
@@ -883,12 +891,12 @@ step << Rogue
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.3
 step << Rogue
     #completewith next
-    +|cRXP_WARN_Equipe o|r |T135641:0|t[Estilete]
+    +|cRXP_WARN_Equipe o|r |T135641:0|t [Estilete]
     .use 2494
     .itemcount 2494,1
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.29
 step << Paladin
-    .goto 1426,45.288,52.193
+    .goto 1426/0,-428.35,-5590.75--c:1426,45.288,52.193
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grawn Thromwyn|r
     >>|cRXP_BUY_Compre um|r |T133053:0|t[Marreta de Madeira]
     .target Grawn Thromwyn
@@ -905,7 +913,7 @@ step << Paladin
 step << Warrior/Rogue/Paladin
     #label Blacksmithing1
     #requires DeleteOldDaggers << Rogue
-    .goto 1426,45.344,51.936
+    .goto 1426/0,-431.11,-5582.32--c:1426,45.344,51.936
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tognus Pederfogo|r
     >>|cRXP_WARN_Isso permitirá que você crie|r |T135248:0|t [Pedras de Amolar Ásperas] |cRXP_WARN_que aumentam seu dano corpo a corpo em 2|r << Warrior/Rogue
     >>|cRXP_WARN_Isso permitirá que você crie|r |T135255:0|t [Contrapesos Ásperos] |cRXP_WARN_que aumentam seu dano corpo a corpo em 2|r << Paladin
@@ -913,7 +921,7 @@ step << Warrior/Rogue/Paladin
     .train 2018 >> Treine |T136241:0|t [Ferraria]
     .target Tognus Flintfire
 step << Shaman
-    .goto 1426,45.288,52.193
+    .goto 1426/0,-428.35,-5590.75--c:1426,45.288,52.193
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grawn Thromwyn|r
     >>|cRXP_BUY_Compre uma|r |T135145:0|t[Bengala]
     .target Grawn Thromwyn
@@ -928,7 +936,7 @@ step << Shaman
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<4.20
 step
     .goto 1426/0,-431.000,-5582.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tognus Pederfogo::1241|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tognus Pederfogo::1241|r
     .target Tognus Flintfire::1241
     .accept 98321 >>Aceite Carregamento de Flintfire
 step
@@ -991,7 +999,7 @@ step
     .mob +Crag Boar
 step
     #completewith next
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com a |cRXP_FRIENDLY_Montanhista Gretchen::271546|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com a |cRXP_FRIENDLY_Montanhista Gretchen::271546|r
     .target Mountaineer Gretchen::271546
     .turnin 98322 >>Entregue Segure a Montanha
     .accept 98319 >>Aceite Segure a Montanha
@@ -1002,7 +1010,7 @@ step
     .complete 5541,1 --Collect Rumbleshot's Ammo (x1)
 step
     .goto 1426/0,-371.400,-5746.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com a |cRXP_FRIENDLY_Montanhista Gretchen::271546|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com a |cRXP_FRIENDLY_Montanhista Gretchen::271546|r
     .target Mountaineer Gretchen::271546
     .turnin 98322 >>Entregue Segure a Montanha
     .accept 98319 >>Aceite Segure a Montanha
@@ -1026,14 +1034,14 @@ step
     .complete 98319,1 --|Mountaineer Cornelius found
 step
     #loop
-    .goto 1426,42.982,54.755,0
-    .goto 1426,41.918,54.053,0
-    .goto 1426,41.100,48.927,0
-    .goto 1426,42.982,54.755,40,0
-    .goto 1426,41.901,55.217,40,0
-    .goto 1426,41.918,54.053,40,0
-    .goto 1426,42.177,53.274,40,0
-    .goto 1426,41.100,48.927,40,0
+    .goto 1426/0,-314.78,-5674.87,0--c:1426,42.982,54.755
+    .goto 1426/0,-262.38,-5651.82,0--c:1426,41.918,54.053
+    .goto 1426/0,-222.09,-5483.52,0--c:1426,41.100,48.927
+    .goto 1426/0,-314.78,-5674.87,40,0--c:1426,42.982,54.755
+    .goto 1426/0,-261.54,-5690.04,40,0--c:1426,41.901,55.217
+    .goto 1426/0,-262.38,-5651.82,40,0--c:1426,41.918,54.053
+    .goto 1426/0,-275.13,-5626.25,40,0--c:1426,42.177,53.274
+    .goto 1426/0,-222.09,-5483.52,40,0--c:1426,41.100,48.927
     .goto 1426/0,-274.900,-5423.500,40,0
     .goto 1426/0,-312.500,-5506.300,40,0
     .goto 1426/0,-275.000,-5623.200,40,0
@@ -1054,34 +1062,34 @@ step
     >>Mate os |cRXP_ENEMY_Young Preto Ursos|r ou os |cRXP_ENEMY_Ice Garra Ursos|r. Saqueie-os para obter |cRXP_LOOT_Thick Urso Fur|r
     >>Mate os |cRXP_ENEMY_Large Crag Boars|r e os |cRXP_ENEMY_Crag Boars|r. Saqueie-os para obter |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r e |cRXP_LOOT_Crag Javali Ribs|r
     .complete 317,2 --Collect Thick Bear Fur (x2)
-    .goto 1426,43.704,65.296,0
-    .goto 1426,47.657,64.039,0
-    .goto 1426,46.285,59.797,0
-    .goto 1426,43.704,65.296,60,0
-    .goto 1426,44.729,65.685,60,0
-    .goto 1426,45.128,64.702,60,0
-    .goto 1426,46.111,64.349,60,0
-    .goto 1426,47.657,64.039,60,0
-    .goto 1426,49.484,62.370,60,0
-    .goto 1426,49.156,59.842,60,0
-    .goto 1426,49.403,58.855,60,0
-    .goto 1426,48.523,57.088,60,0
-    .goto 1426,46.285,59.797,60,0
+    .goto 1426/0,-350.34,-6020.97,0--c:1426,43.704,65.296
+    .goto 1426/0,-545.02,-5979.70,0--c:1426,47.657,64.039
+    .goto 1426/0,-477.45,-5840.42,0--c:1426,46.285,59.797
+    .goto 1426/0,-350.34,-6020.97,60,0--c:1426,43.704,65.296
+    .goto 1426/0,-400.82,-6033.74,60,0--c:1426,44.729,65.685
+    .goto 1426/0,-420.47,-6001.47,60,0--c:1426,45.128,64.702
+    .goto 1426/0,-468.88,-5989.88,60,0--c:1426,46.111,64.349
+    .goto 1426/0,-545.02,-5979.70,60,0--c:1426,47.657,64.039
+    .goto 1426/0,-635.00,-5924.90,60,0--c:1426,49.484,62.370
+    .goto 1426/0,-618.85,-5841.90,60,0--c:1426,49.156,59.842
+    .goto 1426/0,-631.01,-5809.49,60,0--c:1426,49.403,58.855
+    .goto 1426/0,-587.67,-5751.47,60,0--c:1426,48.523,57.088
+    .goto 1426/0,-477.45,-5840.42,60,0--c:1426,46.285,59.797
     .mob +Young Black Bear
     .mob +Ice Claw Bears
     .complete 317,1 --Collect Chunk of Boar Meat (x4)
-    .goto 1426,43.452,58.760,0
-    .goto 1426,44.898,50.142,0
-    .goto 1426,50.555,51.778,0
-    .goto 1426,43.452,58.760,60,0
-    .goto 1426,44.969,55.078,60,0
-    .goto 1426,43.748,51.885,60,0
-    .goto 1426,44.243,50.923,60,0
-    .goto 1426,44.898,50.142,60,0
-    .goto 1426,45.395,49.347,60,0
-    .goto 1426,48.092,49.904,60,0
-    .goto 1426,49.177,51.013,60,0
-    .goto 1426,50.555,51.778,60,0
+    .goto 1426/0,-337.93,-5806.37,0--c:1426,43.452,58.760
+    .goto 1426/0,-409.14,-5523.41,0--c:1426,44.898,50.142
+    .goto 1426/0,-687.75,-5577.13,0--c:1426,50.555,51.778
+    .goto 1426/0,-337.93,-5806.37,60,0--c:1426,43.452,58.760
+    .goto 1426/0,-412.64,-5685.48,60,0--c:1426,44.969,55.078
+    .goto 1426/0,-352.51,-5580.64,60,0--c:1426,43.748,51.885
+    .goto 1426/0,-376.88,-5549.06,60,0--c:1426,44.243,50.923
+    .goto 1426/0,-409.14,-5523.41,60,0--c:1426,44.898,50.142
+    .goto 1426/0,-433.62,-5497.31,60,0--c:1426,45.395,49.347
+    .goto 1426/0,-566.45,-5515.60,60,0--c:1426,48.092,49.904
+    .goto 1426/0,-619.88,-5552.01,60,0--c:1426,49.177,51.013
+    .goto 1426/0,-687.75,-5577.13,60,0--c:1426,50.555,51.778
     .mob +Large Crag Boar
     .mob +Crag Boar
     .collect 2886,6,384,1 --Collect Crag Boar Rib (x6)
@@ -1115,7 +1123,7 @@ step
     .xp 7 >> Farme até o nível 7
 step
     .goto 1426/0,-501.500,-5643.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Senir Barbabranca::1252|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Senir Barbabranca::1252|r
     .target Senir Whitebeard::1252
     .accept 287 >>Aceite A Fortaleza Jubafria
 step
@@ -1133,7 +1141,7 @@ step
 step
     #optional
     #completewith AfR
-    .goto 1426,40.632,62.794,40,0
+    .goto 1426/0,-199.04,-5938.82,40,0--c:1426,40.632,62.794
     .goto 1426/0,-201.51,-6015.520,15 >>Vá para |cRXP_FRIENDLY_Hegnar Estremetiro|r
 step << Hunter
     #optional
@@ -1154,8 +1162,8 @@ step
 step
     #optional
     #completewith next
-    .goto 1426,36.368,52.354,20,0
-    .goto 1426,35.942,52.030,15,0
+    .goto 1426/0,10.96,-5596.04,20,0--c:1426,36.368,52.354
+    .goto 1426/0,31.94,-5585.40,15,0--c:1426,35.942,52.030
     .goto 1426/0,99.17,-5572.99,20 >> Vá para |cRXP_FRIENDLY_Tundra MacGrann|r
 step
     .goto 1426/0,99.17,-5572.99
@@ -1195,28 +1203,28 @@ step
     #sticky
     #label ForceFavorRibNo
     #loop
-    .goto 1426,31.212,39.189,0
-    .goto 1426,27.876,45.549,0
-    .goto 1426,29.443,50.102,0
-    .goto 1426,31.691,46.837,0
-    .waypoint 1426,31.212,39.189,60,0
-    .waypoint 1426,30.049,38.561,60,0
-    .waypoint 1426,29.198,40.458,60,0
-    .waypoint 1426,29.362,42.975,60,0
-    .waypoint 1426,28.298,44.441,60,0
-    .waypoint 1426,27.876,45.549,60,0
-    .waypoint 1426,26.294,46.484,60,0
-    .waypoint 1426,27.562,47.657,60,0
-    .waypoint 1426,28.020,48.267,60,0
-    .waypoint 1426,27.874,49.402,60,0
-    .waypoint 1426,29.443,50.102,60,0
-    .waypoint 1426,28.412,52.449,60,0
-    .waypoint 1426,27.650,53.709,60,0
-    .waypoint 1426,26.769,55.778,60,0
-    .waypoint 1426,29.294,54.249,60,0
-    .waypoint 1426,31.767,49.790,60,0
-    .waypoint 1426,33.832,48.153,60,0
-    .waypoint 1426,31.691,46.837,60,0
+    .goto 1426/0,264.89,-5163.79,0--c:1426,31.212,39.189
+    .goto 1426/0,429.19,-5372.61,0--c:1426,27.876,45.549
+    .goto 1426/0,352.02,-5522.10,0--c:1426,29.443,50.102
+    .goto 1426/0,241.30,-5414.90,0--c:1426,31.691,46.837
+    .waypoint 1426/0,264.89,-5163.79,60,0--c:1426,31.212,39.189
+    .waypoint 1426/0,322.17,-5143.17,60,0--c:1426,30.049,38.561
+    .waypoint 1426/0,364.08,-5205.45,60,0--c:1426,29.198,40.458
+    .waypoint 1426/0,356.00,-5288.10,60,0--c:1426,29.362,42.975
+    .waypoint 1426/0,408.41,-5336.23,60,0--c:1426,28.298,44.441
+    .waypoint 1426/0,429.19,-5372.61,60,0--c:1426,27.876,45.549
+    .waypoint 1426/0,507.10,-5403.31,60,0--c:1426,26.294,46.484
+    .waypoint 1426/0,444.65,-5441.82,60,0--c:1426,27.562,47.657
+    .waypoint 1426/0,422.10,-5461.85,60,0--c:1426,28.020,48.267
+    .waypoint 1426/0,429.29,-5499.12,60,0--c:1426,27.874,49.402
+    .waypoint 1426/0,352.02,-5522.10,60,0--c:1426,29.443,50.102
+    .waypoint 1426/0,402.79,-5599.16,60,0--c:1426,28.412,52.449
+    .waypoint 1426/0,440.32,-5640.53,60,0--c:1426,27.650,53.709
+    .waypoint 1426/0,483.71,-5708.46,60,0--c:1426,26.769,55.778
+    .waypoint 1426/0,359.35,-5658.26,60,0--c:1426,29.294,54.249
+    .waypoint 1426/0,237.56,-5511.85,60,0--c:1426,31.767,49.790
+    .waypoint 1426/0,135.86,-5458.11,60,0--c:1426,33.832,48.153
+    .waypoint 1426/0,241.30,-5414.90,60,0--c:1426,31.691,46.837
     >>Mate os |cRXP_ENEMY_Elder Crag Boars|r. Saqueie-os para obter seus |cRXP_LOOT_Crag Javali Ribs|r
     >>Mate os |cRXP_ENEMY_Ice Garra Ursos|r e os |cRXP_ENEMY_Snow Leopards|r
     .complete 319,2 --Kill Elder Crag Boar (x8)
@@ -1232,28 +1240,28 @@ step
     #sticky
     #label ForceFavorRibYes
     #loop
-    .goto 1426,31.212,39.189,0
-    .goto 1426,27.876,45.549,0
-    .goto 1426,29.443,50.102,0
-    .goto 1426,31.691,46.837,0
-    .waypoint 1426,31.212,39.189,60,0
-    .waypoint 1426,30.049,38.561,60,0
-    .waypoint 1426,29.198,40.458,60,0
-    .waypoint 1426,29.362,42.975,60,0
-    .waypoint 1426,28.298,44.441,60,0
-    .waypoint 1426,27.876,45.549,60,0
-    .waypoint 1426,26.294,46.484,60,0
-    .waypoint 1426,27.562,47.657,60,0
-    .waypoint 1426,28.020,48.267,60,0
-    .waypoint 1426,27.874,49.402,60,0
-    .waypoint 1426,29.443,50.102,60,0
-    .waypoint 1426,28.412,52.449,60,0
-    .waypoint 1426,27.650,53.709,60,0
-    .waypoint 1426,26.769,55.778,60,0
-    .waypoint 1426,29.294,54.249,60,0
-    .waypoint 1426,31.767,49.790,60,0
-    .waypoint 1426,33.832,48.153,60,0
-    .waypoint 1426,31.691,46.837,60,0
+    .goto 1426/0,264.89,-5163.79,0--c:1426,31.212,39.189
+    .goto 1426/0,429.19,-5372.61,0--c:1426,27.876,45.549
+    .goto 1426/0,352.02,-5522.10,0--c:1426,29.443,50.102
+    .goto 1426/0,241.30,-5414.90,0--c:1426,31.691,46.837
+    .waypoint 1426/0,264.89,-5163.79,60,0--c:1426,31.212,39.189
+    .waypoint 1426/0,322.17,-5143.17,60,0--c:1426,30.049,38.561
+    .waypoint 1426/0,364.08,-5205.45,60,0--c:1426,29.198,40.458
+    .waypoint 1426/0,356.00,-5288.10,60,0--c:1426,29.362,42.975
+    .waypoint 1426/0,408.41,-5336.23,60,0--c:1426,28.298,44.441
+    .waypoint 1426/0,429.19,-5372.61,60,0--c:1426,27.876,45.549
+    .waypoint 1426/0,507.10,-5403.31,60,0--c:1426,26.294,46.484
+    .waypoint 1426/0,444.65,-5441.82,60,0--c:1426,27.562,47.657
+    .waypoint 1426/0,422.10,-5461.85,60,0--c:1426,28.020,48.267
+    .waypoint 1426/0,429.29,-5499.12,60,0--c:1426,27.874,49.402
+    .waypoint 1426/0,352.02,-5522.10,60,0--c:1426,29.443,50.102
+    .waypoint 1426/0,402.79,-5599.16,60,0--c:1426,28.412,52.449
+    .waypoint 1426/0,440.32,-5640.53,60,0--c:1426,27.650,53.709
+    .waypoint 1426/0,483.71,-5708.46,60,0--c:1426,26.769,55.778
+    .waypoint 1426/0,359.35,-5658.26,60,0--c:1426,29.294,54.249
+    .waypoint 1426/0,237.56,-5511.85,60,0--c:1426,31.767,49.790
+    .waypoint 1426/0,135.86,-5458.11,60,0--c:1426,33.832,48.153
+    .waypoint 1426/0,241.30,-5414.90,60,0--c:1426,31.691,46.837
     >>Mate os |cRXP_ENEMY_Ice Garra Ursos|r, os |cRXP_ENEMY_Elder Crag Boars|r e os |cRXP_ENEMY_Snow Leopards|r
     .complete 319,1 --Kill Ice Claw Bear (x6)
     .mob +Ice Claw Bear
@@ -1283,8 +1291,8 @@ step
     .mob Frostmane Headhunter
 step
     #optional
-    .goto 1426,24.975,50.473,20,0
-    .goto 1426,24.682,50.836,20 >> Suba o lado da entrada da caverna. Pule para A Fortaleza Jubafria
+    .goto 1426/0,572.06,-5534.28,20,0--c:1426,24.975,50.473
+    .goto 1426/0,586.49,-5546.20,20 >> Suba o lado da entrada da caverna. Pule para A Fortaleza Jubafria--c:1426,24.682,50.836
     .isOnQuest 287
 step
     #label Headhunters
@@ -1297,17 +1305,17 @@ step
     .complete 287,2 --Fully explore Frostmane Hold
 step
     #loop
-    .goto 1426,22.390,51.701,0
-    .goto 1426,23.136,50.886,0
-    .goto 1426,24.301,50.898,0
-    .waypoint 1426,22.390,51.701,30,0
-    .waypoint 1426,21.113,51.717,30,0
-    .waypoint 1426,21.131,51.024,30,0
-    .waypoint 1426,22.067,50.215,30,0
-    .waypoint 1426,23.136,50.886,30,0
-    .waypoint 1426,23.373,51.385,30,0
-    .waypoint 1426,23.568,50.924,30,0
-    .waypoint 1426,24.301,50.898,30,0
+    .goto 1426/0,699.38,-5574.60,0--c:1426,22.390,51.701
+    .goto 1426/0,662.64,-5547.84,0--c:1426,23.136,50.886
+    .goto 1426/0,605.26,-5548.23,0--c:1426,24.301,50.898
+    .waypoint 1426/0,699.38,-5574.60,30,0--c:1426,22.390,51.701
+    .waypoint 1426/0,762.27,-5575.12,30,0--c:1426,21.113,51.717
+    .waypoint 1426/0,761.38,-5552.37,30,0--c:1426,21.131,51.024
+    .waypoint 1426/0,715.28,-5525.81,30,0--c:1426,22.067,50.215
+    .waypoint 1426/0,662.64,-5547.84,30,0--c:1426,23.136,50.886
+    .waypoint 1426/0,650.96,-5564.22,30,0--c:1426,23.373,51.385
+    .waypoint 1426/0,641.36,-5549.09,30,0--c:1426,23.568,50.924
+    .waypoint 1426/0,605.26,-5548.23,30,0--c:1426,24.301,50.898
     >>Mate os |cRXP_ENEMY_Frostmane Headhunters|r dentro da caverna
     .complete 287,1 --Kill Frostmane Headhunter (x5)
     .mob Frostmane Headhunter
@@ -1429,12 +1437,12 @@ step << Hunter
     #label Rudra
     .goto 1426/0,-1304.71,-5513.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com Rudra Ambarmanso|r
-    .accept 314 >> Aceite Amarre Sua Cabra Pois Ragash Está Solto
+    .accept 314 >> Aceite Amarre Sua Cabra pois Ragash Está Solto
     .target Rudra Amberstill
 step << Hunter
-    .goto 1426,62.094,47.154,40,0
-    .goto 1426,62.434,48.989,40,0
-    .goto 1426,62.538,46.195
+    .goto 1426/0,-1256.05,-5425.31,40,0--c:1426,62.094,47.154
+    .goto 1426/0,-1272.79,-5485.56,40,0--c:1426,62.434,48.989
+    .goto 1426/0,-1277.91,-5393.82--c:1426,62.538,46.195
     >>Mate |cRXP_ENEMY_Ragash|r. Saque-o para obter sua |cRXP_LOOT_Dentada|r
     >>|cRXP_WARN_Atraia-o até o guarda ao sul do rancho. Certifique-se de fazer mais de 51% de dano|r
     >>|cRXP_WARN_Vigiar o vídeo abaixo antes de tentar matar |cRXP_ENEMY_Ragash|r. Pode ser feito solo em qualquer classe|r
@@ -1445,32 +1453,52 @@ step << Hunter
 step << Hunter
     .goto 1426/0,-1304.71,-5513.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com Rudra Ambarmanso|r
-    .turnin 314 >> Entregue Amarre Sua Cabra Pois Ragash Está Solto
+    .turnin 314 >> Entregue Amarre Sua Cabra pois Ragash Está Solto
     .target Rudra Amberstill
 step << Hunter
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Senador Mehr Sacrapetra|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Encarregado Pedracenho|r
     .accept 432 >> Aceite Malditos Troggs!
-    .goto 1426/0,-1580.000,-5714.700
-    .target Senator Mehr Stonehallow
+    .goto 1426/0,-1600.30,-5726.590
+    .target Foreman Stonebrow
 step << Hunter
     #loop
-    .goto 1426,70.073,57.030,0
-    .goto 1426,68.533,58.372,0
-    .goto 1426,68.958,59.357,0
-    .waypoint 1426,70.073,57.030,45,0
-    .waypoint 1426,69.223,58.242,45,0
-    .waypoint 1426,68.533,58.372,45,0
-    .waypoint 1426,67.687,60.059,45,0
-    .waypoint 1426,68.958,59.357,45,0
-    .waypoint 1426,70.475,59.420,45,0
-    >>Mate os |cRXP_ENEMY_Rockjaw Skullthumpers|r fora da mina
+    .goto 1426/0,-1649.01,-5749.57,0--c:1426,70.073,57.030
+    .goto 1426/0,-1573.17,-5793.63,0--c:1426,68.533,58.372
+    .goto 1426/0,-1594.10,-5825.97,0--c:1426,68.958,59.357
+    .waypoint 1426/0,-1649.01,-5749.57,45,0--c:1426,70.073,57.030
+    .waypoint 1426/0,-1607.15,-5789.36,45,0--c:1426,69.223,58.242
+    .waypoint 1426/0,-1573.17,-5793.63,45,0--c:1426,68.533,58.372
+    .waypoint 1426/0,-1531.50,-5849.02,45,0--c:1426,67.687,60.059
+    .waypoint 1426/0,-1594.10,-5825.97,45,0--c:1426,68.958,59.357
+    .waypoint 1426/0,-1668.81,-5828.04,45,0--c:1426,70.475,59.420
+    >>Mate os |cRXP_ENEMY_Rockjaw Skullthumpers|r fora da mina. Saqueie-os para o |T132621:0|t[|cRXP_LOOT_Empty Barril de Pólvora|r]
+    .use 268548 >> |cRXP_WARN_Use o|r |T132621:0|t[|cRXP_LOOT_Empty Barril de Pólvora|r] |cRXP_WARN_para iniciar a missão|r
+    >>|cRXP_WARN_NOTA: Este item tem uma taxa de queda baixa. Pule este passo se você não o encontrar|r
     .complete 432,1 --Kill Rockjaw Skullthumper (x6)
+    .collect 268548,1,95213,1 -- Empty Powder Keg (1)
+    .disablecheckbox
+    .accept 95213 >> Aceite Stolen Impacto Powder
+    .disablecheckbox
     .mob Rockjaw Skullthumper
 step << Hunter
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Senador Mehr Sacrapetra|r
+    .isOnQuest 95213
+    .goto 1426/0,-1606.02,-5676.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Mestre de Pedreira Thesten|r
+    .turnin 95213 >> Entregue Stolen Impacto Powder
+    .accept 95214 >> Aceite Stolen Impacto Powder
+    .target Quarrymaster Thesten
+step << Hunter
+    #optional
+    .isQuestTurnedIn 95213
+    .goto 1426/0,-1606.02,-5676.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Mestre de Pedreira Thesten|r
+    .accept 95214 >> Aceite Stolen Impacto Powder
+    .target Quarrymaster Thesten
+step << Hunter
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Encarregado Pedracenho|r
     .turnin 432 >> Entregue Malditos Troggs!
-    .target Senator Mehr Stonehallow
-    .goto 1426/0,-1580.000,-5714.700
+    .target Foreman Stonebrow
+    .goto 1426/0,-1600.30,-5726.590
 step << Hunter
     .goto 1426/0,-2197.02,-5279.07,45,0
     .goto 1426/0,-2329.60,-5163.76
@@ -1506,8 +1534,8 @@ step
     .isOnQuest 315
     #completewith ShimmerweedCollect
     #optional
-    .goto 1426,42.935,45.216,20,0
-    .goto 1426,42.254,45.301,15 >> Suba a encosta da montanha até o Pico Cintilante
+    .goto 1426/0,-312.47,-5361.68,20,0--c:1426,42.935,45.216
+    .goto 1426/0,-278.93,-5364.47,15 >> Suba a encosta da montanha até o Pico Cintilante--c:1426,42.254,45.301
 step
     #label ShimmerweedCollect
     .goto 1426/0,-212.24,-5364.43,60,0
@@ -1570,55 +1598,55 @@ step << Hunter
     .isQuestTurnedIn 320
 step << !Hunter
     #loop
-    .goto 1426,31.212,39.189,0
-    .goto 1426,27.876,45.549,0
-    .goto 1426,29.443,50.102,0
-    .goto 1426,31.691,46.837,0
-    .waypoint 1426,31.212,39.189,60,0
-    .waypoint 1426,30.049,38.561,60,0
-    .waypoint 1426,29.198,40.458,60,0
-    .waypoint 1426,29.362,42.975,60,0
-    .waypoint 1426,28.298,44.441,60,0
-    .waypoint 1426,27.876,45.549,60,0
-    .waypoint 1426,26.294,46.484,60,0
-    .waypoint 1426,27.562,47.657,60,0
-    .waypoint 1426,28.020,48.267,60,0
-    .waypoint 1426,27.874,49.402,60,0
-    .waypoint 1426,29.443,50.102,60,0
-    .waypoint 1426,28.412,52.449,60,0
-    .waypoint 1426,27.650,53.709,60,0
-    .waypoint 1426,26.769,55.778,60,0
-    .waypoint 1426,29.294,54.249,60,0
-    .waypoint 1426,31.767,49.790,60,0
-    .waypoint 1426,33.832,48.153,60,0
-    .waypoint 1426,31.691,46.837,60,0
+    .goto 1426/0,264.89,-5163.79,0--c:1426,31.212,39.189
+    .goto 1426/0,429.19,-5372.61,0--c:1426,27.876,45.549
+    .goto 1426/0,352.02,-5522.10,0--c:1426,29.443,50.102
+    .goto 1426/0,241.30,-5414.90,0--c:1426,31.691,46.837
+    .waypoint 1426/0,264.89,-5163.79,60,0--c:1426,31.212,39.189
+    .waypoint 1426/0,322.17,-5143.17,60,0--c:1426,30.049,38.561
+    .waypoint 1426/0,364.08,-5205.45,60,0--c:1426,29.198,40.458
+    .waypoint 1426/0,356.00,-5288.10,60,0--c:1426,29.362,42.975
+    .waypoint 1426/0,408.41,-5336.23,60,0--c:1426,28.298,44.441
+    .waypoint 1426/0,429.19,-5372.61,60,0--c:1426,27.876,45.549
+    .waypoint 1426/0,507.10,-5403.31,60,0--c:1426,26.294,46.484
+    .waypoint 1426/0,444.65,-5441.82,60,0--c:1426,27.562,47.657
+    .waypoint 1426/0,422.10,-5461.85,60,0--c:1426,28.020,48.267
+    .waypoint 1426/0,429.29,-5499.12,60,0--c:1426,27.874,49.402
+    .waypoint 1426/0,352.02,-5522.10,60,0--c:1426,29.443,50.102
+    .waypoint 1426/0,402.79,-5599.16,60,0--c:1426,28.412,52.449
+    .waypoint 1426/0,440.32,-5640.53,60,0--c:1426,27.650,53.709
+    .waypoint 1426/0,483.71,-5708.46,60,0--c:1426,26.769,55.778
+    .waypoint 1426/0,359.35,-5658.26,60,0--c:1426,29.294,54.249
+    .waypoint 1426/0,237.56,-5511.85,60,0--c:1426,31.767,49.790
+    .waypoint 1426/0,135.86,-5458.11,60,0--c:1426,33.832,48.153
+    .waypoint 1426/0,241.30,-5414.90,60,0--c:1426,31.691,46.837
     .xp 8+4525 >> Farme até 4525+/5400xp
     .isQuestAvailable 320
 step << !Hunter
     #optional
     #loop
-    .goto 1426,31.212,39.189,0
-    .goto 1426,27.876,45.549,0
-    .goto 1426,29.443,50.102,0
-    .goto 1426,31.691,46.837,0
-    .waypoint 1426,31.212,39.189,60,0
-    .waypoint 1426,30.049,38.561,60,0
-    .waypoint 1426,29.198,40.458,60,0
-    .waypoint 1426,29.362,42.975,60,0
-    .waypoint 1426,28.298,44.441,60,0
-    .waypoint 1426,27.876,45.549,60,0
-    .waypoint 1426,26.294,46.484,60,0
-    .waypoint 1426,27.562,47.657,60,0
-    .waypoint 1426,28.020,48.267,60,0
-    .waypoint 1426,27.874,49.402,60,0
-    .waypoint 1426,29.443,50.102,60,0
-    .waypoint 1426,28.412,52.449,60,0
-    .waypoint 1426,27.650,53.709,60,0
-    .waypoint 1426,26.769,55.778,60,0
-    .waypoint 1426,29.294,54.249,60,0
-    .waypoint 1426,31.767,49.790,60,0
-    .waypoint 1426,33.832,48.153,60,0
-    .waypoint 1426,31.691,46.837,60,0
+    .goto 1426/0,264.89,-5163.79,0--c:1426,31.212,39.189
+    .goto 1426/0,429.19,-5372.61,0--c:1426,27.876,45.549
+    .goto 1426/0,352.02,-5522.10,0--c:1426,29.443,50.102
+    .goto 1426/0,241.30,-5414.90,0--c:1426,31.691,46.837
+    .waypoint 1426/0,264.89,-5163.79,60,0--c:1426,31.212,39.189
+    .waypoint 1426/0,322.17,-5143.17,60,0--c:1426,30.049,38.561
+    .waypoint 1426/0,364.08,-5205.45,60,0--c:1426,29.198,40.458
+    .waypoint 1426/0,356.00,-5288.10,60,0--c:1426,29.362,42.975
+    .waypoint 1426/0,408.41,-5336.23,60,0--c:1426,28.298,44.441
+    .waypoint 1426/0,429.19,-5372.61,60,0--c:1426,27.876,45.549
+    .waypoint 1426/0,507.10,-5403.31,60,0--c:1426,26.294,46.484
+    .waypoint 1426/0,444.65,-5441.82,60,0--c:1426,27.562,47.657
+    .waypoint 1426/0,422.10,-5461.85,60,0--c:1426,28.020,48.267
+    .waypoint 1426/0,429.29,-5499.12,60,0--c:1426,27.874,49.402
+    .waypoint 1426/0,352.02,-5522.10,60,0--c:1426,29.443,50.102
+    .waypoint 1426/0,402.79,-5599.16,60,0--c:1426,28.412,52.449
+    .waypoint 1426/0,440.32,-5640.53,60,0--c:1426,27.650,53.709
+    .waypoint 1426/0,483.71,-5708.46,60,0--c:1426,26.769,55.778
+    .waypoint 1426/0,359.35,-5658.26,60,0--c:1426,29.294,54.249
+    .waypoint 1426/0,237.56,-5511.85,60,0--c:1426,31.767,49.790
+    .waypoint 1426/0,135.86,-5458.11,60,0--c:1426,33.832,48.153
+    .waypoint 1426/0,241.30,-5414.90,60,0--c:1426,31.691,46.837
     .xp 9 >> Farme até o nível 9
 step
     #completewith next
@@ -1643,12 +1671,12 @@ step << Hunter
     .turnin 412 >> Entregue em Operação Remendão
 step << Hunter
     #optional
-    .xp 10 >> Suba até o nível 10
+    .xp 10 >> Mate inimigos até atingir o nível 10
 step << Hunter
     .goto 1426/0,-454.06,-5618.53--c:Dun Morogh,45.810,53.039
     .target Grif Wildheart
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Selvacuore|r
-    .accept 6064 >>Aceite Adestramento da Fera - Missão
+    .accept 6064 >>Aceite Domando a fera
     .trainer >> Treine suas magias de classe
 step << Hunter
     .goto 1426/0,-576.69,-5745.30--c:Dun Morogh,48.3,56.9
@@ -1658,9 +1686,9 @@ step << Hunter
 step << Hunter
     .goto 1426/0,-454.06,-5618.53--c:Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Selvacuore|r
-    .turnin 6064 >>Entregue Adestramento da Fera - Missão
+    .turnin 6064 >>Entregue Domando a fera
     .target Grif Wildheart
-    .accept 6084 >>Aceite Adestramento da Fera - Missão
+    .accept 6084 >>Aceite Domando a fera
 step << Hunter
     .goto 1426/0,-630.87,-5827.38--c:Dun Morogh,49.4,59.4
     .use 15913 >>|cRXP_WARN_Use o|r |T132164:0|t[Bastão de Adestramento] |cRXP_WARN_em um|r |cRXP_ENEMY_Leopardo da Neve|r
@@ -1669,9 +1697,9 @@ step << Hunter
 step << Hunter
     .goto 1426/0,-454.06,-5618.53--c:Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Selvacuore|r
-    .turnin 6084 >>Entregue Adestramento da Fera - Missão
+    .turnin 6084 >>Entregue Domando a fera
     .target Grif Wildheart
-    .accept 6085 >>Aceite Adestramento da Fera - Missão
+    .accept 6085 >>Aceite Domando a fera
 step << Hunter
     .goto 1426/0,-680.12,-5837.23--c:Dun Morogh,50.4,59.7
     .use 15908 >>|cRXP_WARN_Use o|r |T132164:0|t[Bastão de Adestramento] |cRXP_WARN_em um|r |cRXP_ENEMY_Urso Garra de Gelo|r
@@ -1680,12 +1708,12 @@ step << Hunter
 step << Hunter
     .goto 1426/0,-454.06,-5618.53--c:Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Selvacuore|r
-    .turnin 6085 >>Entregue Adestramento da Fera - Missão
+    .turnin 6085 >>Entregue Domando a fera
     .target Grif Wildheart
-    .accept 6086 >>Aceite Treinamento da Fera - Missão
+    .accept 6086 >>Aceite Treinando a fera
 step
     .goto 1426/0,-682.300,-5489.000
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Beldin Steelgrill::1376|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Beldin Steelgrill::1376|r
     .target Beldin Steelgrill::1376
     .accept 96408 >>Aceite Uma Visita a Dun Morogh
 step << Warrior
@@ -1706,7 +1734,7 @@ step << Warrior
     .target Bixi Wobblebonk
     .target Buliwyf Stonehand
 step << Warrior
-    .goto 1455,62.378,88.671
+    .goto 1455/0,-1206.77,-5037.07--c:1455,62.378,88.671
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Brenwyn Invernácero|r lá embaixo
     >>|cRXP_BUY_Compre|r |T135425:0|t[Keen Arremessando Knives] |cRXP_BUY_dela|r
     .collect 3107,1 --Collect Keen Throwing Knife (1)
@@ -1714,7 +1742,7 @@ step << Warrior
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<6.3
     .xp <11,1
 step << Warrior
-    .goto 1455,62.378,88.671
+    .goto 1455/0,-1206.77,-5037.07--c:1455,62.378,88.671
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Brenwyn Invernácero|r lá embaixo
     >>|cRXP_BUY_Compre|r |T135641:0|t[Equilibrado Arremessando Adagas] |cRXP_BUY_dela|r
     .collect 2946,1 --Collect Balanced Throwing Dagger (1)
@@ -1737,7 +1765,7 @@ step << Warrior
     .itemcount 2946,1
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.0
 step << Warrior
-    .goto 1426,53.47,35.02
+    .goto 1426/0,-831.31,-5026.91--c:1426,53.47,35.02
     >>Saia de Ironforge. Volte para Dun Morogh
     .zone Dun Morogh >> Vá para Dun Morogh
     .zoneskip Ironforge,1
@@ -1745,7 +1773,7 @@ step
     #optional
     #label BoarMeatDunMorogh1
     #completewith Dirt
-    .goto 1426,57.936,50.787,0
+    .goto 1426/0,-1051.26,-5544.59,0--c:1426,57.936,50.787
     >>Mate os |cRXP_ENEMY_Javalis de Rochedo Anciões|r. Saque-os para obter |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Isto será usado para melhorar sua|r |T133971:0|t[Culinária] |cRXP_WARN_depois|r
     >>|cRXP_WARN_Você precisa de 10|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Auberdine depois|r
@@ -1756,10 +1784,10 @@ step
     #optional
     #requires BoarMeatDunMorogh1
     #completewith Dirt
-    .goto 1426,57.936,50.787,0
+    .goto 1426/0,-1051.26,-5544.59,0--c:1426,57.936,50.787
     >>Mate os |cRXP_ENEMY_Javalis de Rochedo Anciões|r. Saque-os para obter |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Isto será usado para melhorar sua|r |T133971:0|t[Culinária] |cRXP_WARN_depois|r
-    >>|cRXP_WARN_Você precisa de 50|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Darkshire mais tarde|r
+    >>|cRXP_WARN_Você precisará de 50 em|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Vila Sombria mais tarde|r
     >>|cRXP_WARN_Não faça um esforço especial. Simplesmente mate e saqueie todos os javalis que encontrar.|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Elder Crag Boar
@@ -1787,12 +1815,12 @@ step << !Hunter
     #label Rudra
     .goto 1426/0,-1304.71,-5513.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com Rudra Ambarmanso|r
-    .accept 314 >> Aceite Amarre Sua Cabra Pois Ragash Está Solto
+    .accept 314 >> Aceite Amarre Sua Cabra pois Ragash Está Solto
     .target Rudra Amberstill
 step << !Hunter
-    .goto 1426,62.094,47.154,40,0
-    .goto 1426,62.434,48.989,40,0
-    .goto 1426,62.538,46.195
+    .goto 1426/0,-1256.05,-5425.31,40,0--c:1426,62.094,47.154
+    .goto 1426/0,-1272.79,-5485.56,40,0--c:1426,62.434,48.989
+    .goto 1426/0,-1277.91,-5393.82--c:1426,62.538,46.195
     >>Mate |cRXP_ENEMY_Ragash|r. Saque-o para obter sua |cRXP_LOOT_Dentada|r
     >>|cRXP_WARN_Atraia-o até o guarda ao sul do rancho. Certifique-se de fazer mais de 51% de dano|r
     >>|cRXP_WARN_Vigiar o vídeo abaixo antes de tentar matar |cRXP_ENEMY_Ragash|r. Pode ser feito solo em qualquer classe|r
@@ -1803,13 +1831,13 @@ step << !Hunter
 step << !Hunter
     .goto 1426/0,-1304.71,-5513.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com Rudra Ambarmanso|r
-    .turnin 314 >> Entregue Amarre Sua Cabra Pois Ragash Está Solto
+    .turnin 314 >> Entregue Amarre Sua Cabra pois Ragash Está Solto
     .target Rudra Amberstill
 step
     #optional
     #label BoarMeatDunMorogh2
     #completewith QuarryStart
-    .goto 1426,66.356,51.02,0
+    .goto 1426/0,-1465.95,-5552.24,0--c:1426,66.356,51.02
     >>Mate os |cRXP_ENEMY_Grandes Javalis de Rochedo|r. Saque-os para obter |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Large Crag Boar
@@ -1819,7 +1847,7 @@ step
     #optional
     #requires BoarMeatDunMorogh2
     #completewith QuarryStart
-    .goto 1426,66.356,51.02,0
+    .goto 1426/0,-1465.95,-5552.24,0--c:1426,66.356,51.02
     >>Mate os |cRXP_ENEMY_Grandes Javalis de Rochedo|r. Saque-os para obter |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Não faça um esforço especial. Simplesmente mate e saqueie todos os javalis que encontrar.|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -1829,29 +1857,29 @@ step
     .subzoneskip 134 --Gol'Bolar Quarry
 step
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Earthseer Farsen|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Earthseer Farsen|r
     .turnin 96408 >> Entregue Uma Visita a Dun Morogh
-    .accept 96392 >> Aceite Vigiar de Farsen
+    .accept 96392 >> Aceite A Vigília de Farsen
     .target Earthseer Farsen
 step
     .isOnQuest 96392
     .goto 1426/0,-1394.24,-5797.83
-    .gossipoption 139831 >> Fale com |cRXP_FRIENDLY_Earthseer Farsen|r para ver sua visão distante
-    >>|cRXP_WARN_Você pode cancelar a Visão Distante quando o objetivo for concluído|r
+    .gossipoption 139831 >> Conversar com |cRXP_FRIENDLY_Earthseer Farsen|r para ver sua Visão Distante
+    >>|cRXP_WARN_Você pode cancelar a Visão Distante assim que o objetivo for concluído|r
     .target Earthseer Farsen
 step
     .isOnQuest 96392
     .aura -1293681 >> |cRXP_WARN_Pressione ESCAPE para cancelar a Visão Distante|r
 step << skip
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Earthseer Farsen|r
-    >>|cRXP_WARN_Você pode cancelar a Visão Distante quando o objetivo for concluído|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Earthseer Farsen|r
+    >>|cRXP_WARN_Você pode cancelar a Visão Distante assim que o objetivo for concluído|r
     .complete 96392,1 -- Use Farsen's Farsight
     .skipgossip
     .target Earthseer Farsen
 step
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Earthseer Farsen|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Earthseer Farsen|r
     >>|cRXP_WARN_Pressione ESCAPE para cancelar a Visão Distante|r
     .turnin 96392 >> Entregue A Vigília de Farsen
     .accept 96390 >> Aceite Nip 'Em in the Migo
@@ -1884,50 +1912,59 @@ step << !Hunter
 --XX Mud slappers instead
 step
     #label QuarryStart
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Senador Mehr Sacrapetra|r e com o |cRXP_FRIENDLY_Encarregado Pedracenho|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Senador Mehr Sacrapetra|r e o |cRXP_FRIENDLY_Encarregado Pedracenho|r << !Hunter
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Senador Mehr Sacrapetra|r << Hunter
     .accept 433 >> Aceite O Funcionário Público
     .target +Senator Mehr Stonehallow
     .goto 1426/0,-1579.96,-5714.73
-    .accept 432 >> Aceite Malditos Troggs!
-    .goto 1426/0,-1600.30,-5726.590
-    .target +Foreman Stonebrow
+    .accept 432 >> Aceite Malditos Troggs! << !Hunter
+    .goto 1426/0,-1600.30,-5726.590 << !Hunter
+    .target +Foreman Stonebrow << !Hunter
+step
+    #completewith RockjawBonesnappers
+    >>Saqueie os |cRXP_ENEMY_Rockjaw Skullthumpers|r e os |cRXP_ENEMY_Rockjaw Bonesnappers|r para o |T132621:0|t[|cRXP_LOOT_Empty Barril de Pólvora|r]
+    .use 268548 >> |cRXP_WARN_Use o|r |T132621:0|t[|cRXP_LOOT_Empty Barril de Pólvora|r] |cRXP_WARN_para iniciar a missão|r
+    >>|cRXP_WARN_NOTA: Este item tem uma taxa de queda baixa. Pule este passo se você não o encontrar|r
+    .collect 268548,1,95213,1 -- Empty Powder Keg (1)
+    .accept 95213 >> Aceite Stolen Impacto Powder
 step
     #sticky
     #label Skullthumpers
     #loop
-    .goto 1426,70.073,57.030,0
-    .goto 1426,68.533,58.372,0
-    .goto 1426,68.958,59.357,0
-    .waypoint 1426,70.073,57.030,45,0
-    .waypoint 1426,69.223,58.242,45,0
-    .waypoint 1426,68.533,58.372,45,0
-    .waypoint 1426,67.687,60.059,45,0
-    .waypoint 1426,68.958,59.357,45,0
-    .waypoint 1426,70.475,59.420,45,0
+    .goto 1426/0,-1649.01,-5749.57,0--c:1426,70.073,57.030
+    .goto 1426/0,-1573.17,-5793.63,0--c:1426,68.533,58.372
+    .goto 1426/0,-1594.10,-5825.97,0--c:1426,68.958,59.357
+    .waypoint 1426/0,-1649.01,-5749.57,45,0--c:1426,70.073,57.030
+    .waypoint 1426/0,-1607.15,-5789.36,45,0--c:1426,69.223,58.242
+    .waypoint 1426/0,-1573.17,-5793.63,45,0--c:1426,68.533,58.372
+    .waypoint 1426/0,-1531.50,-5849.02,45,0--c:1426,67.687,60.059
+    .waypoint 1426/0,-1594.10,-5825.97,45,0--c:1426,68.958,59.357
+    .waypoint 1426/0,-1668.81,-5828.04,45,0--c:1426,70.475,59.420
     >>Mate os |cRXP_ENEMY_Rockjaw Skullthumpers|r dentro ou fora da mina
     .complete 432,1 --Kill Rockjaw Skullthumper (x6)
     .mob Rockjaw Skullthumper
 step
     #optional
     #completewith next
-    .goto 1426,70.750,56.219,20 >>Entre em Gol'Bolar Pedreira Mina
+    .goto 1426/0,-1682.35,-5722.94,20 >>Entre em Gol'Bolar Pedreira Mina--c:1426,70.750,56.219
     .isOnQuest 433
 step
+    #label RockjawBonesnappers
     #loop
-    .goto 1426,70.750,56.219,0
-    .goto 1426,71.344,51.873,0
-    .goto 1426,72.570,53.488,0
-    .goto 1426,70.750,56.219,30,0
-    .goto 1426,70.964,54.538,30,0
-    .goto 1426,70.679,53.301,30,0
-    .goto 1426,70.461,52.292,30,0
-    .goto 1426,71.344,51.873,30,0
-    .goto 1426,71.999,50.204,30,0
-    .goto 1426,72.456,51.300,30,0
-    .goto 1426,72.613,52.509,30,0
-    .goto 1426,72.570,53.488,30,0
-    .goto 1426,71.790,52.278,30,0
-    .goto 1426,71.591,51.831,30,0
+    .goto 1426/0,-1682.35,-5722.94,0--c:1426,70.750,56.219
+    .goto 1426/0,-1711.61,-5580.25,0--c:1426,71.344,51.873
+    .goto 1426/0,-1771.99,-5633.27,0--c:1426,72.570,53.488
+    .goto 1426/0,-1682.35,-5722.94,30,0--c:1426,70.750,56.219
+    .goto 1426/0,-1692.89,-5667.75,30,0--c:1426,70.964,54.538
+    .goto 1426/0,-1678.86,-5627.13,30,0--c:1426,70.679,53.301
+    .goto 1426/0,-1668.12,-5594.00,30,0--c:1426,70.461,52.292
+    .goto 1426/0,-1711.61,-5580.25,30,0--c:1426,71.344,51.873
+    .goto 1426/0,-1743.87,-5525.45,30,0--c:1426,71.999,50.204
+    .goto 1426/0,-1766.37,-5561.43,30,0--c:1426,72.456,51.300
+    .goto 1426/0,-1774.11,-5601.13,30,0--c:1426,72.613,52.509
+    .goto 1426/0,-1771.99,-5633.27,30,0--c:1426,72.570,53.488
+    .goto 1426/0,-1733.57,-5593.54,30,0--c:1426,71.790,52.278
+    .goto 1426/0,-1723.77,-5578.87,30,0--c:1426,71.591,51.831
     >>Mate os |cRXP_ENEMY_Rockjaw Bonesnappers|r dentro da mina
     .complete 433,1 --Kill Rockjaw Bonesnapper (x10)
     .mob Rockjaw Bonesnapper
@@ -1937,23 +1974,38 @@ step
     #requires Skullthumpers
 --XXREQ Placeholder invis step until multiple requires per step
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Encarregado Pedracenho|r e com o |cRXP_FRIENDLY_Senador Mehr Sacrapetra|r
-    .turnin 432 >> Entregue Malditos Troggs!
-    .target +Senator Mehr Stonehallow
-    .goto 1426/0,-1600.30,-5726.590
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Senador Mehr Sacrapetra|r e o |cRXP_FRIENDLY_Encarregado Pedracenho|r << !Hunter
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Senador Mehr Sacrapetra|r << Hunter
     .turnin 433 >> Entregue O Funcionário Público
     .goto 1426/0,-1579.96,-5714.73
-    .target +Foreman Stonebrow  
+    .target +Senator Mehr Stonehallow
+    .turnin 432 >> Entregue Malditos Troggs! << !Hunter
+    .goto 1426/0,-1600.30,-5726.590 << !Hunter
+    .target +Foreman Stonebrow << !Hunter
+step
+    .isOnQuest 95213
+    .goto 1426/0,-1606.02,-5676.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Mestre de Pedreira Thesten|r
+    .turnin 95213 >> Entregue Stolen Impacto Powder
+    .accept 95214 >> Aceite Stolen Impacto Powder
+    .target Quarrymaster Thesten
+step
+    #optional
+    .isQuestTurnedIn 95213
+    .goto 1426/0,-1606.02,-5676.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Mestre de Pedreira Thesten|r
+    .accept 95214 >> Aceite Stolen Impacto Powder
+    .target Quarrymaster Thesten
 step
     #optional
     #label BoarMeatDunMorogh3
     #completewith LochEnter
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Scarred Crag Boars|r e os |cRXP_ENEMY_Elder Crag Boars|r. Saqueie-os pelos seus |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Scarred Crag Boar
@@ -1963,12 +2015,12 @@ step
     #optional
     #requires BoarMeatDunMorogh3
     #completewith LochEnter
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Scarred Crag Boars|r e os |cRXP_ENEMY_Elder Crag Boars|r. Saqueie-os pelos seus |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Não faça um esforço especial. Simplesmente mate e saqueie todos os javalis que encontrar.|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -1977,41 +2029,66 @@ step
 --  .skill cooking,<10,1
     .skill cooking,50,1 --XX Shows if cooking skill is between 1-50
 step
+    .isOnQuest 95214
+    #completewith SpyMap
+    >>Mate os |cRXP_ENEMY_Rockjaw Ambushers|r. Saqueie-os para obter o |cRXP_LOOT_Stolen Impacto Powder|r
+    .complete 95214,1 -- Stolen Blasting Powder (16)
+    .mob Rockjaw Ambusher
+step
     #completewith OII
     >>Abata |cRXP_ENEMY_Rockjaw Ambushers|r. Saqueie-os para obter |T132621:0|t[|cRXP_LOOT_Barril de Pólvora Vazio|r]
-    .use 268548 >> |cRXP_WARN_Use |r|T132621:0|t[|cRXP_LOOT_Barril de Pólvora Vazio|r] |cRXP_WARN_para iniciar a missão|r
+    .use 268548 >> |cRXP_WARN_Use o|r |T132621:0|t[|cRXP_LOOT_Empty Barril de Pólvora|r] |cRXP_WARN_para iniciar a missão|r
     >>|cRXP_WARN_NOTA: Este item tem uma chance de drop baixa. Pule este passo se você não o encontrar até terminar com o|r |cRXP_ENEMY_Dark Ferro Spies|r
     .collect 268548,1,95213,1 -- Empty Powder Keg (1)
     .accept 95213 >> Aceite Stolen Impacto Powder
     .mob Rockjaw Ambusher
 step
+    #label SpyMap
     .goto 1426/0,-2009.87,-5860.22,40,0
     .goto 1426/0,-2034.49,-5922.60
-    >>Mate os |cRXP_ENEMY_Dark Ferro Spies|r. Saqueie-os para obter o |T237385:0|t[|cRXP_LOOT_Dark Ferro Mapa|r]
+    >>Mate os |cRXP_ENEMY_Dark Ferro Spies|r. Saqueie-os pelo |T237385:0|t[|cRXP_LOOT_Dark Ferro Mapa|r]
     .use 274268 >>|cRXP_WARN_Use o|r |T237385:0|t[|cRXP_LOOT_Dark Ferro Mapa|r] |cRXP_WARN_para iniciar a missão|r
     .complete 96390,1 -- Dark Iron Spy slain 10/10
     .collect 274268,1,96391,1 -- Dark Iron Map (1)
     .accept 96391 >> Aceite Mapa Subterrâneo
     .mob Dark Iron Spy
 step
+    .isOnQuest 95214
+    #loop
+    .goto 1426/0,-1881.82,-5735.45,50,0
+    .goto 1426/0,-1832.57,-5571.28,50,0
+    .goto 1426/0,-1724.22,-5636.95,50,0
+    .goto 1426/0,-1881.82,-5735.45,0
+    .goto 1426/0,-1832.57,-5571.28,0
+    .goto 1426/0,-1724.22,-5636.95,0
+    >>Mate os |cRXP_ENEMY_Rockjaw Ambushers|r. Saqueie-os para obter o |cRXP_LOOT_Stolen Impacto Powder|r
+    .complete 95214,1 -- Stolen Blasting Powder (16)
+    .mob Rockjaw Ambusher
+step
+    .isQuestComplete 95214
+    .goto 1426/0,-1606.02,-5676.35
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Mestre de Pedreira Thesten|r
+    .turnin 95214 >> Entregue Stolen Impacto Powder
+    .target Quarrymaster Thesten
+step
     #label OII
     .goto 1426/0,-1394.24,-5797.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Earthseer Farsen|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tConversar com |cRXP_FRIENDLY_Earthseer Farsen|r
     .turnin 96390 >> Entregue Nip 'Em in the Migo
     .turnin 96391 >> Entregue Mapa Subterrâneo
-    .accept 96393 >> Aceite Old Ironforge Incursion
+    .accept 96393 >> Aceite Incursão em Old Ironforge
     .target Earthseer Farsen
 step
     .isOnQuest 95213
     .goto 1426/0,-1606.02,-5676.35
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Quarrymaster Thesten|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Mestre de Pedreira Thesten|r
     .turnin 95213 >> Entregue Stolen Impacto Powder
     .accept 95214 >> Aceite Stolen Impacto Powder
     .target Quarrymaster Thesten
 step
     .isQuestTurnedIn 95213
     .goto 1426/0,-1606.02,-5676.35
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Quarrymaster Thesten|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Mestre de Pedreira Thesten|r
     .accept 95214 >> Aceite Stolen Impacto Powder
     .target Quarrymaster Thesten
 step
@@ -2023,13 +2100,13 @@ step
     .goto 1426/0,-1881.82,-5735.45,0
     .goto 1426/0,-1832.57,-5571.28,0
     .goto 1426/0,-1724.22,-5636.95,0
-    >>Abata |cRXP_ENEMY_Rockjaw Ambushers|r. Saqueie-os para obter |cRXP_LOOT_Stolen Impacto Powder|r
+    >>Mate os |cRXP_ENEMY_Rockjaw Ambushers|r. Saqueie-os para obter o |cRXP_LOOT_Stolen Impacto Powder|r
     .complete 95214,1 -- Stolen Blasting Powder (16)
     .mob Rockjaw Ambusher
 step
     .isQuestComplete 95214
     .goto 1426/0,-1606.02,-5676.35
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Quarrymaster Thesten|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Mestre de Pedreira Thesten|r
     .turnin 95214 >> Entregue Stolen Impacto Powder
     .target Quarrymaster Thesten
 step
@@ -2047,13 +2124,13 @@ step
     #optional
     #label LochEnter
     #completewith next
-    .goto 1432,16.494,58.424,20,0
-    .goto 1432,19.594,62.735,20,0
-    .goto 1432,20.749,64.326,20,0
-    .goto 1432,21.106,65.007,20,0
-    .goto 1432,21.388,66.357,20,0
-    .goto 1432,21.498,67.840
-    .subzone 924 >> Vá através da Passagem do Portão Sul até Loch Modan
+    .goto 1432/0,-2448.71,-5562.26,20,0--c:1432,16.494,58.424
+    .goto 1432/0,-2534.22,-5641.56,20,0--c:1432,19.594,62.735
+    .goto 1432/0,-2566.08,-5670.83,20,0--c:1432,20.749,64.326
+    .goto 1432/0,-2575.92,-5683.36,20,0--c:1432,21.106,65.007
+    .goto 1432/0,-2583.70,-5708.19,20,0--c:1432,21.388,66.357
+    .goto 1432/0,-2586.74,-5735.47--c:1432,21.498,67.840
+    .subzone 924 >> Atravesse o Desfiladeiro do Portão Sul para entrar em Loch Modan
 step
     .goto 1432/0,-2602.54,-5832.73
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Montanhista Sapatorro|r
@@ -2072,9 +2149,9 @@ step
     .target Captain Rugelfuss
 step
     #optional
-    .goto 1432,23.522,70.102,40,0
-    .goto 1432,27.501,65.367,30,0
-    .goto 1432,34.405,48.276
+    .goto 1432/0,-2642.56,-5777.08,40,0--c:1432,23.522,70.102
+    .goto 1432/0,-2752.32,-5689.98,30,0--c:1432,27.501,65.367
+    .goto 1432/0,-2942.75,-5375.58--c:1432,34.405,48.276
     .subzone 144 >> Vá para Thelsamar
     .isOnQuest 414
 step
@@ -2083,15 +2160,15 @@ step
     .line Loch Modan,36.72,41.97,37.24,43.19,37.33,45.63,36.77,46.20,35.19,46.88,32.67,49.71,35.19,46.88,36.77,46.20,37.33,45.63,37.24,43.19,36.72,41.97
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Montanhista Kadrell|r
     >>|cRXP_FRIENDLY_Montanhista Kadrell|r |cRXP_WARN_patrulha a estrada através de Thelsamar|r
-    .turnin 414 >> Vire em Cerveja para Kadrell
+    .turnin 414 >> Entregue Cerveja para Kadrell
     .accept 416 >> Aceite Caçando Ratos
     .accept 1339 >> Aceite Tarefa de Montanhista Lançatroz
     .target Mountaineer Kadrell
 step
     #optional
     #completewith ThelsaHS
-    .goto 1432,35.273,47.750,10,0
-    .goto 1432,35.433,48.243,12 >> Entre na Stoutlager Estalagem
+    .goto 1432/0,-2966.70,-5365.90,10,0--c:1432,35.273,47.750
+    .goto 1432/0,-2971.11,-5374.97,12 >> Entre na Stoutlager Estalagem--c:1432,35.433,48.243
 step
     .goto 1432/0,-2954.42,-5394.10
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Vidra Fornalenha|r lá dentro
@@ -2104,7 +2181,7 @@ step << !Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Yanni Cuoreforte|r
     >>|cRXP_BUY_Compre uma|r |T135435:0|t[Simple Madeira] |cRXP_BUY_e uma|r |T135237:0|t[Pederneira e Lenha] |cRXP_BUY_dela|r
     >>|cRXP_BUY_Compre também uma|r |T133634:0|t[Pequeno Brown Pouch] |cRXP_BUY_dela se necessário|r << !Rogue
-    >>|cRXP_WARN_Isto é usado para fazer|r |T135805:0|t[Basic Campfires] |cRXP_WARN_em Barcos para aumentar sua|r |T133971:0|t[Culinária] |cRXP_WARN_habilidade sem perder tempo|r
+    >>|cRXP_WARN_Isto é usado para fazer|r |T135805:0|t[Fogueiras Básicas] |cRXP_WARN_enquanto aguarda Boats para elevar sua|r |T133971:0|t[Culinária] |cRXP_WARN_habilidade sem perder tempo|r
     >>Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
     .collect 4470,1 --Simple Wood (1)
     .collect 4471,1 --Flint and Tinder (1)
@@ -2113,13 +2190,13 @@ step << !Hunter
 step
     #label ThelsaHS
     .goto 1432/0,-2973.90,-5377.93
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Estalajadeiro Fornalenha|r dentro
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Estalajadeiro Fornalenha|r lá dentro
     .home >> Defina sua Pedra de Regresso em Thelsamar
     .target Innkeeper Hearthstove
 step
     #optional
     #completewith next
-    .goto 1432,35.273,47.750,10 >> Saia da Stoutlager Estalagem
+    .goto 1432/0,-2966.70,-5365.90,10 >> Saia da Stoutlager Estalagem--c:1432,35.273,47.750
 step << Hunter
     .goto 1432/0,-3003.30,-5376.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grenilda Garranegra|r
@@ -2143,7 +2220,7 @@ step
     .goto 1432/0,-3007.99,-5337.390
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Montanhista Kadrell|r
     >>|cRXP_FRIENDLY_Montanhista Kadrell|r |cRXP_WARN_patrulha a estrada através de Thelsamar|r
-    .turnin 414 >> Entregue Cerveja para Kadrell
+    .turnin 414 >> Vire em Cerveja para Kadrell
     .accept 416 >> Aceite Caçando Ratos
     .accept 1339 >> Aceite Tarefa de Montanhista Lançatroz
     .target Mountaineer Kadrell
@@ -2151,12 +2228,12 @@ step
     #optional
     #label BoarMeatLoch1
     #completewith Algaz
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Mountain Boars|r. Saqueie-os por sua |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Isto será usado para melhorar sua|r |T133971:0|t[Culinária] |cRXP_WARN_depois|r
     >>|cRXP_WARN_Você precisa de 10|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Auberdine depois|r
@@ -2168,15 +2245,15 @@ step
     #optional
     #requires BoarMeatLoch1
     #completewith Algaz
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Mountain Boars|r. Saqueie-os por sua |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Isto será usado para melhorar sua|r |T133971:0|t[Culinária] |cRXP_WARN_depois|r
-    >>|cRXP_WARN_Você precisa de 50|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Darkshire mais tarde|r
+    >>|cRXP_WARN_Você precisará de 50 em|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Vila Sombria mais tarde|r
     >>|cRXP_WARN_Não faça um esforço especial. Simplesmente mate e saqueie todos os javalis que encontrar.|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Mountain Boar
@@ -2203,14 +2280,14 @@ step
     #optional
     #label Algaz
     #completewith Stormpike1
-    .goto 1432,23.490,18.008
+    .goto 1432/0,-2641.68,-4818.77--c:1432,23.490,18.008
     .subzone 925 >>Vá para Algaz Station
 step
     #optional
     #requires Algaz
     #completewith Stormpike1
-    .goto 1432,23.490,18.008,15,0
-    .goto 1432,24.279,17.959,12 >> Entre no Bunker. Vá para o andar superior
+    .goto 1432/0,-2641.68,-4818.77,15,0--c:1432,23.490,18.008
+    .goto 1432/0,-2663.45,-4817.87,12 >> Entre no Bunker. Vá para o andar superior--c:1432,24.279,17.959
 step
     #label Stormpike1
     .goto 1432/0,-2676.99,-4825.980
@@ -2248,7 +2325,7 @@ step << !Hunter
     .target Pilot Hammerfoot
 step << !Hunter
     #completewith flyIF
-    .hs >> Use sua Pedra de Retorno para ir a Thelsamar
+    .hs >> Use a Pedra de Regresso para voltar a Thelsamar
     >>|cRXP_BUY_Compre comida/água se necessário|r << !Warrior !Rogue
 	>>|cRXP_BUY_Compre comida se necessário|r << Warrior/Rogue
     .cooldown item,6948,>2,1
@@ -2281,10 +2358,10 @@ step
 step << Dwarf/Gnome
     #optional
     #completewith next
-    .goto 1455,56.714,41.945,20,0
-    .goto 1455,55.748,38.127,20,0
-    .goto 1455,51.569,29.956,15,0
-    .goto 1455,49.645,28.195,12,0
+    .goto 1455/0,-1161.99,-4790.54,20,0--c:1455,56.714,41.945
+    .goto 1455/0,-1154.35,-4770.40,20,0--c:1455,55.748,38.127
+    .goto 1455/0,-1121.31,-4727.29,15,0--c:1455,51.569,29.956
+    .goto 1455/0,-1106.10,-4718.00,12,0--c:1455,49.645,28.195
     .goto 1455/0,-1120.93,-4708.06,10 >>Viaje para o |cRXP_FRIENDLY_Golnir Topadão|r no prédio
 step << Dwarf/Gnome
     .goto 1455/0,-1120.93,-4708.06
@@ -2294,14 +2371,14 @@ step << Dwarf/Gnome
     .target Golnir Bouldertoe
 step << Shaman
     .goto 1455/0,-1086.500,-4642.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Eldrun Rompe-procelas::258098|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Eldrun Rompe-procelas::258098|r
     .target Eldrun Stormbreaker::258098
     .accept 94449 >>Aceite Clamor do Fogo
     .trainer >> Treine suas magias de classe
 step
     #optional
     #completewith next
-    .goto 1455,44.029,50.074,20,0
+    .goto 1455/0,-1061.70,-4833.43,20,0--c:1455,44.029,50.074
     .goto 1455/0,-1026.28,-4872.56,12 >>Viaje para o |cRXP_FRIENDLY_Senador Barin Itarrubra|r--c:Ironforge,39.550,57.490
 step
     .goto 1455/0,-1026.28,-4872.56--c:Ironforge,39.550,57.490
@@ -2311,7 +2388,7 @@ step
 step
     .goto 1455/0,-1152.40,-4821.13
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Trovino|r
-    >>|cRXP_WARN_NÃO voe para lugar algum|r
+    >>|cRXP_WARN_Não voe para lugar nenhum|r
     .turnin 6388 >> Entregue Grif Trovino
     .accept 6392 >> Aceite Retornar com Brock
     .target Gryth Thurden
@@ -2345,7 +2422,7 @@ step << Warrior
     .goto 1455/0,-1197.27,-5041.49
     .target +Buliwyf Stonehand
 step << Warrior
-    .goto 1455,62.378,88.671
+    .goto 1455/0,-1206.77,-5037.07--c:1455,62.378,88.671
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Brenwyn Invernácero|r no andar de baixo
     >>|cRXP_BUY_Compre|r |T135425:0|t[Keen Arremessando Knives] |cRXP_BUY_dela|r
     .collect 3107,1 --Collect Keen Throwing Knife (200)
@@ -2353,7 +2430,7 @@ step << Warrior
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<6.3
     .xp <11,1
 step << Warrior
-    .goto 1455,62.378,88.671
+    .goto 1455/0,-1206.77,-5037.07--c:1455,62.378,88.671
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Brenwyn Invernácero|r no andar de baixo
     >>|cRXP_BUY_Compre|r |T135641:0|t[Equilibrado Arremessando Adagas] |cRXP_BUY_dela|r
     .collect 2946,1 --Collect Balanced Throwing Dagger (200)
@@ -2378,12 +2455,12 @@ step << Warrior
 step << Hunter
     #optional
     #completewith next
-    .goto 1455,66.847,83.366,15,0
+    .goto 1455/0,-1242.10,-5009.08,15,0--c:1455,66.847,83.366
     .goto 1455/0,-1273.83,-5022.08,15 >>Vá para |cRXP_FRIENDLY_Bélia Granitrondo|r
 step << Hunter
     .goto 1455/0,-1273.83,-5022.08
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Bélia Granitrondo|r
-    .turnin 6086 >> Entregue Treinamento da Fera - Missão
+    .turnin 6086 >> Entregue Treinando a fera
     .trainer >> Treine as magias do seu mascote
     .target Belia Thundergranite
 step << Hunter
@@ -2393,7 +2470,7 @@ step << Hunter
     .target Regnus Thundergranite
 step << Dawrf Priest
     .goto 1455/0,-897.200,-4607.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Alto Sacerdote Rohan|r  
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Sumo Sacerdote Rohan|r
     .turnin 5639 >> Entregue Prece Desesperada
     .trainer >> Treine suas magias de classe
     .target High Priest Rohan
@@ -2404,10 +2481,10 @@ step << Priest/Mage/Warlock
     .goto 1455/0,-917.57,-4967.58,-1--c:Ironforge,25.800,75.500
     .goto 1455/0,-904.92,-4962.83,-1--c:Ironforge,24.200,74.600
     .goto 1455/0,-901.76,-4948.06,-1--c:Ironforge,23.800,71.800
-    >>|cRXP_WARN_Compre o seguinte se puder pagar:|r
+    >>|cRXP_WARN_Compre o seguinte se você puder pagar:|r
     >>|T134711:0|t[Óleo Menor de Teurgo] |cRXP_WARN_e|r |T133906:0|t[Sabichão Defumado]
-    >>|cRXP_WARN_Procure por atualizações|r |T132317:0|t[Varinha] |cRXP_WARN_com DPS alto que você pode usar agora/em breve|r
-    >>|cRXP_WARN_Estes fornecerão um grande aumento de DPS nos primeiros níveis. Se você não quer ou não pode fazer isso, pule este passo|r
+    >>|cRXP_WARN_Também procure por melhorias de alto DPS|r |T132317:0|t[Varinha] |cRXP_WARN_que você pode usar agora/em breve|r
+    >>|cRXP_WARN_Estes fornecerão um grande aumento de DPS nos primeiros níveis. Se você não quer ou não consegue fazer isso, pule este passo|r
     .collect 20744,1 -- Minor Wizard Oil (1)
     .collect 21072,20 -- Smoked Sagefish (20)
     .target Auctioneer Lympkin
@@ -2418,16 +2495,16 @@ step
     .goto 1455/0,-917.57,-4967.58,-1--c:Ironforge,25.800,75.500
     .goto 1455/0,-904.92,-4962.83,-1--c:Ironforge,24.200,74.600
     .goto 1455/0,-901.76,-4948.06,-1--c:Ironforge,23.800,71.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com um |cRXP_FRIENDLY_Leiloeiro|r de Ironforge
-    >>|cRXP_BUY_Compre|r |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r |cRXP_BUY_e/ou|r |T133970:0|t|cRXP_LOOT_[Stringy Lobo Carne]|r |cRXP_BUY_para aumentar sua|r |T133971:0|t[Culinária] |cRXP_BUY_mais tarde|r
-    >>|cRXP_WARN_Você precisa de 50|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Darkshire mais tarde|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com um |cRXP_FRIENDLY_Leiloeiro de Altaforja|r
+    >>|cRXP_BUY_Compre|r |T133970:0|t|cRXP_LOOT_[Nacos de Carne de Javali]|r |cRXP_BUY_e/ou|r |T133970:0|t|cRXP_LOOT_[Acém de Lobo]|r |cRXP_BUY_para aumentar sua habilidade de|r |T133971:0|t[Culinária] |cRXP_BUY_mais tarde|r
+    >>|cRXP_WARN_Você precisará de 50 em|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Vila Sombria mais tarde|r
     >>Se você não quiser ou não puder fazer isso, pule esta etapa
     >>|cRXP_BUY_Compre os itens a seguir para uma entrega mais rápida em Loch Modan em breve e para subir seu nível de|r |T133971:0|t[Culinária] |cRXP_BUY_habilidade com:|r
     >>|T134342:0|t[Javali Intestines]
     >>|T134027:0|t[Urso Carne]
     >>|T134437:0|t[Aranha Ichor]
-    >>|T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
-    >>|T133970:0|t|cRXP_LOOT_[Stringy Lobo Carne]|r
+    >>|T133970:0|t|cRXP_LOOT_[Nacos de Carne de Javali]|r
+    >>|T133970:0|t|cRXP_LOOT_[Acém de Lobo]|r
     .collect 3172,3,418,1 -- Boar Intestines (3)
     .collect 3173,3,418,1 -- Bear Meat (3)
     .collect 3174,3,418,1 -- Spider Ichor (3)
@@ -2448,7 +2525,7 @@ step
     .goto 1455/0,-917.57,-4967.58,-1--c:Ironforge,25.800,75.500
     .goto 1455/0,-904.92,-4962.83,-1--c:Ironforge,24.200,74.600
     .goto 1455/0,-901.76,-4948.06,-1--c:Ironforge,23.800,71.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com um |cRXP_FRIENDLY_Leiloeiro|r de Ironforge
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com um |cRXP_FRIENDLY_Leiloeiro de Altaforja|r
     >>Se você não quiser ou não puder fazer isso, pule esta etapa
     >>|cRXP_BUY_Compre os itens a seguir para uma entrega mais rápida em Loch Modan em breve:|r
     >>|T134342:0|t[Javali Intestines]
@@ -2472,7 +2549,7 @@ step << Dwarf Paladin
     .target Innkeeper Firebrew
     .bindlocation 1537
 step << Hunter
-    .hs >> Use sua Pedra de Retorno para ir a Thelsamar
+    .hs >> Use a Pedra de Regresso para voltar a Thelsamar
     >>|cRXP_BUY_Compre comida/água se necessário|r << !Warrior !Rogue
 	>>|cRXP_BUY_Compre comida se necessário|r << Warrior/Rogue
     .cooldown item,6948,>2,1
@@ -2490,17 +2567,17 @@ step << !Hunter
     .goto 1455/0,-1330.28,-4840.430
     .subzone 2257 >>Entre no Metrô Correfundo
 step << !Hunter
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Monty|r na plataforma intermediária no Deeprun Tram
-    .accept 6661 >> Aceite Caçada aos Ratos das Profundezas
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Monty|r na plataforma do meio no Deeprun Tram
+    .accept 6661 >> Aceite Ratos de Porão
     .target Monty
 step << !Hunter
-    >>Usar o |T133942:0|t[Rato Catcher's Flute] em |cRXP_FRIENDLY_Deeprun Ratos|r no Deeprun Tram
+    >>Usar |T133942:0|t[Rato Catcher's Flute] em |cRXP_FRIENDLY_Deeprun Ratos|r no Deeprun Tram
     .complete 6661,1 --Rats Captured (x5)
     .use 17117
     .mob Deeprun Rat
 step << !Hunter
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Monty|r na plataforma intermediária no Deeprun Tram
-    .turnin 6661 >> Entregue Caçada aos Ratos das Profundezas
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Monty|r na plataforma do meio no Deeprun Tram
+    .turnin 6661 >> Entregue Ratos de Porão
     .timer 11,Ratos de Deeprun RP
     .accept 6662 >> Aceite Espetinhos de... Rato
     .target Monty
@@ -2553,7 +2630,7 @@ step << !Hunter skip
     >>Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
     >>|T133971:0|t[Cozinhe] os seguintes itens
     >>|T133971:0|t[Cozinhe] os |cRXP_LOOT_[Naco de Carne de Javali]|r em [Carne Assada de Porco]
-    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Carne Fibrosa de Lobo]|r em [Carne de Lobo Chamuscada]
+    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Acém de Lobo]|r em [Carne Tostada de Lobo]
     .usespell 2550
     .zoneskip Stormwind City
     .itemcount 769,1 --Chunk of Boar Meat (1+)
@@ -2566,7 +2643,7 @@ step << !Hunter skip
     #label TramCook5
     #completewith TramEnd
     >>Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
-    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Carne Fibrosa de Lobo]|r em [Carne de Lobo Chamuscada]
+    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Acém de Lobo]|r em [Carne Tostada de Lobo]
     .usespell 2550
     .zoneskip Stormwind City
     .itemcount 769,<1 --Chunk of Boar Meat (<1)
@@ -2613,7 +2690,7 @@ step << !Hunter
     #label Order
     .goto 1453/0,600.07,-8427.22
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Furen Barbalonga|r
-    .turnin 1338 >> Entregue Pedidos de Pico da Tempestade
+    .turnin 1338 >> Entregue Ordens dos Lançatroz
     .target Furen Longbeard
 step << Warrior
     .goto 1453/0,358.25,-8728.28,15,0
@@ -2713,9 +2790,10 @@ step << Rogue
 RXPGuides.RegisterGuide([[
 #xprate <1.5
 #forever
+#disabledungeons
 #season 0,1
 << Alliance !Hunter
-#group Guia Forever (A)
+#group Guia RestedXP Forever (A)
 #subgroup Guia Speedrun 1-20
 --#groupid RXP-SRGCE-A1
 #name 11-12 Elwynn (Anão/Gnomo)
@@ -2730,7 +2808,7 @@ step << Warlock
     #completewith next
     +|cRXP_WARN_Lance|r |T136126:0|t[Conversão de Vida] |cRXP_WARN_repetidamente até que você tenha <10% dos pontos de vida enquanto a caminho de|r |cRXP_FRIENDLY_Dungar Tragolongo|r
 step
-    .goto 1453/0,490.03,-8835.82
+    .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Dungar Tragolongo|r
     .fp Stormwind >> Pegue o ponto de voo de Ventobravo
     .target Dungar Longdrink
@@ -2755,7 +2833,7 @@ step << skip
     .target William Pestle
     .goto 1429/0,31.92,-9460.38
     .accept 60 >> Aceite Velas Kobold
-step << Mage/Rogue
+step << Mage/Rogue/Priest
     #completewith next
     .goto 1429/0,12.52,-9479.85,9 >> Suba na Estalagem
 step << Mage
@@ -2764,11 +2842,16 @@ step << Mage
     .goto 1429/0,34.28,-9471.61
     .trainer >> Treine suas magias de classe
 step << Rogue
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Anabela Cabreira|r
+    >>|interface/worldmap/chatbubble_64grey.blp:20|t Fale com |cRXP_FRIENDLY_Anabela Cabreira|r
     >>|cRXP_WARN_Dê prioridade ao treinamento|r |T132147:0|t[Empunhar Duas Armas]
     .target Keryn Sylvius
     .goto 1429/0,12.69,-9465.75
     .trainer >> Treine suas magias de classe
+step << Priest
+    .goto 1429/0,33.14,-9460.75
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t Fale com |cRXP_FRIENDLY_Sacerdotisa Joselita|r
+    .trainer >> Treine suas magias de classe
+    .target Priestess Josetta
 step
     >>|interface/worldmap/chatbubble_64grey.blp:20|t Fale com |cRXP_FRIENDLY_Remy "Duas Vezes"|r
     .target Remy "Two Times"
@@ -2783,7 +2866,7 @@ step
     .accept 35 >> Aceite Mais Preocupações
 step << Paladin
     .goto 1429/0,109.04,-9468.16
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Irmão Guilhermino|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Irmão Guilhermino|r
     .trainer >> Treine suas magias de classe
     .target Brother Wilhelm
 step << Warlock
@@ -2824,6 +2907,35 @@ step
     .accept 88 >> Aceite Princesa Tem Que Morrer!
     .target +Ma Stonefield
     .goto 1429/0,332.43,-9895.01--c:Elwynn Forest,34.660,84.483
+step
+    .goto 1429/0,-869.87,-9768.10
+    >>Mate a |cRXP_ENEMY_Princesa|r. Saque-a por seu |cRXP_LOOT_Collar|r
+    >>|cRXP_ENEMY_Princesa|r |cRXP_WARN_virá junto com ambas as suas|r |cRXP_ENEMY_Porcine Entourage|r
+    >>|cRXP_ENEMY_Princesa|r |cRXP_WARN_também vai lançar|r |T132368:0|t[Investida Impetuosa] |cRXP_WARN_que causa dano pesado|r
+    >>|cRXP_WARN_Acumule 100 Raiva antes de enfrentar|r |cRXP_ENEMY_Princesa|r << Warrior
+    >>Tenha certeza de que|cRXP_WARN_ |T136205:0|t[Evasão] |cRXP_WARN_está pronta. Se tiver dificuldades, pode usar o Fence com Arremessando Armas para explorar a física e ganhar tempo|r << Rogue
+    >>|cRXP_WARN_Esteja pronto para usar uma|r |T134830:0|t[Poção Inferior de Cura]
+    .link https://www.youtube.com/watch?v=GRrXOV-UvD4 >> |cRXP_WARN_Clique aqui para referência de vídeo|r << !Warrior
+    .complete 88,1 --Collect Brass Collar (x1)
+    .mob Princess
+step << Warlock
+    .isOnQuest 147
+    .goto 1429/0,-932.35,-9806.53
+    >>Abate |cRXP_ENEMY_Surena Caledon|r. Saqueie-a para obter sua |cRXP_LOOT_Choker|r
+    >>Abate |cRXP_ENEMY_Morgan, o Coletor|r. Saque-o por |cRXP_LOOT_Anel do Coletor|r
+    >>|cRXP_WARN_Foque em matar |cRXP_ENEMY_Surena Caledon|r muito rapidamente|r
+    >>|cRXP_WARN_Lance|r |T136183:0|t[Medo] |cRXP_WARN_em |cRXP_ENEMY_Morgan, o Coletor|r continuamente|r
+    .complete 1688,1 --Surena's Choker (1)
+    .mob +Surena Caledon
+    .complete 147,1 -- The Collector's Ring (1)
+    .mob +Morgan the Collector
+step << Warlock
+    .goto 1429/0,-932.35,-9806.53
+    >>Abate |cRXP_ENEMY_Surena Caledon|r. Saqueie-a para obter sua |cRXP_LOOT_Choker|r
+    >>|cRXP_WARN_Foque em matar |cRXP_ENEMY_Surena Caledon|r muito rapidamente|r
+    >>|cRXP_WARN_Lance|r |T136183:0|t[Medo] |cRXP_WARN_em |cRXP_ENEMY_Morgan, o Coletor|r continuamente|r
+    .complete 1688,1 --Surena's Choker (1)
+    .mob Surena Caledon
 
 --
 step << skip
@@ -3016,16 +3128,16 @@ step
 step
     >>Pegue o |cRXP_PICK_Serrote Encharcado|r no chão
     .complete 91733,2 -- Waterlogged Saw 1/1
-    .goto 1429,74.3,76.4
+    .goto 1429/0,-1043.41,-9707.92--c:1429,74.3,76.4
 step
     >>Pegue o |cRXP_PICK_Machado Encharcado|r no chão
     .complete 91733,1 -- Waterlogged Axe 1/1
-    .goto 1429,76.7,82.5
+    .goto 1429/0,-1126.71,-9849.11--c:1429,76.7,82.5
 step
     #label WaterloggedToolbox
     >>Pegue a |cRXP_PICK_Caixa de Ferramentas Encharcada|r no chão
     .complete 91733,3 -- Waterlogged Toolbox 1/1
-    .goto 1429,77.3,86.8
+    .goto 1429/0,-1147.54,-9948.64--c:1429,77.3,86.8
 step
     .goto 1429/0,-1119.800,-9931.300
     >>Mate o |cRXP_ENEMY_Croaky|r. Saqueie-o para obter |T134169:0|t[|cRXP_LOOT_Croaky's Cabeça|r]
@@ -3036,50 +3148,21 @@ step
     .mob Croaky
 step
     #loop
-    .goto 1429,77.499,74.518,0
-    .goto 1429,80.496,78.223,0
-    .goto 1429,87.342,63.763,0
-    .goto 1429,77.499,74.518,55,0
-    .goto 1429,77.222,77.499,55,0
-    .goto 1429,78.483,79.323,55,0
-    .goto 1429,80.496,78.223,55,0
-    .goto 1429,81.434,76.695,55,0
-    .goto 1429,87.145,69.922,55,0
-    .goto 1429,87.342,63.763,55,0
+    .goto 1429/0,-1154.44,-9664.36,0--c:1429,77.499,74.518
+    .goto 1429/0,-1258.47,-9750.12,0--c:1429,80.496,78.223
+    .goto 1429/0,-1496.08,-9415.43,0--c:1429,87.342,63.763
+    .goto 1429/0,-1154.44,-9664.36,55,0--c:1429,77.499,74.518
+    .goto 1429/0,-1144.83,-9733.36,55,0--c:1429,77.222,77.499
+    .goto 1429/0,-1188.60,-9775.58,55,0--c:1429,78.483,79.323
+    .goto 1429/0,-1258.47,-9750.12,55,0--c:1429,80.496,78.223
+    .goto 1429/0,-1291.02,-9714.75,55,0--c:1429,81.434,76.695
+    .goto 1429/0,-1489.24,-9557.99,55,0--c:1429,87.145,69.922
+    .goto 1429/0,-1496.08,-9415.43,55,0--c:1429,87.342,63.763
     >>Mate os |cRXP_ENEMY_Prowlers|r e os |cRXP_ENEMY_Young Forest Ursos|r
     .complete 52,1 --Kill Prowler (x8)
     .mob +Prowler
     .complete 52,2 --Kill Young Forest Bear (x5)
     .mob +Young Forest Bear
-step << Warlock
-    .isOnQuest 147
-    .goto 1429/0,-932.35,-9806.53
-    >>Abate |cRXP_ENEMY_Surena Caledon|r. Saqueie-a para obter sua |cRXP_LOOT_Choker|r
-    >>Abate |cRXP_ENEMY_Morgan, o Coletor|r. Saque-o por |cRXP_LOOT_Anel do Coletor|r
-    >>|cRXP_WARN_Foque em matar |cRXP_ENEMY_Surena Caledon|r muito rapidamente|r
-    >>|cRXP_WARN_Lance|r |T136183:0|t[Medo] |cRXP_WARN_em |cRXP_ENEMY_Morgan, o Coletor|r continuamente|r
-    .complete 1688,1 --Surena's Choker (1)
-    .mob +Surena Caledon
-    .complete 147,1 -- The Collector's Ring (1)
-    .mob +Morgan the Collector
-step << Warlock
-    .goto 1429/0,-932.35,-9806.53
-    >>Abate |cRXP_ENEMY_Surena Caledon|r. Saqueie-a para obter sua |cRXP_LOOT_Choker|r
-    >>|cRXP_WARN_Foque em matar |cRXP_ENEMY_Surena Caledon|r muito rapidamente|r
-    >>|cRXP_WARN_Lance|r |T136183:0|t[Medo] |cRXP_WARN_em |cRXP_ENEMY_Morgan, o Coletor|r continuamente|r
-    .complete 1688,1 --Surena's Choker (1)
-    .mob Surena Caledon
-step
-    .goto 1429/0,-869.87,-9768.10
-    >>Mate a |cRXP_ENEMY_Princesa|r. Saque-a por seu |cRXP_LOOT_Collar|r
-    >>|cRXP_ENEMY_Princesa|r |cRXP_WARN_virá junto com ambas as suas|r |cRXP_ENEMY_Porcine Entourage|r
-    >>|cRXP_ENEMY_Princesa|r |cRXP_WARN_também vai lançar|r |T132368:0|t[Investida Impetuosa] |cRXP_WARN_que causa dano pesado|r
-    >>|cRXP_WARN_Acumule 100 Raiva antes de enfrentar|r |cRXP_ENEMY_Princesa|r << Warrior
-    >>Tenha certeza de que|cRXP_WARN_ |T136205:0|t[Evasão] |cRXP_WARN_está pronta. Se tiver dificuldades, pode usar o Fence com Arremessando Armas para explorar a física e ganhar tempo|r << Rogue
-    >>|cRXP_WARN_Esteja pronto para usar uma|r |T134830:0|t[Poção Inferior de Cura]
-    .link https://www.youtube.com/watch?v=GRrXOV-UvD4 >> |cRXP_WARN_Clique aqui para referência de vídeo|r << !Warrior
-    .complete 88,1 --Collect Brass Collar (x1)
-    .mob Princess
 step
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Guarda Tomás|r
     .target Guard Thomas
@@ -3108,7 +3191,7 @@ step
     .goto 1433/0,-1948.56,-9582.75
     .zone Redridge Mountains >> Viaje para as Montanhas Cristarrubra
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Guarda Capitão da Guarda Florestan|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Capitão da Guarda Florestan|r
     .target Guard Parker
     .goto 1433/0,-1906.400,-9606.800
     .accept 244 >> Aceite Gnolls Invasores
@@ -3121,10 +3204,11 @@ step
 step
     .goto 1433/0,-2234.900,-9435.300
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ariena Penafúria|r
-    .fp Redridge Mountains >> Aprenda a rota de voo para Montanhas Cristarrubra
+    .fp Redridge Mountains >> Pegue o ponto de voo das Montanhas Cristarrubra
     .fly Stormwind >> Voe para Ventobravo
     .target Ariena Stormfeather
-step << skip
+step
+    .isOnQuest 61
     .goto 1453/0,625.48,-8857.76
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Morgado Pilão|r
     .turnin 61,1 >> Entregue Carregamento para Ventobravo
@@ -3174,7 +3258,7 @@ step << Warlock
     .use 6928
 step << Warlock
     .goto 1453/0,1042.83,-8972.68
-    .use 6928 >> Abate o |cRXP_ENEMY_Invocado Emissário do Caos|r
+    .use 6928 >> Mate o |cRXP_ENEMY_Emissário do Caos Evocado|r
     .complete 1689,1 --Kill Summoned Voidwalker (x1)
     .mob Summoned Voidwalker
 step << Warlock
@@ -3221,7 +3305,7 @@ step << Warrior
     .xp <12,1
 step << Paladin
     .goto 1429/0,109.04,-9468.16
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Irmão Guilhermino|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Irmão Guilhermino|r
     .trainer >> Treine suas magias de classe
     .target Brother Wilhelm
     .xp <12,1
@@ -3237,12 +3321,12 @@ step << Mage
     .xp <12,1
 step << Priest
     .goto 1429/0,33.14,-9460.75
-	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com a |cRXP_FRIENDLY_Sacerdotisa Joselita|r
+	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|t Fale com |cRXP_FRIENDLY_Sacerdotisa Joselita|r
 	.target Priestess Josetta
     .trainer >> Treine suas magias de classe
     .xp <12,1
 step << Rogue
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Anabela Cabreira|r
+    >>|interface/worldmap/chatbubble_64grey.blp:20|t Fale com |cRXP_FRIENDLY_Anabela Cabreira|r
     .target Keryn Sylvius
     .goto 1429/0,12.69,-9465.75
     .trainer >> Treine suas magias de classe
@@ -3327,7 +3411,7 @@ step
     .target Gryan Stoutmantle
     .goto 1436/0,1045.12,-10508.80
     .accept 12 >> Aceite A Milícia do Povo
-step
+step << skip
     #era
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Capitão Danuvin|r
     .target Captain Danuvin
@@ -3344,7 +3428,7 @@ step
     .fp Sentinel Hill >> Pegue o ponto de voo do Morro da Sentinela
     .target Thor
 step << Dwarf Paladin
-    .hs >> Use sua Pedra de Retorno para ir a Ironforge
+    .hs >> Use a Pedra de Regresso para Altaforja
     >>|cRXP_BUY_Compre comida/água se necessário|r << !Warrior !Rogue
 	>>|cRXP_BUY_Compre comida se necessário|r << Warrior/Rogue
     .cooldown item,6948,>2,1
@@ -3358,7 +3442,7 @@ step << Dwarf Paladin
     .zoneskip Ironforge
     .zoneskip Loch Modan
 step << !Paladin
-    .hs >> Use sua Pedra de Retorno para ir a Thelsamar
+    .hs >> Use a Pedra de Regresso para voltar a Thelsamar
     >>|cRXP_BUY_Compre comida/água se necessário|r << !Warrior !Rogue
 	>>|cRXP_BUY_Compre comida se necessário|r << Warrior/Rogue
     .cooldown item,6948,>2,1
@@ -3375,23 +3459,22 @@ step << !Paladin
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 #version 1
 << Alliance !Hunter
-#group Guia Forever (A)
+#group Guia RestedXP Forever (A)
 #subgroup Guia Speedrun 1-20
 --#groupid RXP-SRGCE-A1
 #name 12-14 Loch Modan (Anão/Gnomo)
 #next 13-15 Cerro Oeste; 14-16 Costa Negra
 #defaultfor Gnome/Dwarf
 
-step -- dont delete
-    #label LochStart
 step << Dwarf Paladin
     #optional
     #completewith next
-    .goto 1455,35.239,32.789,20,0
-    .goto 1455,27.208,12.552,20,0
+    .goto 1455/0,-992.20,-4742.24,20,0--c:1455,35.239,32.789
+    .goto 1455/0,-928.70,-4635.47,20,0--c:1455,27.208,12.552
     .goto 1455/0,-896.47,-4601.65,12 >>Vá para |cRXP_FRIENDLY_Brandur Ferromalho|r
 step << Dwarf Paladin
     .goto 1455/0,-896.47,-4601.65
@@ -3401,82 +3484,82 @@ step << Dwarf Paladin
 step << Dwarf Paladin
     #optional
     #completewith next
-    .goto 1455,25.400,2.676,10,0
-    .goto 1455,23.621,2.544,10,0
-    .goto 1455,22.014,4.533,10,0
-    .goto 1455,21.831,7.651,10,0
-    .goto 1455,23.766,11.636,10,0
-    .goto 1455,27.622,12.177,12 >> Vá em direção a |cRXP_FRIENDLY_Tiza Beloforja|r acima
+    .goto 1455/0,-914.41,-4583.36,10,0--c:1455,25.400,2.676
+    .goto 1455/0,-900.34,-4582.66,10,0--c:1455,23.621,2.544
+    .goto 1455/0,-887.64,-4593.16,10,0--c:1455,22.014,4.533
+    .goto 1455/0,-886.19,-4609.61,10,0--c:1455,21.831,7.651
+    .goto 1455/0,-901.49,-4630.63,10,0--c:1455,23.766,11.636
+    .goto 1455/0,-931.98,-4633.49,12 >> Vá em direção a |cRXP_FRIENDLY_Tiza Beloforja|r acima--c:1455,27.622,12.177
 step << Dwarf Paladin
-    .goto 1455,27.622,12.177
+    .goto 1455/0,-931.98,-4633.49--c:1455,27.622,12.177
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tiza Beloforja|r acima
     .turnin 2999 >>Entregue Tomo de Divindade
-    .accept 1645 >>Aceite Tomo de Divindade
-    .turnin 1645 >>Entregue Tomo de Divindade
+    .accept 1645 >>Aceite Tomo da Divindade
+    .turnin 1645 >>Entregue Tomo da Divindade
     .target Tiza Battleforge
 step << Dwarf Paladin
-    .goto 1455,27.622,12.177
+    .goto 1455/0,-931.98,-4633.49--c:1455,27.622,12.177
     >>|cRXP_WARN_Use o |T133739:0|t|cRXP_LOOT_[Tomo de Divindade]|r para iniciar a missão|r
-    .accept 1646 >>Aceite Tomo de Divindade
+    .accept 1646 >>Aceite Tomo da Divindade
     .use 6916
 step << Dwarf Paladin
-    .goto 1455,27.622,12.177
+    .goto 1455/0,-931.98,-4633.49--c:1455,27.622,12.177
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tiza Beloforja|r acima
-    .turnin 1646 >>Entregue Tomo de Divindade
-    .accept 1647 >>Aceite Tomo de Divindade
+    .turnin 1646 >>Entregue Tomo da Divindade
+    .accept 1647 >>Aceite Tomo da Divindade
     .target Tiza Battleforge
 step << Dwarf Paladin
     #loop
     .line Ironforge,21.750,51.733,22.015,54.945,23.328,61.865,23.723,63.824,26.021,68.382,27.495,71.320,31.352,77.807,32.405,78.563,37.256,82.159,39.204,83.202,42.944,84.113
-    .goto 1455,21.750,51.733,0
-    .goto 1455,26.021,68.382,0
-    .goto 1455,42.944,84.113,0
-    .goto 1455,21.750,51.733,20,0
-    .goto 1455,22.015,54.945,20,0
-    .goto 1455,23.328,61.865,20,0
-    .goto 1455,23.723,63.824,20,0
-    .goto 1455,26.021,68.382,20,0
-    .goto 1455,27.495,71.320,20,0
-    .goto 1455,31.352,77.807,20,0
-    .goto 1455,32.405,78.563,20,0
-    .goto 1455,37.256,82.159,20,0
-    .goto 1455,39.204,83.202,20,0
-    .goto 1455,42.944,84.113,20,0
+    .goto 1455/0,-885.55,-4842.19,0--c:1455,21.750,51.733
+    .goto 1455/0,-919.32,-4930.03,0--c:1455,26.021,68.382
+    .goto 1455/0,-1053.12,-5013.03,0--c:1455,42.944,84.113
+    .goto 1455/0,-885.55,-4842.19,20,0--c:1455,21.750,51.733
+    .goto 1455/0,-887.65,-4859.13,20,0--c:1455,22.015,54.945
+    .goto 1455/0,-898.03,-4895.64,20,0--c:1455,23.328,61.865
+    .goto 1455/0,-901.15,-4905.98,20,0--c:1455,23.723,63.824
+    .goto 1455/0,-919.32,-4930.03,20,0--c:1455,26.021,68.382
+    .goto 1455/0,-930.97,-4945.53,20,0--c:1455,27.495,71.320
+    .goto 1455/0,-961.47,-4979.75,20,0--c:1455,31.352,77.807
+    .goto 1455/0,-969.79,-4983.74,20,0--c:1455,32.405,78.563
+    .goto 1455/0,-1008.15,-5002.72,20,0--c:1455,37.256,82.159
+    .goto 1455/0,-1023.55,-5008.22,20,0--c:1455,39.204,83.202
+    .goto 1455/0,-1053.12,-5013.03,20,0--c:1455,42.944,84.113
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_João Turner|r
     >>|cRXP_FRIENDLY_João Turner|r |cRXP_WARN_patrulha ao longo do anel externo de Ironforge entre logo após a Stonefire Tavern e logo após o Visitor's Centro|r
-    .turnin 1647 >>Entregue Tomo de Divindade
-    .accept 1648 >>Aceite Tomo de Divindade
-    .turnin 1648 >>Entregue Tomo de Divindade
-    .accept 1778 >>Aceite Tomo de Divindade
+    .turnin 1647 >>Entregue Tomo da Divindade
+    .accept 1648 >>Aceite Tomo da Divindade
+    .turnin 1648 >>Entregue Tomo da Divindade
+    .accept 1778 >>Aceite Tomo da Divindade
     .unitscan John Turner
 step << Dwarf Paladin
     #optional
     #label Tiza1
     #completewith Tiza2
-    .goto 1455,27.228,12.724,15,0
-    .goto 1455,25.400,2.676,12 >> Vá para a escada embaixo de |cRXP_FRIENDLY_Tiza Beloforja|r
+    .goto 1455/0,-928.86,-4636.37,15,0--c:1455,27.228,12.724
+    .goto 1455/0,-914.41,-4583.36,12 >> Vá para a escada embaixo de |cRXP_FRIENDLY_Tiza Beloforja|r--c:1455,25.400,2.676
 step << Dwarf Paladin
     #optional
     #requires Tiza1
     #completewith Tiza2
-    .goto 1455,25.400,2.676,10,0
-    .goto 1455,23.621,2.544,10,0
-    .goto 1455,22.014,4.533,10,0
-    .goto 1455,21.831,7.651,10,0
-    .goto 1455,23.766,11.636,10,0
-    .goto 1455,27.622,12.177,12 >> Vá em direção a |cRXP_FRIENDLY_Tiza Beloforja|r acima
+    .goto 1455/0,-914.41,-4583.36,10,0--c:1455,25.400,2.676
+    .goto 1455/0,-900.34,-4582.66,10,0--c:1455,23.621,2.544
+    .goto 1455/0,-887.64,-4593.16,10,0--c:1455,22.014,4.533
+    .goto 1455/0,-886.19,-4609.61,10,0--c:1455,21.831,7.651
+    .goto 1455/0,-901.49,-4630.63,10,0--c:1455,23.766,11.636
+    .goto 1455/0,-931.98,-4633.49,12 >> Vá em direção a |cRXP_FRIENDLY_Tiza Beloforja|r acima--c:1455,27.622,12.177
 step << Dwarf Paladin
     #label Tiza2
-    .goto 1455,27.622,12.177
+    .goto 1455/0,-931.98,-4633.49--c:1455,27.622,12.177
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tiza Beloforja|r acima
-    .turnin 1778 >>Entregue Tomo de Divindade
-    .accept 1779 >>Aceite Tomo de Divindade
+    .turnin 1778 >>Entregue Tomo da Divindade
+    .accept 1779 >>Aceite Tomo da Divindade
     .target Tiza Battleforge
 step << Dwarf Paladin
     .goto 1455/0,-899.70,-4613.0300
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Muiredon Beloforja|r acima
-    .turnin 1779 >>Entregue Tomo de Divindade
-    .accept 1783 >>Aceite Tomo de Divindade
+    .turnin 1779 >>Entregue Tomo da Divindade
+    .accept 1783 >>Aceite Tomo da Divindade
     .target Muiredon Battleforge
 step << Paladin
     .goto 1455/0,-1152.40,-4821.13
@@ -3498,7 +3581,7 @@ step
     .target Yanni Stoutheart
 step << !Hunter
     .goto 1432/0,-2973.90,-5377.93
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Estalajadeiro Fornalenha|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Estalajadeiro Fornalenha|r
     .vendor 6734 >> |cRXP_BUY_Compre alguns|r |T133968:0|t[Pão Fresquinho] |cRXP_BUY_se necessário|r << Warrior/Rogue
     .vendor 6734 >> |cRXP_BUY_Compre alguns|r |T133968:0|t[Pão Fresquinho] |cRXP_BUY_e|r |T132815:0|t[Leite Gelado] |cRXP_BUY_dela se necessário|r << !Warrior !Rogue
     .target Innkeeper Hearthstove
@@ -3536,7 +3619,7 @@ step << Shaman
     .goto 1426/0,-2510.100,-5310.300
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Bruegs Kindleborn::257597|r
     .target Bruegs Kindleborn::257597
-    .turnin 94449 >>Entregue Call of Fogo
+    .turnin 94449 >>Entregue Clamor do Fogo
     .accept 94465 >>Aceite Clamor do Fogo
 step << Shaman
     .isOnQuest 94465
@@ -3551,18 +3634,18 @@ step << Shaman
     .goto 1432/0,-2880.900,-5701.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Braldir Ashmantle::257808|r
     .target Braldir Ashmantle::257808
-    .turnin 94465 >>Entregue Call of Fogo
+    .turnin 94465 >>Entregue Clamor do Fogo
     .accept 94466 >>Aceite Clamor do Fogo
 step
     #optional
     #label BoarMeatLoch3
     #completewith SilverMine
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Mountain Boars|r. Saqueie-os por sua |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Mountain Boar
@@ -3573,12 +3656,12 @@ step
     #optional
     #requires BoarMeatLoch3
     #completewith SilverMine
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Mountain Boars|r. Saqueie-os por sua |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Não faça um esforço especial. Simplesmente mate e saqueie todos os javalis que encontrar.|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -3603,9 +3686,7 @@ step
     .subzoneskip 149 --Silver Stream Mine
 step
     .goto 1432/0,-3146.73,-4837.02
-    #arrowtext |cRXP_WARN_cronômetro de 10 minutos para entregar a missão!|r
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Norric Lochthane|r
-    >>|cRXP_WARN_Certifique-se de entregar isto antes do vencimento de 10 minutos no|r |T1387609:0|t[Jar of Neve]
     .turnin 86667 >> Entregue Snowbound
     .target Norric Lochthane
 step << Shaman
@@ -3628,7 +3709,7 @@ step
     .waypoint 1432/0,-2684.71,-5042.87,50,0
     .waypoint 1432/0,-2712.57,-5286.61,50,0
     >>Mate os |cRXP_ENEMY_Tunnel Ratos|r. Saqueie-os para obter |cRXP_LOOT_Orelhas|r
-    >>Mate os |cRXP_ENEMY_Tunnel Rato Geomancers|r. Saqueie-os para obter |cRXP_LOOT_Fire Piche|r << Shaman 
+    >>Mate os |cRXP_ENEMY_Tunnel Rato Geomancers|r. Saqueie-os para obter |cRXP_LOOT_Fire Piche|r << Shaman
     >>|cRXP_ENEMY_Tunnel Rato Geomancers|r |cRXP_WARN_são encontrados apenas dentro da mina|r << Shaman
     .complete 416,1 --Collect Tunnel Rat Ear (x12)
     .mob +Tunnel Rat Scout
@@ -3637,7 +3718,7 @@ step
     .mob +Tunnel Rat Geomancer
     .mob +Tunnel Rat Digger
     .mob +Tunnel Rat Surveyor
-    .complete 94466,1 -- Fire Tar (1)
+    .complete 94466,1 << Shaman -- Fire Tar (1)
     .mob +Tunnel Rat Geomancer
 step
     #optional
@@ -3729,12 +3810,12 @@ step
     #optional
     #label BoarMeatLoch4
     #completewith PawsDelivery
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Mountain Boars|r. Saqueie-os por sua |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Mountain Boar
@@ -3744,12 +3825,12 @@ step
     #optional
     #requires BoarMeatLoch4
     #completewith PawsDelivery
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Mountain Boars|r. Saqueie-os por sua |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Não faça um esforço especial. Simplesmente mate e saqueie todos os javalis que encontrar.|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -3773,8 +3854,8 @@ step
 step
     #optional
     #completewith next
-    .goto 1432,23.490,18.008,15,0
-    .goto 1432,24.279,17.959,15 >> Entre no Bunker
+    .goto 1432/0,-2641.68,-4818.77,15,0--c:1432,23.490,18.008
+    .goto 1432/0,-2663.45,-4817.87,15 >> Entre no Bunker--c:1432,24.279,17.959
 step
     #optional
     #completewith next
@@ -3793,12 +3874,12 @@ step
     #optional
     #label BoarMeatLoch5
     #completewith RatAbandon
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Mountain Boars|r. Saqueie-os por sua |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     .collect 769,10,2178,1,0x20,cooking --Chunk of Boar Meat (1-10)
     .mob Mountain Boar
@@ -3809,12 +3890,12 @@ step
     #optional
     #requires BoarMeatLoch5
     #completewith RatAbandon
-    .goto 1426,70.845,51.784,0
-    .goto 1426,73.533,50.850,0
-    .goto 1426,75.353,48.533,0
-    .goto 1426,79.881,46.805,0
-    .goto 1426,81.040,43.456,0
-    .goto 1426,80.583,36.040,0
+    .goto 1426/0,-1687.03,-5577.32,0--c:1426,70.845,51.784
+    .goto 1426/0,-1819.42,-5546.66,0--c:1426,73.533,50.850
+    .goto 1426/0,-1909.05,-5470.58,0--c:1426,75.353,48.533
+    .goto 1426/0,-2132.06,-5413.85,0--c:1426,79.881,46.805
+    .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
+    .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mate os |cRXP_ENEMY_Mountain Boars|r. Saqueie-os por sua |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
     >>|cRXP_WARN_Não faça um esforço especial. Simplesmente mate e saqueie todos os javalis que encontrar.|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
@@ -3877,8 +3958,8 @@ step
 step
     #optional
     #completewith FlintTinder
-    .goto 1432,35.273,47.750,10,0
-    .goto 1432,35.433,48.243,12 >> Entre na Stoutlager Estalagem
+    .goto 1432/0,-2966.70,-5365.90,10,0--c:1432,35.273,47.750
+    .goto 1432/0,-2971.11,-5374.97,12 >> Entre na Stoutlager Estalagem--c:1432,35.433,48.243
 step
     .goto 1432/0,-2954.42,-5394.10
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com a |cRXP_FRIENDLY_Vidra Fornalenha|r
@@ -3889,7 +3970,7 @@ step
     .goto 1432/0,-2952.46,-5381.87
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Yanni Cuoreforte|r
     >>|cRXP_BUY_Compre uma|r |T135435:0|t[Simple Madeira] |cRXP_BUY_e uma|r |T135237:0|t[Pederneira e Lenha] |cRXP_BUY_dela|r
-    >>|cRXP_WARN_Isto é usado para fazer|r |T135805:0|t[Basic Campfires] |cRXP_WARN_em Barcos para aumentar sua|r |T133971:0|t[Culinária] |cRXP_WARN_habilidade sem perder tempo|r
+    >>|cRXP_WARN_Isto é usado para fazer|r |T135805:0|t[Fogueira de Acampamento Básica] |cRXP_WARN_em Barcos para subir seu nível de|r |T133971:0|t[Culinária] |cRXP_WARN_habilidade sem perder tempo|r
     >>Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
     .collect 4470,1 --Simple Wood (1)
     .collect 4471,1 --Flint and Tinder (1)
@@ -3937,7 +4018,7 @@ step << Shaman
     .goto 1432/0,-2880.900,-5701.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Braldir Ashmantle::257808|r
     .target Braldir Ashmantle::257808
-    .turnin 94466 >>Entregue Call of Fogo
+    .turnin 94466 >>Entregue Clamor do Fogo
     .accept 94467 >>Aceite Clamor do Fogo
 step << Shaman
     #completewith next
@@ -3951,7 +4032,7 @@ step << Shaman
 step << Shaman
     .goto 1432/0,-2870.700,-5674.600
     >>Clique em |cRXP_PICK_Brazier of the Adormecido Chamas|r
-    .turnin 94467 >>Entregue Call of Fogo
+    .turnin 94467 >>Entregue Clamor do Fogo
     .accept 94468 >>Aceite Clamor do Fogo
 step
     #optional
@@ -3985,7 +4066,7 @@ step << Shaman
     .goto 1426/0,-2510.100,-5310.300
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Bruegs Kindleborn::257597|r
     .target Bruegs Kindleborn::257597
-    .turnin 94468 >>Entregue Call of Fogo
+    .turnin 94468 >>Entregue Clamor do Fogo
 step << Shaman
     .isQuestTurnedIn 94468
     .goto 1426/0,-2594.100,-5335.900,20,0
@@ -4021,13 +4102,13 @@ step << !Dwarf/!Paladin
 step << Dwarf Paladin
     #optional
     #completewith next
-    .goto 1432,21.498,67.840,20,0
-    .goto 1432,21.388,66.357,20,0
-    .goto 1432,21.106,65.007,20,0
-    .goto 1432,20.749,64.326,20,0
-    .goto 1432,19.594,62.735,20,0
-    .goto 1432,16.342,58.520,20,0
-    .goto 1426,84.262,51.367
+    .goto 1432/0,-2586.74,-5735.47,20,0--c:1432,21.498,67.840
+    .goto 1432/0,-2583.70,-5708.19,20,0--c:1432,21.388,66.357
+    .goto 1432/0,-2575.92,-5683.36,20,0--c:1432,21.106,65.007
+    .goto 1432/0,-2566.08,-5670.83,20,0--c:1432,20.749,64.326
+    .goto 1432/0,-2534.22,-5641.56,20,0--c:1432,19.594,62.735
+    .goto 1432/0,-2444.52,-5564.02,20,0--c:1432,16.342,58.520
+    .goto 1426/0,-2347.82,-5563.63--c:1426,84.262,51.367
     .zone Dun Morogh >> Vá para Dun Morogh
 step << Dwarf Paladin
     #completewith next
@@ -4038,9 +4119,10 @@ step << Dwarf Paladin
 step << Dwarf Paladin
     .goto 1426/0,-2055.23,-5784.31
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Narm Faulk|r
-    .turnin 1783 >>Entregue Tomo de Divindade
-    .accept 1784 >>Aceite Tomo de Divindade
+    .turnin 1783 >>Entregue Tomo da Divindade
+    .accept 1784 >>Aceite Tomo da Divindade
     .use 6866
+    .addquestitem 6866,1783--Symbol of Life
     .target Narm Faulk
 step << Dwarf Paladin
     .goto 1426/0,-2004.94,-5863.50,20,0
@@ -4050,7 +4132,7 @@ step << Dwarf Paladin
     .mob Dark Iron Spy
 step << Dwarf Paladin
     .isQuestComplete 1784
-    .hs >> Use sua Pedra de Retorno para ir a Ironforge
+    .hs >> Use a Pedra de Regresso para Altaforja
     .bindlocation 1537,1
     .cooldown item,6948,>2,1
     .zoneskip Ironforge
@@ -4060,7 +4142,7 @@ step << Dwarf Paladin
     .goto 1426/0,-541.23,-5242.29,40,0--c:Dun Morogh,47.58,41.58
     .goto 1426/0,-669.77,-5216.35,20,0--c:Dun Morogh,50.19,40.79
     .goto 1455/0,-831.39,-5028.78,40,0--c:Ironforge,14.90,87.10
-    .zone Ironforge >> Volte para Ironforge
+    .zone Ironforge >> Retorne a Ironforge
 
 ----Start of <1.5x IF->Westfall Section----
 
@@ -4081,17 +4163,17 @@ step << Dwarf Paladin
 step << Dwarf Paladin
     .goto 1455/0,-899.70,-4613.0300
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Muiredon Beloforja|r
-    .turnin 1784 >>Entregue Tomo de Divindade
-    .accept 1785 >>Aceite Tomo de Divindade
+    .turnin 1784 >>Entregue Tomo da Divindade
+    .accept 1785 >>Aceite Tomo da Divindade
     .target Muiredon Battleforge
 step << Dwarf Paladin
     .goto 1455/0,-932.04,-4633.56
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tiza Beloforja|r
-    .turnin 1785 >>Entregue Tomo de Divindade
+    .turnin 1785 >>Entregue Tomo da Divindade
     .target Tiza Battleforge
 step << Shaman
     .goto 1455/0,-1086.500,-4642.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Eldrun Rompe-procelas::258098|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Eldrun Rompe-procelas::258098|r
     .target Eldrun Stormbreaker::258098
     .trainer >> Treine suas magias de classe
 step << Mage/Priest/Warlock
@@ -4099,7 +4181,7 @@ step << Mage/Priest/Warlock
     .goto 1455/0,-894.15,-4659.43,8,0
     .goto 1455/0,-880.66,-4660.39,5,0
     .goto 1455/0,-896.50,-4653.32
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Harick Batesseixo|r lá em baixo
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Harick Batesseixo|r lá embaixo
     >>|cRXP_WARN_Compre uma|r |T135468:0|t[Varinha Fumegante] |cRXP_WARN_dela|r
     .collect 5208,1 --Smoldering Wand (1)
     .target Harick Boulderdrum
@@ -4118,8 +4200,8 @@ step << Priest
 step << skip --logout skip << Mage/Priest
     #optional
     #completewith Deeprun
-    .goto 1455,27.611,8.074
-    .goto 1455,76.414,51.226,20 >>|cRXP_WARN_Salte no topo do pilar acima |cRXP_FRIENDLY_Bink|r, depois caminhe ligeiramente para leste dela até a posição da seta. Posicione seu personagem até parecer que está flutuando, então execute um Logout Pular desconectando e reconectando|r
+    .goto 1455/0,-931.89,-4611.84--c:1455,27.611,8.074
+    .goto 1455/0,-1317.74,-4839.51,20 >>|cRXP_WARN_Pule no topo do pilar acima |cRXP_FRIENDLY_Bink|r, então caminhe um pouco para leste dela até a posição da seta. Posicione seu personagem até parecer que ele está flutuando e faça um Salto de Logout saindo do jogo e entrando novamente.|r--c:1455,76.414,51.226
 step << Dwarf Rogue/Gnome Rogue
     #season 0,1
     #optional
@@ -4145,7 +4227,7 @@ step << Warlock
     #optional
     #label Jubahl
     #completewith Deeprun
-    .goto 1455,53.164,7.037,10 >> Entre na casa de |cRXP_FRIENDLY_Jubahl Catadefunto|r
+    .goto 1455/0,-1133.92,-4606.37,10 >> Entre na casa de |cRXP_FRIENDLY_Jubahl Catadefunto|r--c:1455,53.164,7.037
 step << Warlock
     .goto 1455/0,-1130.26,-4601.270
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Jubahl Catadefunto|r
@@ -4155,12 +4237,12 @@ step << skip --logout skip << Warlock/Rogue
     #optional
     #requires Jubahl
     #completewith Deeprun
-    .goto 1455,52.825,5.060
-    .goto 1455,76.414,51.226,20 >>|cRXP_WARN_Caminhe até o topo da cama, depois pule para o topo da estante. Execute um Logout Pular saindo do jogo e retornando|r
+    .goto 1455/0,-1131.24,-4595.94--c:1455,52.825,5.060
+    .goto 1455/0,-1317.74,-4839.51,20 >>|cRXP_WARN_Caminhe até o topo da cama, depois pule para o topo da estante. Execute um Logout Pular saindo do jogo e retornando|r--c:1455,76.414,51.226
 step << Warrior
     #optional
     #completewith Deeprun
-    .goto 1455,67.400,84.909,15,0
+    .goto 1455/0,-1246.47,-5017.22,15,0--c:1455,67.400,84.909
     .goto 1455/0,-1234.65,-5035.67,12 >> Vá para |cRXP_FRIENDLY_Bilban Lançachave|r
 step << Warrior
     .goto 1455/0,-1234.65,-5035.67
@@ -4168,14 +4250,11 @@ step << Warrior
     .trainer >> Treine suas magias de classe
     .target Bilban Tosslespanner
 
-step -- dont delete
-    #label LochEnd
-
 step << skip --logout skip << Warrior
     #optional
     #completewith Deeprun
-    .goto 1455,68.198,89.713
-    .goto 1455,76.414,51.226,20 >>|cRXP_WARN_Pule para o topo do suporte de armas. Execute um Logout Pular saindo do jogo e retornando|r
+    .goto 1455/0,-1252.78,-5042.57--c:1455,68.198,89.713
+    .goto 1455/0,-1317.74,-4839.51,20 >>|cRXP_WARN_Pule para o topo do suporte de armas. Execute um Logout Pular saindo do jogo e retornando|r--c:1455,76.414,51.226
 -- step << skip --logout skip << Hunter
 --   #optional
 --   #completewith Deeprun
@@ -4185,7 +4264,7 @@ step << skip --logout skip << Warrior
 step
     #requires Salvation << Dwarf Rogue/Gnome Rogue
     #completewith Fly2WF
-    .goto 1455,67.842,42.456
+    .goto 1455/0,-1249.97,-4793.24--c:1455,67.842,42.456
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Cortarroda Rodagiros|r
     .vendor 5175 >> |cRXP_BUY_Compre uma|r |T133024:0|t[Tubo de Bronze] |cRXP_BUY_dela se estiver disponível|r
 --    >>You will need 2 bronze tubes for a quest later << Rogue
@@ -4249,7 +4328,7 @@ step << skip
     +Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
     >>|T133971:0|t[Cozinhe] os seguintes itens
     >>|T133971:0|t[Cozinhe] os |cRXP_LOOT_[Naco de Carne de Javali]|r em [Carne Assada de Porco]
-    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Carne Fibrosa de Lobo]|r em [Carne de Lobo Chamuscada]
+    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Acém de Lobo]|r em [Carne Tostada de Lobo]
     .usespell 2550
     .zoneskip Stormwind City
     .itemcount 769,1 --Chunk of Boar Meat (1+)
@@ -4262,7 +4341,7 @@ step << skip
     #label WestfallTramCook5
     #completewith WestfallTramEnd
     +Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
-    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Carne Fibrosa de Lobo]|r em [Carne de Lobo Chamuscada]
+    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Acém de Lobo]|r em [Carne Tostada de Lobo]
     .usespell 2550
     .zoneskip Stormwind City
     .itemcount 769,<1 --Chunk of Boar Meat (<1)
@@ -4380,11 +4459,12 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
+#disabledungeons
 #season 0,1
 #era/som--h
 #version 1
 << Alliance Hunter
-#group Guia Forever (A)
+#group Guia RestedXP Forever (A)
 #subgroup Guia Speedrun 1-20
 --#groupid RXP-SRGCE-A1
 #name 11-13 Loch Modan (Caçador)
@@ -4431,7 +4511,7 @@ step
     .accept 418 >> Aceite Chouriço de Thelsamar
 step
     .goto 1432/0,-2973.90,-5377.93
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Estalajadeiro Fornalenha|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Estalajadeiro Fornalenha|r
     .home >> Defina sua Pedra de Regresso em Thelsamar
     .target Innkeeper Hearthstove
 step
@@ -4469,7 +4549,7 @@ step << Hunter
     .goto 1455/0,-1273.83,-5022.08
     .target Belia Thundergranite
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Bélia Granitrondo|r
-    .turnin 6086 >> Entregue Treinamento da Fera - Missão
+    .turnin 6086 >> Entregue Treinando a fera
 step << Hunter
     #label RTB
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Trovino|r
@@ -4678,9 +4758,7 @@ step
     .complete 86667,1 -- Jar of Snow 1/1
 step
     .goto 1432/0,-3146.73,-4837.02
-    #arrowtext |cRXP_WARN_cronômetro de 10 minutos para entregar a missão!|r
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Norric Lochthane|r
-    >>|cRXP_WARN_Certifique-se de entregar isto antes do vencimento de 10 minutos no|r |T1387609:0|t[Jar of Neve]
     .turnin 86667 >> Entregue Snowbound
     .target Norric Lochthane
 step
@@ -4748,7 +4826,7 @@ step
     .goto 1432/0,-4269.26,-5653.23
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Xandar Boabarba|r
     >>|cRXP_BUY_Compre um|r [Simple Wood] |cRXP_BUY_and a|r [Flint and Tinder] |cRXP_BUY_from him|r
-    >>|cRXP_WARN_Isto é usado para fazer|r |T135805:0|t[Basic Campfires] |cRXP_WARN_em Barcos para aumentar sua|r |T133971:0|t[Culinária] |cRXP_WARN_habilidade sem perder tempo|r
+    >>|cRXP_WARN_Isto é usado para fazer|r |T135805:0|t[Fogueira de Acampamento Básica] |cRXP_WARN_em Barcos para subir seu nível de|r |T133971:0|t[Culinária] |cRXP_WARN_habilidade sem perder tempo|r
     >>Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
     .collect 4470,1 --Simple Wood (1)
     .collect 4471,1 --Flint and Tinder (1)
@@ -4756,7 +4834,7 @@ step
     .skill cooking,50,1 --XX Shows if cooking skill is <50
 step
     #hardcore
-    .hs >> Use sua Pedra de Retorno para ir a Thelsamar
+    .hs >> Use a Pedra de Regresso para voltar a Thelsamar
 step
     #softcore
     #completewith next
@@ -4771,7 +4849,7 @@ step
     .target Jern Hornhelm
 step
     .goto 1432/0,-2929.87,-5424.84
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Thorgrum|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Thorgrum Borrelson|r
     .fly Ironforge >> Voe para Altaforja
     .target Thorgrum Borrelson
 step
@@ -4782,7 +4860,7 @@ step
     .train 2550 >> Aprenda |T133971:0|t[Culinária]
 step
     .goto 1455/0,-1303.75,-4631.19
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Prospector Lançatroz|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Prospector Lançatroz|r
     .turnin 301 >> Entregue Apresente-se a Altaforja
     .target Prospector Stormpike
 step
@@ -4793,7 +4871,7 @@ step
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Monty|r no meio da plataforma
     .target Monty
-    .accept 6661 >> Aceite Caçada aos Ratos das Profundezas
+    .accept 6661 >> Aceite Ratos de Porão
 step
     .use 17117 >>|cRXP_WARN_Use o|r |T133942:0|t[Rato Catcher's Flute] |cRXP_WARN_em|r |cRXP_ENEMY_Deeprun Ratos|r
     .complete 6661,1 --Rats Captured (x5)
@@ -4801,7 +4879,7 @@ step
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Monty|r
     .target Monty
-    .turnin 6661 >> Entregue Caçada aos Ratos das Profundezas
+    .turnin 6661 >> Entregue Ratos de Porão
     .timer 11,Ratos de Deeprun RP
     .accept 6662 >> Aceite Espetinhos de... Rato
 step
@@ -4822,7 +4900,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Furen Barbalonga|r
     .target Furen Longbeard
     .goto 1453/0,600.07,-8427.22
-    .turnin 1338 >> Entregue Pedidos de Pico da Tempestade
+    .turnin 1338 >> Entregue Ordens dos Lançatroz
 step << Hunter
     .goto 1453/0,552.78,-8415.71
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Einris Setalume|r dentro
@@ -4841,14 +4919,14 @@ step
     #ah
     .goto 1453/0,660.28,-8814.55
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Leiloeira Jasona|r
-    >>|cRXP_BUY_Compre|r |T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r |cRXP_BUY_e/ou|r |T133970:0|t|cRXP_LOOT_[Stringy Lobo Carne]|r |cRXP_BUY_para aumentar sua|r |T133971:0|t[Culinária] |cRXP_BUY_mais tarde|r
-    >>|cRXP_WARN_Você precisa de 50|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Darkshire mais tarde|r
+    >>|cRXP_BUY_Compre|r |T133970:0|t|cRXP_LOOT_[Nacos de Carne de Javali]|r |cRXP_BUY_e/ou|r |T133970:0|t|cRXP_LOOT_[Acém de Lobo]|r |cRXP_BUY_para aumentar sua habilidade de|r |T133971:0|t[Culinária] |cRXP_BUY_mais tarde|r
+    >>|cRXP_WARN_Você precisará de 50 em|r |T133971:0|t[Culinária] |cRXP_WARN_para uma missão em Vila Sombria mais tarde|r
     >>Se você não quiser ou não puder fazer isso, pule esta etapa
     >>|cRXP_BUY_Compre os itens a seguir para entregas mais rápidas em Costa Negra em breve:|r
-    >>|T133972:0|t[Strider Carne]
-    >>|T133912:0|t[Costa Negra Grouper]
-    >>|T133970:0|t|cRXP_LOOT_[Naco de Carne de Javali]|r
-    >>|T133970:0|t|cRXP_LOOT_[Stringy Lobo Carne]|r
+    >>|T133972:0|t[Carne de Moa]
+    >>|T133912:0|t[Garoupa da Costa Negra]
+    >>|T133970:0|t|cRXP_LOOT_[Nacos de Carne de Javali]|r
+    >>|T133970:0|t|cRXP_LOOT_[Acém de Lobo]|r
     .collect 5469,5,2178,1 -- Strider Meat (5)
     .collect 12238,6,1141,1 -- Darkshore Grouper (6)
     .target Auctioneer Jaxon
@@ -4860,8 +4938,8 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Leiloeira Jasona|r
     >>Se você não quiser ou não puder fazer isso, pule esta etapa
     >>|cRXP_BUY_Compre os itens a seguir para entregas mais rápidas em Costa Negra em breve:|r
-    >>|T133972:0|t[Strider Carne]
-    >>|T133912:0|t[Costa Negra Grouper]
+    >>|T133972:0|t[Carne de Moa]
+    >>|T133912:0|t[Garoupa da Costa Negra]
     .collect 5469,5,2178,1 -- Strider Meat (5)
     .collect 12238,6,1141,1 -- Darkshore Grouper (6)
     .target Auctioneer Jaxon
@@ -4869,24 +4947,24 @@ step
 step
     .goto 1453/0,765.700,-8804.000
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Catarina Gurjão|r
-    >>|cRXP_BUY_Compre um|r |T134335:0|t[MIçanga Brilhosa] |cRXP_BUY_e três|r |T134324:0|t[Reptantes] |cRXP_BUY_dela. Isto é para uma missão de 900xp|r
+    >>|cRXP_BUY_Compre um|r |T134335:0|t[Miçanga Brilhosa] |cRXP_BUY_e três|r |T134324:0|t[Reptantes] |cRXP_BUY_dela. Isto é para uma missão de 900xp|r
     .collect 6529,1,95065,1 --|1/1 Shiny Bauble
     .collect 6530,3,95065,1 --|3/3 Nightcrawlers
     .target Catherine Leland
 step
     .goto 1453/0,1269.100,-8540.601
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Gilbert Cinza::267118|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Gilbert Cinza::267118|r
     .target Gilbert Gray::267118
     .accept 95065 >>Aceite Fishin' Tempo
     .turnin 95065 >>Entregue Fishin' Tempo
 --Hunter going Darkshore, rest Westfall
-step << Hunter
+step << Hunter skip
     #optional
     #requires DockTravel
     #label DarkshoreCook1
     #completewith DarkshoreBoat
-    >>No barco, se ele acabou de chegar, ou na doca, se o barco acabou de sair:
-    .cast 818 >>|cRXP_WARN_Crie|r |T135805:0|t[Fogo para Cozinhar] |cRXP_WARN_(no seu Livro de Profissão)|r
+    >>|cRXP_WARN_Enquanto espera o barco no cais:|r
+    .cast 818 >>|cRXP_WARN_Criar a|r |T135805:0|t[Fogo para Cozinhar] |cRXP_WARN_(em seu Livro de Profissão)|r
     .usespell 818
     .zoneskip Darkshore
     .itemcount 769,1 --Chunk of Boar Meat (1+)
@@ -4894,13 +4972,13 @@ step << Hunter
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook1
     #label DarkshoreCook2
     #completewith DarkshoreBoat
-    >>No barco, se ele acabou de chegar, ou na doca, se o barco acabou de sair:
-    .cast 818 >>|cRXP_WARN_Crie|r |T135805:0|t[Fogo para Cozinhar] |cRXP_WARN_(no seu Livro de Profissão)|r
+    >>|cRXP_WARN_Enquanto espera o barco no cais:|r
+    .cast 818 >>|cRXP_WARN_Criar a|r |T135805:0|t[Fogo para Cozinhar] |cRXP_WARN_(em seu Livro de Profissão)|r
     .usespell 818
     .zoneskip Darkshore
     .itemcount 769,<1 --Chunk of Boar Meat (<1)
@@ -4908,13 +4986,13 @@ step << Hunter
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook2
     #label DarkshoreCook3
     #completewith DarkshoreBoat
-    >>No barco, se ele acabou de chegar, ou na doca, se o barco acabou de sair:
-    .cast 818 >>|cRXP_WARN_Crie|r |T135805:0|t[Fogo para Cozinhar] |cRXP_WARN_(no seu Livro de Profissão)|r
+    >>|cRXP_WARN_Enquanto espera o barco no cais:|r
+    .cast 818 >>|cRXP_WARN_Criar a|r |T135805:0|t[Fogo para Cozinhar] |cRXP_WARN_(em seu Livro de Profissão)|r
     .usespell 818
     .zoneskip Darkshore
     .itemcount 769,1 --Chunk of Boar Meat (1+)
@@ -4922,7 +5000,7 @@ step << Hunter
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook3
     #label DarkshoreCook4
@@ -4930,27 +5008,27 @@ step << Hunter
     +Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
     >>|T133971:0|t[Cozinhe] os seguintes itens
     >>|T133971:0|t[Cozinhe] os |cRXP_LOOT_[Naco de Carne de Javali]|r em [Carne Assada de Porco]
-    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Carne Fibrosa de Lobo]|r em [Carne de Lobo Chamuscada]
+    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Acém de Lobo]|r em [Carne Tostada de Lobo]
     .usespell 2550
     .zoneskip Darkshore
     .itemcount 769,1 --Chunk of Boar Meat (1+)
     .itemcount 2672,1 --Stringy Wolf Meat (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook4
     #label DarkshoreCook5
     #completewith DarkshoreBoat
     +Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
-    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Carne Fibrosa de Lobo]|r em [Carne de Lobo Chamuscada]
+    >>|T133971:0|t[Cozinhe] a |cRXP_LOOT_[Acém de Lobo]|r em [Carne Tostada de Lobo]
     .usespell 2550
     .zoneskip Darkshore
     .itemcount 769,<1 --Chunk of Boar Meat (<1)
     .itemcount 2672,1 --Stringy Wolf Meat (1)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1
-step << Hunter
+step << Hunter skip
     #optional
     #requires DarkshoreCook5
     #label DarkshoreCook6
@@ -4966,7 +5044,7 @@ step << Hunter
 step << Hunter
     #optional
     .goto 1453/0,1330.100,-8645.400
-    >>|cRXP_WARN_Suba de Nível em|r |T135966:0|t[Primeiros Socorros] |cRXP_WARN_enquanto espera o barco para Costa Negra se necessário|r
+    >>|cRXP_WARN_Aumente sua habilidade de|r |T135966:0|t[Primeiros Socorros] |cRXP_WARN_enquanto espera o barco para Costa Negra, se necessário|r
     .zone Darkshore >> Pegue o barco para Costa Negra
     .skill firstaid,<1,1 -- shows if firstaid is >1
 step << Hunter

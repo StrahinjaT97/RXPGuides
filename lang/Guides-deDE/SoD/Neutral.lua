@@ -4,10 +4,10 @@ if addon.GetSeason() ~= 2 then return end
 RXPGuides.RegisterGuide([[
 #classic
 << Warrior SoD/Hunter SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine << Warrior
 #subgroup Brust << Hunter
-#name NPCs Runen
+#name Carrodin Runen
 #displayname Von Wut zerfressen - 25 (Sumpfland) << Warrior
 #displayname Kobraschlächter - 25 (Sumpfland) << Hunter
 #title Von Wut zerfressen << Warrior
@@ -16,18 +16,18 @@ RXPGuides.RegisterGuide([[
 step
     #season 2
     #completewith next
-    .zone Wetlands >>Reist zum Sumpfland
+    .zone Wetlands >>Reist ins Sumpfland
 step
     #season 2
     #completewith next
-    .goto Wetlands,51.914,62.692,30 >> Betretet die Thelgenfelsen-Höhle
+    .goto Wetlands,51.914,62.692,30 >> Betretet die Thelgenfelsenhöhle
     .train 425446,1 << Warrior
     .train 410115,1 << Hunter
 step
     #season 2
     .goto Wetlands,47.24,65.34
-    >>Tötet |cRXP_ENEMY_Carrodin|r. Plündert sie für |T134419:0|t[|cRXP_FRIENDLY_Rune of Verzehrende Wut|r] << Warrior
-    >>Tötet |cRXP_ENEMY_Carrodin|r. Plündert sie für |T134419:0|t[|cRXP_FRIENDLY_Rune of Kobraschlächter|r] << Hunter
+    >>Tötet |cRXP_ENEMY_Carrodin|r. Plündert sie für |T134419:0|t[|cRXP_FRIENDLY_Rune der verzehrenden Wut|r] << Warrior
+    >>Tötet |cRXP_ENEMY_Carrodin|r. Plündert sie für |T134419:0|t[|cRXP_FRIENDLY_Rune des Kobraschlächters|r] << Hunter
     .collect 210573,1 << Warrior --Rune of Consuming Rage (1)
     .collect 211205,1 << Hunter --Rune of Aspect of Cobra Slayer (1)
     .mob Carrodin
@@ -35,12 +35,12 @@ step
     .train 410115,1 << Hunter
 step << Warrior
     #season 2
-    .train 425446 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Verzehrenden Wut|r] |cRXP_WARN_zum Trainieren von|r |T136088:0|t[Von Wut zerfressen]
+    .train 425446 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der verzehrenden Wut|r] |cRXP_WARN_zum Erlernen von|r |T136088:0|t[Von Wut zerfressen]
     .use 210573
     .itemcount 210573,1
 step << Hunter
     #season 2
-    .train 410115 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Kobraschlächters|r] |cRXP_WARN_zum Trainieren von|r |T136040:0|t[Kobraschlächter]
+    .train 410115 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Kobraschlächters|r] |cRXP_WARN_zum Erlernen von|r |T136040:0|t[Kobraschlächter]
     .use 211205
     .itemcount 211205,1
 
@@ -49,9 +49,9 @@ step << Hunter
 RXPGuides.RegisterGuide([[
 #classic
 << Rogue SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
-#name Vergiften - 25 (Hügellandhof)
+#name Vergiften - 25 (Hillsbrad)
 #title Vergiften
 
 
@@ -81,7 +81,7 @@ step
 step
     #season 2
     .goto Western Plaguelands,59.4,84.5
-    >>Öffnet |cRXP_PICK_Rostiger Tresor|r im Wasser für |T134419:0|t[|cRXP_FRIENDLY_Rune des Toxins|r]
+    >>Öffnet den |cRXP_PICK_Rostigen Tresor|r im Wasser für |T134419:0|t[|cRXP_FRIENDLY_Rune des Toxins|r]
     .collect 210322,1 --Rune of Venom (1)
     .train 400102,1
 step
@@ -95,7 +95,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Rogue SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Halsabschneider - 25 (Dämmerwald)
 #title Halsabschneider
@@ -135,7 +135,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Wilde Stöße - 14 (Steinkrallengebirge)
 #title Wilde Stöße
@@ -168,7 +168,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Sternensog - 25 (Sumpfland)
 #title Sternensog
@@ -206,7 +206,7 @@ step << Druid
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust << Priest/Hunter/Druid/Warrior/Shaman
 #subgroup Beine << Warlock/Paladin
 #subgroup Handschuhe << Rogue
@@ -223,7 +223,7 @@ RXPGuides.RegisterGuide([[
 #displayname Parierdolch - 25 (The Barrens) << Rogue
 #next Kreuzfahrerstoß - 4 (Wald von Elwynn) << Human Paladin
 #next Kreuzfahrerstoß - 4 (Dun Morogh) << Dwarf Paladin
-#next Lavaeruption - 25 (Vorgebirge des Hügellands) << Shaman
+#next Lavaeruption - 25 (Vorgebirge von Hillsbrad) << Shaman
 #title Glücksfall << Priest
 #title Einsamer Wolf << Hunter
 #title Überleben des Stärkeren << Druid
@@ -238,10 +238,10 @@ RXPGuides.RegisterGuide([[
 
 step
     #completewith next
-    .zone The Barrens >>Reist nach Ratschet in The Barrens. |cRXP_WARN_Ihr braucht 3 Gold, um die Rune zu kaufen|r
+    .zone The Barrens >>Reist nach Ratchet im Brachland. |cRXP_WARN_Ihr braucht 3 Gold, um die Rune zu kaufen|r
 step
     .goto The Barrens,61.8,39.4
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich im Gasthaus mit |cRXP_FRIENDLY_Grizzby|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Grizzby|r im Gasthaus
     .use 210822 << Priest
     .use 210820 << Paladin
     .use 210654 << Mage
@@ -251,7 +251,7 @@ step
     .use 210824 << Warlock
     .use 210653 << Rogue
     .use 210823 << Shaman
-    .train 415995 >>Kauft und benutzt die |T135791:0|t[|cRXP_WARN_Harmonische Offenbarung|r] |cRXP_FRIENDLY_um|r |T237549:0|t[Glücksfall] |cRXP_WARN_zu erlernen|r << Priest
+    .train 415995 >>|cRXP_WARN_Kauft und benutzt die|r |T135791:0|t[|cRXP_FRIENDLY_Harmonische Offenbarung|r] |cRXP_WARN_um |r |T237549:0|t[Glücksfall] zu trainieren << Priest
     .train 410010 >>|cRXP_WARN_Kauft und benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Opferung|r] |cRXP_WARN_um |r |T134596:0|t[Gravieren Hosen - Heilige Opferung] zu trainieren << Paladin
     .train 401761 >>|cRXP_WARN_Kauft und benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Zeit zurückdrehen|r] |cRXP_WARN_um |r |T237538:0|t[Zeit zurückdrehen] zu trainieren << Mage
     .train 410122 >>|cRXP_WARN_Kauft und benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des einsamen Wolfs|r] |cRXP_WARN_um |r |T132266:0|t[Einsamer Wolf] zu trainieren << Hunter
@@ -265,7 +265,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust << Shaman/Rogue
 #subgroup Beine << Mage/Warlock/Hunter
 #subgroup Handschuhe << Paladin/Warrior/Priest/Druid
@@ -336,7 +336,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Wildwuchs - 25 (Multiple Zones)
 #title Wildwuchs
@@ -382,7 +382,7 @@ step << Druid
     .train 410028,1
 step << Druid
     #completewith next
-    .zone Hillsbrad Foothills >> Reist nach Vorgebirge des Hügellands
+    .zone Hillsbrad Foothills >> Reist zum Vorgebirge von Hillsbrad
     .train 410028,1
 step << Druid
     .goto Hillsbrad Foothills,36.914,76.142
@@ -425,7 +425,7 @@ step << Druid
 RXPGuides.RegisterGuide([[
 #classic
 << Warrior SoD/Mage SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust << Warrior
 #subgroup Beine << Mage
 #name Dämmerwald Lich Runen
@@ -482,7 +482,7 @@ step << Mage
 RXPGuides.RegisterGuide([[
 #classic
 << Warrior SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Wütender Schlag - 25 (Multiple Zones)
 #title Wütender Schlag
@@ -499,7 +499,7 @@ step << Warrior
     >>|cRXP_WARN_Ihr müsst möglicherweise mehrmals als Leiche rennen, um zu ihm zu gelangen|r
     >>|cRXP_BUY_Buy a|r |T135130:0|t[Dragonslayer's Lanze] |cRXP_BUY_it costs 75 silver|r
     .collect 209874,1,78134,1 -- Dragonslayer's Lance (1)
-    .target Dark Iron Entrepreneur
+    .target Unternehmer der Dunkeleisenzwerge
     .train 425444,1
 step << Warrior
     #completewith next
@@ -563,7 +563,7 @@ step << Warrior
 RXPGuides.RegisterGuide([[
 #classic
 << Priest SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Kraftvolle Seele - 22 (Eschental)
 #title Kraftvolle Seele
@@ -604,7 +604,7 @@ step << Priest
 RXPGuides.RegisterGuide([[
 #classic
 << Priest SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #name Machtwort: Barrieree - 22 (Rotkammgebirge)
 #title Machtwort: Barriere
@@ -639,7 +639,7 @@ step << Priest
 RXPGuides.RegisterGuide([[
 #classic
 << Priest SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Kreis der Heilung - 25 (Dämmerwald)
 #title Kreis der Heilung
@@ -676,9 +676,9 @@ step << Priest
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
-#name Kobrastöße - 25 (Vorgebirge des Hügellands)
+#name Kobrastöße - 25 (Vorgebirge von Hillsbrad)
 #title Kobrastöße
 
 
@@ -687,15 +687,15 @@ RXPGuides.RegisterGuide([[
 step
     #season 2
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach Vorgebirge des Hügellands (z.B. von Unterstadt durch Silberwald) << Horde
-    .zone Hillsbrad Foothills >>Reist nach Vorgebirge des Hügellands (z.B. nördlich von Sumpfland) << Alliance
+    .zone Hillsbrad Foothills >>Reist zum Vorgebirge von Hillsbrad (z.B. von Undercity durch Silberwald) << Horde
+    .zone Hillsbrad Foothills >>Reist zum Vorgebirge von Hillsbrad (z.B. nördlich von Sumpfland) << Alliance
 step
     #season 2
     #loop
     .goto Hillsbrad Foothills,58.2,19.6,40,0
     .goto Hillsbrad Foothills,57.5,36.4,50,0
     .goto Hillsbrad Foothills,51.1,46.4,40,0
-    >>Sucht nach |cRXP_FRIENDLY_Zixil|r. Er patrouilliert zwischen Tarrens Mühle und Süderstade. Kauft |T134041:0|t[Freshwater Schnapper Köder] von ihm
+    >>Sucht nach |cRXP_FRIENDLY_Zixil|r. Er patrouilliert zwischen Tarrens Mühle und Southshore. Kauft den |T134041:0|t[Süßwasserschnapperköder] von ihm
     .collect 210410,1 --Freshwater Snapper Bait (1)
     .target Zixil
     .train 425759,1
@@ -718,7 +718,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Tötet Schuss - 25 (Multiple Zones)
 #title Tödlicher Schuss
@@ -798,7 +798,7 @@ step
     .train 410111,1
 step
     #season 2
-    .train 410111 >>|cRXP_WARN_Benutzt|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Tötungsbefehls|r] |cRXP_WARN_zum Trainieren|r |T236174:0|t[Tödlicher Schuss]
+    .train 410111 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Tötungsbefehls|r] |cRXP_WARN_zum Erlernen von|r |T236174:0|t[Tödlicher Schuss]
     .use 209852
     .itemcount 209852,1
 
@@ -807,7 +807,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 << SoD
 #subgroup Brust << Shaman
 #subgroup Gürtel << Warrior/Hunter/Mage/Paladin
@@ -943,7 +943,7 @@ step
     .mob Dark Rider
 step
     #completewith next
-    .zone Duskwood >>Lauf zum Teufelswald
+    .zone Duskwood >>Reist zum Dämmerwald
 step
     .train 425312,1 << Priest
     .train 426180,1 << Paladin
@@ -1223,7 +1223,7 @@ RXPGuides.RegisterGuide([[
 
 #classic
 << SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel << Druid/Priest/Rogue/Warlock
 #subgroup Stiefel << Mage/Shaman/Hunter/Paladin/Warrior
 #name Desolace Kette Runen
@@ -1279,7 +1279,7 @@ step
     .target Bibbly F'utzbuckle
 step
     #completewith next
-    .zone Stranglethorn Vale >>Reist nach Schlingendorntal |cRXP_WARN_(Beutebucht)|r
+    .zone Stranglethorn Vale >>Reist nach Schlingendorntal |cRXP_WARN_(Booty Bay)|r
 step
     .train 431663,1 << Priest
     .train 416031,1 << Paladin
@@ -1482,7 +1482,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Zauber Books
 #name Zauber Buch Runen
 
@@ -1598,7 +1598,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD/Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #name Bugcatcher Runen
 #displayname Flügeldrachenstoß - 35 (Azeroth) << Hunter
@@ -1700,7 +1700,7 @@ step
     .skipgossip 217412,1
     .target Amaryllis Webb
 step
-    .train 416089 >> |cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Kräftigung|r] |cRXP_WARN_zum Trainieren von|r |T135125:0|t[Flügeldrachenstoß] << Hunter
+    .train 416089 >> |cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Kräftigung|r] |cRXP_WARN_zum Erlernen von|r |T135125:0|t[Flügeldrachenstoß] << Hunter
     .train 410027 >> |cRXP_WARN_Benutzt|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Instinkts|r] |cRXP_WARN_zum Trainieren von|r |T132266:0|t[Überlebensinstinkte] << Druid
     .use 213125 << Hunter
     .use 213119 << Druid
@@ -1709,7 +1709,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Extras
 #subweight -1
 #name Cozy Schlafen Tasche - 14
@@ -1724,40 +1724,40 @@ step << Alliance
     .zone Westfall >> Lauf nach Westfall
 step << Alliance
     .goto Westfall,37.413,50.701
-    >>Klickt die |cRXP_PICK_Verbrannten Überreste|r auf dem Boden an
-    .accept 79008 >> Nehmt an ...und diese Notiz, die Ihr gefunden habt.
+    >>Klickt die |cRXP_PICK_Ausgebrannten Überreste|r auf dem Boden
+    .accept 79008 >> Akzeptiert die Quest ... und diese Notiz, die Ihr gefunden habt.
 step << Alliance
     #completewith next
     .zone The Barrens >> Reist nach Das Brachland
 step << Alliance
     .goto The Barrens,46.361,73.904
-    >>Klickt die |cRXP_PICK_Verbrannten Überreste|r auf dem Boden an
-    .turnin 79008 >> Gebt die Quest ...und diese Notiz, die Ihr gefunden habt ab
-    .accept 79192 >> Akzeptiert die Quest Trittsteine
+    >>Klickt die |cRXP_PICK_Ausgebrannten Überreste|r auf dem Boden
+    .turnin 79008 >> Gebt die Quest "...und diese Notiz, die ihr gefunden habt" ab
+    .accept 79192 >> Akzeptiert die Quest Trittsteine.
 step << Horde
     #completewith next
     .zone The Barrens >> Reist nach Das Brachland
 step << Horde
     .goto The Barrens,46.361,73.904
-    >>Klickt die |cRXP_PICK_Verbrannten Überreste|r auf dem Boden an
-    .accept 79007 >> Nehmt an ...und diese Notiz, die Ihr gefunden habt.
+    >>Klickt die |cRXP_PICK_Ausgebrannten Überreste|r auf dem Boden
+    .accept 79007 >> Akzeptiert die Quest ... und diese Notiz, die Ihr gefunden habt.
 step << Horde
     #completewith next
     .zone Westfall >> Lauf nach Westfall
 step << Horde
     .goto Westfall,37.413,50.701
-    >>Klickt die |cRXP_PICK_Verbrannten Überreste|r auf dem Boden an
-    .turnin 79007 >> Gebt die Quest ...und diese Notiz, die Ihr gefunden habt ab
-    .accept 79192 >> Akzeptiert die Quest Trittsteine
+    >>Klickt die |cRXP_PICK_Ausgebrannten Überreste|r auf dem Boden
+    .turnin 79007 >> Gebt die Quest "...und diese Notiz, die ihr gefunden habt" ab
+    .accept 79192 >> Akzeptiert die Quest Trittsteine.
 step
     #completewith next
     .zone Stonetalon Mountains >> Reist ins Steinkrallengebirge
 step
     #completewith next
-    .goto Stonetalon Mountains,50.29,52.94,25 >> Reist hinauf und entlang des Feldwegs nördlich von Sonnenfels
+    .goto Stonetalon Mountains,50.29,52.94,25 >> Reist hinauf und entlang dem Feldweg nördlich von Sonnenfels
 step
     .goto Stonetalon Mountains,40.748,52.576
-    >>Klickt die |cRXP_PICK_Pocket Litter|r auf der Kiste an
+    >>Klickt |cRXP_PICK_Pocket Litter|r auf der Kiste an
     .turnin 79192 >> Gebt die Quest Trittsteine ab
     .accept 79980 >> Akzeptiert die Quest Weg hier
 step
@@ -1765,7 +1765,7 @@ step
     .goto Stonetalon Mountains,40.19,50.80,15 >> Folgt dem Pfad durch die Berge
 step
     .goto Stonetalon Mountains,39.614,49.783
-    >>Klickt den |cRXP_PICK_Mound of Dirt|r auf dem Boden an
+    >>Klickt auf den |cRXP_PICK_Erdhaufen|r auf dem Boden
     .turnin 79980 >> Gebt die Quest Weg hier ab
     .accept 79974 >> Akzeptiert die Quest Feuchte Angelegenheit
 step
@@ -1775,26 +1775,26 @@ step
     #completewith next
     .goto Loch Modan,41.01,12.60,50,0
     .goto Loch Modan,42.86,10.36,60,0
-    .goto Loch Modan,49.4,12.9,8 >> |cRXP_WARN_Geht auf die Mauer des Stausees von Loch Modan und fallt vorsichtig auf den Felsvorsprung in der Mitte hinunter. Folgt dem Pfeil|r
+    .goto Loch Modan,49.4,12.9,8 >> |cRXP_WARN_Begebt euch auf die Mauer des Loch-Modan-Damms und fällt vorsichtig auf das Sims in der Mitte des Damms. Folgt dem Pfeil|r
 step
     .goto Loch Modan,49.421,12.917
-    >>Hebt die |cRXP_PICK_Schnitzfigur|r vom Sims auf
+    >>Klickt |cRXP_PICK_Geschnitzte Figur|r auf dem Sims
     .turnin 79974 >> Gebt die Quest Feuchte Angelegenheit ab
-    .accept 79975 >> Nehmt die Quest Adlerfaust an
+    .accept 79975 >> Akzeptiert die Quest Adlerfaust
 step
     #completewith next
-    .goto Hillsbrad Foothills,87.691,48.166,10 >> Reist zum Thoradinswall an der Zonengrenze zwischen Arathihochland und Vorgebirge des Hügellands
+    .goto Hillsbrad Foothills,87.691,48.166,10 >> Reist zum Thoradinswall an der Grenze zwischen Arathihochland und dem Vorgebirge von Hillsbrad
 step
     #completewith next
-    .goto Arathi Highlands,24.132,21.470,7 >> Klettert auf den Wagen und arbeitet euch die Mauer entlang nach oben
+    .goto Arathi Highlands,24.132,21.470,7 >> Klettert auf den Karren und begebt euch entlang der Mauer hinauf
 step
     .goto Arathi Highlands,22.466,24.127
-    >>Hebt die |cRXP_PICK_Kuriertasche|r von der Wand auf
+    >>Klickt |cRXP_PICK_Messenger Tasche|r, die an der Wand hängt
     .turnin 79975 >> Gebt die Quest Adlerfaust ab
-    .accept 79976 >> Nehmt die Quest Das muss der Ort sein an
+    .accept 79976 >> Akzeptiert die Quest Das muss der Ort sein
 step
     .goto Arathi Highlands,22.466,24.127
-    >>Hebt die |cRXP_PICK_überstürzt zusammengerollte Tasche|r vom Boden auf
+    >>Klickt |cRXP_PICK_überhastet zusammengerollte Tasche|r auf dem Boden
     .turnin 79976 >> Gebt die Quest Das muss der Ort sein ab
 step
     +|cRXP_WARN_Es wird dringend empfohlen, von Euch|r |T134057:0|t[|cRXP_LOOT_Student Futter|r] |cRXP_WARN_für höhere Level aufzusparen, bevor ihr diese verbraucht. Jede Verwendung von|r |T134057:0|t[|cRXP_LOOT_Student Futter|r] |cRXP_WARN_addiert 20% rested experience zu von Euch Charakter; daher ist es effizienter, diese bei höheren Levels zu nutzen|r
@@ -1803,7 +1803,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm <<Druid/Shaman/Warrior
 #subgroup Armschienen <<Mage/Hunter/Paladin/Priest/Rogue/Warlock
 #name Smaragdschutzens Runen
@@ -1847,15 +1847,15 @@ step
     .collect 221517,1 << Druid --Rune of Bloodshed
     .collect 223288,1 << Paladin --Rune of the Hammer
 step
-    .train 431705 >>|cRXP_WARN_Benutzt die|r |T135791:0|t[|cRXP_FRIENDLY_Nihilist Offenbarung|r] |cRXP_WARN_zum Erlernen von|r |T132886:0|t[Zone der Leere] << Priest
-    .train 429308 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zauber-Notizen: Glühende Rüstung|r] |cRXP_WARN_zum Erlernen von|r |T132221:0|t[Glühende Rüstung] << Mage
-    .train 431747 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Gebrechen|r] |cRXP_WARN_zum Erlernen von|r |T136228:0|t[Instabiles Gebrechen] << Warlock
+    .train 431705 >>|cRXP_WARN_Benutzt die|r |T135791:0|t[|cRXP_FRIENDLY_Nihilistische Offenbarung|r] |cRXP_WARN_zum Erlernen von|r |T132886:0|t[Zone der Leere] << Priest
+    .train 429308 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Geschmolzene Rüstung|r] |cRXP_WARN_zum Erlernen von|r |T132221:0|t[Glühende Rüstung] << Mage
+    .train 431747 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Gebrechens|r] |cRXP_WARN_zum Erlernen von|r |T136228:0|t[Instabiles Gebrechen] << Warlock
     .train 416066 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Brandes|r] |cRXP_WARN_zum Erlernen von|r |T135822:0|t[Brand] << Shaman
     .train 410098 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune of the Protector|r] |cRXP_WARN_zum Trainieren von|r |T132359:0|t[Schildmeisterschaft] << Warrior
     .train 432297 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Eifers|r] |cRXP_WARN_um zu trainieren|r |T236269:0|t[In Stücke schneiden] << Rogue
-    .train 431611 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Detonation|r] |cRXP_WARN_um zu trainieren|r |T133713:0|t[T.N.T.] << Hunter
-    .train 431447 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Blutvergießens|r] |cRXP_WARN_um zu trainieren|r |T304501:0|t[Aufspießen] << Druid
-    .train 429261 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Hammers|r] |cRXP_WARN_um zu trainieren|r |T236262:0|t[Verbesserter Hammer des Zorns] << Paladin
+    .train 431611 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune der Detonation|r] |cRXP_WARN_zum Erlernen von|r |T133713:0|t[T.N.T.] << Hunter
+    .train 431447 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Blutvergießens|r] |cRXP_WARN_zum Erlernen von|r |T304501:0|t[Aufspießen] << Druid
+    .train 429261 >>|cRXP_WARN_Benutzt die|r |T134419:0|t[|cRXP_FRIENDLY_Rune des Hammers|r] |cRXP_WARN_zum Erlernen von|r |T236262:0|t[Verbesserter Hammer des Zorns] << Paladin
     .use 221480 << Mage -- Spell Notes: Molten Armor
     .use 221481 << Priest --Nihilist Epiphany
     .use 221482 << Warlock --Rune of Affliciton
@@ -1872,7 +1872,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm <<Mage/Hunter/Paladin/Priest/Rogue/Warlock
 #subgroup Armschienen <<Druid/Shaman/Warrior
 #name Wild Opfergabe Runen
@@ -1898,11 +1898,11 @@ step
     #optional
     #completewith next
     .goto The Hinterlands,66.27,65.13,0
-    >>|cRXP_WARN_Um diese Quest abzuschließen, benötigt ihr eine Person mit einem|r |T134799:0|t|cRXP_LOOT_Wildwhisper Draught|r |cRXP_WARN_in den Taschen. Es fällt von Elite-Trollen in Jintha'alor im Hinterland ab. Holt es nur, wenn niemand in der Gruppe von Euch für Hügel der Klingenhauer es hat|r
+    >>|cRXP_WARN_Um diese Quest abzuschließen, benötigt ihr eine Person mit einem|r |T134799:0|t|cRXP_LOOT_Wildgeflüstergebräu|r |cRXP_WARN_in den Taschen. Es droppt von Elite-Trollen in Jintha'alor im Hinterland. Holt es nur, wenn niemand in eurer Gruppe für Hügel von Razorfen es hat|r
     .collect 221261,1 --Wildwhisper Draught
 step
     .goto The Barrens,45.5,92.4
-    >>Sucht eine Gruppe für Hügel der Klingenhauer. Räumt die Spirale bis zum Endboss |cRXP_ENEMY_Amnennar der Kältebringer|r und tötet ihn. Danach muss eine Person aus der Gruppe ihren |T134799:0|t|cRXP_LOOT_Wildwhisper Draught|r benutzen, um den geisterhaften |cRXP_FRIENDLY_Geist von Agamaggan|r zu beschwören. Sprecht mit ihm, um die Quest abzugeben und eine Folgequest zu erhalten
+    >>Sucht eine Gruppe für Hügel von Razorfen. Räumt die Spirale bis zum Endboss |cRXP_ENEMY_Amnennar der Kältebringer|r und tötet ihn. Danach muss eine Person aus der Gruppe ihr |T134799:0|t|cRXP_LOOT_Wildgeflüstergebräu|r benutzen, um den geisterhaften |cRXP_FRIENDLY_Geist von Agamaggan|r zu beschwören. Sprecht mit ihm, um die Quest abzugeben und eine Folgequest zu erhalten
     .turnin 82043 >>Gebt die Quest Die wilden Götter ab
     .accept 82044 >>Akzeptiert die Quest Die wilden Götter
     .target Spirit of Agamaggan
@@ -1927,15 +1927,15 @@ step
     .turnin 82044 >>Gebt die Quest Die wilden Götter ab
     .target Shadowtooth Emissary
 step
-    .train 431650 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T237539:0|t[Göttliche Aegis] |cRXP_WARN_zu erlernen|r << Priest
-    .train 431461 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T132091:0|t[Verbesserte rasende Regeneration] |cRXP_WARN_zu erlernen|r << Druid
-    .train 401754 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T135733:0|t[Fortgeschrittener Schutzzauber] |cRXP_WARN_zu erlernen|r << Mage
-    .train 416085 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T236185:0|t[Sichern und Laden] |cRXP_WARN_zu erlernen|r << Hunter
-    .train 429247 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T135925:0|t[Verbessertes Refugium] |cRXP_WARN_zu erlernen|r << Paladin
-    .train 432293 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T135673:0|t[Kampfkraft] |cRXP_WARN_zu erlernen|r << Rogue
-    .train 410105 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T252995:0|t[Springflut] |cRXP_WARN_zu erlernen|r << Shaman
-    .train 426470 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T236299:0|t[Rache] |cRXP_WARN_zu erlernen|r << Warlock
-    .train 427082 >>Benutzt den |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], den ihr erhalten habt, |cRXP_FRIENDLY_um|r |T236315:0|t[Schwert und Schild] |cRXP_WARN_zu erlernen|r << Warrior
+    .train 431650 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T237539:0|t[Göttliche Aegis] |cRXP_WARN_zu erlernen|r << Priest
+    .train 431461 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T132091:0|t[Verbesserte rasende Regeneration] |cRXP_WARN_zu erlernen|r << Druid
+    .train 401754 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T135733:0|t[Fortgeschrittener Schutzzauber] |cRXP_WARN_zu erlernen|r << Mage
+    .train 416085 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T236185:0|t[Sichern und Laden] |cRXP_WARN_zu erlernen|r << Hunter
+    .train 429247 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T135925:0|t[Verbessertes Refugium] |cRXP_WARN_zu erlernen|r << Paladin
+    .train 432293 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T135673:0|t[Kampfkraft] |cRXP_WARN_zu erlernen|r << Rogue
+    .train 410105 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T252995:0|t[Springflut] |cRXP_WARN_zu erlernen|r << Shaman
+    .train 426470 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T236299:0|t[Rache] |cRXP_WARN_zu erlernen|r << Warlock
+    .train 427082 >>Benutzt die |T236160:0|t[|cRXP_WARN_Weisheit des Hyjal|r], die ihr erhalten habt, |cRXP_FRIENDLY_um|r |T236315:0|t[Schwert und Schild] |cRXP_WARN_zu erlernen|r << Warrior
     .use 222962 --Hyjal's Wisdom
 ]])
 
@@ -1943,7 +1943,7 @@ RXPGuides.RegisterGuide([[
 <<Warlock/Priest/Mage/Paladin
 << SoD
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm <<Warlock
 #subgroup Armschienen <<Paladin/Priest/Mage
 #name Ley Kristall Runen
@@ -1989,7 +1989,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Shaman SoD/Priest SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #title Geistige Gewandtheit << Shaman
 #title Schmerz und Leid << Priest
@@ -2058,7 +2058,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warrior SoD/Hunter SoD/Rogue SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Distanzwaffen-Spezialisierung
 #name Distanzwaffen-Spezialisierung - 58 (Die Östlichen Pestländer)
@@ -2087,7 +2087,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Priest SoD/Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Macht des Glaubens
 #name Macht des Glaubens - 60 (Die Östlichen Pestländer)
@@ -2116,7 +2116,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Mage SoD/Druid SoD/Hunter SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Arkan-Spezialisierungen
 #name Arkan-Spezialisierungen - 60 (Westliche Pestländer)
@@ -2143,7 +2143,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD/Paladin SoD/Warrior SoD/Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Axt-Spezialisierung
 #name Axt-Spezialisierung - 58 (Brennende Steppe)
@@ -2167,7 +2167,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD/Druid SoD/Warrior SoD/Shaman SoD/Mage SoD/Priest SoD/Rogue SoD/Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Dolch-Spezialisierung
 #name Dolch-Spezialisierung - 60 (Silithus)
@@ -2191,7 +2191,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD/Warrior SoD/Shaman SoD/Rogue SoD/Warlock SoD/Paladin SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Verteidigungsspezialisierung
 #name Verteidigungsspezialisierung - 60 (Der Schwarzfels)
@@ -2217,14 +2217,14 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Wildkampf-Spezialisierung
-#name Wildkampf-Spezialisierung - 60 (Winterquell)
+#name Wildkampf-Spezialisierung - 60 (Winterspring)
 
 step
     #completewith next
-    .zone Winterspring >> Reist nach Winterquell
+    .zone Winterspring >> Reist nach Winterspring
 step
     .goto Winterspring,49.0,8.0,50 >> Geht nach Norden zu den Frostsäblerfelsen
 step
@@ -2241,7 +2241,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD/Mage SoD/Shaman SoD/Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Feuer-Spezialisierung
 #name Feuer-Spezialisierung - 52 (Sengende Schlucht)
@@ -2269,7 +2269,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD/Warrior SoD/Rogue SoD/Druid SoD/Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Faustwaffen-Spezialisierung
 #name Faustwaffen-Spezialisierung - 60 (Silithus)
@@ -2291,14 +2291,14 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Mage SoD/Hunter SoD/Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Frostschaden-Spezialisierung
-#name Frostschaden-Spezialisierung - 60 (Winterquell)
+#name Frost-Spezialisierung - 60 (Winterspring)
 
 step
     #completewith next
-    .zone Winterspring >> Reist nach Winterquell
+    .zone Winterspring >> Reist nach Winterspring
 step
     .goto Winterspring,59.0,59.0,50 >> Geht nach Süden zum Owlbeast-Lager
 step
@@ -2315,7 +2315,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD/Rogue SoD/Shaman SoD/Hunter SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Natur-Spezialisierung
 #name Natur-Spezialisierung - 56 (Teufelswald)
@@ -2339,7 +2339,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warrior SoD/Rogue SoD/Shaman SoD/Paladin SoD/Priest SoD/Druid SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Streitkolben-Spezialisierung
 #name Streitkolben-Spezialisierung - 60 (Sumpfland)
@@ -2365,7 +2365,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warrior SoD/Warlock SoD/Shaman SoD/Mage SoD/Priest SoD/Druid SoD/Hunter SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Stangenwaffen-Spezialisierung
 #name Stangenwaffen-Spezialisierung - 60 (Azshara)
@@ -2389,7 +2389,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Warlock SoD/Priest SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Schatten-Spezialisierung
 #name Schatten-Spezialisierung - 60 (Verwüstete Lande)
@@ -2413,7 +2413,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD/Warrior SoD/Rogue SoD/Paladin SoD/Mage SoD/Warlock SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Schwert-Spezialisierung
 #name Schwert-Spezialisierung - 60 (Gebirgspass der Totenwinde)
@@ -2439,14 +2439,14 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Hunter SoD/Druid SoD/Shaman SoD/Paladin SoD/Mage SoD/Warlock SoD/Priest SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Meditationsspezialisierung
 #name Meditationsspezialisierung - 30 (Tausend Nadeln)
 
 step
     #completewith next
-    .zone Thousand Needles >> Reist zu den Flimmern Flats in Tausend Nadeln
+    .zone Thousand Needles >> Reist zur Schimmernden Ebene in Tausend Nadeln
     >>Die nächste Flugroute zum Ort ist Gadgetzan
 step
     .goto Thousand Needles,80,77,10 >> Geht in die auf von Euch Karte markierte Hütte
@@ -2463,7 +2463,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Druid SoD/Shaman SoD/Paladin SoD/Mage SoD/Priest SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Läuten
 #title Heilungsspezialisierung
 #name Heilungsspezialisierung - 40 (Arathihochland)
@@ -2472,7 +2472,7 @@ step
     #completewith next
     .zone Arathi Highlands >> Reist zum Arathihochland
 step
-    .goto Arathi Highlands,21.98,79.75,40 >> Begebt euch zur Faldirbucht und folgt dem Pfad zwischen den Bergen und Stromgardes südöstlicher Mauer
+    .goto Arathi Highlands,21.98,79.75,40 >> Geht zur Faldirbucht, folgt dem Weg zwischen den Bergen und der südöstlichen Mauer von Stromgarde.
 step
     .goto Arathi Highlands,35.2,79.1
     >>|cRXP_WARN_Kopf zum Lagerfeuer neben |cRXP_FRIENDLY_Professor Prasseltrop|r, sucht nach einem |cRXP_WARN_grauen Buch|r, das auf einer Kiste neben dem Lagerfeuer liegt. Beute es für die Rune|r

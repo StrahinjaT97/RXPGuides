@@ -34,7 +34,7 @@ step << Warlock
     #hardcore
     .goto Elwynn Forest,52.9,44.3,60,0
     .goto Elwynn Forest,56.7,44.0
-    >>Entrez dans la tente au camp Défias
+    >>Allez dans la tente au Camp Défias
     >>Ouvrez les |cRXP_PICK_Stolen Books|r. Récupérez les |cRXP_LOOT_Powers of the Void|r
     >>|cRXP_WARN_Vous pouvez ramasser les |cRXP_LOOT_Powers of the Void|r en sécurité à l'intérieur de la tente! regardez la vidéo sur la méthode à appliquée|r
     .link https://youtu.be/3qQwsJhAZIk >> Cliquez ici pour un exemple vidéo
@@ -60,7 +60,7 @@ step
 step << Warrior
     .goto Elwynn Forest,46.4,40.3,35,0
     >>Tuez les |cRXP_ENEMY_Young Wolves|r jusqu'à ce que vous puissiez vendre jusqu'à 10+ pièces de cuivre au marchand
-    >>Vous allez apprendre [Cri de guerre] qui augmente votre efficacité de manière considérable dans les premiers niveaux
+    >>Vous allez apprendre [Cri de guerre] qui vous fera aller bien plus vite dans les premiers niveaux
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Brother Danil|r
     .vendor >> Vendez tout ce dont nous n'avez pas besoin
     .target +Brother Danil
@@ -306,7 +306,7 @@ step << Priest/Mage
     .complete 3904,1 --Collect Milly's Harvest (x8)
 step
     .goto Elwynn Forest,57.5,48.2
-    >>Tuez |cRXP_ENEMY_Garrick Padfoot|r. Dépouillez-le pour sa |cRXP_LOOT_Tête|r
+    >>Tuez |cRXP_ENEMY_Garrick Padfoot|r. Dépouillez-le jeu pour sa |cRXP_LOOT_Tête|r
 	.mob Garrick Padfoot
     .complete 6,1 --Collect Garrick's Head (x1)
 step << !Priest !Mage
@@ -531,8 +531,8 @@ step
 step
     #completewith next
     >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Dépouillez-les pour leur |cRXP_LOOT_Candles|r and |cRXP_LOOT_Dust|r
-    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Pierre à aiguiser brute] << Warrior/Rogue
-    >>Si vous ramassez la moindre |cRXP_LOOT_[Rough Stones]|r  transformez-les en [Pierre à aiguiser brute] << Paladin
+    >>Si vous ramassez des |cRXP_LOOT_[Rough Stones]|r transformez-les en [Rough Sharpening Stones] << Warrior/Rogue
+    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Caillou brute] << Paladin
     .complete 60,1 --Kobold Candle (8)
     .complete 47,1 --Gold Dust (10)
     .mob Kobold Tunneler
@@ -558,8 +558,8 @@ step
 step
     #completewith next
     >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Dépouillez-les pour leur |cRXP_LOOT_Candles|r and |cRXP_LOOT_Dust|r
-    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Pierre à aiguiser brute] << Warrior/Rogue
-    >>Si vous ramassez la moindre |cRXP_LOOT_[Rough Stones]|r  transformez-les en [Pierre à aiguiser brute] << Paladin
+    >>Si vous ramassez des |cRXP_LOOT_[Rough Stones]|r transformez-les en [Rough Sharpening Stones] << Warrior/Rogue
+    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Caillou brute] << Paladin
     .complete 60,1 --Kobold Candle (8)
     .complete 47,1 --Gold Dust (10)
     .mob Kobold Tunneler
@@ -591,8 +591,8 @@ step
 step
     #completewith next
     >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Dépouillez-les pour leur |cRXP_LOOT_Candles|r and |cRXP_LOOT_Dust|r
-    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Pierre à aiguiser brute] << Warrior/Rogue
-    >>Si vous ramassez la moindre |cRXP_LOOT_[Rough Stones]|r  transformez-les en [Pierre à aiguiser brute] << Paladin
+    >>Si vous ramassez des |cRXP_LOOT_[Rough Stones]|r transformez-les en [Rough Sharpening Stones] << Warrior/Rogue
+    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Caillou brute] << Paladin
     .complete 60,1 --Kobold Candle (8)
     .complete 47,1 --Gold Dust (10)
     .mob Kobold Tunneler
@@ -606,8 +606,8 @@ step
 step
     #completewith KillGoldtooth
     >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Dépouillez-les pour leur |cRXP_LOOT_Candles|r and |cRXP_LOOT_Dust|r
-    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Pierre à aiguiser brute] << Warrior/Rogue
-    >>Si vous ramassez la moindre |cRXP_LOOT_[Rough Stones]|r  transformez-les en [Pierre à aiguiser brute] << Paladin
+    >>Si vous ramassez des |cRXP_LOOT_[Rough Stones]|r transformez-les en [Rough Sharpening Stones] << Warrior/Rogue
+    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Caillou brute] << Paladin
     .complete 60,1 --Kobold Candle (8)
     .complete 47,1 --Gold Dust (10)
     .mob Kobold Tunneler
@@ -627,8 +627,8 @@ step
 step
     #completewith next
     >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Dépouillez-les pour leur |cRXP_LOOT_Candles|r and |cRXP_LOOT_Dust|r
-    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Pierre à aiguiser brute] << Warrior/Rogue
-    >>Si vous ramassez la moindre |cRXP_LOOT_[Rough Stones]|r  transformez-les en [Pierre à aiguiser brute] << Paladin
+    >>Si vous ramassez des |cRXP_LOOT_[Rough Stones]|r transformez-les en [Rough Sharpening Stones] << Warrior/Rogue
+    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Caillou brute] << Paladin
     .complete 60,1 --Kobold Candle (8)
     .complete 47,1 --Gold Dust (10)
     .mob Kobold Tunneler
@@ -644,15 +644,15 @@ step
     .goto Elwynn Forest,37.71,83.76,25,0
     .goto Elwynn Forest,40.5,82.3
     >>Tuez les |cRXP_ENEMY_Kobold Tunnelers|r et les |cRXP_ENEMY_Kobold Miners|r. Dépouillez-les pour leur |cRXP_LOOT_Candles|r and |cRXP_LOOT_Dust|r
-    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Pierre à aiguiser brute] << Warrior/Rogue
-    >>Si vous ramassez la moindre |cRXP_LOOT_[Rough Stones]|r  transformez-les en [Pierre à aiguiser brute] << Paladin
+    >>Si vous ramassez des |cRXP_LOOT_[Rough Stones]|r transformez-les en [Rough Sharpening Stones] << Warrior/Rogue
+    >>Si vous récupérez les moindres |cRXP_LOOT_[Rough Stones]|r transformez-les en [Caillou brute] << Paladin
     .complete 60,1 --Kobold Candle (8)
     .complete 47,1 --Gold Dust (10)
     .mob Kobold Tunneler
     .mob Kobold Miner
 step << Warrior
     #completewith Goldtooth
-    +Essayez de garder une [Potion de soins mineure] à partir de maintenir, vous en aurez besoin pour le Cadavre de Rolf plus tard
+    +À partir de maintenant, essayez de garder au moins une [Potion de soins mineure] car vous en aurez besoin pour le Cadavre de Rolf plus tard
 step << Warrior/Rogue
     >>N'oubliez de fabriquer des [Pierre à aiguiser brute] si vous ramassez des |cRXP_LOOT_[Rough Stones]|r
     .xp 7+1600 >>Montez votre expérience jusqu'à 1600+/4500xp
@@ -1872,7 +1872,7 @@ step
 .group
     .goto Loch Modan,24.764,18.397
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Mountaineer Stormpike|r
-    .turnin 353 >> Rendez la quête Livraison pour Foudrepique
+    .turnin 353 >> Rendez la quête Livraison pour Stormpike
     .target Mountaineer Stormpike
     .accept 307 >> Acceptez la quête Bas les pattes !
     >>|cRXP_WARN_N'acceptez pas encore la quête La mission de Foudrepique|r
@@ -1880,7 +1880,7 @@ step
 .solo
     .goto Loch Modan,24.764,18.397
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Mountaineer Stormpike|r
-    .turnin 353 >> Rendez la quête Livraison pour Foudrepique
+    .turnin 353 >> Rendez la quête Livraison pour Stormpike
     .target Mountaineer Stormpike
     >>|cRXP_WARN_N'acceptez pas encore la quête La mission de Foudrepique|r
 step
@@ -2250,7 +2250,7 @@ step
     .turnin 1338 >> Rendez la quête La mission de Foudrepique
 step << Rogue
     .goto StormwindClassic,74.65,52.83
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
 step << Warrior
@@ -2279,7 +2279,7 @@ step
     #ah
     .goto Stormwind City,53.612,59.764
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Auctioneer Jaxon|r
-    >>Achetez les objets suivants pour rendre des quêtes plus rapidement à ka Marche de l'Ouest très bientôt
+    >>Achetez les objets suivants pour rendre des quêtes plus rapidement à la Marche de l'Ouest très bientôt
     >>Ceux-ci vont feront gagner du temps comme vous n'aurez pas besoin de chercher des mobs à tuer. Passez cette étape si vous ne voulez pas les acheter
     >>|T133972:0|t[Viande filandreuse de vautour]
     >>|T133884:0|t[Oeil de murloc]

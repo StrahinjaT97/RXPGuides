@@ -49,8 +49,10 @@ RXPFrame.ScrollFrame = ScrollFrame
 RXPFrame.ScrollChild = ScrollChild
 RXPFrame.MenuFrame = MenuFrame
 
-function RXPFrame:UpdateVisuals()
-    if addon.v2:IsGuideWindowEnabled() then
+RXPFrame.UpdateTheme = addon.ui.v2.UpdateTheme
+
+function RXPFrame:UpdateSubTheme()
+    if addon.v2:IsEnabled() then
         addon.v2.events:Trigger("GuideWindowRefresh", "visuals")
         return
     end
@@ -58,13 +60,6 @@ function RXPFrame:UpdateVisuals()
     BottomFrame:ClearBackdrop()
     BottomFrame:SetBackdrop(RXPFrame.backdrop.edge)
     BottomFrame:SetBackdropColor(unpack(addon.colors.background))
-
-    if RXPFrame.activeItemFrame then
-        RXPFrame.activeItemFrame:ClearBackdrop()
-        RXPFrame.activeItemFrame:SetBackdrop(RXPFrame.backdrop.edge)
-        RXPFrame.activeItemFrame:SetBackdropColor(
-            unpack(addon.colors.background))
-    end
 
     GuideName:ClearBackdrop()
     GuideName:SetBackdrop(RXPFrame.backdrop.guideName)
@@ -85,22 +80,24 @@ function addon.ReloadStep()
     addon.SetStep(addon.GetGuideProgress())
 end
 
-function addon.RenderFrame(themeUpdate,isLoading)
-    addon:LoadActiveTheme()
+function addon.NextStep()
+    RXP.SetStep(RXPCData.currentStep + 1)
+end
 
-    -- TODO better handle themes
-    addon.colors = addon.activeTheme
+function addon:UpdateTheme(skipMenu, skipGuideReload)
+    self:LoadActiveTheme()
 
-    --TODO: Add UpdateVisuals function to every frame under enabledFrames
-    for _,frame in pairs(addon.enabledFrames) do
-        if frame.UpdateVisuals then
-            frame:UpdateVisuals(true)
-        end
-    end
-    if not themeUpdate then
+    RXPFrame:UpdateTheme()
+    self.arrowFrame:UpdateTheme()
+    if self.activeItemWindow then self.activeItemWindow:UpdateTheme() end
+    self.UpdateItemFrame()
+    self.targeting:UpdateTheme()
+    if self.tracker then self.tracker:UpdateTheme() end
+
+    if not skipMenu then
         RXPFrame.GenerateMenuTable()
     end
-    if addon.currentGuide and not isLoading then
+    if addon.currentGuide and not skipGuideReload then
         addon:ReloadGuide(true)
     end
 end
@@ -144,7 +141,7 @@ RXPFrame.backdrop.bottom = {
 }
 
 function addon.SetupGuideWindow()
-    if addon.v2:IsGuideWindowEnabled() then return end
+    if addon.v2:IsEnabled() then return end
 
     -- These were in-line, but now rely on settings
 
@@ -351,7 +348,7 @@ function addon.v2:UpdateActiveStepEventWatchers(steps)
 end
 
 local function SetStepFrameAnchor()
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         addon.v2:SetActiveStepsFrameAnchor()
         return
     end
@@ -433,7 +430,7 @@ local stepPos = {}
 
 local lastScrollValue
 function BottomFrame:StepScroll(n)
-    if addon.v2:IsGuideWindowEnabled() then return end
+    if addon.v2:IsEnabled() then return end
 
     local value
     local step = addon.currentGuide.steps[n]
@@ -578,7 +575,7 @@ function addon.RegisterGeneratedSteps()
 
     addon:ScheduleTask(addon.ProcessGeneratedSteps, CheckStepCompletion, true)
     addon.UpdateMap()
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         addon.v2.events:Trigger("GuideStepsChanged")
     end
 end
@@ -737,7 +734,7 @@ function addon.UpdateStepCompletion()
                 step.active = nil
             elseif step.index >= currentStep then
                 step.completed = true
-                if addon.v2:IsGuideWindowEnabled() then
+                if addon.v2:IsEnabled() then
                     addon.v2.events:Trigger("GuideStepsChanged")
                 else
                     RXPFrame.BottomFrame.UpdateFrame(nil, step.index)
@@ -754,6 +751,7 @@ end
 
 function addon.SetStep(n, n2, loopback)
     if type(n) == "table" then n = n2 end
+    if type(n) ~= "number" then return end
     local guide = addon.currentGuide
     if not guide then return end
     local group = guide.group
@@ -823,10 +821,17 @@ function addon.SetStep(n, n2, loopback)
     table.wipe(addon.activeMacros)
     addon.inventoryManager:OpenItems(nil, true)
 
-    local useV2GuideWindow = addon.v2:IsGuideWindowEnabled()
-    if not useV2GuideWindow then
-        ClearFrameData()
+    local useV2GuideWindow = addon.v2:IsEnabled()
+    if useV2GuideWindow then
+        local playerState = addon.v2.state.player[addon.player.name]
+        if playerState and playerState.childContainer then
+            playerState.childContainer:ReleaseChildren()
+            playerState.activeStepItemsByKey = nil
+            playerState.activeStepItems = nil
+        end
         addon.v2:ClearActiveStepEventWatchers()
+    else
+        ClearFrameData()
     end
 
     local level = UnitLevel("player")
@@ -835,25 +840,32 @@ function addon.SetStep(n, n2, loopback)
     for i = 1, n - 1 do
         local step = guide.steps[i]
         if step.sticky then
-            local req = guide.labels[step.requires]
-            if step.requires and req then
-                local requiredSteps = {}
-                req = guide.steps[req]
-                while req and req.requires and not RXPCData.stepSkip[req.index] and
-                    not req.active do
-                    if requiredSteps[req] then
-                        addon.comms.PrettyPrint('ERROR: Step requirement loop at steps %d and %d',
-                              step.index or 0, req.index or 0)
-                        break
+
+            local reqFulfilled = true
+            for requires in string.gmatch(step.requires or "","%s*([^;]+)%s*") do
+                local req = guide.labels[requires]
+                if req then
+                    local requiredSteps = {}
+                    req = guide.steps[req]
+                    while req and req.requires and not RXPCData.stepSkip[req.index] and
+                        not req.active do
+                        if requiredSteps[req] then
+                            addon.comms.PrettyPrint('ERROR: Step requirement loop at steps %d and %d',
+                                step.index or 0, req.index or 0)
+                            break
+                        end
+                        requiredSteps[req] = true
+                        req = guide.steps[guide.labels[req.requires:gmatch("^([^;]+)%s*")]]
                     end
-                    requiredSteps[req] = true
-                    req = guide.steps[guide.labels[req.requires]]
                 end
+                reqFulfilled = reqFulfilled and not (req and
+                                        (req.active or
+                                            (req.sticky and
+                                                not RXPCData.stepSkip[req.index])))
             end
-            step.reqFulfilled = not (req and
-                                    (req.active or
-                                        (req.sticky and
-                                            not RXPCData.stepSkip[req.index])))
+
+            step.reqFulfilled = reqFulfilled
+
             if not RXPCData.stepSkip[i] and step.reqFulfilled and level >=
                 step.level then
                 tinsert(activeSteps, step)
@@ -866,17 +878,27 @@ function addon.SetStep(n, n2, loopback)
 
     local lastTip = addon.currentTip
     local step = guide.steps[n]
-    local req = step.requires and guide.labels[step.requires] and
-                    guide.steps[guide.labels[step.requires]]
+
+    local reqFulfilled = true
+    if step.requires then
+        for requires in string.gmatch(step.requires,"%s*([^;]+)%s*") do
+
+        local req = guide.labels[requires] and
+                        guide.steps[guide.labels[requires]]
+
+            reqFulfilled = reqFulfilled and not (req and #activeSteps > 0 and (req.active or not (req.reqFulfilled)))
+        end
+    end
+
     if step.completed and n < #guide.steps then
         return addon.SetStep(n + 1)
     elseif step and not step.completed and
-        not (req and #activeSteps > 0 and (req.active or not (req.reqFulfilled))) and
+        reqFulfilled and
         level >= step.level then
         step.completed = false
         addon.settings.ReplaceColors(step)
         tinsert(activeSteps, step)
-        if not addon.v2:IsGuideWindowEnabled() then ScrollChild.framePool[n]:SetAlpha(1) end
+        if not addon.v2:IsEnabled() then ScrollChild.framePool[n]:SetAlpha(1) end
         step.active = true
         scrollHeight = n
         if step.tipWindow then
@@ -920,21 +942,6 @@ function addon.SetStep(n, n2, loopback)
 
         for _, step in ipairs(activeSteps) do
             if step.tip then addon.currentTip = step end
-            if step.activeItems then
-                for k, v in pairs(step.activeItems) do
-                    addon.activeItems[k] = v
-                end
-            end
-            if step.activeSpells then
-                for k, v in pairs(step.activeSpells) do
-                    addon.activeSpells[k] = v
-                end
-            end
-            if step.activeMacros then
-                for k, v in pairs(step.activeMacros) do
-                    addon.activeMacros[k] = v
-                end
-            end
             for _, element in ipairs(step.elements or {}) do
                 AddTargets(element.unitscan, stepUnitscan)
                 AddTargets(element.mobs, stepMobs)
@@ -957,6 +964,24 @@ function addon.SetStep(n, n2, loopback)
         end
 
         addon.v2.events:Trigger("UpdateActiveSteps", activeSteps, addon.player.name)
+        -- UpdateActiveSteps binds the directives that populate these tables.
+        for _, step in ipairs(activeSteps) do
+            if step.activeItems then
+                for k, v in pairs(step.activeItems) do
+                    addon.activeItems[k] = v
+                end
+            end
+            if step.activeSpells then
+                for k, v in pairs(step.activeSpells) do
+                    addon.activeSpells[k] = v
+                end
+            end
+            if step.activeMacros then
+                for k, v in pairs(step.activeMacros) do
+                    addon.activeMacros[k] = v
+                end
+            end
+        end
         addon.v2.events:Trigger("GuideStepsChanged")
         addon.UpdateItemFrame()
         addon.updateSteps = true
@@ -989,7 +1014,6 @@ function addon.SetStep(n, n2, loopback)
             -- stepframe:SetBackdropBorderColor(0.1,0.5,0.1)
             stepframe.elements = {}
 
-            -- addon.CreateActiveItemFrame(stepframe)
         end
         if step.tip then
             --stepframe:SetParent(UIParent)
@@ -1225,7 +1249,7 @@ function CurrentStepFrame.UpdateText()
     local guide = addon.currentGuide
     if not guide then return end
 
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         addon.v2.events:Trigger("UpdateActiveSteps", activeSteps, addon.player.name)
         CurrentStepFrame:SetHeight(0)
         CurrentStepFrame:Hide()
@@ -1811,7 +1835,7 @@ end
 
 function addon:LoadGuide(guide, OnLoad)
     addon.loadNextStep = false
-    local useV2GuideWindow = addon.v2:IsGuideWindowEnabled()
+    local useV2GuideWindow = addon.v2:IsEnabled()
     addon.SaveGuideProgress(addon.currentGuide, addon.GetGuideProgress())
 
     if not guide or guide.internal or guide.disabled or not guide.empty and not addon.IsGuideActive(guide) and
@@ -1839,14 +1863,9 @@ function addon:LoadGuide(guide, OnLoad)
         guide.softcore = true
     end
     if guide.hardcore then
-        if not addon.settings.profile.hardcore then
-            addon.settings.profile.hardcore = true
-            addon.RenderFrame(true,true)
-        end
-        --addon.settings.profile.season = 0
+        addon.settings.profile.hardcore = true
     elseif guide.softcore and addon.settings.profile.hardcore then
-            addon.settings.profile.hardcore = false
-            addon.RenderFrame(true,true)
+        addon.settings.profile.hardcore = false
     end
 
     if not useV2GuideWindow and addon.settings.profile.frameHeight then
@@ -1875,24 +1894,11 @@ function addon:LoadGuide(guide, OnLoad)
     table.wipe(addon.stepUpdateList)
     addon.updateTipWindow = false
     addon.currentGuide = nil
-    local renderFrame
-
-    if guide.hardcore and addon.game == "CLASSIC" and not addon.settings.profile.hardcore then
-        addon.settings.profile.hardcore = true
-        renderFrame = true
-    end
-
-    --TODO: add better theme handling
-    if guide.theme and addon:UsesDefaultTheme() then
-        renderFrame = true
-    end
-
-    if renderFrame then
-        addon.RenderFrame()
-    end
 
     addon.currentGuide = addon.ProcessGuideTable(guide)
     guide = addon.currentGuide
+
+    addon:UpdateTheme(true, true)
 
     if #guide.steps == 0 then
         return addon:LoadGuide(addon.emptyGuide)
@@ -1927,20 +1933,10 @@ function addon:LoadGuide(guide, OnLoad)
     RXPCData.currentGuideName = guide.name
     RXPCData.currentGuideGroup = guide.group
 
-    if useV2GuideWindow and addon.v2:IsGuideWindowEnabled() then
+    if useV2GuideWindow then
         local guideWindow = addon.v2:GetGuideWindow()
-
-        if guideWindow then
-            local guideName = addon.GetGuideName(guide) or ""
-            local title = guide.title or guide.subgroup or guideName
-
-            guideWindow.title:SetText(title)
-            guideWindow.subtitle:SetText(not guide.title and guide.subgroup and guideName or "")
-            guideWindow:UpdateResizeBounds(guideWindow.guideSteps.frame:IsShown(), false)
-        end
-    end
-
-    if not useV2GuideWindow then
+        if guideWindow then guideWindow:SetTitle(guide) end
+    else
         local guidename = guide.title or addon.GetGuideName(guide)
 
         if guide.subgroup and not guide.title then
@@ -2137,7 +2133,7 @@ function addon:ReloadGuide(keepStep)
 end
 
 function BottomFrame.UpdateFrame(self, stepn, startFrom, skip)
-    if addon.v2:IsGuideWindowEnabled() then return end
+    if addon.v2:IsEnabled() then return end
 
     local level = UnitLevel("player")
     local currentStep = addon.GetGuideProgress()
@@ -2520,93 +2516,74 @@ function RXPFrame:GenerateMenuTable(menu)
             hasArrow = true,
             menuList = {}
         }
-        item.subgroups = {}
         item.subtable = {}
         local submenuIndex = 0
         local nActive = 0
-        for j, g in ipairs(t.names_) do
-            local guideName = g.name
-            local groupName = g.group
-            local guide = addon.GetGuideTable(groupName, guideName)
-            --if not guide then print(guide,group,guideName) end
-            if IsGuideActive(guide) and not guide.chapter then
-                nActive = nActive + 1
-                if guide.subgroup then
-                    local subgroup = guide.subgroup
-                    local subtable = item.subtable[subgroup]
-                    if not subtable then
-                        local subname = subgroup:gsub("^(%d)-(%d%d?)",
-                                                      addon.affix)
-                        subtable = {
-                            text = SwapNames(subgroup),
-                            notCheckable = 1,
-                            hasArrow = true,
-                            menuList = {},
-                            subweight = 0
-                        }
-                        item.subtable[subname] = subtable
-                        tinsert(item.subgroups, subname)
-                    end
-                    local subitem = {}
-                    subitem.text = SwapNames(addon.GetGuideName(guide))
-                    if guide.disabled then
-                        subitem.isTitle = 1
-                    else
-                        subitem.func = OnClick
-                        subitem.arg1 = guide.group
-                        subitem.arg2 = guideName
-                    end
-                    subitem.notCheckable = 1
-                    subtable.subweight = tonumber(guide.subweight) or subtable.subweight
-                    ProcessChapters(guide,subitem)
-                    tinsert(subtable.menuList, subitem)
+        local guides = addon.GetActiveGuidesInGroup(group)
+        local subgroups = addon.GetGuideSubgroups(guides)
+        for _, guide in ipairs(guides) do
+            local guideName = guide.name
+            nActive = nActive + 1
+            if guide.subgroup then
+                local subgroup = guide.subgroup
+                local subtable = item.subtable[subgroup]
+                if not subtable then
+                    subtable = {
+                        text = SwapNames(subgroup),
+                        notCheckable = 1,
+                        hasArrow = true,
+                        menuList = {}
+                    }
+                    item.subtable[subgroup] = subtable
+                end
+                local subitem = {}
+                subitem.text = SwapNames(addon.GetGuideName(guide))
+                if guide.disabled then
+                    subitem.isTitle = 1
                 else
-                    submenuIndex = submenuIndex + 1
-                    guide.menuIndex = menuIndex
-                    guide.submenuIndex = submenuIndex
-                    local subitem = {}
-                    subitem.text = SwapNames(addon.GetGuideName(guide))
-                    if guide.disabled then
-                        subitem.isTitle = 1
-                    else
-                        subitem.func = OnClick
-                        subitem.arg1 = guide.group
-                        subitem.arg2 = guideName
-                    end
-                    subitem.notCheckable = 1
-                    ProcessChapters(guide,subitem)
-                    tinsert(item.menuList, subitem)
+                    subitem.func = OnClick
+                    subitem.arg1 = guide.group
+                    subitem.arg2 = guideName
                 end
-                if not defaultGuide and guide.group == addon.defaultGroup then
-                    addon.defaultGuide = guideName
-                    defaultGuide = true
+                subitem.notCheckable = 1
+                ProcessChapters(guide,subitem)
+                tinsert(subtable.menuList, subitem)
+            else
+                submenuIndex = submenuIndex + 1
+                guide.menuIndex = menuIndex
+                guide.submenuIndex = submenuIndex
+                local subitem = {}
+                subitem.text = SwapNames(addon.GetGuideName(guide))
+                if guide.disabled then
+                    subitem.isTitle = 1
+                else
+                    subitem.func = OnClick
+                    subitem.arg1 = guide.group
+                    subitem.arg2 = guideName
                 end
-                if not defaultGuideHC and guide.group == addon.defaultGroupHC then
-                    defaultGuideHC = true
-                    addon.defaultGuideHC = guideName
-                end
-                if nActive == 1 then
-                    t.defaultGuide_ = guide.name
-                    t.defaultGroup_ = guide.group
-                end
+                subitem.notCheckable = 1
+                ProcessChapters(guide,subitem)
+                tinsert(item.menuList, subitem)
+            end
+            if not defaultGuide and guide.group == addon.defaultGroup then
+                addon.defaultGuide = guideName
+                defaultGuide = true
+            end
+            if not defaultGuideHC and guide.group == addon.defaultGroupHC then
+                defaultGuideHC = true
+                addon.defaultGuideHC = guideName
+            end
+            if nActive == 1 then
+                t.defaultGuide_ = guide.name
+                t.defaultGroup_ = guide.group
             end
         end
 
-        if #item.subgroups > 0 then
-            table.sort(item.subgroups,function(s1,s2)
-                local w1 = item.subtable[s1].subweight
-                local w2 = item.subtable[s2].subweight
-                if w1 == w2 then
-                    return s1 < s2
-                else
-                    return w1 > w2
-                end
-            end)
-            for i, subgroup in ipairs(item.subgroups) do
-                tinsert(item.menuList, item.subtable[subgroup])
+        if #subgroups > 0 then
+            for _, category in ipairs(subgroups) do
+                tinsert(item.menuList, item.subtable[category.subgroup])
             end
         else
-            item.subgroups = nil
             item.subtable = nil
         end
         if #item.menuList > 0 then
@@ -2691,6 +2668,17 @@ function RXPFrame:GenerateMenuTable(menu)
         end
     })
 
+    if addon.ui.v2.configurator.IsSupportedClient() and not addon.ui.v2.configurator:IsShown() then
+        tinsert(menuList, {
+            text = L("Run Guide Configurator"),
+            notCheckable = 1,
+            func = function()
+                addon:CloseMenu()
+                addon.ui.v2.configurator:Open()
+            end
+        })
+    end
+
     tinsert(menuList, {
         text = L("Import guide"),
         notCheckable = 1,
@@ -2706,7 +2694,7 @@ function RXPFrame:GenerateMenuTable(menu)
                 text = L("Leveling report"),
                 notCheckable = 1,
                 func = function()
-                    addon.tracker:ShowReport(_G.CharacterFrame)
+                    addon.tracker:ShowReport()
                 end
             })
         end
@@ -2757,9 +2745,7 @@ addon.v2.state = {
 }
 
 function addon.v2:IsActivePartyStepsAvailable()
-    return addon.settings.profile.enableBetaFeatures and
-           addon.settings.profile.enableV2ActivePartyStepsFrame and
-           not _G.IsInRaid()
+    return addon.settings.profile.enableV2ActivePartyStepsFrame and not _G.IsInRaid()
 end
 
 function addon.v2:GetActivePartyStepsFrame()
@@ -2839,7 +2825,7 @@ function addon.v2:HasActivePartySteps()
 end
 
 function addon.v2:IsActivePartyStepsFrameHidden()
-    if not addon.settings.profile.enableBetaFeatures or _G.IsInRaid() then
+    if _G.IsInRaid() then
         return false
     end
 
@@ -2974,11 +2960,7 @@ function addon.v2:GetActiveStepsFrame(player)
         return self.state.activePartyStepFrame
     end
 
-    if not addon.settings.profile.enableBetaFeatures then
-        return
-    end
-
-    if player == addon.player.name and not addon.v2:IsGuideWindowEnabled() then
+    if player == addon.player.name and not addon.v2:IsEnabled() then
         return
     end
 
@@ -2995,7 +2977,7 @@ function addon.v2:GetActiveStepsFrame(player)
         childContainer = stepFrame
 
         stepFrame.IsFeatureEnabled = function()
-            return addon.v2:IsGuideWindowEnabled(), false
+            return addon.v2:IsEnabled(), false
         end
     else
         stepFrame = self:GetActivePartyStepsFrame()
@@ -3089,16 +3071,9 @@ function addon.v2:UpdateActiveStepTheme()
     partyFrame:UpdateTheme({
         hideBackground = addon.settings.profile.activePartyStepsV2HideBackground,
         scale = addon.settings.profile.activePartyStepsV2WindowScale,
+        updateChildren = true,
     })
-
-    for player, data in pairs(self.state.player) do
-        if player ~= addon.player.name and data.childContainer and
-            data.childContainer.UpdateTheme then
-            data.childContainer:UpdateTheme({updateChildren = true})
-        end
-    end
-
-    self:RefreshActivePartyTabs()
+    partyFrame:RefreshActiveContent()
 end
 
 -- hiddentext only hides a step in the main guide list; optional steps still
@@ -3342,7 +3317,7 @@ function addon.v2:PlayerActiveStepItemNeedsUpdate(stepItem, step, questId)
 end
 
 function addon.v2:UpdatePlayerActiveStepItem(stepItem, step)
-    stepItem:SetTitle(step.title or fmt(L("Step %d"), step.index))
+    stepItem:SetTitle(step.title or (step.sticky and "" or fmt(L("Step %d"), step.index)))
 
     local elementCount = stepItem:SetElements(step)
 
@@ -3467,11 +3442,6 @@ function addon.v2:RenderActivePartyStepsFrame(steps, player, encodedPayload)
 end
 
 function addon.v2:UpdateActiveStepsFrame(steps, questId)
-    if not addon.settings.profile.enableBetaFeatures then
-        self:ClearActiveStepEventWatchers()
-        return
-    end
-
     local player = addon.player.name
     self.state.player[player] = self.state.player[player] or {}
 
@@ -3497,7 +3467,7 @@ function addon.v2:UpdateActiveStepsFrame(steps, questId)
         end
     end
 
-    if not addon.v2:IsGuideWindowEnabled() then
+    if not addon.v2:IsEnabled() then
         self:ClearActiveStepEventWatchers()
 
         return
@@ -3517,10 +3487,6 @@ function addon.v2:UpdateActiveStepsFrame(steps, questId)
 end
 
 function addon.v2:UpdateActivePartyStepsFrame(encodedPayload, player)
-    if not addon.settings.profile.enableBetaFeatures then
-        return
-    end
-
     if _G.IsInRaid() then
         self:RefreshActivePartyTabs()
         return

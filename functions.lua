@@ -5,8 +5,6 @@ local gameVersion = select(4, GetBuildInfo())
 local fmt, tinsert = string.format,tinsert
 local LoadAddOn = C_AddOns and C_AddOns.LoadAddOn or _G.LoadAddOn
 local IsAddOnLoaded = C_AddOns and C_AddOns.IsAddOnLoaded or _G.IsAddOnLoaded
-local GetItemInfo = C_Item and C_Item.GetItemInfo or _G.GetItemInfo
-local GetItemStats = C_Item and C_Item.GetItemStats or _G.GetItemStats
 local GetSpellTexture = C_Spell and C_Spell.GetSpellTexture or _G.GetSpellTexture
 local GetSpellSubtext = C_Spell and C_Spell.GetSpellSubtext or _G.GetSpellSubtext
 local IsCurrentSpell = C_Spell and C_Spell.IsCurrentSpell or _G.IsCurrentSpell
@@ -15,11 +13,7 @@ local IsPlayerSpell = C_Spell and C_Spell.IsPlayerSpell or _G.IsPlayerSpell
 local GetSpellInfo = C_Spell and C_Spell.GetSpellInfo and addon.GetSpellInfo or _G.GetSpellInfo
 local GetSpellCooldown = addon.GetSpellCooldown
 local UnitName = addon.GetUnitName
-local BANK_CONTAINER = _G.BANK_CONTAINER
-if not BANK_CONTAINER and Enum and Enum.BagIndex then
-    BANK_CONTAINER = Enum.BagIndex.Bank or Enum.BagIndex.CharacterBankTab_1
-end
-if not BANK_CONTAINER and gameVersion < 60000 then BANK_CONTAINER = -1 end
+local BANK_CONTAINER = addon.GetBankContainers()[1]
 
 local GetMerchantItemInfo = function(...)
     local GMII = C_MerchantFrame and C_MerchantFrame.GetItemInfo or _G.GetMerchantItemInfo
@@ -84,8 +78,6 @@ end
 local UnitAura = addon.UnitAura or _G.UnitAura
 local UnitBuff = addon.UnitBuff or _G.UnitBuff
 local UnitDebuff = addon.UnitDebuff or _G.UnitDebuff
-
-local GetItemCount = C_Item and C_Item.GetItemCount or _G.GetItemCount
 
 local function LoremasterEnabled()
     local loremaster
@@ -296,24 +288,21 @@ local _G = _G
 
 local GetNumQuests = C_QuestLog.GetNumQuestLogEntries or
                          _G.GetNumQuestLogEntries
-local GetQuestLogTitle = _G.GetQuestLogTitle
+local GetQuestLogTitle = addon.game ~= "FOREVER" and _G.GetQuestLogTitle
 local GetNumDayEvents = _G.C_Calendar and _G.C_Calendar.GetNumDayEvents
 local GetDayEvent = _G.C_Calendar and _G.C_Calendar.GetDayEvent
 local GetCurrentCalendarTime = _G.C_DateAndTime.GetCurrentCalendarTime
 --local OpenCalendar = _G.C_Calendar and _G.C_Calendar.OpenCalendar
 local GossipSelectOption = _G.SelectGossipOption
 local GossipGetOptions = C_GossipInfo and C_GossipInfo.GetOptions or _G.GetGossipOptions
-local PickupContainerItem = C_Container and C_Container.PickupContainerItem or _G.PickupContainerItem
-local GetContainerNumFreeSlots =  C_Container and C_Container.GetContainerNumFreeSlots or _G.GetContainerNumFreeSlots
-local GetContainerNumSlots =  C_Container and C_Container.GetContainerNumSlots or _G.GetContainerNumSlots
-local GetContainerItemID = C_Container and C_Container.GetContainerItemID or _G.GetContainerItemID
-local GetContainerItemInfo = C_Container and C_Container.GetContainerItemInfo or _G.GetContainerItemInfo
-local GetItemCooldown = addon.GetItemCooldown
 
 addon.recentTurnIn = {}
 addon.recentAccept = {}
 
 function addon.ExpandQuestHeaders()
+    -- Forever exposes quests in collapsed headers through C_QuestLog.
+    if addon.game == "FOREVER" then return end
+
     for i = 1, GetNumQuests() do
         local isCollapsed
         if GetQuestLogTitle then
@@ -402,19 +391,24 @@ local IsQuestTurnedIn = function(id,accountWide)
 end
 --QT = IsQuestTurnedIn
 
-function addon.IsQuestComplete(id)
+function addon.IsQuestComplete(id, questLogIndex)
     if not id then return end
 
     if C_QuestLog.IsComplete then
         return C_QuestLog.IsComplete(id)
-    else
-        addon.ExpandQuestHeaders()
-        for i = 1, GetNumQuests() do
-            local _, _, _, _, _,
-                  isComplete, _, questID = GetQuestLogTitle(i);
-            if questID == id then
-                return isComplete
-            end
+    end
+
+    if not GetQuestLogTitle then return end
+    if questLogIndex then
+        local _, _, _, _, _, isComplete, _, questID = GetQuestLogTitle(questLogIndex)
+        if questID == id then return isComplete end
+    end
+
+    addon.ExpandQuestHeaders()
+    for index = 1, GetNumQuests() do
+        local _, _, _, _, _, isComplete, _, questID = GetQuestLogTitle(index)
+        if questID == id then
+            return isComplete
         end
     end
 end
@@ -535,21 +529,13 @@ function addon.ClearQuestCache()
 
     if not guideQuests then
         guideQuests = {}
-        local id
-
-        for _, step in pairs(guide.steps) do
-            for _, element in pairs(step.elements or {}) do
-                if element.tag == "complete" then
-                    id = element.questId
-
-                    guideQuests[id] = bit.bor(guideQuests[id] or 0,0x1)
-                elseif element.tag == "accept" then
-                    id = element.questId
-
-                    guideQuests[id] = bit.bor(guideQuests[id] or 0,0x2)
-                end
+        addon.ScanGuideQuests(guide, function(tag, id)
+            if tag == "complete" then
+                guideQuests[id] = bit.bor(guideQuests[id] or 0, 0x1)
+            elseif tag == "accept" then
+                guideQuests[id] = bit.bor(guideQuests[id] or 0, 0x2)
             end
-        end
+        end)
 
         guide.questCacheIndex = guideQuests
     end
@@ -888,6 +874,35 @@ function addon.GetQuestObjectives(id, step, useCache)
 end
 
 local NPCNames = {}
+local NPCScanTooltip
+function addon.RetrieveNPCName(id)
+    if type(id) ~= "number" then return end
+
+    local link = string.format("unit:Creature-0-0-0-0-%d", id)
+    local name
+    if _G.C_TooltipInfo and _G.C_TooltipInfo.GetHyperlink then
+        local data = _G.C_TooltipInfo.GetHyperlink(link)
+        local line = data and data.lines and data.lines[1]
+
+        name = line and line.leftText
+    else
+        if not NPCScanTooltip then
+            NPCScanTooltip = _G.CreateFrame("GameTooltip", "RXPGuidesNpcScanTooltip", UIParent, "GameTooltipTemplate")
+        end
+
+        NPCScanTooltip:SetOwner(WorldFrame, "ANCHOR_NONE")
+        NPCScanTooltip:ClearLines()
+        NPCScanTooltip:SetHyperlink(link)
+
+        name = NPCScanTooltip:IsShown() and _G.RXPGuidesNpcScanTooltipTextLeft1:GetText()
+        NPCScanTooltip:Hide()
+    end
+
+    if not name or addon.IsSecretValue(name) then return end
+
+    return name:match("^|c%x%x%x%x%x%x%x%x(.*)|") or name
+end
+
 function addon.GetNpcName(id)
     local npc = NPCNames[id]
 
@@ -896,18 +911,9 @@ function addon.GetNpcName(id)
     elseif type(npc) == "string" then
         return npc
     elseif not npc or GetTime()-npc > 1.5  then
-        GameTooltip:SetOwner(WorldFrame, "ANCHOR_BOTTOMRIGHT")
-        GameTooltip:ClearLines()
-        GameTooltip:SetHyperlink(string.format("unit:Creature-0-0-0-0-%d",id))
-        local name
-        if GameTooltip:IsShown() then
-            name = GameTooltipTextLeft1:GetText()
-            --DevTools_Dump(name)
-            name = name:match("^|c%x%x%x%x%x%x%x%x(.*)|") or name
-            NPCNames[id] = name
-        end
-        GameTooltip:Hide()
+        local name = addon.RetrieveNPCName(id)
         if name then
+            NPCNames[id] = name
             return name
         else
             NPCNames[id] = GetTime()
@@ -926,6 +932,7 @@ function addon.ReplaceNpcIds(textLine,element)
             return id
         end
     end)
+
     if element and not element.step.active then
         return textLine:gsub("::%d+","")
     end
@@ -934,8 +941,12 @@ function addon.ReplaceNpcIds(textLine,element)
         --if addon.player.lang ~= "en" then
             local newName = addon.GetNpcName(tonumber(npcId))
         --end
-        newName = newName or name
-        textLine = textLine:gsub(name.."::%d+",newName)
+
+        if newName then
+            textLine = textLine:gsub(name:gsub("([^%w])", "%%%1").."::%d+",newName)
+        else
+            textLine = textLine:gsub("::"..npcId,"")
+        end
     end
 
     return textLine
@@ -945,7 +956,7 @@ function addon.GetItemName(id)
     id = id or false
     id = tonumber(id)
     if not id then return end
-    local name = GetItemInfo(id)
+    local name = addon.LookupItemName(id)
     if not name then addon.itemQueryList[id] = true end
     return name
 end
@@ -1309,15 +1320,17 @@ function addon.functions.daily(self, text, ...)
 
         local ids = {...}
         local err = #ids == 0
+        local questId
         for i, v in pairs(ids) do
-            local questId = tonumber(v)
-            if questId then
-                ids[i] = GetQuestId(questId)
-                addon.InsertQuestGuide(ids[i],addon.pickUpList)
-            else
+            questId = tonumber(v)
+            questId = questId and GetQuestId(questId)
+            if not questId then
                 err = true
                 break
             end
+
+            ids[i] = questId
+            addon.InsertQuestGuide(questId,addon.pickUpList)
         end
 
         if err then
@@ -1336,6 +1349,8 @@ function addon.functions.daily(self, text, ...)
         return element
     else
         local element = self.element
+        if not (element and element.ids) then return end
+
         if RXPCData.skipDailies and element.tag == "daily" then
             addon.SetElementComplete(self, true)
             return
@@ -1412,6 +1427,7 @@ function addon.functions.turnin(self, ...)
             return
         end
         local id = GetQuestId(element.questId,nil,true)
+        if not id then return end
         local isComplete = IsQuestTurnedIn(id)
 
         if step.active or element.retrieveText then
@@ -1527,15 +1543,17 @@ function addon.functions.dailyturnin(self, text, ...)
 
         local ids = {...}
         local err = #ids == 0
+        local questId
         for i, v in pairs(ids) do
-            local questId = tonumber(v)
-            if questId then
-                ids[i] = GetQuestId(questId)
-                addon.InsertQuestGuide(ids[i],addon.pickUpList)
-            else
+            questId = tonumber(v)
+            questId = questId and GetQuestId(questId)
+            if not questId then
                 err = true
                 break
             end
+
+            ids[i] = questId
+            addon.InsertQuestGuide(questId,addon.pickUpList)
         end
 
         if err then
@@ -1554,6 +1572,8 @@ function addon.functions.dailyturnin(self, text, ...)
     end
 
     local element = self.element
+    if not (element and element.ids) then return end
+
     if RXPCData.skipDailies and element.tag == "dailyturnin" then
         addon.SetElementComplete(self, true)
         return
@@ -1671,14 +1691,14 @@ function addon.UpdateQuestCompletionData(self)
         local quest = db:GetQuest(id)
 
         if quest and quest.ObjectiveData and quest.ObjectiveData[element.obj] then
-            local itemId = quest.ObjectiveData[element.obj].Id
             local questType = quest.ObjectiveData[element.obj].Type
             local validQuest = true
 
             if questType == "item" then
-                addon.GetItemName(itemId)
-                validQuest = select(12, GetItemInfo(itemId)) == 12 and
-                                 select(11, GetItemInfo(itemId)) == 0
+                local itemID = tonumber(quest.ObjectiveData[element.obj].Id)
+                local itemData = addon.GetItemData(itemID)
+                if itemID and not itemData then addon.itemQueryList[itemID] = true end
+                validQuest = itemData and itemData.itemClassID == 12 and itemData.sellPrice == 0
             end
 
             if not IsOnQuest(id) and validQuest then
@@ -1713,6 +1733,9 @@ function addon.UpdateQuestCompletionData(self)
                 element.icon = icon
                 element.tooltip = nil
             end
+        elseif addon.v2:IsEnabled() then
+            element.icon = icon
+            element.tooltip = nil
         end
     else
         element.icon = icon
@@ -3062,16 +3085,17 @@ if objFlags is omitted or set to 0, element will complete if you have the quest 
     local name = addon.GetItemName(id)
     local step = element.step
     local numRequired = element.qty
-    local event,msg = ...
+    local event,msg,arg2,arg3,arg4,arg5 = ...
     local isComplete
 
     if UNIT_QUEST_LOG_CHANGED and event == UNIT_QUEST_LOG_CHANGED and msg ~= "player" then
         return
     end
-    if event == "CHAT_MSG_LOOT" and C_Item and C_Item.GetItemInfo then
+    if event == "CHAT_MSG_LOOT" and C_Item and C_Item.GetItemInfo and arg5 == addon.player.name then
         local lootId = tonumber(msg:match("item:(%d+):"))
         if lootId == id then
-            local itemType = select(6,C_Item.GetItemInfo(lootId))
+            local itemData = addon.GetItemData(lootId)
+            local itemType = itemData and itemData.itemType
 
             if itemType and (itemType == "Quest" or
                itemType == LOOT_JOURNAL_LEGENDARIES_SOURCE_QUEST) then
@@ -3086,19 +3110,14 @@ if objFlags is omitted or set to 0, element will complete if you have the quest 
     end
 
     local function GetCount(itemId)
-        local count = GetItemCount(itemId,element.includeBank)
+        local count = addon.GetItemCount(itemId,element.includeBank)
 
         if count == 0 then
             if C_ToyBox and PlayerHasToy(itemId) and C_ToyBox.IsToyUsable(itemId) then
                 count = count + 1
             end
 
-            for i = 1, _G.INVSLOT_LAST_EQUIPPED do
-                if GetInventoryItemID("player", i) == itemId then
-                    count = count + 1
-                    break
-                end
-            end
+            if addon.HasEquippedItem(itemId) then count = count + 1 end
         end
         if count == 0 and element.collected then
             count = 1
@@ -3179,7 +3198,7 @@ if objFlags is omitted or set to 0, element will complete if you have the quest 
     for itemId in string.gmatch(element.ids,"%d+") do
         local id = tonumber(itemId)
         count = count + GetCount(id)
-        bankCount = bankCount + GetItemCount(id,true)
+        bankCount = bankCount + addon.GetItemCount(id,true)
     end
     if count == 0 and element.ignoreIfNone then
         if element.ignoreBank or bankCount == 0 then
@@ -3281,7 +3300,7 @@ function addon.functions.destroy(self, ...)
         end
         element.itemName = name
 
-        local count = GetItemCount(element.id)
+        local count = addon.GetItemCount(element.id)
 
         if element.rawtext then
             element.tooltipText = addon.icons.collect .. element.rawtext
@@ -3844,113 +3863,32 @@ end
 
 function addon.functions.next(skip, guide, arg1)
     local element
-    --local step
     if type(skip) == "string" then
-        element = {next = arg1, textOnly = true}
-        return element
+        return {next = arg1, textOnly = true}
     elseif type(skip) == "number" then
         return
     elseif type(skip) == "table" and skip.step and skip.element.next then
-        if not skip.step.active then
-            return
-        end
+        if not skip.step.active then return end
         element = skip.element
-        --step = skip.step
     end
 
-    local next
+    local links
     if type(guide) == "table" then
-        next = guide.next
+        links = guide.next
     elseif type(guide) == "string" then
-        next = element and element.next or guide
+        links = element and element.next or guide
         guide = addon.currentGuide
     else
         guide = addon.currentGuide
-        next = element and element.next or guide.next
+        links = element and element.next or (guide and guide.next)
     end
-    --print(guide,next)
 
-    if next then
-        local group
-        if guide then
-            group = guide.group
-        else
-            group = ""
-        end
-        local guideSkip
-        local nextGuide
-        --Different guides can be separated by a semicolon when using #next
-        local n = next
-        for guideName in string.gmatch(n,"%s*([^;]+)%s*") do
-            next = guideName:gsub("^%s*(.+)\\%s*", function(grp)
-                group = grp
-                return ""
-            end)
-            next = next:gsub("^(%d)-(%d%d?)", addon.affix)
-            --print(1,next,guideSkip)
-            guideSkip = addon.GetGuideTable(group, next)
-            if not guideSkip then
-                parentGroup = addon.condenseGroups[group]
-                if parentGroup then
-                    for currentGroup, displayName in pairs(addon.condenseGroups) do
-                        if displayName == parentGroup then
-                            guideSkip = addon.GetGuideTable(currentGroup, next)
-                            if guideSkip then
-                                group = currentGroup
-                                break
-                            end
-                        end
-                    end
-                end
-            end
-            --Iterates through every guide until it finds a valid one
-            --It uses the last one listed in case none of them are valid
-            if guideSkip and addon.IsGuideActive(guideSkip) then
-                nextGuide = guideSkip
-                break
-            end
-        end
-        --print(guideSkip)
-        if addon.game ~= "CLASSIC" then
-            local faction = next:match("Aldor") or next:match("Scryer")
-            if not addon.stepLogic.AldorScryerCheck(faction) then
-                if faction == "Aldor" then
-                    next = next:gsub("Scryer", "Aldor")
-                elseif faction == "Scryer" then
-                    next = next:gsub("Aldor", "Scryer")
-                end
-            end
-        else
-            local era = "(Era)"
-            local som = "(SoM)"
+    local nextGuide, group, name = addon.ResolveNextGuide(guide, links)
+    if not nextGuide then return end
+    if skip == false then return group, name end
 
-            if addon.settings.profile.season == 1 then
-                next = next:gsub(era, som)
-            else
-                next = next:gsub(som, era)
-            end
-        end
-
-        nextGuide = nextGuide or addon.GetGuideTable(group, next)
-        if nextGuide then
-            if (not addon.stepLogic.SeasonCheck(nextGuide)) or
-                (nextGuide.hardcore and not (addon.settings.profile.hardcore) or
-                    nextGuide.softcore and addon.settings.profile.hardcore) then
-                return addon.functions.next(nil, nextGuide)
-            else
-                if skip ~= false then
-                    addon:LoadGuide(nextGuide)
-                    return true
-                else
-                    return group,next
-                end
-            end
-        elseif guideSkip then
-            --Used in case it doesn't find a valid guide after the name substition
-            --Name substitution is deprecated, list multiple guides instead
-            return addon.functions.next(nil, guideSkip)
-        end
-    end
+    addon:LoadGuide(nextGuide)
+    return true
 end
 
 function addon.functions.train(self, ...)
@@ -4779,10 +4717,7 @@ end
 addon.separators.clicknext = addon.separators.link
 
 local function LinkOnClick(self)
-
-    addon.url = self.element.url
-    _G.StaticPopup_Show("RXP_Link")
-    addon.url = nil
+    addon.comms.OpenLink(self.element.url)
 end
 
 function addon.functions.link(self, ...)
@@ -4806,28 +4741,6 @@ function addon.functions.link(self, ...)
         self:SetScript("OnMouseDown", LinkOnClick)
     end
 end
-
-_G.StaticPopupDialogs["RXP_Link"] = {
-    text = L"Press Ctrl+C to copy the URL to your clipboard",
-    hasEditBox = 1,
-    button1 = _G.OKAY,
-    OnShow = function(self)
-        if addon.url then
-            local box = getglobal(self:GetName() .. "EditBox")
-            if box then
-                box:SetWidth(275)
-                box:SetText(addon.url)
-                box:HighlightText()
-                box:SetFocus()
-            end
-        end
-    end,
-
-    EditBoxOnEscapePressed = function(self) self:GetParent():Hide() end,
-    timeout = 0,
-    whileDead = 1,
-    hideOnEscape = 1
-}
 
 function addon.functions.cast(self, text, ...)
     if type(self) == "string" then -- on parse
@@ -5044,11 +4957,11 @@ function addon.functions.blastedLands(self)
 
     if type(self) == "string" then -- on parse
         local element = {}
-        local gizzard = GetItemInfo(8396)
-        local brain = GetItemInfo(8394)
-        local pincer = GetItemInfo(8393)
-        local lung = GetItemInfo(8392)
-        local jowl = GetItemInfo(8391)
+        local gizzard = addon.LookupItemName(8396)
+        local brain = addon.LookupItemName(8394)
+        local pincer = addon.LookupItemName(8393)
+        local lung = addon.LookupItemName(8392)
+        local jowl = addon.LookupItemName(8391)
         element.text =
             format("Collect the following items:\n14 %s\n11 %s\n6 %s\n6 %s\n5 %s",
                               gizzard or L"Vulture Gizzard",
@@ -5066,11 +4979,11 @@ function addon.functions.blastedLands(self)
     local step = self.element.step
 
     local id = {8396, 8394, 8392, 8393, 8391}
-    local gizzard = GetItemInfo(8396)
-    local brain = GetItemInfo(8394)
-    local pincer = GetItemInfo(8393)
-    local lung = GetItemInfo(8392)
-    local jowl = GetItemInfo(8391)
+    local gizzard = addon.LookupItemName(8396)
+    local brain = addon.LookupItemName(8394)
+    local pincer = addon.LookupItemName(8393)
+    local lung = addon.LookupItemName(8392)
+    local jowl = addon.LookupItemName(8391)
     local name = {
         gizzard or L"Vulture Gizzard",
         brain or L"Basilisk Brain",
@@ -5099,7 +5012,7 @@ function addon.functions.blastedLands(self)
     element.text = L("Collect the following items:")
 
     for item, goal in pairs(total) do
-        local itemCount = GetItemCount(id[item])
+        local itemCount = addon.GetItemCount(id[item])
         if goal > 0 then
             if itemCount > goal then itemCount = goal end
             element.text = fmt("%s\n- %s: %d/%d", element.text,
@@ -5148,18 +5061,13 @@ function addon.functions.questitemcount(self,text,itemId,qty,...)
     end
     element.itemName = name
 
-    local count = GetItemCount(id)
+    local count = addon.GetItemCount(id)
     if count == 0 then
         if C_ToyBox and PlayerHasToy(id) and C_ToyBox.IsToyUsable(id) then
             count = count + 1
         end
 
-        for i = 1, _G.INVSLOT_LAST_EQUIPPED do
-            if GetInventoryItemID("player", i) == id then
-                count = count + 1
-                break
-            end
-        end
+        if addon.HasEquippedItem(id) then count = count + 1 end
     end
     local nQuests = 0
     for _,questId in ipairs(element.quests) do
@@ -5189,111 +5097,48 @@ function addon.functions.questitemcount(self,text,itemId,qty,...)
 end
 
 function addon.PutItemInBank(bagContents)
-    if not BANK_CONTAINER then return end
+    if not addon.settings.profile.enableBankAutomation or not BANK_CONTAINER or
+        not addon.IsBankOpen() or not CursorHasItem() then return end
 
-    local _, isBankOpened = GetContainerNumFreeSlots(BANK_CONTAINER);
-    if CursorHasItem() and isBankOpened then
-        local bank = {BANK_CONTAINER}
-        local firstBankTab = Enum and Enum.BagIndex and Enum.BagIndex.CharacterBankTab_1
-        if firstBankTab then
-            local i = 1
-            local tab = firstBankTab
-            while tab do
-                if tab ~= BANK_CONTAINER then tinsert(bank, tab) end
-                i = i + 1
-                tab = Enum.BagIndex["CharacterBankTab_" .. i]
-            end
-        else
-            for i = _G.NUM_BAG_SLOTS + 1, _G.NUM_BAG_SLOTS + _G.NUM_BANKBAGSLOTS do
-                tinsert(bank, i)
-            end
-        end
-
-        if not bagContents then bagContents = {} end
-        for _, bag in ipairs(bank) do
-            if not bagContents[bag] then bagContents[bag] = {} end
-            local slots, bagtype = GetContainerNumFreeSlots(bag)
-            if bagtype == 0 and slots > 0 then
-                for slot = 1, GetContainerNumSlots(bag) do
-                    if not (GetContainerItemInfo(bag, slot) or
-                        bagContents[bag][slot]) then
-                        PickupContainerItem(bag, slot)
-                        bagContents[bag][slot] = true
-                        return
-                    end
-                end
-            end
-        end
-        ClearCursor()
-    end
-
+    if not addon.PutCursorItemInContainer(BANK_CONTAINER, bagContents or {}) then ClearCursor() end
 end
 
 function addon.PutItemInBags(bagContents)
-    if CursorHasItem() then
-        if not bagContents then bagContents = {} end
-        for bag = _G.BACKPACK_CONTAINER, _G.NUM_BAG_FRAMES do
-            if not bagContents[bag] then bagContents[bag] = {} end
-            local slots, bagtype = GetContainerNumFreeSlots(bag)
-            if bagtype == 0 and slots > 0 then
-                for slot = 1, GetContainerNumSlots(bag) do
-                    if not (GetContainerItemInfo(bag, slot) or
-                        bagContents[bag][slot]) then
-                        PickupContainerItem(bag, slot)
-                        bagContents[bag][slot] = true
-                        return
-                    end
-                end
-            end
-        end
-        ClearCursor()
+    if not CursorHasItem() then return end
+
+    bagContents = bagContents or {}
+    for bag = _G.BACKPACK_CONTAINER, _G.NUM_BAG_FRAMES do
+        if addon.PutCursorItemInContainer(bag, bagContents) then return end
     end
+    ClearCursor()
 end
 
 function addon.PutItemInQuiver(bagContents)
-    if CursorHasItem() then
-        if not bagContents then bagContents = {} end
-        for bag = _G.BACKPACK_CONTAINER, _G.NUM_BAG_FRAMES do
-            if not bagContents[bag] then bagContents[bag] = {} end
-            local slots, bagtype = GetContainerNumFreeSlots(bag)
-            if (bagtype == 1 or bagtype == 2) and slots > 0 then
-                for slot = 1, GetContainerNumSlots(bag) do
-                    if not (GetContainerItemInfo(bag, slot) or
-                        bagContents[bag][slot]) then
-                        PickupContainerItem(bag, slot)
-                        bagContents[bag][slot] = true
-                        return
-                    end
-                end
-            end
-        end
-        ClearCursor()
+    if not CursorHasItem() then return end
+
+    bagContents = bagContents or {}
+    for bag = _G.BACKPACK_CONTAINER, _G.NUM_BAG_FRAMES do
+        if addon.PutCursorItemInContainer(bag, bagContents, true) then return end
     end
+    ClearCursor()
 end
 
 function addon.GoThroughBags(itemList, func)
     local bagContents = {}
     for bag = _G.BACKPACK_CONTAINER, _G.NUM_BAG_FRAMES do
-        for slot = 1, GetContainerNumSlots(bag) do
-            local id = GetContainerItemID(bag, slot)
-            if id then
-                local name = GetItemInfo(id)
-                for _, item in ipairs(itemList) do
-                    if item == name or item == id then
-                        func(bag, slot, bagContents)
-                    end
-                end
+        addon.ForEachContainerItem(bag, function(id, bag, slot)
+            local name = addon.LookupItemName(id)
+            for _, item in ipairs(itemList) do
+                if item == name or item == id then func(bag, slot, bagContents) end
             end
-        end
+        end)
     end
-
 end
 
 function addon.DepositItems(itemList)
-    if not BANK_CONTAINER then return end
+    if not addon.settings.profile.enableBankAutomation or not BANK_CONTAINER then return end
 
-    local _, isBankOpened = GetContainerNumFreeSlots(BANK_CONTAINER);
-    if itemList and isBankOpened then
+    if itemList and addon.IsBankOpen() then
         if type(itemList) ~= "table" then itemList = {itemList} end
     else
         return
@@ -5302,7 +5147,7 @@ function addon.DepositItems(itemList)
     local text = ""
     for _, item in ipairs(itemList) do
         local id = tonumber(item) or item
-        local name = GetItemInfo(id) or id
+        local name = addon.LookupItemName(id) or id
         if name then
             if text == "" then
                 text = L("Attempting to deposit") .. ": " .. name
@@ -5314,7 +5159,7 @@ function addon.DepositItems(itemList)
     addon.comms.PrettyPrint(text) -- ok
 
     addon.GoThroughBags(itemList, function(bag, slot, bagContents)
-        PickupContainerItem(bag, slot)
+        addon.PickupContainerItem(bag, slot)
         addon.PutItemInBank(bagContents)
     end)
 end
@@ -5322,8 +5167,7 @@ end
 function addon.IsItemInBags(itemList, reverseLogic)
     if not BANK_CONTAINER then return end
 
-    local _, isBankOpened = GetContainerNumFreeSlots(BANK_CONTAINER);
-    if itemList and isBankOpened then
+    if itemList and addon.IsBankOpen() then
         if type(itemList) ~= "table" then itemList = {itemList} end
     else
         return
@@ -5347,46 +5191,21 @@ end
 function addon.GoThroughBank(itemList, func)
     if not BANK_CONTAINER then return end
 
-    local bank = {BANK_CONTAINER}
-    local firstBankTab = Enum and Enum.BagIndex and Enum.BagIndex.CharacterBankTab_1
-
-    if firstBankTab then
-        local i = 1
-        local tab = Enum.BagIndex["CharacterBankTab_" .. i]
-        while tab do
-            if tab ~= BANK_CONTAINER then tinsert(bank, tab) end
-            i = i + 1
-            tab = Enum.BagIndex["CharacterBankTab_" .. i]
-        end
-    else
-        for i = _G.NUM_BAG_SLOTS + 1, _G.NUM_BAG_SLOTS + _G.NUM_BANKBAGSLOTS do
-            tinsert(bank, i)
-        end
-    end
-
     local bagContents = {}
-
-    for _, bag in pairs(bank) do
-        for slot = 1, GetContainerNumSlots(bag) do
-            local id = GetContainerItemID(bag, slot)
-            if id then
-                local name = GetItemInfo(id)
-                for _, item in ipairs(itemList) do
-                    if item == name or item == id then
-                        func(bag, slot, bagContents)
-                    end
-                end
+    for _, bag in ipairs(addon.GetBankContainers()) do
+        addon.ForEachContainerItem(bag, function(id, bag, slot)
+            local name = addon.LookupItemName(id)
+            for _, item in ipairs(itemList) do
+                if item == name or item == id then func(bag, slot, bagContents) end
             end
-        end
+        end)
     end
-
 end
 
 function addon.WithdrawItems(itemList)
-    if not BANK_CONTAINER then return end
+    if not addon.settings.profile.enableBankAutomation or not BANK_CONTAINER then return end
 
-    local _, isBankOpened = GetContainerNumFreeSlots(BANK_CONTAINER);
-    if itemList and isBankOpened then
+    if itemList and addon.IsBankOpen() then
         if type(itemList) ~= "table" then itemList = {itemList} end
     else
         return
@@ -5395,7 +5214,7 @@ function addon.WithdrawItems(itemList)
     local text = ""
     for _, item in ipairs(itemList) do
         local id = tonumber(item) or item
-        local name = GetItemInfo(id) or id
+        local name = addon.LookupItemName(id) or id
         if name then
             if text == "" then
                 text = L("Attempting to withdraw") .. ": " .. name
@@ -5407,7 +5226,7 @@ function addon.WithdrawItems(itemList)
     addon.comms.PrettyPrint(text) -- ok
 
     addon.GoThroughBank(itemList, function(bag, slot, bagContents)
-        PickupContainerItem(bag, slot)
+        addon.PickupContainerItem(bag, slot)
         addon.PutItemInBags(bagContents)
     end)
 end
@@ -5415,8 +5234,7 @@ end
 function addon.IsItemInBank(itemList, reverseLogic)
     if not BANK_CONTAINER then return end
 
-    local _, isBankOpened = GetContainerNumFreeSlots(BANK_CONTAINER);
-    if itemList and isBankOpened then
+    if itemList and addon.IsBankOpen() then
         if type(itemList) ~= "table" then itemList = {itemList} end
     else
         return
@@ -5547,7 +5365,7 @@ function addon.functions.bronzetube(self, text, rev)
 
     local element = self.element
 
-    local count = GetItemCount(4371)
+    local count = addon.GetItemCount(4371)
     local total = 0
 
     if not (IsQuestTurnedIn(174)) then total = total + 1 end
@@ -5613,7 +5431,7 @@ function addon.functions.buy(self, ...)
     local id = element.id
     local total = element.qty
     if not element.ignoreCurrent then
-        total = total - GetItemCount(id)
+        total = total - addon.GetItemCount(id)
     end
     local objIndex = element.objIndex
     local questId = element.questId
@@ -5646,10 +5464,10 @@ function addon.functions.buy(self, ...)
                     end
 
                     addon.comms.PrettyPrint("Buying " .. name .. " x" .. total) -- ok
-                    local stack = select(8, GetItemInfo(id))
-                    if quantity then
+                    local itemData = addon.GetItemData(id)
+                    if quantity and itemData and itemData.maxStack then
                         while total > 0 do
-                            local purchase = math.min(stack, total)
+                            local purchase = math.min(itemData.maxStack, total)
                             total = total - purchase
                             BuyMerchantItem(i, purchase)
                             element.closeWindow = true
@@ -5687,7 +5505,8 @@ function addon.functions.skipgossip(self, text, ...)
     local currentMap = C_Map.GetBestMapForUnit("player")
     local args = element.args or {}
     local nArgs = #args
-    if nArgs == 0 and addon.arrowFrame:IsShown() and addon.arrowFrame.element.zone ~= currentMap then
+    if nArgs == 0 and addon.arrowFrame:IsShown() and addon.arrowFrame.element and
+       addon.arrowFrame.element.zone ~= currentMap then
         return
     end
     local event = text
@@ -5704,7 +5523,9 @@ function addon.functions.skipgossip(self, text, ...)
         local trainerId,name = addon.SelectGossipType("trainer",true)
         local npcId = addon.GetNpcId()
 
-        if id ~= npcId and trainerId and (GossipGetNumOptions() >= 2 and name and strupper(name):find(strupper(localizedClass))) then
+        name = not addon.IsSecretValue(name) and name and strupper(name) or nil
+
+        if id ~= npcId and trainerId and GossipGetNumOptions() >= 2 and name and name:find(strupper(localizedClass)) then
             --Ignores respec/dualspec prompt
             return
         elseif nArgs == 0 or not id then
@@ -6202,18 +6023,13 @@ function addon.functions.itemcount(self, ...)
     local count = 0
 
     for _,id in ipairs(element.ids) do
-        count = count + GetItemCount(id,element.enableBank)
+        count = count + addon.GetItemCount(id,element.enableBank)
         if count == 0 then
             if C_ToyBox and PlayerHasToy(id) and C_ToyBox.IsToyUsable(id) then
                 count = count + 1
             end
 
-            for i = 1, _G.INVSLOT_LAST_EQUIPPED do
-                if GetInventoryItemID("player", i) == id then
-                    count = count + 1
-                    break
-                end
-            end
+            if addon.HasEquippedItem(id) then count = count + 1 end
         end
     end
     if not ((eq and count == total) or (count * operator > total * operator) or
@@ -6363,13 +6179,13 @@ function addon.functions.cooldown(self, text, cooldownType, id, remaining,
     if cooldownType == "spell" then
         start, duration = GetSpellCooldown(id)
     elseif cooldownType == "item" then
-        start, duration = GetItemCooldown(id)
+        start, duration = addon.GetItemCooldown(id)
     elseif cooldownType == "action" then
         start, duration = GetActionCooldown(id)
     elseif cooldownType == "pet" then
         start, duration = GetPetActionCooldown(id)
     elseif cooldownType == "inventory" then
-        start, duration = GetInventoryItemCooldown("player", id)
+        start, duration = addon.GetEquippedItemCooldown(id)
     end
 
     if addon.IsSecretValue(start) or addon.IsSecretValue(duration)
@@ -6383,7 +6199,8 @@ function addon.functions.cooldown(self, text, cooldownType, id, remaining,
     if class == "SHAMAN" and IsPlayerSpell(556) and id == 6948 and cooldownType ==
         "item" then
         local arStart, arDuration = GetSpellCooldown(556)
-        if not addon.IsSecretValue(arStart) and not addon.IsSecretValue(arDuration) then
+        if arStart and arDuration and not addon.IsSecretValue(arStart) and
+            not addon.IsSecretValue(arDuration) then
             endTime = math.min(endTime, arStart + arDuration)
         end
     end
@@ -6703,7 +6520,7 @@ function addon.functions.ironchain()
     end
 end
 
-function addon.functions.bombdispenser() return GetItemCount(40686) > 0 end
+function addon.functions.bombdispenser() return addon.GetItemCount(40686) > 0 end
 
 function addon.functions.rescue()
     local _,seat
@@ -7079,7 +6896,7 @@ function addon.functions.collecttoy(self, ...)
     local itemID, toyName, icon, isFavorite, hasFanfare = C_ToyBox.GetToyInfo(element.id)
     local isCollected = PlayerHasToy(element.id) and C_ToyBox.IsToyUsable(element.id)
 
-    element.itemName = toyName
+    element.itemName = toyName or addon.GetItemName(element.id) or _G.TOY or L("Toy")
     if not element.textOnly then
         local current = isCollected and "1" or "0"
         if element.rawtext then
@@ -7400,16 +7217,13 @@ function addon.functions.itemStat(self, ...)
         local step = element.step
         if step.active then
             local completed
-            local stats = GetItemStats and
-                          GetItemStats(GetInventoryItemLink("player", element.slot) or "") or {}
+            local stats = addon.GetItemStats(addon.GetEquippedItemLink(element.slot) or "") or {}
             local stat
             if element.stat == "QUALITY" then
-                stat = GetInventoryItemQuality("player", element.slot)
+                stat = addon.GetEquippedItemQuality(element.slot)
             elseif element.stat == "LEVEL" then
-                local itemID = GetInventoryItemID("player", element.slot)
-                if itemID then
-                    _, _, _, stat = GetItemInfo(itemID)
-                end
+                local itemData = addon.GetItemData(addon.GetEquippedItemID(element.slot))
+                stat = itemData and itemData.itemLevel
             else
                 stat = stats[element.stat]
             end
@@ -7944,7 +7758,7 @@ function addon.functions.equip(self, ...)
     local event, target = ...
     if (target == element.slot or event ~= "PLAYER_EQUIPMENT_CHANGED") and step.active then
 
-        local currentItem = GetInventoryItemID('player', element.slot) or false
+        local currentItem = addon.GetEquippedItemID(element.slot) or false
         local isEquipped = currentItem and (not element.id or element.id == currentItem)
         --print(element.slot,element.id,isEquipped)
         if isEquipped == not element.reverse then
@@ -8259,7 +8073,7 @@ function addon.functions.isQuestOffered(self, text, npc, ...)
                 end
             end
             if not match then
-                element.tooltipText = not element.found andL"Step skipped: Quest is not being offered"
+                element.tooltipText = not element.found and L("Step skipped: Quest is not being offered")
                 step.completed = true
                 addon.updateSteps = true
             end
@@ -8420,12 +8234,65 @@ function addon.functions.chromietime(self,text,id)
     end
 end
 
+events.chromieon = {"PLAYER_ENTERING_WORLD", "QUEST_LOG_UPDATE"}
+events.chromieoff = events.chromieon
+
+function addon.functions.chromieon(self, ...)
+    if type(self) == "string" then
+        local element = {}
+
+        local text, skipTo = ...
+        element.text = text
+        element.skipTo = skipTo
+
+        return element
+    end
+
+    if not (C_PlayerInfo and C_PlayerInfo.IsPlayerInChromieTime) then
+        return
+    end
+
+    local element = self.element
+    local step = element.step
+
+    if not step.active then
+        return
+    end
+
+    local inChromieTime = C_PlayerInfo.IsPlayerInChromieTime()
+    if element.reverse then
+        inChromieTime = not inChromieTime
+    end
+
+    if not addon.settings.profile.disableAutoSkip and not inChromieTime and not addon.isHidden then
+        step.completed = true
+
+        addon.updateSteps = true
+        local ref = element.skipTo
+        local guide = addon.currentGuide
+        if ref and guide.labels[ref] then
+            addon.nextStep = guide.labels[ref]
+        end
+    end
+end
+
+function addon.functions.chromieoff(self, ...)
+    if type(self) == "string" then
+        local element = {}
+
+        local text, skipTo = ...
+        element.text = text
+        element.reverse = true
+        element.skipTo = skipTo
+
+        return element
+    end
+
+    return addon.functions.chromieon(self, ...)
+end
+
 
 local function ScrapItems(ids)
-    --PLAYER_INTERACTION_MANAGER_FRAME_SHOW 40
-    local GetContainerNumSlots = C_Container and C_Container.GetContainerNumSlots or _G.GetContainerNumSlots
-    local PickupContainerItem = C_Container and C_Container.PickupContainerItem or _G.PickupContainerItem
-
     C_ScrappingMachineUI.RemoveAllScrapItems()
 
     if type(ids) == "number" then
@@ -8433,23 +8300,18 @@ local function ScrapItems(ids)
     end
 
     local index = 0
-
-    for _,searchItemID in pairs(ids) do
-        searchItemID = tonumber(searchItemID)
+    local searchItemID
+    for _, id in pairs(ids) do
+        searchItemID = tonumber(id)
         if searchItemID then
-            for bagID = _G.BACKPACK_CONTAINER, _G.NUM_BAG_FRAMES do
-                local slots = GetContainerNumSlots(bagID) or 0;
-                for slot = 1, slots do
-                    local itemInfo = C_Container.GetContainerItemInfo(bagID, slot);
-                    if itemInfo and itemInfo.itemID then
-                        --AA = itemInfo
-                        if searchItemID == itemInfo.itemID and not itemInfo.isLocked then
-                            PickupContainerItem(bagID, slot)
-                            C_ScrappingMachineUI.DropPendingScrapItemFromCursor(index)
-                            index = index + 1
-                        end
+            for bag = _G.BACKPACK_CONTAINER, _G.NUM_BAG_FRAMES do
+                addon.ForEachContainerItem(bag, function(itemID, itemBag, slot)
+                    if searchItemID == itemID and not addon.IsContainerItemLocked(itemBag, slot) then
+                        addon.PickupContainerItem(itemBag, slot)
+                        C_ScrappingMachineUI.DropPendingScrapItemFromCursor(index)
+                        index = index + 1
                     end
-                end
+                end)
             end
         end
     end
@@ -8528,11 +8390,7 @@ function addon.functions.totalbagslots(self,text,arg1)
     local element = self.element
     local step = element.step
     if not step.active then return end
-    local total = 0
-    for bag = _G.BACKPACK_CONTAINER, _G.NUM_BAG_FRAMES do
-        local n = GetContainerNumSlots(bag) or 0
-        total = total + n
-    end
+    local total = addon.GetBagSlotCount()
     if total < element.maxslots == element.operator then
         step.completed = true
         addon.updateSteps = true

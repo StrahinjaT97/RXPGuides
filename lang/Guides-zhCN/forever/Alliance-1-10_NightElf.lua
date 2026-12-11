@@ -10,7 +10,7 @@ RXPGuides.RegisterGuide([[
 #name 1-6级 幽影谷
 #displayname 1-7级 幽影谷 << sod
 #version 1
-#group RestedXP 永久向导 A
+#group RestedXP无限服指南（联盟）
 #subgroup 速通指南 1-20级
 --#groupid RXP-SRGCE-A1
 #defaultfor NightElf
@@ -46,7 +46,7 @@ step << Druid
     .mob 草刺野猪幼崽
 step << Druid
     #completewith next
-    +|cRXP_WARN_确保你至少有96铜币价值的垃圾装备|r，你可以把你那把能卖9铜币的法杖也算在内
+    +|cRXP_WARN_确保你至少有1银币2铜币价值的垃圾装备|r，你可以把你那把能卖9铜币的法杖也算在内
 step << !sod/Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_迪兰妮亚·银辉|r 和 |cRXP_FRIENDLY_麦利萨尔·鹿盔|r 对话
     #label GoodProtector
@@ -86,7 +86,7 @@ step << Hunter/Warrior
 step << Hunter/Warrior
     .goto 1438/1,1034.89,10711.58
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_埃沃隆|r 对话
-    .turnin 4495 >> 交任务  好朋友
+    .turnin 4495 >> 交任务 好朋友
     .target 埃沃隆
     .accept 3519 >> 接受任务 需要帮助的朋友
 step << Hunter/Warrior
@@ -110,8 +110,8 @@ step << !Priest !Rogue
     #requires balance1
 	.goto 1438/1,826.03,10328.97
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_管理员伊尔萨莱恩|r 对话
-    .turnin 456,1 >> 交任务 自然的平衡 << Hunter
-    .turnin 456 >> 交任务 自然的平衡 << !Hunter
+    .turnin 456,1 >> 交任务  自然的平衡 << Hunter
+    .turnin 456 >> 交任务  自然的平衡 << !Hunter
     .target 管理员伊尔萨莱恩
     .accept 457 >> 接受任务 自然的平衡
 	.accept 3116 >> 接受任务 简易符记 << Warrior
@@ -121,13 +121,13 @@ step << !Priest !Rogue
 	.accept 3120 >> 接受任务 绿色符记 << Druid
 step << !Hunter !Druid !Warrior
     #completewith next
-    >>在去找埃沃隆的路上击杀 |cRXP_ENEMY_草刺野猪|r
+    >>在前往埃沃隆的路上击杀 |cRXP_ENEMY_草刺野猪|r。你不必现在完成此任务
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob 草刺野猪
 step << !Hunter !Druid !Warrior
     .goto 1438/1,1034.89,10711.58
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_埃沃隆|r 对话
-    .turnin 4495 >> 交任务  好朋友
+    .turnin 4495 >> 交任务 好朋友
     .target 埃沃隆
     .accept 3519 >> 接受任务 需要帮助的朋友
 step << !Hunter !Druid !Warrior
@@ -145,7 +145,8 @@ step << Priest/Rogue
     #requires balance1
 	.goto 1438/1,826.03,10328.97
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_管理员伊尔萨莱恩|r 对话
-    .turnin 456 >> 交任务 自然的平衡
+    .turnin 456 >> 交任务  自然的平衡
+    .accept 457 >> 接受任务 自然的平衡
     .target 管理员伊尔萨莱恩
 	.accept 3119 >> 接受任务 神圣符记 << Priest
 step << Druid
@@ -162,13 +163,13 @@ step << Druid
     .mob 劣魔
 step << Druid
     #completewith next
-    >>在去找埃沃隆的路上击杀 |cRXP_ENEMY_草刺野猪|r
+    >>在前往埃沃隆的路上击杀 |cRXP_ENEMY_草刺野猪|r。你不必现在完成此任务
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob 草刺野猪
 step << Druid
     .goto 1438/1,1034.89,10711.58
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_埃沃隆|r 对话
-    .turnin 4495 >> 交任务  好朋友
+    .turnin 4495 >> 交任务 好朋友
     .target 埃沃隆
     .accept 3519 >> 接受任务 需要帮助的朋友
 step << Druid
@@ -226,14 +227,14 @@ step << Druid
     >>爬上奥达希尔之树
     .target 玛丹特·硬木
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_玛丹特·硬木|r 对话
-	.turnin 3120 >> 交任务 绿色符记
+	.turnin 3120 >> 交任务  绿色符记
 	.train 8921 >>学习 |T136096:0|t[月火术]
 step << Hunter
     .goto 1438/1,871.6,10440.83,25,0
     .goto 1438/1,827.86,10458.51
     >>爬上奥达希尔之树
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_阿亚娜·远途|r 对话
-    .turnin 3117 >> 交任务 风化符记
+    .turnin 3117 >> 交任务  风化符记
     .train 1978 >>训练 毒蛇钉刺
     .target 阿亚娜·远途
 step << Druid
@@ -257,7 +258,7 @@ step
     .mob 树林蜘蛛
 step
     #completewith next
-    >>在去找小劣魔的路上击杀 |cRXP_ENEMY_草刺野猪|r
+    >>在前往格瑞尔的路上击杀 |cRXP_ENEMY_草刺野猪|r。你不必现在完成此任务
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob 草刺野猪
 step << !Druid
@@ -284,7 +285,7 @@ step
     .turnin 97977 >>交任务 自然的呼唤
 step
     #completewith next
-    >>在去找埃沃隆的路上击杀 |cRXP_ENEMY_草刺野猪|r
+    >>在前往埃沃隆的路上击杀 |cRXP_ENEMY_草刺野猪|r。你不必现在完成此任务
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob 草刺野猪
 step
@@ -320,7 +321,7 @@ step << Hunter/Rogue
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<2.05
 step
     #completewith next
-    >>在去找埃沃隆的路上击杀 |cRXP_ENEMY_草刺野猪|r
+    >>在前往埃沃隆的路上击杀 |cRXP_ENEMY_草刺野猪|r。你不必现在完成此任务
     .complete 457,2 --Kill Thistle Boar (x7)
     .mob 草刺野猪
 step
@@ -391,7 +392,7 @@ step << Hunter/Druid
     .goto 1438/1,826.03,10328.97
     .target 管理员伊尔萨莱恩
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_管理员伊尔萨莱恩|r 对话
-    .turnin 457,2 >> 交任务 自然的平衡
+    .turnin 457,2 >> 交任务  自然的平衡
 step
     #requires vial1
     .goto 1438/1,871.6,10440.83,25,0
@@ -433,7 +434,7 @@ step
     .goto 1438/1,826.03,10328.97
     .target 管理员伊尔萨莱恩
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_管理员伊尔萨莱恩|r 对话
-    .turnin 457,2 >> 交任务 自然的平衡
+    .turnin 457,2 >> 交任务  自然的平衡
     .isQuestComplete 457
 step
     .goto 1438/1,700.57,10214.33
@@ -450,7 +451,7 @@ RXPGuides.RegisterGuide([[
 #name 6-11级 泰达希尔
 #displayname 7-13级 泰达希尔 << SoD
 #version 1
-#group RestedXP 永久向导 A
+#group RestedXP无限服指南（联盟）
 #subgroup 速通指南 1-20级
 --#groupid RXP-SRGCE-A1
 #defaultfor NightElf
@@ -491,6 +492,8 @@ step
 step
     .goto 1438/1,882.300,9909.101
     >>在营火旁输入 |cRXP_WARN_/sit|r 表情，|cRXP_WARN_原地坐下保持1分钟|r 来完成目标
+    >>|cRXP_WARN_如果你坐下后没有获得任务奖励，放弃任务再重新接一次！|r
+    .complete 96606,1 --Sit
     .complete 96606,2 --Gain the Boosted Rest buff
 step
     .goto 1438/1,879.700,9907.601
@@ -599,7 +602,7 @@ step << Rogue
 step << Druid
     .goto 1438/1,947.57,9812.38
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_沙洛蒙|r 对话
-    >>|cRXP_BUY_如果你能负担得起（4银79铜），就购买并装备一根|r |T135145:0|t[学徒短杖] |cRXP_BUY_，不能的话就跳过这一步|r
+    >>|cRXP_BUY_购买并装备1把|r |T135145:0|t[学徒短杖]|cRXP_BUY_如果钱够(5银 4铜),如果钱不够跳过此步|r
     .collect 2495,1 --Walking Stick (1)
     .target 沙洛蒙
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<4.20
@@ -613,8 +616,8 @@ step
     .goto 1438/1,982.65,9802.19
     .target 旅店老板凯达米尔
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_旅店老板凯达米尔|r 对话
-    .turnin 2159,2 >> 交任务 多兰纳尔的货物 << Hunter
-    .turnin 2159 >> 交任务 多兰纳尔的货物 << !Hunter
+    .turnin 2159,2 >> 交任务  多兰纳尔的货物 << Hunter
+    .turnin 2159 >> 交任务  多兰纳尔的货物 << !Hunter
     .vendor >>|cRXP_BUY_购买10瓶|T132815:0|t|cRXP_LOOT_冰镇牛奶|r 或者能买多少买多少 << Priest
     .home >> 将你的炉石绑定在多兰纳尔
 step << Hunter
@@ -724,7 +727,7 @@ step
 step
     .goto 1438/1,713.76,9506.90--c:Teldrassil,60.900,68.489
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_德纳兰|r 对话
-    .turnin 918 >> 交任务 林精的种子
+    .turnin 918 >> 交任务  林精的种子
     .target 德纳兰
     .accept 922 >> 接受任务 雷利亚·绿树
     .turnin 919 >> 交任务 林精的新芽
@@ -765,7 +768,7 @@ step
     #label zenn
     .goto 1438/1,440.85,9845.23
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_盖洛拉斯·塔文斯伦|r 对话
-    .turnin 475 >> 交任务 烦恼之风
+    .turnin 475 >> 交任务  烦恼之风
     .target 盖洛拉斯·塔文斯伦
     .accept 476 >> 接受任务 瘤背熊怪的堕落
 step
@@ -829,7 +832,7 @@ step
     .goto 1438/1,965.59,9887.58
     .target 阿斯瑞达斯·熊皮
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_阿斯瑞达斯·熊皮|r 对话
-    .turnin 476 >> 交任务 瘤背熊怪的堕落
+    .turnin 476 >> 交任务  瘤背熊怪的堕落
 step << Priest
     .goto 1438/1,985.45,9905.43
     .target 劳尔娜·晨光
@@ -1279,7 +1282,7 @@ step << Priest/Druid
     .target 塔隆凯·捷根
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|在树顶上与 |cRXP_FRIENDLY_塔隆凯·捷根|r 对话
     .turnin 932 >> 交任务  扭曲的仇恨
-    .turnin 2459 >> 交任务 噬梦者菲罗斯塔
+    .turnin 2459 >> 交任务  噬梦者菲罗斯塔
 step
     #optional
     #completewith Ambushers
@@ -1369,7 +1372,7 @@ step
 step << Druid/Priest
     .goto 1438/1,1864.47,10663.80
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_哨兵阿瑞尼亚·碎云|r 对话
-    .turnin 937 >> 交任务 神谕林地
+    .turnin 937 >> 交任务  神谕林地
     .accept 98392 >> 接受任务 林地潜伏的黑暗
     .target 哨兵阿瑞尼亚·碎云
 step << Druid/Priest
@@ -1406,7 +1409,7 @@ step << Druid/Priest
     .accept 940 >> 接受任务 泰达希尔
 step << Druid/Priest
     #label xp10
-    .xp 10-900 >> 打怪直到还差900点经验达到10级（5600/6500）
+    .xp 10-870 >> 刷怪升级至还差870经验升10级（5630/6500）
 step << Hunter
     #completewith xp10
     #label mist1
@@ -1433,7 +1436,7 @@ step << Hunter
 	#requires harpies
     .goto 1438/1,1863.46,10665.16
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_哨兵阿瑞尼亚·碎云|r 对话
-    .turnin 937 >> 交任务 神谕林地
+    .turnin 937 >> 交任务  神谕林地
     .target 哨兵阿瑞尼亚·碎云
 step << !Rogue
     #softcore
@@ -1558,7 +1561,7 @@ step << !Rogue
     #requires xp10
     .goto 1457/1,2534.29,10085.60
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雷利亚·绿树|r 对话
-    .turnin 922 >> 交任务 雷利亚·绿树
+    .turnin 922 >> 交任务  雷利亚·绿树
     .target 雷利亚·绿树
     .accept 923 >> 接受任务 青苔之瘤
 step << Druid NightElf/Priest NightElf
@@ -1608,7 +1611,7 @@ step << !Rogue
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与楼上的 |cRXP_FRIENDLY_女祭司艾茉拉|r 对话
     .accept 2518 >> 接受任务 月神的泪水
 step << Priest
-    .goto Darnassus,40.0,80.0
+    .goto 1457/1,2515.0296,9673.7323
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与楼上的 |cRXP_FRIENDLY_女祭司阿兰希雅|r 对话
     .accept 5627 >>接受任务 艾露恩之星
     .turnin 5627 >>交任务 艾露恩之星
@@ -1620,7 +1623,7 @@ step << Druid NightElf
 	.zoneskip Moonglade
 step << Druid NightElf
     .goto 1450/1,-2678.76,8019.94
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与楼上的 |cRXP_FRIENDLY_德迪利特·星焰|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_德迪利特·星焰|r 对话
     .turnin 5921 >> 交任务 月光林地
     .target 德迪利特·星焰
     .accept 5929 >> 接受任务 巨熊之灵
@@ -1637,8 +1640,8 @@ step << Druid NightElf
     >>|cRXP_WARN_这样可以让你更快返回|r
 step << Druid NightElf
     .goto 1450/1,-2678.76,8019.94
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与楼上的 |cRXP_FRIENDLY_德迪利特·星焰|r 对话
-    .turnin 5929 >> 交任务 巨熊之灵
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_德迪利特·星焰|r 对话
+    .turnin 5929 >> 交任务  巨熊之灵
     .target 德迪利特·星焰
     .accept 5931 >> 接受任务 返回达纳苏斯
 step
@@ -1669,7 +1672,7 @@ step
     .target 塔隆凯·捷根
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|在树顶上与 |cRXP_FRIENDLY_塔隆凯·捷根|r 对话
     .turnin 932 >> 交任务  扭曲的仇恨
-    .turnin 2459 >> 交任务 噬梦者菲罗斯塔
+    .turnin 2459 >> 交任务  噬梦者菲罗斯塔
 step
     >>击杀 |cRXP_ENEMY_夜刃豹|r。拾取它们的 |cRXP_LOOT_牙齿|r 和 |cRXP_LOOT_毛皮|r
     >>击杀 |cRXP_ENEMY_巨翼枭|r。拾取他们的 |cRXP_LOOT_乱羽|r
@@ -1776,7 +1779,7 @@ step << Hunter
     #requires beast2
     .goto 1438/1,928.83,9812.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6063 >> 交任务 驯服野兽
+    .turnin 6063 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6101 >> 接受任务 驯服野兽
 step
@@ -1894,7 +1897,7 @@ step << Hunter
 step << Hunter
     .goto 1438/1,928.83,9812.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6063 >> 交任务 驯服野兽
+    .turnin 6063 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6101 >> 接受任务 驯服野兽
 step << Hunter
@@ -1922,7 +1925,7 @@ step << !Druid
 step << Hunter
     .goto 1438/1,928.83,9812.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6101 >> 交任务 驯服野兽
+    .turnin 6101 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6102 >> 接受任务 驯服野兽
 step << Hunter
@@ -1934,7 +1937,7 @@ step << Hunter
 step << Hunter
     .goto 1438/1,928.83,9812.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6102 >> 交任务 驯服野兽
+    .turnin 6102 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6103 >> 接受任务 训练野兽
 step << Warrior
@@ -1992,7 +1995,7 @@ step << Rogue
 step << Rogue
     .goto 1457/1,2534.29,10085.60
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雷利亚·绿树|r 对话
-    .turnin 922 >> 交任务 雷利亚·绿树
+    .turnin 922 >> 交任务  雷利亚·绿树
     .target 雷利亚·绿树
     .accept 923 >> 接受任务 青苔之瘤
 step << Rogue
@@ -2040,9 +2043,6 @@ step
     #loop
     .goto 1438/1,1828.600,10964.800
     >>击杀 |cRXP_ENEMY_萨丝拉|r。拾取她的 |cRXP_LOOT_丝囊|r
-    >>|cRXP_ENEMY_萨丝拉|r |cRXP_WARN_可能在3个不同地点刷新，请查看地图以获取推荐路线|r
-    >>|cRXP_WARN_沿河向北前进，先检查最东边的刷新点。在途中完成 |r|T134339:0|t[肿瘤] |cRXP_WARN_任务|r
-    >>|cRXP_WARN_如果她不在河的东侧，则在前往西侧之前完成|r |T134339:0|t[肿瘤]|cRXP_WARN_ 任务|r
     .complete 2518,1 --Collect Silvery Spinnerets (x1)
     .mob 萨丝拉
 step
@@ -2091,7 +2091,7 @@ step
     #label TeldrassilEnd
     .goto 1438/1,1864.47,10663.80
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_哨兵阿瑞尼亚·碎云|r 对话
-    .turnin 937 >> 交任务 神谕林地
+    .turnin 937 >> 交任务  神谕林地
     .accept 98392 >> 接受任务 林地潜伏的黑暗
     .target 哨兵阿瑞尼亚·碎云
 step
@@ -2126,22 +2126,20 @@ step
     >>前去找 |cRXP_FRIENDLY_神谕之树的树皮|r
     .turnin 98398 >> 交任务 神谕之树
     .accept 940 >> 接受任务 泰达希尔
-step
+step << !Warrior --remove warrior tag if they fix the ress sickness
     #softcore
 	#completewith darn << era
     #completewith darnSoD << sod
     .deathskip >>死亡并在达纳苏斯墓地复活
     >>|cRXP_WARN_确保你在河流的西侧，否则可能会走错方向|r << sod
     .target 灵魂医者
-step
-    #hardcore
+step << Warrior --remove warrior tag if they fix the ress sickness
     #completewith next
     .goto 1457/1,2070.42,9979.310
     .zone Darnassus >> 前往达纳苏斯
-step
+step << !Warrior --remove warrior tag if they fix the ress sickness 
     #hardcore
     #completewith next
-    #season 2
     .goto 1457/1,2070.42,9979.310
     .zone Darnassus >> 前往达纳苏斯
 step << !Warrior
@@ -2230,7 +2228,7 @@ step << Hunter
     .goto 1457/1,2511.04,10178.01
     .target 祖卡斯特
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_祖卡斯特|r 对话
-    .turnin 6103 >> 交任务 训练野兽
+    .turnin 6103 >> 交任务  训练野兽
 step << Hunter
     >>|cRXP_WARN_从 |r祖卡斯特|cRXP_FRIENDLY_ 右侧的坡道上去|r
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_西尔瓦莉雅|r 对话
@@ -2267,7 +2265,7 @@ step
     .goto 1457/1,2517.99,9584.25,10,0
     .goto 1457/1,2550.48,9631.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_女祭司艾茉拉|r 对话
-    .turnin 2518 >> 交任务 月神的泪水
+    .turnin 2518 >> 交任务  月神的泪水
     .target 女祭司艾茉拉
     .accept 2520 >> 接受任务 萨丝拉的祭品
 step
@@ -2318,14 +2316,12 @@ step << Hunter
     >>|cRXP_WARN_你需要用它来喂养你的猫头鹰，它们只吃肉类，而黑海岸没有出售肉类的商人|r
     .collect 117,15
     .target 加伊娜
-step << Hunter/Warrior/Priest/Sod Rogue
+step << Hunter/Warrior/Priest
     .goto 1457/1,2329.19,9908.53
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_伊琳尼雅·月火|r 对话
     .skipgossipid 96881
     .train 227 >>学习法杖 << Hunter/Warrior/Priest
-    .train 265 >>学习 弩 << Sod Rogue
     >>如果你的背包里有一个法杖，请装备它 << Hunter
-    >>如果你的背包里有一把弓，就装备它 << Rogue
     .target 伊琳尼雅·月火
 step << Hunter
     #optional

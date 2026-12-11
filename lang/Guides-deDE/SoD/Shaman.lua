@@ -2,21 +2,21 @@ if GetLocale() ~= "deDE" then return end
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
-#name Geschmolzener Schlag - 8 (Mulgore)
-#title Geschmolzener Schlag
+#name Schmelzschlag - 8 (Mulgore)
+#title Schmelzschlag
 #next Lavapeitsche - 10 (Mulgore)
 
 
 step
-    +|cRXP_WARN_Ihr müsst mindestens Stufe 8 sein, um|r |T133816:0|t[Handschuhe prägen - Schmelzschlag] |cRXP_WARN_allein in Mulgore zu erwerben|r
-    >>|cRXP_WARN_Ihr MÜSST mindestens Stufe 3 haben, um das|r |T134918:0|t|cRXP_LOOT_[Schwefliges Symbol]|r
-    >>|cRXP_WARN_Ihr müsst stärker leveln, bevor ihr überhaupt versucht zu erwerben|r |T133816:0|t[Handschuhe prägen - Schmelzschlag]
+    +|cRXP_WARN_Ihr solltet mindestens Stufe 8 sein, um|r |T133816:0|t[Handschuhe prägen - Schmelzschlag] |cRXP_WARN_allein in Mulgore zu erwerben|r
+    >>|cRXP_WARN_Ihr MÜSST mindestens Stufe 3 haben zum Ausrüsten von|r |T134918:0|t|cRXP_LOOT_[Schwefliges Symbol]|r
+    >>|cRXP_WARN_Ihr müsst stärker leveln, bevor ihr überhaupt versucht|r |T133816:0|t[Handschuhe prägen - Schmelzschlag] zu erwerben
     .train 425344,1
     .xp >3,1
 step
-    +|cRXP_WARN_Ihr solltet mindestens Stufe 8 haben, um zu erwerben|r |T133816:0|t[Handschuhe prägen - Schmelzschlag] |cRXP_WARN_in Mulgore allein|r
+    +|cRXP_WARN_Ihr solltet mindestens Stufe 8 sein, um|r |T133816:0|t[Handschuhe prägen - Schmelzschlag] |cRXP_WARN_allein in Mulgore zu erwerben|r
     .train 425344,1
     .xp <3,1
     .xp >8,1
@@ -61,7 +61,7 @@ step
     .goto Mulgore,31.59,48.19,40,0
     .goto Mulgore,33.10,47.69,40,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .collect 206975,1 --Artifact Storage Key (1)
     .mob Bael'dun Digger
     .mob Bael'dun Appraiser
@@ -84,7 +84,7 @@ step
     .goto The Barrens,55.44,27.35,50,0
     .goto The Barrens,54.99,26.79,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Razormane Thornweaver
     .mob Razormane Water Seeker
     .mob Razormane Hunter
@@ -102,7 +102,7 @@ step
     .goto The Barrens,55.09,15.00,50,0
     .goto The Barrens,55.62,14.86,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Hecklefang Hyena
     .mob Savannah Prowler
     .mob Savannah Huntress
@@ -126,7 +126,7 @@ step
     .goto The Barrens,37.33,16.23,50,0
     .goto The Barrens,38.64,17.49,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Witchwing Slayer
     .mob Witchwing Windcaller
     .mob Witchwing Ambusher
@@ -153,7 +153,7 @@ step
     .goto Stonetalon Mountains,69.89,53.54,50,0
     .goto Stonetalon Mountains,70.84,56.97,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Venture Co. Logger
     .mob Venture Co. Deforester
     .mob Venture Co. Operator
@@ -176,7 +176,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Geschmolzener Schlag - 10 (Durotar)
 #title Geschmolzener Schlag
@@ -255,7 +255,7 @@ step
     .goto Durotar,58.41,58.17,50,0
     .goto Durotar,56.21,58.51,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Kul Tiras Sailor
     .mob Kul Tiras Marine
     .itemStat 18,QUALITY,2
@@ -278,7 +278,7 @@ step
     .goto The Barrens,55.44,27.35,50,0
     .goto The Barrens,54.99,26.79,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Razormane Thornweaver
     .mob Razormane Water Seeker
     .mob Razormane Hunter
@@ -296,7 +296,7 @@ step
     .goto The Barrens,55.09,15.00,50,0
     .goto The Barrens,55.62,14.86,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Hecklefang Hyena
     .mob Savannah Prowler
     .mob Savannah Huntress
@@ -320,7 +320,7 @@ step
     .goto The Barrens,37.33,16.23,50,0
     .goto The Barrens,38.64,17.49,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Witchwing Slayer
     .mob Witchwing Windcaller
     .mob Witchwing Ambusher
@@ -347,7 +347,7 @@ step
     .goto Stonetalon Mountains,69.89,53.54,50,0
     .goto Stonetalon Mountains,70.84,56.97,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde mit|r |T136026:0|t[Erdschock] |cRXP_WARN_auf ihnen mindestens einmal. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Effekt zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Venture Co. Logger
     .mob Venture Co. Deforester
     .mob Venture Co. Operator
@@ -371,7 +371,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Lavapeitsche - 10 (Mulgore)
 #title Lavapeitsche
@@ -395,7 +395,7 @@ step
 --XX WIP to here
 step
     #completewith next
-    .zone Thunder Bluff >> Reist nach Donnerfels
+    .zone Thunder Bluff >> Reist nach Thunder Bluff
     .train 410104,1
     .xp <4,1
 step
@@ -463,7 +463,7 @@ step
     .xp <4,1
 step
     #completewith next
-    .zone Thunder Bluff >> Reist nach Donnerfels
+    .zone Thunder Bluff >> Reist nach Thunder Bluff
     .train 410104,1
     .xp <4,1
 --XX Logout skips take you to Bloodhoof, not worth doing
@@ -604,7 +604,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Wasserschild - 20 (Das Brachland)
 #title Wasserschild
@@ -617,12 +617,12 @@ step
     .train 410097,1
     .xp >20,1
 step
-    .zone Orgrimmar >>Reist nach Orgrimmar oder Donnerfels
+    .zone Orgrimmar >>Reist nach Orgrimmar oder Thunder Bluff
     .zoneskip Thunder Bluff
     .train 8050,1
     .xp <20,1
 step
-    .zone Orgrimmar >>Reist nach Orgrimmar oder Donnerfels
+    .zone Orgrimmar >>Reist nach Orgrimmar oder Thunder Bluff
     .zoneskip Thunder Bluff
     .train 8056,1
     .xp <20,1
@@ -767,7 +767,7 @@ step
     .goto The Barrens,37.33,16.23,50,0
     .goto The Barrens,38.64,17.49,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde, denen ihr Schaden mit einem Naturschaden-Zauber (|r|T136026:0|t[Erdschock]|cRXP_WARN_), einem Frostschaden-Zauber (|r|T135849:0|t[Frostschock]|cRXP_WARN_), und einem Feuer-Zauber (|r|T135813:0|t[Flammenschock]|cRXP_WARN_) mindestens einmal zugefügt habt. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Witchwing Slayer
     .mob Witchwing Windcaller
     .mob Witchwing Ambusher
@@ -794,7 +794,7 @@ step
     .goto Stonetalon Mountains,69.89,53.54,50,0
     .goto Stonetalon Mountains,70.84,56.97,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde, denen ihr Schaden mit einem Naturschaden-Zauber (|r|T136026:0|t[Erdschock]|cRXP_WARN_), einem Frostschaden-Zauber (|r|T135849:0|t[Frostschock]|cRXP_WARN_), und einem Feuer-Zauber (|r|T135813:0|t[Flammenschock]|cRXP_WARN_) mindestens einmal zugefügt habt. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Venture Co. Logger
     .mob Venture Co. Deforester
     .mob Venture Co. Operator
@@ -817,7 +817,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Wasserschild - 20 (Silberwald)
 #title Wasserschild
@@ -829,12 +829,12 @@ step
     .train 410097,1
     .xp >20,1
 step
-    .zone Orgrimmar >>Reist nach Orgrimmar oder Donnerfels
+    .zone Orgrimmar >>Reist nach Orgrimmar oder Thunder Bluff
     .zoneskip Thunder Bluff
     .train 8050,1
     .xp <20,1
 step
-    .zone Orgrimmar >>Reist nach Orgrimmar oder Donnerfels
+    .zone Orgrimmar >>Reist nach Orgrimmar oder Thunder Bluff
     .zoneskip Thunder Bluff
     .train 8056,1
     .xp <20,1
@@ -946,7 +946,7 @@ step
     .goto Silverpine Forest,45.81,86.37,50,0
     .goto Silverpine Forest,44.26,84.37,50,0
     .aura 408828 >>|cRXP_WARN_Tötet Feinde, denen ihr Schaden mit einem Naturschaden-Zauber (|r|T136026:0|t[Erdschock]|cRXP_WARN_), einem Frostschaden-Zauber (|r|T135849:0|t[Frostschock]|cRXP_WARN_), und einem Feuer-Zauber (|r|T135813:0|t[Flammenschock]|cRXP_WARN_) mindestens einmal zugefügt habt. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Valdred Moray
     .mob Dalin Forgewright
     .mob Haggard Refugee
@@ -969,7 +969,7 @@ step
     .xp <25,1
 step
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach Vorgebirge des Hügellands
+    .zone Hillsbrad Foothills >>Reist zum Vorgebirge von Hillsbrad
     .train 410095,1
     .xp <25,1
 step
@@ -999,7 +999,7 @@ step
     .xp <25,1
 step
     .goto Orgrimmar,52.77,48.97
-    .subzone 2437 >> Betretet den Flammenschlund in der Kluft der Schatten
+    .subzone 2437 >> Betretet den Ragefireabgrund in der Kluft der Schatten
     .itemStat 18,QUALITY,2
     .train 410095,1
     .xp <25,1
@@ -1023,20 +1023,20 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
-#name Lavaeruption - 25 (Vorgebirge des Hügellands)
+#name Lavaeruption - 25 (Vorgebirge von Hillsbrad)
 #title Lavaeruption
 #next Erdschild - 25 (Azeroth)
 
 
 step
-    +|cRXP_WARN_Ihr solltet mindestens Stufe 25 sein, um|r |T133816:0|t[Handschuhe prägen - Lavaeruption] |cRXP_WARN_im Vorgebirge des Hügellands allein zu erwerben|r
+    +|cRXP_WARN_Ihr solltet mindestens Stufe 25 sein, um|r |T133816:0|t[Handschuhe prägen - Lavaeruption] |cRXP_WARN_allein im Vorgebirge von Hillsbrad zu erwerben|r
     .train 410095,1
     .xp >25,1
 step
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach Vorgebirge des Hügellands
+    .zone Hillsbrad Foothills >>Reist zum Vorgebirge von Hillsbrad
     .train 410095,1
 step
     #loop
@@ -1062,7 +1062,7 @@ step
     .train 410095,1
 step
     .goto Orgrimmar,52.77,48.97
-    .subzone 2437 >> Betretet den Flammenschlund in der Kluft der Schatten
+    .subzone 2437 >> Betretet den Ragefireabgrund in der Kluft der Schatten
     .itemStat 18,QUALITY,2
     .train 410095,1
 step
@@ -1083,7 +1083,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Überladung - 3 (Durotar)
 #title Überladung
@@ -1246,7 +1246,7 @@ step << !Tauren skip
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Überladung - 3 (Mulgore)
 #title Überladung
@@ -1322,7 +1322,7 @@ step << Tauren skip
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Schildmeisterschaft - 6 (Durotar)
 #title Schildmeisterschaft
@@ -1379,7 +1379,7 @@ step
     .goto Durotar,58.41,58.17,50,0
     .goto Durotar,56.21,58.51,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Kul Tiras Sailor
     .mob Kul Tiras Marine
     .itemStat 18,QUALITY,2
@@ -1402,7 +1402,7 @@ step
     .goto The Barrens,55.44,27.35,50,0
     .goto The Barrens,54.99,26.79,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Razormane Thornweaver
     .mob Razormane Water Seeker
     .mob Razormane Hunter
@@ -1420,7 +1420,7 @@ step
     .goto The Barrens,55.09,15.00,50,0
     .goto The Barrens,55.62,14.86,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Hecklefang Hyena
     .mob Savannah Prowler
     .mob Savannah Huntress
@@ -1444,7 +1444,7 @@ step
     .goto The Barrens,37.33,16.23,50,0
     .goto The Barrens,38.64,17.49,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Witchwing Slayer
     .mob Witchwing Windcaller
     .mob Witchwing Ambusher
@@ -1471,7 +1471,7 @@ step
     .goto Stonetalon Mountains,69.89,53.54,50,0
     .goto Stonetalon Mountains,70.84,56.97,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Venture Co. Logger
     .mob Venture Co. Deforester
     .mob Venture Co. Operator
@@ -1495,11 +1495,11 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Schildmeisterschaft - 6 (Mulgore)
 #title Schildmeisterschaft
-#next Geschmolzener Schlag - 8 (Mulgore)
+#next Schmelzschlag - 8 (Mulgore)
 
 
     --Rune of Shield Mastery
@@ -1572,7 +1572,7 @@ step
     .goto Mulgore,53.40,65.49,30,0
     .goto Mulgore,53.19,66.51,30,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Venture Co. Hireling
     .mob Venture Co. Laborer
     .itemStat 18,QUALITY,2
@@ -1589,7 +1589,7 @@ step
     .goto Mulgore,62.85,45.30,30,0
     .goto Mulgore,64.87,43.32,30,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Venture Co. Worker
     .mob Venture Co. Supervisor
     .itemStat 18,QUALITY,2
@@ -1612,7 +1612,7 @@ step
     .goto The Barrens,55.44,27.35,50,0
     .goto The Barrens,54.99,26.79,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Razormane Thornweaver
     .mob Razormane Water Seeker
     .mob Razormane Hunter
@@ -1630,7 +1630,7 @@ step
     .goto The Barrens,55.09,15.00,50,0
     .goto The Barrens,55.62,14.86,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Hecklefang Hyena
     .mob Savannah Prowler
     .mob Savannah Huntress
@@ -1654,7 +1654,7 @@ step
     .goto The Barrens,37.33,16.23,50,0
     .goto The Barrens,38.64,17.49,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Witchwing Slayer
     .mob Witchwing Windcaller
     .mob Witchwing Ambusher
@@ -1681,7 +1681,7 @@ step
     .goto Stonetalon Mountains,69.89,53.54,50,0
     .goto Stonetalon Mountains,70.84,56.97,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zur niedrigen Gesundheit an, wirkt|r |T136048:0|t[Blitzschlag] |cRXP_WARN_auf sie, um sie zu töten. Macht dies 10 Mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Venture Co. Logger
     .mob Venture Co. Deforester
     .mob Venture Co. Operator
@@ -1705,7 +1705,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Führung der Ahnen - 6 (Durotar)
 #title Führung der Ahnen
@@ -1758,7 +1758,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Führung der Ahnen - 10 (Mulgore)
 #title Führung der Ahnen
@@ -1833,7 +1833,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Weg der Erde - 12 (Das Brachland)
 #title Weg der Erde
@@ -1848,7 +1848,7 @@ step
     .train 410107,1
     .xp >12,1
 step
-    .zone Orgrimmar >>Reist nach Orgrimmar oder Donnerfels
+    .zone Orgrimmar >>Reist nach Orgrimmar oder Thunder Bluff
     .zoneskip Thunder Bluff
     .train 370,1
     .xp <12,1
@@ -1917,7 +1917,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Weg der Erde - 14 (Silberwald)
 #title Weg der Erde
@@ -1981,11 +1981,11 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Großer Geisterwolf - 25 (Steinkrallengebirge)
 #title Großer Geisterwolf
-#next Beidhändigkeitsspezialisierung - 25 (Ratschet)
+#next Beidhändigkeitsspezialisierung - 25 (Ratchet)
 
 
 step
@@ -2021,7 +2021,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Erdschild - 25 (Azeroth)
 #title Erdschild
@@ -2030,11 +2030,11 @@ RXPGuides.RegisterGuide([[
 
 
 step
-    +|cRXP_WARN_Ihr MÜSST mindestens Stufe 25 sein, um zu erwerben|r |T134596:0|t[Hosen prägen - Erdschild] |cRXP_WARN_da es die Stufenvoraussetzung ist für das Betreten von Die Tiefschwarze Grotte|r
+    +|cRXP_WARN_Ihr MÜSST mindestens Stufe 25 sein, um|r |T134596:0|t[Hosen prägen - Erdschild] zu erwerben, |cRXP_WARN_da es die Stufenvoraussetzung zum Betreten der Blackfathom-Tiefe ist|r
     .train 410101,1
     .xp >25,1
 step
-    .zone Orgrimmar >>Reist nach Orgrimmar oder Donnerfels
+    .zone Orgrimmar >>Reist nach Orgrimmar oder Thunder Bluff
     .zoneskip Thunder Bluff
     .train 410101,1
     .xp <25,1
@@ -2100,12 +2100,12 @@ step
 step
     #completewith next
     .goto Kalimdor,44.36,34.86
-    >>|cRXP_WARN_Tretet einer neuen (0/7) Raid-Gruppe (10-Mann) für Die Tiefschwarze Grotte bei, oder erstellt sie|r
-    .subzone 2797,2 >> Macht euren Weg zur Tiefschwarzen Grotte. Betretet sie
+    >>|cRXP_WARN_Tretet einer neuen (0/7) Raid-Gruppe (10-Mann) für die Blackfathom-Tiefe bei, oder erstellt sie|r
+    .subzone 2797,2 >> Reist zum Blackfathom-Tiefe-Instanzportal und betretet es
     .train 410101,1
     .xp <25,1
 step
-    >>Tötet |cRXP_ENEMY_Baron Aquanis|r in Die Tiefschwarze Grotte. Plündert ihn für das |T136222:0|t|cRXP_LOOT_[Strange Wasserkugel]|r
+    >>Tötet |cRXP_ENEMY_Baron Aquanis|r in der Blackfathom-Tiefe. Plündert ihn für die |T136222:0|t|cRXP_LOOT_[Seltsame Wasserkugel]|r
     .collect 211454,1 --Strange Water Globe (SoD) (1)
     .mob Baron Aquanis
     .train 410101,1
@@ -2119,7 +2119,7 @@ step
     .xp <25,1
 step
     #completewith Baron
-    >>|cRXP_WARN_Beendet den Raid wenn ihr wollt, dann verlasst Die Tiefschwarze Grotte|r
+    >>|cRXP_WARN_Beendet den Raid wenn ihr wollt, dann verlasst die Blackfathom-Tiefe|r
     .zone Ashenvale >> Reist nach Eschental
     .zoneskip 221,1
     .train 410101,1
@@ -2338,7 +2338,7 @@ step << skip
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Feuernova - 35 (Azeroth)
 #title Feuernova
@@ -2397,7 +2397,7 @@ step
     .target Zor Lonetree
 step
     #completewith next
-    .zone Thunder Bluff >>Reist nach |cFFfa9602Donnerfels|r
+    .zone Thunder Bluff >>Reist nach |cFFfa9602Thunder Bluff|r
 step
     .goto Thunder Bluff,78.61,28.55
     .gossip 5769 >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Erzdruide Hamuul Runentotem|r und wählt die Dialogoption
@@ -2421,7 +2421,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Waffe des Mahlstroms - 40 (Azeroth)
 #title Waffe des Mahlstroms
@@ -2437,7 +2437,7 @@ step
     .goto The Barrens,43.46,90.18,0
     .goto The Barrens,43.46,90.18,40,0
     .goto 1414,50.877,70.339
-    .subzone 491,2 >> Kral der Klingenhauer betreten
+    .subzone 491,2 >> Betretet den Kral von Razorfen
 step
     .train 410100,1
     >>Tötet |cRXP_ENEMY_Charlga Klingenflanke|r. Plündert ihn für den |T134944:0|t|cRXP_LOOT_Zerfleddertes Notizbuch|r. Benutzt es um die Quest anzunehmen
@@ -2466,7 +2466,7 @@ step
 step
     .train 410100,1
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach |cFFfa9602Vorgebirge des Hügellands|r
+    .zone Hillsbrad Foothills >>Reist zum |cFFfa9602Vorgebirge von Hillsbrad|r
 step
     .train 410100,1
     .goto Alterac Mountains,80.499,66.923
@@ -2543,7 +2543,7 @@ step
 step
     .train 410100,1
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach |cFFfa9602Vorgebirge des Hügellands|r
+    .zone Hillsbrad Foothills >>Reist zum |cFFfa9602Vorgebirge von Hillsbrad|r
 step
     .train 410100,1
     .goto Alterac Mountains,80.499,66.923
@@ -2592,7 +2592,7 @@ step
 step
     .train 410100,1
     #completewith next
-    .zone Hillsbrad Foothills >>Reist nach |cFFfa9602Vorgebirge des Hügellands|r
+    .zone Hillsbrad Foothills >>Reist zum |cFFfa9602Vorgebirge von Hillsbrad|r
 step
     .train 410100,1
     .goto Alterac Mountains,80.499,66.923
@@ -2606,7 +2606,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Kraftwoge - 30 (Arathihochland)
 #title Kraftwoge
@@ -2649,7 +2649,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #title Täuschtotem
 #name Täuschtotem - 27 (Tausend Nadeln)
@@ -2709,7 +2709,7 @@ step
     .goto Thousand Needles,32.60,27.51,20,0
     .goto Thousand Needles,34.87,31.76,20,0
     .goto Thousand Needles,34.15,35.77,20,0
-    .goto Thousand Needles,33.32,36.24,20 >> Reisen up Der Düsterwolkengipfel
+    .goto Thousand Needles,33.32,36.24,20 >> Reisen zum Düsterwolkengipfel
 step
     .train 425882,1
     .goto Thousand Needles,39.44,41.98
@@ -2729,7 +2729,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #title Geist des Alphas
 #name Geist des Alphas - 27 (Tausend Nadeln)
@@ -2757,7 +2757,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #title Rollender Donner
 #name Rollender Donner - 41 (Tanaris)
@@ -2788,7 +2788,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #title Elektroschock
 #name Elektroschock - 44 (Feralas)
@@ -2827,7 +2827,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #title Flutwellen
 #name Flutwellen - 42 (Feralas)
@@ -2859,7 +2859,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Armschienen
 #title Flutwellen
 #name Flutwellen - 45 (Azeroth)
@@ -3098,7 +3098,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #title Sturm, Erde und Feuer
 #name Sturm, Erde, und Feuerschaden - 52 (Teufelswald)
@@ -3110,7 +3110,7 @@ step
 step
     .goto Felwood,62.4,9.0
     .train 440634,1
-    >>Tötet |cRXP_ENEMY_Deadwood Shamans|r, |cRXP_ENEMY_Deadwood Avengers|r und |cRXP_ENEMY_Deadwood Den Watchers|r. Plündert sie für |T134918:0|t[|cRXP_LOOT_Voltaic Symbol|r]
+    >>Tötet |cRXP_ENEMY_Schamanen der Totenwaldfelle|r, |cRXP_ENEMY_Rächer der Totenwaldfelle|r und |cRXP_ENEMY_Höhlenbehüter der Totenwaldfelle|r. Plündert sie für |T134918:0|t[|cRXP_LOOT_Voltaische Ikone|r]
     .goto Feralas,76.6,48.0
     .collect 225838,1
     .mob Deadwood Shaman
@@ -3133,7 +3133,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #title Kohärenz
 #name Kohärenz - 55 (Brennende Steppe)
@@ -3177,15 +3177,15 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Shaman SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #title Wildgeist
-#name Wildgeist - 60 (Winterquell)
+#name Wildgeist - 60 (Winterspring)
 
 step
     .train 440630,1
     #completewith next
-    .zone Winterspring >>Reist nach Winterquell
+    .zone Winterspring >>Reist nach Winterspring
     >>|cRXP_WARN_Hinweis: Ihr müsst einen Elite auf Stufe 60 töten. Erwägt, einen Freund mitzubringen|r
 step
     #completewith next

@@ -1830,7 +1830,7 @@ step << Hunter
 step << Hunter
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6061 >>交任务 驯服野兽
+    .turnin 6061 >>交任务  驯服野兽
     .accept 6087 >>接受任务 驯服野兽
     .target 雅文·刺鬃
 step << Hunter
@@ -1846,7 +1846,7 @@ step << Hunter
 step << Hunter
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6087 >>交任务 驯服野兽
+    .turnin 6087 >>交任务  驯服野兽
     .accept 6088 >>接受任务 驯服野兽
     .target 雅文·刺鬃
 step << Hunter
@@ -1862,7 +1862,7 @@ step << Hunter
 step << Hunter
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6088 >>交任务 驯服野兽
+    .turnin 6088 >>交任务  驯服野兽
     .accept 6089 >>接受任务 训练野兽
     .target 雅文·刺鬃
 step
@@ -2008,7 +2008,7 @@ step << Druid
 step << Druid
     .goto Moonglade,56.21,30.64
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_德迪利特|r 对话
-    .turnin 5930 >>交任务 巨熊之灵
+    .turnin 5930 >>交任务  巨熊之灵
     .accept 5932 >>接受任务 返回雷霆崖
     .target 德迪利特·星焰
 step << Druid
@@ -2118,14 +2118,14 @@ step
     .goto The Barrens,52.26,31.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图加|r 对话
     .turnin 870 >>交任务  遗忘之池
-    .accept 877 >>接受任务死水绿洲
+    .accept 877 >>接受任务 死水绿洲
     .target 图加·符文图腾
     .isQuestComplete 870
 step
     #optional
     .goto The Barrens,52.26,31.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图加|r 对话
-    .accept 877 >>接受任务死水绿洲
+    .accept 877 >>接受任务 死水绿洲
     .target 图加·符文图腾
     .isQuestTurnedIn 877
 step
@@ -2195,7 +2195,7 @@ step << Hunter
 step << Hunter
 	.goto Thunder Bluff,57.4,89.4
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_浩特|r 对话
-	.turnin 6089 >> 交任务 训练野兽
+	.turnin 6089 >> 交任务  训练野兽
     .target Holt Thunderhorn
 step << Hunter
     .goto Thunder Bluff,54.08,84.08
@@ -2238,7 +2238,7 @@ step
     #label CauldronStirrer
     .goto Thunder Bluff,22.82,20.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_药剂师扎玛|r 对话
-    .turnin 853 >>交任务药剂师扎玛
+    .turnin 853 >>交任务 药剂师扎玛
     .target 药剂师扎玛
     .isOnQuest 853
 step
@@ -2850,7 +2850,7 @@ step
 step
     .goto The Barrens,51.44,30.15
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赫布瑞姆|r 对话
-    .accept 1492 >>接受任务码头管理员迪兹维格
+    .accept 1492 >>接受任务 码头主管迪兹维格
     .target 药剂师赫布瑞姆
 step
     .goto The Barrens,51.50,30.87
@@ -3011,7 +3011,7 @@ step
     .train 410111 >> 使用 |T134419:0|t[|cRXP_FRIENDLY_杀戮命令符文|r] 来训练 |T236174:0|t[夺命射击] << Hunter
     .train 410121 >> 使用 |T134419:0|t[|cRXP_FRIENDLY_奇美拉符文|r] 来学习 |T236176:0|t[奇美拉射击] << Hunter
     .train 409580 >> 使用 |T133739:0|t[|cRXP_FRIENDLY_论述：雄狮之心|r] 来学习 |T132185:0|t[雄狮之心] << Hunter
-    .train 415423 >> 使用 |T133739:0|t[论述：蝰蛇守护|cRXP_FRIENDLY_] 来学习 |T132160:0|t[蝰蛇守护]|r] << Hunter
+    .train 415423 >> Use the |T133739:0|t[|cRXP_FRIENDLY_Treatise on Aspect of the Viper|r] to train |T132160:0|t[Heart of the Viper] << Hunter
     .train 424718 >> 使用 |T134419:0|t[|cRXP_FRIENDLY_星辰符文|r] 来训练 |T135730:0|t[星涌术] << Druid
     .train 416044 >> 使用 |T134419:0|t[|cRXP_FRIENDLY_日灼符文|r] 来训练 |T236216:0|t[阳炎术] << Druid
     .train 439770 >> 使用 |T134419:0|t[|cRXP_FRIENDLY_坠落星辰符文|r] 来训练 |T236168:0|t[星辰坠落] << Druid
@@ -4355,7 +4355,7 @@ step << Hunter
     #optional
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6061 >>交任务 驯服野兽
+    .turnin 6061 >>交任务  驯服野兽
     .accept 6087 >>接受任务 驯服野兽
     .target 雅文·刺鬃
     .isQuestComplete 6061
@@ -4382,7 +4382,7 @@ step << Hunter
     #optional
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6087 >>交任务 驯服野兽
+    .turnin 6087 >>交任务  驯服野兽
     .accept 6088 >>接受任务 驯服野兽
     .target 雅文·刺鬃
     .isQuestTurnedIn 6061
@@ -4402,7 +4402,7 @@ step << Hunter
     #optional
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6088 >>交任务 驯服野兽
+    .turnin 6088 >>交任务  驯服野兽
     .accept 6089 >>接受任务 训练野兽
     .target 雅文·刺鬃
     .isQuestTurnedIn 6061
@@ -4632,7 +4632,7 @@ step << Druid
 step << Druid
     .goto Moonglade,56.21,30.64
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_德迪利特|r 对话
-    .turnin 5930 >>交任务 巨熊之灵
+    .turnin 5930 >>交任务  巨熊之灵
     .accept 5932 >>接受任务 返回雷霆崖
     .target 德迪利特·星焰
     .isQuestTurnedIn 5922
@@ -4662,7 +4662,7 @@ step << Druid
 step << Hunter
 	.goto Thunder Bluff,57.4,89.4
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_浩特|r 对话
-	.turnin 6089 >> 交任务 训练野兽
+	.turnin 6089 >> 交任务  训练野兽
     .target Holt Thunderhorn
     .isOnQuest 6089
 step << Hunter
@@ -5059,7 +5059,7 @@ step << Hunter
 step << Hunter
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6061 >>交任务 驯服野兽
+    .turnin 6061 >>交任务  驯服野兽
     .accept 6087 >>接受任务 驯服野兽
     .target 雅文·刺鬃
 step << Hunter
@@ -5075,7 +5075,7 @@ step << Hunter
 step << Hunter
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6087 >>交任务 驯服野兽
+    .turnin 6087 >>交任务  驯服野兽
     .accept 6088 >>接受任务 驯服野兽
     .target 雅文·刺鬃
 step << Hunter
@@ -5091,7 +5091,7 @@ step << Hunter
 step << Hunter
     .goto Mulgore,47.81,55.69
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_雅文|r 对话
-    .turnin 6088 >>交任务 驯服野兽
+    .turnin 6088 >>交任务  驯服野兽
     .accept 6089 >>接受任务 训练野兽
     .target 雅文·刺鬃
 step
@@ -5356,7 +5356,7 @@ step << Druid
 step << Druid
     .goto Moonglade,56.21,30.64
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_德迪利特|r 对话
-    .turnin 5930 >>交任务 巨熊之灵
+    .turnin 5930 >>交任务  巨熊之灵
     .accept 5932 >>接受任务 返回雷霆崖
     .target 德迪利特·星焰
 step << Druid
@@ -5437,7 +5437,7 @@ step
     .goto The Barrens,51.44,30.15
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赫布瑞姆|r 对话
     .accept 848 >>接受任务菌类孢子
-    .accept 1492 >>接受任务码头管理员迪兹维格
+    .accept 1492 >>接受任务 码头主管迪兹维格
     .target 药剂师赫布瑞姆
 step
     #xprate <2.1
@@ -5478,7 +5478,7 @@ step
     .goto The Barrens,52.26,31.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图加|r 对话
     .turnin 870 >>交任务  遗忘之池
-    .accept 877 >>接受任务死水绿洲
+    .accept 877 >>接受任务 死水绿洲
     .target 图加·符文图腾
     .isQuestComplete 870
 step
@@ -5487,7 +5487,7 @@ step
     .goto The Barrens,52.26,31.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_图加|r 对话
     .turnin 870 >>交任务  遗忘之池
-    .accept 877 >>接受任务死水绿洲
+    .accept 877 >>接受任务 死水绿洲
     .target 图加·符文图腾
     .isQuestTurnedIn 877
 step
@@ -5552,7 +5552,7 @@ step
 step << Hunter
 	.goto Thunder Bluff,57.4,89.4
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_浩特|r 对话
-	.turnin 6089 >> 交任务 训练野兽
+	.turnin 6089 >> 交任务  训练野兽
     .target Holt Thunderhorn
 step << Hunter
     #optional
@@ -5610,7 +5610,7 @@ step
     #label CauldronStirrer
     .goto Thunder Bluff,22.82,20.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_药剂师扎玛|r 对话
-    .turnin 853 >>交任务药剂师扎玛
+    .turnin 853 >>交任务 药剂师扎玛
     .target 药剂师扎玛
     .isOnQuest 853
 step
@@ -5893,7 +5893,7 @@ step
 step
     .goto The Barrens,51.44,30.15
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赫布瑞姆|r 对话
-    .accept 1492 >>接受任务码头管理员迪兹维格
+    .accept 1492 >>接受任务 码头主管迪兹维格
     .target 药剂师赫布瑞姆
 step
     .goto The Barrens,51.50,30.87

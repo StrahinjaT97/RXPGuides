@@ -5,7 +5,7 @@ if faction == "Alliance" then return end
 
 RXPGuides.RegisterGuide([[
 #forever
-#era/som--h
+#disabledungeons
 << Horde
 #name 1-6 Mulgore
 #version 11
@@ -108,6 +108,13 @@ step
     .target Chief Hawkwind
 step << Shaman
     .goto 1412/1,-216.18,-2926.26--c:Mulgore,44.07,77.47
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Marjak|r
+    .vendor >> Vendez votre camelote. Vendez votre arme si cela vous donne assez d'argent pour un |T135139:0|t[Bâton court] (1 argent 02 cuivre). Vous reviendrez plus tard si vous n'avez pas encore assez d'argent.
+    .itemStat 16,QUALITY,<7
+    .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<1.9
+    .target Marjak Keenblade
+step << Shaman
+    .goto 1412/1,-216.18,-2926.26--c:Mulgore,44.07,77.47
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Parlez à|r |cRXP_FRIENDLY_Marjak|r|cRXP_BUY_. Achetez un|r |T135139:0|t[Bâton court] |cRXP_BUY_à Marjak|r
     .collect 2132,1,750,1 --Collect Short Staff (1)
     .money <0.0102
@@ -122,6 +129,20 @@ step << Shaman
     .itemcount 2132,1
     .itemStat 16,QUALITY,<7
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<1.9
+step
+    #completewith next
+    >>Tuez les |cRXP_ENEMY_Mountain Cougars|r. Dépouillez-les pour leur |cRXP_LOOT_Pelts|r
+    .complete 750,1 --Mountain Cougar Pelt (10)
+    .mob Mountain Cougar
+step
+    #label RitesoftheEarthmother
+    .goto 1412/1,-139.63,-3430.08--c:Mulgore,42.58,92.18
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Seer Graytongue|r
+    >>|cRXP_WARN_Cela va commencer une quête chronométrée de 10 minutes|r
+    .turnin 755 >>Rendez la quête Les rites de la Terre-Mère
+    .accept 757 >>Acceptez la quête Le rite de force
+    .accept 95805 >>Acceptez la quête Grâce d’An’she et Mu’sha
+    .target Seer Graytongue
 step
     #loop
     .goto 1412/1,-243.41,-3384.87,0--c:Mulgore,44.60,90.86
@@ -139,15 +160,6 @@ step
     >>Tuez les |cRXP_ENEMY_Mountain Cougars|r. Dépouillez-les pour leur |cRXP_LOOT_Pelts|r
     .complete 750,1 --Mountain Cougar Pelt (10)
     .mob Mountain Cougar
-step
-    #label RitesoftheEarthmother
-    .goto 1412/1,-139.63,-3430.08--c:Mulgore,42.58,92.18
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Seer Graytongue|r
-    >>|cRXP_WARN_Cela va commencer une quête chronométrée de 10 minutes|r
-    .turnin 755 >>Rendez la quête Les rites de la Terre-Mère
-    .accept 757 >>Acceptez la quête Le rite de force
-    .accept 95805 >>Acceptez la quête Grâce d’An’she et Mu’sha
-    .target Seer Graytongue
 step
     #loop
 	.goto 1412/1,-292.73,-3285.20,40,0--c:Mulgore,45.56,87.95
@@ -234,6 +246,13 @@ step << Shaman
     .turnin 3093 >>Rendez la quête Note runique
     .train 8042 >>Apprenez [Horion de terre]
     .target Meela Dawnstrider
+step << Druid
+    .goto 1412/1,-279.37,-2893.73--c:Mulgore,45.30,76.52
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Kawnie Softbreeze|r
+    >>|cRXP_BUY_Achetez des|r [Eau de source] |cRXP_BUY_à K'waii|r
+	.collect 159,5,383,1 --Collect Refreshing Spring Water (10)
+    .target Kawnie Softbreeze
+    .money <0.0025
 step
     #completewith next
     >>Tuez les |cRXP_ENEMY_Battleboars|r. Dépouillez-les pour leur |cRXP_LOOT_Flanks|r et leur |cRXP_LOOT_Snouts|r
@@ -456,7 +475,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
-#era/som--h
+#disabledungeons
 << Horde
 #name 6-12 Mulgore
 #version 11
@@ -487,7 +506,7 @@ step
     .goto 1412/1,-363.000,-2490.700
     >>|cRXP_WARN_Tapez /assis près du feu de camp et attendez une minute jusqu'à ce que vous obteniez le buff "Avantages du camp"|r
     .complete 96605,1 --|1/1 Use the /sit emote near the campfire
-    .macro Sit,134400 >>Asseyez-vous 
+    .macro Sit,134400 >>Asseyez-vous
     .timer 59, RP
     .complete 96605,2 --|Gain the Boosted Rest buff
 step
@@ -500,13 +519,13 @@ step
 step
     #softcore
     .goto 1412/1,-408.900,-2179.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Yaw Sharpmane|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Yaw Sharpmane|r
     .accept 96130 >>Acceptez la quête Chakuyak
     .target Yaw Sharpmane
 step
     #softcore
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ahab Sabot-de-Blé|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ahab Sabot-de-Blé|r
     .accept 99411 >>Acceptez la quête Kyle a disparu !
     .target Ahab Wheathoof
 step
@@ -629,13 +648,13 @@ step
 step
     #hardcore
     .goto 1412/1,-408.900,-2179.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Yaw Sharpmane|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Yaw Sharpmane|r
     .accept 96130 >>Acceptez la quête Chakuyak
     .target Yaw Sharpmane
 step
     #hardcore
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ahab Sabot-de-Blé|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ahab Sabot-de-Blé|r
     .accept 99411 >>Acceptez la quête Kyle a disparu !
     .target Ahab Wheathoof
 step
@@ -645,7 +664,7 @@ step
     .target Harken Windtotem
 step
     .goto 1412/1,-496.200,-2347.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Krang Stonehoof|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Krang Stonehoof|r
     .accept 99108 >>Acceptez la quête Combat d’entraînement
     .target Krang Stonehoof
 step
@@ -688,7 +707,7 @@ step
     .goto 1412/1,-363.000,-2490.700
     >>|cRXP_WARN_Tapez /assis près du feu de camp et attendez une minute jusqu'à ce que vous obteniez le buff "Avantages du camp"|r
     .complete 96605,1 --|1/1 Use the /sit emote near the campfire
-    .macro Sit,134400 >>Asseyez-vous 
+    .macro Sit,134400 >>Asseyez-vous
     .timer 59, RP
     .complete 96605,2 --|Gain the Boosted Rest buff
 step
@@ -822,7 +841,7 @@ step
     .goto 1412/1,-399.07,-2378.95--c:Mulgore,47.63,61.49
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Jhwana|r
     >>|cRXP_BUY_Achetez du|r [Lait frais] |cRXP_BUY_à Delaniel|r << Shaman/Druid
-    >>|cRXP_BUY_Achetez des|r [Pain sorti du four] |cRXP_BUY_à Delaniel|r << Warrior
+    >>|cRXP_BUY_Achetez des|r [Pain sorti du four] |cRXP_BUY_à Jhwana|r << Warrior
     .vendor >> Vendez tout ce dont nous n'avez pas besoin
     .collect 1179,10,746,1 << Shaman/Druid --Ice Cold Milk (10)
     .collect 4541,10,746,1 << Warrior --Freshly Baked Bread (10)
@@ -912,6 +931,7 @@ step
     .train 2550 >>Apprenez la Cuisine
     .turnin 96661 >>Rendez la quête Introduction au camping : la cuisine
     .target Pyall Silentstride
+    .money <0.01
 step
     #label Vision
     .goto 1412/1,-405.75,-2243.32--c:Mulgore,47.76,57.53
@@ -922,7 +942,7 @@ step
     .target Zarlman Two-Moons
 step
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ahab Sabot-de-Blé|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ahab Sabot-de-Blé|r
     .turnin 99411 >>Rendez la quête Kyle a disparu !
     .target Ahab Wheathoof
     .isQuestComplete 99411
@@ -1009,6 +1029,38 @@ step << Tauren
     .mob +Prairie Stalker
     .complete 756,2 --Cougar Claws (6)
     .mob +Flatland Cougar
+step
+    #softcore
+	#completewith Escort1
+    .deathskip >> Mourez et ressuscitez au |cRXP_FRIENDLY_Gardien des âmes|r
+step << Hunter
+    #softcore
+    .goto 1412/1,-408.32,-2180.30--c:Mulgore,47.81,55.69
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Yaw|r
+    .train 5116 >> Apprenez vos sorts de classe
+    .target Yaw Sharpmane
+    .xp <8,1
+step << Druid
+    #softcore
+    .goto 1412/1,-442.74,-2315.59--c:Mulgore,48.48,59.64
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gennia|r
+    .train 5186 >>Apprenez vos sorts de classe
+    .target Gennia Runetotem
+    .xp <8,1
+step << Warrior
+    #softcore
+    .goto 1412/1,-496.17,-2347.78--c:Mulgore,49.52,60.58
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Krang|r
+    .train 284 >> Apprenez vos sorts de classe
+    .target Krang Stonehoof
+    .xp <8,1
+step << Shaman
+    #softcore
+    .goto 1412/1,-437.61,-2298.80--c:Mulgore,48.38,59.15
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Narm|r
+    .train 8044 >> Apprenez vos sorts de classe
+    .target Narm Skychaser
+    .xp <8,1
 step
     .goto 1412/1,54.800,-2442.200
     >>Tuez |cRXP_ENEMY_Chakuyak|r. Dépouillez-le pour sa |cRXP_LOOT_Fourrure|r
@@ -1172,6 +1224,12 @@ step
     .vendor >> Vendez ce dont vous n'avez pas besoin, et réparez votre équipement
     .target Harant Ironbrace
 step
+    .goto 1412/1,-285.000,-2263.400
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Pyall|r
+    .train 2550 >>Apprenez la Cuisine
+    .turnin 96661 >>Rendez la quête Introduction au camping : la cuisine
+    .target Pyall Silentstride
+step
     .goto 1412/1,-392.500,-2318.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Brave Wildrunner|r
     >>|cRXP_WARN_Il patrouille dans les alentours|r
@@ -1251,7 +1309,7 @@ step
     .unitscan Kyle the Frenzied
 step
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ahab Sabot-de-Blé|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ahab Sabot-de-Blé|r
     .turnin 99411 >>Rendez la quête Kyle a disparu !
     .target Ahab Wheathoof
 step
@@ -1318,7 +1376,7 @@ step
 step
     .goto 1456/1,104.500,-1308.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à Boarton Ombre-Totem|cRXP_FRIENDLY_
-    >>|cRXP_WARN_Il est|r |T132320:0|t[Camouflé] 
+    >>|cRXP_WARN_Il est|r |T132320:0|t[Camouflé]
     .accept 76156 >>Acceptez la quête La traque de la Terre-Mère
     .target Boarton Shadetotem
 step
@@ -1342,7 +1400,7 @@ step
     .complete 766,4 --Swoop Gizzard (1)
 step
     #completewith SacredBurial
-    >>Gardez un œil ouvert sur le |cRXP_ENEMY_Hurleur fantomatique|r. Dépouillez-le pour sa |T134358:0|t[|cRXP_LOOT_Cape griffée par les démons|r]. Utilisez la pour commencer la quête
+    >>Gardez un œil sur |cRXP_ENEMY_Ghost Howl|r. Dépouillez-les le pour sa [|cRXP_LOOT_Demon Scarred Cloak|r]. Utilisez la pour commencer la quête
     >>|cRXP_WARN_Faites attention car |cRXP_ENEMY_Ghost Howl|r est difficile comme il est niveau 12|r
     .collect 4854,1,770 --Collect Demon Scarred Cloak
     .accept 770 >>Acceptez la quête La cape griffée par les démons
@@ -1542,7 +1600,7 @@ step
     #sofcore
     #completewith Bloodhoofturnins1
     .goto 1412/1,-598.900,-1603.700
-    .deathskip >> Die at the waypoint arrow (or further south of it) and respawn at the |cRXP_FRIENDLY_Spirit Healer|r
+    .deathskip >> Mourez à la flèche du point de repère (ou encore plus au sud), puis mourez et ressuscitez au |cRXP_FRIENDLY_Spirit Healer|r
 step
     #hardcore
     #completewith Bloodhoofturnins1
@@ -1598,7 +1656,7 @@ step << Tauren
     .target +Mull Thunderhorn
     .goto 1412/1,-445.83,-2340.93--c:Mulgore,48.54,60.38
 step << !Tauren
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Baine|r, |cRXP_FRIENDLY_Ruul|r et |cRXP_FRIENDLY_Harken|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Baine|r, |cRXP_FRIENDLY_Ruul|r et à |cRXP_FRIENDLY_Harken|r
     .turnin 746 >>Rendez la quête Les fouilles des nains
     .target +Baine Bloodhoof
     .goto 1412/1,-392.91,-2333.40--c:Mulgore,47.51,60.16
@@ -1687,7 +1745,7 @@ step << Hunter
     .goto 1412/1,-348.73,-1890.20,50,0--c:Mulgore,46.65,47.22
     .goto 1412/1,-427.33,-1823.41,50,0--c:Mulgore,48.18,45.27
     .goto 1412/1,-494.63,-1720.66,50,0--c:Mulgore,49.49,42.27
-    .use 15915 >> Utilisez votre [Bâtonnet de domptage] sur un |cRXP_ENEMY_Prairie Stalker|r à la portée maximale
+    .use 15915 >> Utilisez votre [Taming Rod] sur un |cRXP_ENEMY_Prairie Stalker|r à distance maximale
     .complete 6087,1 --Tame a Prairie Stalker (1)
     .mob Prairie Stalker
 step << Hunter
@@ -1716,7 +1774,7 @@ step
     .goto 1412/1,-399.07,-2378.95--c:Mulgore,47.63,61.49
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Jhwana|r
     >>|cRXP_BUY_Achetez du|r [Lait frais] |cRXP_BUY_à Delaniel|r << Shaman/Druid
-    >>|cRXP_BUY_Achetez des|r [Pain sorti du four] |cRXP_BUY_à Delaniel|r << Warrior
+    >>|cRXP_BUY_Achetez des|r [Pain sorti du four] |cRXP_BUY_à Jhwana|r << Warrior
     .collect 1179,20,818,1 << Shaman/Druid --Ice Cold Milk (20)
     .collect 4541,20,818,1 << Warrior --Freshly Baked Bread (20)
     .target Innkeeper Grosk
@@ -1859,16 +1917,16 @@ step
     .mob +Venture Co. Supervisor
 step
     #loop
-    .goto Mulgore,63.77,43.97,0
-    .goto Mulgore,63.77,43.97,15,0
-    .goto Mulgore,62.81,42.81,15,0
-    .goto Mulgore,60.38,42.78,15,0
-    .goto Mulgore,61.64,41.33,15,0
-    .goto Mulgore,63.51,39.29,15,0
-    .goto Mulgore,63.39,40.80,15,0
-    .goto Mulgore,60.99,37.00,15,0
-    .goto Mulgore,59.64,36.05,15,0 --Outside
-    .goto Mulgore,61.72,35.15,15,0 --Outside
+    .goto 1412/1,-1228.27,-1778.89,0--c:Mulgore,63.77,43.97
+    .goto 1412/1,-1228.27,-1778.89,15,0--c:Mulgore,63.77,43.97
+    .goto 1412/1,-1178.95,-1739.16,15,0--c:Mulgore,62.81,42.81
+    .goto 1412/1,-1054.11,-1738.13,15,0--c:Mulgore,60.38,42.78
+    .goto 1412/1,-1118.84,-1688.47,15,0--c:Mulgore,61.64,41.33
+    .goto 1412/1,-1214.91,-1618.60,15,0--c:Mulgore,63.51,39.29
+    .goto 1412/1,-1208.74,-1670.32,15,0--c:Mulgore,63.39,40.80
+    .goto 1412/1,-1085.44,-1540.17,15,0--c:Mulgore,60.99,37.00
+    .goto 1412/1,-1016.09,-1507.63,15,0 --Outside--c:Mulgore,59.64,36.05
+    .goto 1412/1,-1122.95,-1476.80,15,0 --Outside--c:Mulgore,61.72,35.15
     >>Ouvrez les |cRXP_PICK_Fournitures pour dynamitage|r à l'intérieur et à l'extérieur de la mine de l'autre côté. Récupérez-les pour les |cRXP_LOOT_Charges d’hydroglycérine excavatrices|r
     >>|cRXP_WARN_Restez sur les niveaux supérieurs de la grotte si cela est possible|r
     .complete 76156,1 --Seaforium Mining Charge (5)
@@ -1921,7 +1979,7 @@ step << Druid
 step
     .goto 1456/1,104.500,-1308.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Boarton Ombre-Totem|r
-    >>|cRXP_WARN_Il est|r |T132320:0|t[Camouflé] 
+    >>|cRXP_WARN_Il est|r |T132320:0|t[Camouflé]
     .turnin 76156 >>Rendez la quête La traque de la Terre-Mère
     .accept 76160 >>Acceptez la quête La traque de la Terre-Mère
     .target Boarton Shadetotem
@@ -1950,7 +2008,7 @@ step << Hunter
     .target Hesuwa Thunderhorn
 step << Hunter
     #completewith ReturntoJahan
-    +Mettez [Dressage des bêtes] sur vos barres d'action. Pour apprendre des compétences à votre familier
+    +Mettez [Dressage des bêtes] sur vos Barres d'Action. Pour apprendre des compétences à votre familier
 step << Shaman/Druid
     .goto 1456/1,89.46,-1286.50--c:Thunder Bluff,40.93,62.73
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Ansekhwa|r
@@ -2097,7 +2155,7 @@ step
     .zone Mulgore >>Sortez de Pitons-du-Tonnerre
 step
     #completewith ThunderBluff2
-    >>Gardez un œil ouvert sur le |cRXP_ENEMY_Hurleur fantomatique|r. Dépouillez-le pour sa |T134358:0|t[|cRXP_LOOT_Cape griffée par les démons|r]. Utilisez la pour commencer la quête
+    >>Gardez un œil sur |cRXP_ENEMY_Ghost Howl|r. Dépouillez-les le pour sa [|cRXP_LOOT_Demon Scarred Cloak|r]. Utilisez la pour commencer la quête
     >>|cRXP_WARN_Passez cette étape si vous n'arrivez pas à le trouver|r
     .collect 4854,1,770 --Collect Demon Scarred Cloak
     .accept 770 >>Acceptez la quête La cape griffée par les démons
@@ -2188,7 +2246,7 @@ step
     .turnin 744 >>Rendez la quête Préparation à la cérémonie
     .target Eyahn Eagletalon
 step
-    .goto Thunder Bluff,39.45,65.86
+    .goto 1456/1,104.91,-1308.28--c:Thunder Bluff,39.45,65.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Boarton Ombre-Totem|r
     >>|cRXP_WARN_Il est|r |T132320:0|t[Camouflé]
     .turnin 76160 >>Rendez la quête La traque de la Terre-Mère
@@ -2196,8 +2254,8 @@ step
     .target Boarton Shadetotem
 step
     #ah
-    .goto Thunder Bluff,45.23,59.40,0
-    .goto Thunder Bluff,40.41,51.78
+    .goto 1456/1,44.58,-1263.32,0--c:Thunder Bluff,45.23,59.40
+    .goto 1456/1,94.89,-1210.30--c:Thunder Bluff,40.41,51.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Auctioneer Stampi|r
     >>|cRXP_BUY_Achetez un|r |T133894:0|t[Goujon brillant cru] |cRXP_BUY_de l'Hôtel des ventes|r
     .collect 6291,1,76240,1 --Raw Brilliant Smallfish (1)
@@ -2205,24 +2263,24 @@ step
 step
     #ssf
     #completewith Sewa
-    .goto Thunder Bluff,46.13,51.59,12,0
-    .goto Thunder Bluff,47.09,50.07,4,0
-    .goto Thunder Bluff,46.49,49.16,4,0
-    .goto Thunder Bluff,46.05,49.74,4,0
-    .goto Thunder Bluff,46.34,50.50,4,0
-    .goto Thunder Bluff,55.78,47.02,15 >>Voyagez vers |cRXP_FRIENDLY_Sewa Cours-la-brume|r
+    .goto 1456/1,35.18,-1208.98,12,0--c:Thunder Bluff,46.13,51.59
+    .goto 1456/1,25.16,-1198.40,4,0--c:Thunder Bluff,47.09,50.07
+    .goto 1456/1,31.43,-1192.07,4,0--c:Thunder Bluff,46.49,49.16
+    .goto 1456/1,36.02,-1196.11,4,0--c:Thunder Bluff,46.05,49.74
+    .goto 1456/1,32.99,-1201.40,4,0--c:Thunder Bluff,46.34,50.50
+    .goto 1456/1,-65.54,-1177.18,15 >>Voyagez vers |cRXP_FRIENDLY_Sewa Cours-la-brume|r--c:Thunder Bluff,55.78,47.02
 step
     #ssf
     #sticky
     #label Kah
-    .goto Thunder Bluff,56.13,46.39,-1
+    .goto 1456/1,-69.19,-1172.80,-1--c:Thunder Bluff,56.13,46.39
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Kah Cours-la-brume|r
     .train 7734 >>Apprenez la |T136245:0|t[Pêche]
     .target Kah Mistrunner
 step
     #ssf
     #label Sewa
-    .goto Thunder Bluff,55.78,47.02,-1
+    .goto 1456/1,-65.54,-1177.18,-1--c:Thunder Bluff,55.78,47.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Sewa Cours-la-brume|r
     >>|cRXP_BUY_Achetez une|r |T132932:0|t[Canne à pêche] |cRXP_BUY_et une|r |T134335:0|t[Verroterie brillante] |cRXP_BUY_chez elle|r
     .collect 6256,1 --Fishing Pole (1)
@@ -2245,7 +2303,7 @@ step
     #ssf
     #label Fish
     #requires Kah
-    .goto Thunder Bluff,40.42,58.55
+    .goto 1456/1,94.78,-1257.41--c:Thunder Bluff,40.42,58.55
     >>Pêchez dans l'étang jusqu'à obtenir un |T133894:0|t[|cRXP_LOOT_Goujon brillant cru|r]
     .collect 6291,1,76240,1 --Raw Brilliant Smallfish (1)
 step
@@ -2253,7 +2311,7 @@ step
     .complete 76240,1 --Fish Chunks (1)
     .use 206344
 step
-    .goto Thunder Bluff,39.45,65.86
+    .goto 1456/1,104.91,-1308.28--c:Thunder Bluff,39.45,65.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Boarton Ombre-Totem|r
     >>|cRXP_WARN_Il est|r |T132320:0|t[Camouflé]
     .turnin 76240 >>Rendez la quête La traque de la Terre-Mère
@@ -2347,7 +2405,7 @@ step << Tauren Druid
     .turnin 6002 >>Rendez la quête Corps et cœur
     .target Turak Runetotem
 step << Tauren Druid
-    .goto Thunder Bluff,47.00,49.82
+    .goto 1456/1,26.10,-1196.66--c:Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Tal|r
     .fly Camp Taurajo >>Volez au Camp Taurajo
     .target Tal
@@ -2385,7 +2443,7 @@ step
 step
     .goto 1413/1,-2607.91,-475.18--c:The Barrens,51.62,30.90
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Darsok|r
-    >>Il est en haut de la tour
+    >>Il est au sommet de la tour
     .accept 867 >>Acceptez la quête Les harpies pillardes
     .target Darsok Swiftdagger
 step

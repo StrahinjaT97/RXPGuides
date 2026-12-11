@@ -11,7 +11,7 @@ step << Druid
     #season 2
     .goto Teldrassil,57.80,40.97,25,0
     .goto Teldrassil,58.626,40.287
-    >>Suba a Árvore Aldrassil
+    >>Suba na árvore de Aldrassil
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Mardant Carvalhaço|r
     .accept 77571 >> Aceite Relíquias dos Kaldorei
     .trainer >> Treine seus feitiços de classe. Aprenda |T136096:0|t[Fogo Lunar]
@@ -40,7 +40,7 @@ step << Druid
     #season 2
     .goto Teldrassil,57.80,40.97,25,0
     .goto Teldrassil,58.626,40.287
-    >>Suba a Árvore Aldrassil
+    >>Suba na árvore de Aldrassil
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Mardant Carvalhaço|r
     .turnin 77571 >> Entregue Relíquias dos Kaldorei
     .target Mardant Strongoak
@@ -744,13 +744,13 @@ step << Horde
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Bonthen Vento do Prado|r
     .goto Moonglade,44.29,45.86
     .skipgossip 11798,1
-    .zone Thunder Bluff >>Voe para Trovão Blefe
+    .zone Thunder Bluff >>Voe para Penhasco do Trovão
     .target Bunthen Plainswind
 step << Horde
     .train 410059,1
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tal|r
     .goto Thunder Bluff,47.00,49.82
-    .fly Ratchet >>Voe para Ponto de Ancoragem
+    .fly Ratchet >>Voe para Vila Catraca
     .target Tal
 step << Horde
     .goto The Barrens,63.677,38.618
@@ -779,7 +779,7 @@ step << Horde
 step << Horde
     .goto Swamp of Sorrows,46.10,54.70
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Khebra|r
-    .fly Undercity >>Voe para Undercity
+    .fly Undercity >>Voe para Cidade Baixa
 	.target Breyk
 step << Horde
     .goto Tirisfal Glades,61.6,62.2,50,0

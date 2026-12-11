@@ -2676,7 +2676,7 @@ step
     .waypoint Thousand Needles,54.29,48.10,40,0
     >>Tuez les |cRXP_ENEMY_Serpent-nuage|r. Dépouillez-les pour leurs |cRXP_LOOT_Crocs de serpent-nuage|r
     .collect 213709,3 --Cloud Serpent Fang (3x)
-    .mob Cloud Serpent
+    .mob Serpent-nuage
     .mob Venomous Cloud Serpent
     .mob Elder Cloud Serpent
 step

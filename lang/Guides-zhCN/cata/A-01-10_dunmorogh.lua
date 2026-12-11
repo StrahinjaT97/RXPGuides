@@ -1359,7 +1359,7 @@ step
     .goto 469,47.880,44.670,-1
 -- .goto 425,38.29,58.12
     *|cRXP_WARN_狂按 /坐下 或脱掉装备，这样死得更快|r
-    .deathskip >> 死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >> 死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
     .skill riding,75,1
 --XX NOTE: Dying in gnomer sends you to Chill Breeze
 step
@@ -1430,7 +1430,7 @@ step << skip
     .goto 469,47.880,44.670,-1
 -- .goto 425,38.29,58.12
     *|cRXP_WARN_狂按 /坐下 或脱掉装备，这样死得更快|r
-    .deathskip >> 死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >> 死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
     .skill riding,75,1
 --XX unlikely to ever be worth
 step
@@ -1748,7 +1748,7 @@ step
 step
     #requires Shimmerweed
     #completewith next
-    .deathskip >> 死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >> 死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
     .noflyable --Azeroth Flying
 step << Dwarf/Gnome/DarkIronDwarf
     #requires Shimmerweed
@@ -1875,7 +1875,7 @@ step
     #requires Wendigos
     #completewith Afar
     >>|cRXP_WARN_确保你死在|cRXP_FRIENDLY_巡山人沃格姆|r所在位置的东侧/东南侧|r
-    .deathskip >> 死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >> 死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
     .isOnQuest 313
     .subzoneskip 131
 step
@@ -2490,7 +2490,7 @@ step
 #xprate <1.2
     #requires Spies
     #completewith next
-    .deathskip >> 死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >> 死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
 step
 #xprate <1.2
     #requires Spies

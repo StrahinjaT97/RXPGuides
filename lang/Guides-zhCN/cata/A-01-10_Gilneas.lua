@@ -956,7 +956,7 @@ step << skip
     #requires Combatants
     #completewith Unleash
     .goto 179,27.65,66.05,0
-    .deathskip >>死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >>死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
     .target 灵魂医者
     .subzoneskip 4792
 --XX not worth the timesave
@@ -1943,7 +1943,7 @@ step
 step << skip
     #requires Enslaved
 	#completewith next
-    .deathskip >> 死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
+    .deathskip >> 死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
     .subzoneskip 4732,1
 --XX skipping because theres 0 repair vendors in Gilneas past duskhaven?
 step

@@ -5,14 +5,14 @@ if faction == "Alliance" then return end
 RXPGuides.RegisterGuide([[
 #forever
 << Horde
-#name 12-16 Das Brachland
+#name 14-18 Das Brachland
 #displayname 14-16 The Barrens << !Shaman !Hunter !Tauren
-#displayname 15-16 The Barrens << Paladin
+#displayname 15-16 Das Brachland << Paladin
 #version 11
-#group RestedXP Forever Dungeon Dungeonführer (H)
-#subgroup Dungeon Dungeonführer 1-22
+#group RestedXP Forever Dungeonführer (H)
+#subgroup Dungeonführer 1-22
 --#groupid RXP-SRGCE-H1
-#next 16-17 Der Flammenschlund
+#next 16-17 Ragefireabgrund
 
 
 step << Tauren Shaman
@@ -77,12 +77,12 @@ step << !Tauren
 step << !Tauren
     #softcore
     #completewith ThievesPickup
-    .subzone 380 >> Reist zum Wegekreuz
+    .subzone 380 >> Reist nach Crossroads
     .xp <15,1
 step << !Tauren
     #hardcore
     #completewith ThievesPickup
-    .subzone 380 >> Reist zum Wegekreuz
+    .subzone 380 >> Reist nach Crossroads
 step << !Tauren
     #softcore
     .goto 1413/1,-2672.76,-544.77
@@ -98,7 +98,7 @@ step << Orc/Troll
 step << !Tauren
     .goto 1413/1,-2670.74,-482.61
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Sergra|r
-    .turnin 842 >>Gebt die Quest Wegekreuz-Wehrpflicht ab << !Druid
+    .turnin 842 >>Gebt die Quest Crossroads-Wehrpflicht ab << !Druid
     .accept 844 >>Akzeptiert die Quest Ebenenschreiter-Bedrohung
     .target Sergra Darkthorn
     .isOnQuest 842
@@ -116,7 +116,7 @@ step << !Tauren
 step << !Tauren
     .goto 1413/1,-2595.75,-473.15
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Thork|r
-    .turnin 98024 >>Gebt die Quest Reise zum Wegekreuz ab << Skyborne
+    .turnin 98024 >>Gebt die Quest Reise nach Crossroads ab << Skyborne
     .accept 871 >>Akzeptiert die Quest Vereitelung der Angriffe
     .accept 5041 >>Akzeptiert die Quest Vorräte für Crossroads
     .target Thork
@@ -125,7 +125,7 @@ step << Skyborne
     #optional
     .goto 1413/1,-2595.75,-473.15
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Thork|r
-    .turnin 98024 >>Gebt die Quest Reise zum Wegekreuz ab 
+    .turnin 98024 >>Gebt die Quest Reise nach Crossroads ab 
     .target Thork
     .maxlevel 15
 step << Orc/Troll
@@ -139,7 +139,7 @@ step << Orc/Troll
 step << Undead/Skyborne
     .goto 1413/1,-2595.75,-437.35
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
-    .fp >> Erlernt die Flugroute beim Wegekreuz
+    .fp >> Erlernt die Flugroute nach Crossroads
     .target Devrak
     .isQuestAvailable 1492
 step << !Tauren
@@ -197,7 +197,7 @@ step << !Tauren
 step << !Tauren
     .goto 1413/1,-2645.40,-406.94
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Boorand|r
-    .home >> Setzt euren Ruhestein im Wegekreuz
+    .home >> Setzt euren Ruhestein in Crossroads
     .target Innkeeper Boorand Plainswind
     .bindlocation 380
     .isQuestAvailable 1492
@@ -319,7 +319,7 @@ step
 step
     .goto 1413/1,-2670.74,-482.61
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Sergra|r
-    .turnin 842 >>Gebt die Quest Wegekreuz-Wehrpflicht ab << Tauren Shaman
+    .turnin 842 >>Gebt die Quest Crossroads-Wehrpflicht ab << Tauren Shaman
     .turnin 844 >>Gebt die Quest Ebenenschreiter-Bedrohung ab
     .accept 845 >>Akzeptiert die Quest Die Zhevras
     .target Sergra Darkthorn
@@ -381,7 +381,7 @@ step << Orc Warrior/Troll Warrior/Tauren Warrior/Skyborne Warrior
     #sticky
     #completewith KreenigSnarlsnout
     .goto 1413/1,-2697.08,-461.67,0
-    .vendor >>|cRXP_WARN_Überprüft, ob|r |cRXP_FRIENDLY_Lizzarik|r |cRXP_WARN_im Wegekreuz ist. Er verkauft Tränke und|r |T133476:0|t[|cRXP_FRIENDLY_Schwerer Stachelkolben|r] |cRXP_WARN_, welcher ein begrenzter Gegenstand ist|r
+    .vendor >>|cRXP_WARN_Überprüft, ob|r |cRXP_FRIENDLY_Lizzarik|r |cRXP_WARN_in Crossroads ist. Er verkauft Tränke und|r |T133476:0|t[|cRXP_FRIENDLY_Schwerer Stachelkolben|r] |cRXP_WARN_, welcher ein begrenzter Gegenstand ist|r
 	.unitscan Lizzarik
     .subzoneskip 380,1
     .itemStat 16,QUALITY,<7
@@ -389,8 +389,8 @@ step << Orc Warrior/Troll Warrior/Tauren Warrior/Skyborne Warrior
 step
     .goto 1413/1,-2645.40,-406.94
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Boorand|r
-    .vendor >>Stock up on food und water << !Rogue !Warrior
-    .vendor >>Kauft Nahrung << Rogue/Warrior
+    .vendor >>Füllt euer Essen und Wasser auf << !Rogue !Warrior
+    .vendor >>Füllt essen auf << Rogue/Warrior
     .target Innkeeper Boorand Plainswind
     .isOnQuest 872,5041,845
 step
@@ -570,28 +570,22 @@ step
     .mob Sunscale Screecher
 step
     #optional
-    #completewith next
+    #completewith RatchetEnter
     .goto 1413/1,-3851.27,-526.53,100,0
     >>Tötet |cRXP_ENEMY_Zhevra-Läufer|r. Plündert sie für ihre |cRXP_LOOT_Hufe|r
+    >>|cRXP_WARN_Sorgt dafür, dass ihr die niedrigerstufigen |cRXP_ENEMY_Zhevra's|r neben dem Fluss tötet|r
     .complete 845,1 --Zhevra Hooves (4)
     .mob Zhevra Runner
     .isOnQuest 872
 step
-    #optional
-    #completewith next
-    >>Tötet |cRXP_ENEMY_Zhevra-Läufer|r. Plündert sie für ihre |cRXP_LOOT_Hufe|r
-    .complete 845,1 --Zhevra Hooves (4)
-    .mob Zhevra Runner
-    .isNotOnQuest 872
-step
     #label RatchetEnter
     .goto 1413/1,-3728.66,-835.29
-    .subzone 392 >> Reist nach Ratschet
+    .subzone 392 >> Reist nach Ratchet
     .isOnQuest 845
 step
     .goto 1413/1,-3767.800,-842.900
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Wrenix|r
-    .accept 97253 >>Akzeptiert die Quest Parts and Pieces
+    .accept 97253 >>Akzeptiert die Quest Teile und Stücke
     .target Wrenix the Wretched
 step
     .goto 1413/1,-3728.66,-835.29
@@ -602,7 +596,7 @@ step
     #completewith next
     .goto 1413/1,-3770.20,-898.12
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fp Ratchet >> Erlernt die Flugroute nach Ratschet
+    .fp Ratchet >> Erlernt die Flugroute nach Ratchet
     .target Bragok
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Sputtervalve|r und dem |cRXP_FRIENDLY_Gesucht Plakat|r
@@ -822,7 +816,7 @@ step
     .goto 1413/1,-3680.100,-1593.000,40,0
     .goto 1413/1,-3614.800,-1632.800,40,0
     .goto 1413/1,-3611.500,-1692.500,40,0
-    >>Sammelt |cRXP_PICK_Handful of Complicated Parts|r vom Boden
+    >>Plündert die |cRXP_PICK_Handvoll komplexer Teile|r vom Boden
     .complete 97253,1 --|5/5 Handful of Complicated Parts
     .isOnQuest 97253
 step << Orc Rogue/Troll Rogue
@@ -845,7 +839,7 @@ step
 step
     .goto 1413/1,-3767.800,-842.900
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Wrenix|r
-    .turnin 97253 >>Gebt die Quest Parts and Pieces ab
+    .turnin 97253 >>Gebt die Quest Teile und Stücke ab
     .target Wrenix the Wretched
     .isQuestComplete 97253
 step
@@ -854,7 +848,7 @@ step
     .turnin 1492 >>Gebt die Quest Werftmeister Dizzywig ab
     .turnin 890 >>Gebt die Quest Die verloren gegangene Lieferung ab
     .accept 892 >>Akzeptiert die Quest Die verloren gegangene Lieferung
-    .accept 896 >>Akzeptiert die Quest Des Minenarbeiters Vermögen
+    .accept 896 >>Akzeptiert die Quest Des Minenarbeiters Vermögen << Tauren/Hunter/Orc Shaman/Troll Shaman
     .target Wharfmaster Dizzywig
 step
     .goto 1413/1,-3728.66,-835.29
@@ -998,7 +992,7 @@ step << !Tauren
     #completewith XroadsTurnins3
     .goto 1413/1,-3770.20,-898.12
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 380
     .isQuestComplete 845
@@ -1018,7 +1012,7 @@ step
     .goto 1413/1,-2710.26,-959.6,80,0
     .goto 1413/1,-2392.07,-900.83,80,0
     .goto 1413/1,-2274.52,-870.42,80,0
-    >>Beenden das töten von |cRXP_ENEMY_Zhevras|r. Plündert sie für ihre |cRXP_LOOT_Hufe|r
+    >>Beenden das Töten von |cRXP_ENEMY_Zhevras|r. Plündert sie für ihre |cRXP_LOOT_Hufe|r
     .complete 845,1 --Zhevra Hooves (4)
     .mob Zhevra Runner
 step << Tauren Druid
@@ -1045,17 +1039,25 @@ step << Tauren Druid
     .xp <16,1
 step << Tauren
     #completewith FlyXroads2
-    .hs >> Ruhestein nach Donnerfels
+    .hs >> Ruhestein nach Thunder Bluff
     .bindlocation 1638,1
     .zoneskip Thunder Bluff
     .cooldown item,6948,>0
     .use 6948
 step << Tauren
-    .goto Thunder Bluff,45.6,55.9
+    .goto 1456/1,40.72,-1238.97--c:Thunder Bluff,45.6,55.9
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Ahanu|r
-    .turnin 6362 >>Gebt die Quest Flug nach Donnerfels ab
+    .turnin 6362 >>Gebt die Quest Flug nach Thunder Bluff ab
     .accept 6363 >>Akzeptiert die Quest Tal der Windreitermeister
     .target Ahanu
+    .isOnQuest 6362
+step << Tauren
+    #optional
+    .goto 1456/1,40.72,-1238.97--c:Thunder Bluff,45.6,55.9
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Ahanu|r
+    .accept 6363 >>Akzeptiert die Quest Tal der Windreitermeister
+    .target Ahanu
+    .isQuestTurnedIn 6362
 step << Tauren Shaman
     .goto 1456/1,269.92,-980.40
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tigor|r
@@ -1101,23 +1103,24 @@ step << Tauren Warrior
     .target Torm Ragetotem
     .xp <16,1
 step << Tauren
-    .goto Thunder Bluff,47.00,49.82
+    .goto 1456/1,26.10,-1196.66--c:Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
     .turnin 6363 >>Gebt die Quest Tal der Windreitermeister ab
     .accept 6364 >>Akzeptiert die Quest Rückkehr zu Jahan
     .target Tal
+    .isQuestTurnedIn 6362
 step << Tauren
     #label FlyXroads2
     #completewith HidesTurnIn
     .goto 1456/1,26.1,-1196.66
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
     .target Tal
     .zoneskip The Barrens
 step << Tauren
     .goto 1413/1,-2645.40,-406.94--c:The Barrens,51.99,29.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Boorand|r
-    .home >>Setzt euren Ruhestein im Wegekreuz
+    .home >>Setzt euren Ruhestein in Crossroads
     .target Innkeeper Boorand Plainswind
     .bindlocation 380
     .isQuestAvailable 903,850,867,901
@@ -1313,13 +1316,13 @@ step << Tauren/Hunter/Orc Shaman/Troll Shaman
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Vrang|r
     .accept 95494 >>Akzeptiert die Quest Zerschrammt Stolz und Lion Hides
     .accept 95507 >>Akzeptiert die Quest Vrang's Spiel
-    .target Vrang Wildgore
+    .target Vrang Wildblut
 step << Tauren/Hunter/Orc Shaman/Troll Shaman
     .goto 1413/1,-1815.48,786.89
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Vrang|r
     >>|cRXP_FRIENDLY_Vrang|r |cRXP_WARN_verkauft|r |T133476:0|t[|cRXP_FRIENDLY_Schwerer Stachelkolben|r] |cRXP_WARN_ein Gegenstand mit begrenztem Vorrat|r << Tauren Warrior/Tauren Shaman/Druid
 	.vendor	>> Verkauft trash und repariert
-    .target Vrang Wildgore
+    .target Vrang Wildblut
     .isQuestAvailable 95494,95507
 step << Tauren/Hunter/Orc Shaman/Troll Shaman
     #completewith next
@@ -1373,7 +1376,7 @@ step << Tauren/Hunter/Orc Shaman/Troll Shaman
     .turnin 95494 >>Gebt die Quest Zerschrammt Stolz und Lion Hides ab
     .turnin 95507 >>Gebt die Quest Vrang's Spiel ab
     .accept 95495 >>Akzeptiert die Quest Der Einsiedler Mobber
-    .target Vrang Wildgore
+    .target Vrang Wildblut
     .isQuestComplete 95494
 step << Tauren/Hunter/Orc Shaman/Troll Shaman
     #completewith next
@@ -1424,7 +1427,7 @@ step << Tauren/Hunter/Orc Shaman/Troll Shaman
     .isQuestTurnedIn 95494
 step
     #completewith EcheyakeePickup
-    .hs >> Ruhestein nach Das Wegekreuz
+    .hs >> Ruhestein nach Crossroads
     .cooldown item,6948,>0
     .use 6948
     .bindlocation 380,1
@@ -1688,28 +1691,28 @@ step << skip
 RXPGuides.RegisterGuide([[
 #forever
 << Horde
-#name 16-17 Der Flammenschlund
+#name 16-17 Ragefireabgrund
 #version 11
-#group RestedXP Forever Dungeon Dungeonführer (H)
-#subgroup Dungeon Dungeonführer 1-22
+#group RestedXP Forever Dungeonführer (H)
+#subgroup Dungeonführer 1-22
 --#groupid RXP-SRGCE-H1
 #next 17-18 Ruinen von Lordaeron
 
 step
     #sticky
     #completewith EnterRFC
-    .subzone 2437 >> Jetzt solltet ihr eine Gruppe für Flammenschlund suchen
+    .subzone 2437 >> Jetzt solltet ihr nach einer Gruppe für Ragefireabgrund suchen
 step
     #optional
     #completewith EnterRFC
     >>|cRXP_WARN_Falls möglich, lasst Gruppenmitglieder den folgenden Quest freigeben|r
-    >>|cRXP_WARN_Falls nötig, fragt jemanden in Unterstadt nach einer Freigabe|r
-    .accept 5725 >> Akzeptiert die Quest Die Macht zu Zerstören...
+    >>|cRXP_WARN_Falls nötig, fragt jemanden in Undercity nach dem Teilen|r
+    .accept 5725 >> Akzeptiert die Quest Die Macht der Zerstörung...
 step
     #optional
     #completewith EnterRFC
     >>|cRXP_WARN_Falls möglich, lasst Gruppenmitglieder die folgenden Quests teilen|r
-    >>|cRXP_WARN_Falls nötig, fragt jemanden in Donnerfels nach einer Freigabe|r
+    >>|cRXP_WARN_Falls nötig, fragt jemanden in Thunder Bluff nach dem Teilen|r
     .accept 5722 >> Akzeptiert die Quest Die Suche nach dem verloren gegangenen Ranzen
     .accept 5723 >> Akzeptiert die Quest Die Kraft des Feindes wird auf die Probe gestellt
 step << Tauren/Hunter/Orc Shaman/Troll Shaman
@@ -1718,7 +1721,7 @@ step << Tauren/Hunter/Orc Shaman/Troll Shaman
     .zone Orgrimmar >>Betretet Orgrimmar durch den westlichen Eingang
 step << !Tauren !Hunter !Shaman/Skyborne
     #completewith EnterRFC
-    .goto The Barrens,51.50,30.34
+    .goto 1413/1,-2595.75,-437.35--c:The Barrens,51.50,30.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
     .fly Orgrimmar >> Fliege nach Orgrimmar
     .zoneskip Orgrimmar
@@ -1799,7 +1802,7 @@ step << Orc/Troll
     .accept 6386 >> Akzeptiert die Quest Kehrt nach Crossroads zurück
     .target Doras
     .isQuestTurnedIn 6385
-step << Tauren/Undead
+step << Tauren
     .goto 1454/1,-4313.60,1676.24
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Doras|r
     >>|cRXP_WARN_Fliegt nicht irgendwohin!|r
@@ -1840,7 +1843,7 @@ step << Hunter
     .train 24557 >> Erlernt eure Begleiterfähigkeiten
     .target Xao'tsu
     .xp <18,1
-step << Troll Hunter/Orc Hunter/Priest
+step << Troll Hunter/Orc Hunter/Priest/Warlock
     .goto 1454/1,-4824.00,2090.540
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Hanashi|r
     .train 227 >>Erlernt Stäbe
@@ -1924,7 +1927,7 @@ step << Shaman
     .target Kardris Dreamseeker
     .xp <18,1
 step
-    .goto Orgrimmar,31.74,37.82
+    .goto 1454/1,-4125.79,1920.10--c:Orgrimmar,31.74,37.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Thrall|r
     .accept 5726 >>Akzeptiert die Quest Verborgene Feinde
     .target Thrall
@@ -1933,15 +1936,49 @@ step
     .goto 1454/1,-4367.46,1405.44,50,0
     .zone Durotar >>Verlasst Orgrimmar
 step
-    .goto Durotar,53.08,9.19,0
-    >>Tötet |cRXP_ENEMY_Burning Blade|r Gegner in  der Knochenhöhle, bis |cRXP_LOOT_Insignien des Lieutenants|r dropt
+    #completewith Gazzuz
+    >>Tötet |cRXP_ENEMY_Burning Blade Orks|r. Plündert sie für |cRXP_LOOT_Insignien des Lieutenants|r
+    >>|cRXP_WARN_Das ist eine Vor-Quest für RFC mit niedriger Fallquote|r
     .complete 5726,1 --Lieutenant's Insignia (1)
+    .mob Burning Blade Fanatic
+    .mob Burning Blade Apprentice
+step
+    #label Gazzuz
+    .goto 1411/1,-4701.42,1455.83
+    >>Tötet |cRXP_ENEMY_Gazz'uz|r. Plündert ihn für |T134085:0|t[|cRXP_LOOT_Auge des brennenden Schatten|r]
+    >>|cRXP_WARN_Benutzt |T134085:0|t[|cRXP_LOOT_Auge des brennenden Schatten|r] um die Quest zu starten|r
+    >>|cRXP_WARN_Benutzt LoS (Sichtlinie), um |cRXP_ENEMY_Gazz'uz|r seine Schattenblitze zu vermeiden|r
+    >>|cRXP_WARN_Ihr könnt zu Gewässern innerhalb der Höhle fliehen um dem|r Leerwandler|cRXP_ENEMY_ nach dem Töten von|r |cRXP_WARN_Gazz'uz|r |cRXP_ENEMY_zu entkommen|r
+    >>|cRXP_WARN_Seid vorsichtig, da er schwierig ist. Ihr könnt diese Quest überspringen, falls nötig|r
+    .collect 4903,1,832,1 --Collect Eye of Burning Shadow
+    .accept 832 >>Akzeptiert die Quest Brennende Schatten
+    .use 4903
+	.unitscan Gazz'uz
+    .isOnQuest 5726
+step
+    #loop
+    .goto 1411/1,-4805.59,1495.67,0
+    .goto 1411/1,-4855.82,1498.84,15,0
+    .goto 1411/1,-4833.08,1494.96,15,0
+    .goto 1411/1,-4805.59,1495.67,15,0
+    .goto 1411/1,-4784.44,1535.85,15,0
+    .goto 1411/1,-4750.60,1531.62,15,0
+    .goto 1411/1,-4734.21,1505.54,15,0
+    .goto 1411/1,-4693.49,1519.64,15,0
+    .goto 1411/1,-4679.75,1501.31,15,0
+    .goto 1411/1,-4684.50,1466.06,15,0
+    .goto 1411/1,-4805.59,1495.67,15,0
+    >>Tötet |cRXP_ENEMY_Burning Blade Orks|r. Plündert sie für |cRXP_LOOT_Insignien des Lieutenants|r
+    >>|cRXP_WARN_Das ist eine Vor-Quest für RFC mit niedriger Fallquote|r
+    .complete 5726,1 --Lieutenant's Insignia (1)
+    .mob Burning Blade Fanatic
+    .mob Burning Blade Apprentice
 step
     #completewith next
     .goto 1454/1,-4367.46,1405.44,50,0
     .zone Orgrimmar >> Betretet Orgrimmar
 step
-    .goto Orgrimmar,31.74,37.82
+    .goto 1454/1,-4125.79,1920.10--c:Orgrimmar,31.74,37.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Thrall|r
     .turnin 5726 >> Gebt die Quest Verborgene Feinde ab
     .accept 5727 >> Akzeptiert die Quest Verborgene Feinde
@@ -1963,7 +2000,7 @@ step << Rogue
     .goto 1454/1,-4279.79,1778.57
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Zando'zan|r
     .turnin 2379 >>Gebt die Quest Zando'zan ab
-    .accept 2382 >>Akzeptiert die Quest Wrenix aus Ratschet
+    .accept 2382 >>Akzeptiert die Quest Wrenix aus Ratchet
     .target Zando'zan
 step << Orc Rogue/Troll Rogue
     #optional
@@ -2022,30 +2059,37 @@ step << Warlock
     .target Kurgul
     .xp <18,1
 step
-    .goto Orgrimmar,49.6,50.4
+    .goto 1454/1,-4376.29,1802.43--c:Orgrimmar,49.6,50.4
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Neeru Fireblade|r
     .accept 5761 >>Akzeptiert die Quest Vernichtung der Bestie
     .target Neeru Fireblade
 step
-    .goto Orgrimmar,49.6,50.4
+    .goto 1454/1,-4374.75,1800.93
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Neeru|r
+    .turnin 832 >>Gebt die Quest Brennende Schatten ab
+    .target Neeru Fireblade
+    .isOnQuest 832
+step
+    .goto 1454/1,-4376.29,1802.43--c:Orgrimmar,49.6,50.4
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Neeru Fireblade|r
     .complete 5727,1 --Gauge Neeru Fireblade's reaction to you being a member of the Burning Blade
     .skipgossip
     .target Neeru Fireblade
 step
     #label HiddenEnemiesPickup
-    .goto Orgrimmar,31.74,37.82
+    .goto 1454/1,-4125.79,1920.10--c:Orgrimmar,31.74,37.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Thrall|r
     .turnin 5727 >> Gebt die Quest Verborgene Feinde ab
     .accept 5728 >> Akzeptiert die Quest Verborgene Feinde
     .target Thrall
 step
     #completewith EnterRFC
-    .destroy 14544 >>|cRXP_WARN_Zerstört|r |T134417:0|tInsignien des Lieutenants] |cRXP_WARN_da ihr es nicht mehr braucht|r
+    .destroy 14544 >>|cRXP_WARN_Destroy|r |T134417:0|t[Lieutenant's Insignia] |cRXP_WARN_as you no longer need it|r
 step
+.enabledungeon RFC
     #label EnterRFC
-    .goto Orgrimmar,52.77,48.97
-    .subzone 2437 >> BETRETET Das Flammenschlund Instanzportal. Betretet die Zone
+    .goto 1454/1,-4420.76,1815.80--c:Orgrimmar,52.77,48.97
+    .subzone 2437 >> Betretet das Ragefireabgrund-Instanzportal
 step
     #optional
     #completewith next
@@ -2106,33 +2150,37 @@ step
     .mob Searing Blade Warlock
     .isOnQuest 5725
 step
-    .goto Orgrimmar,49.6,50.4
+    #completewith OrgTurnins
+    .zone Orgrimmar >>Verlasst Ragefireabgrund
+step
+    .goto 1454/1,-4376.29,1802.43--c:Orgrimmar,49.6,50.4
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Neeru Fireblade|r
     .turnin 5761 >>Gebt die Quest Vernichtung der Bestie ab
     .target Neeru Fireblade
     .isQuestComplete 5761
 step
-    .goto Orgrimmar,31.74,37.82
+    .goto 1454/1,-4125.79,1920.10--c:Orgrimmar,31.74,37.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Thrall|r
     .turnin 5728 >> Gebt die Quest Verborgene Feinde ab
     .accept 5729 >> Akzeptiert die Quest Verborgene Feinde
     .target Thrall
     .isQuestComplete 5728
 step
-    .goto Orgrimmar,31.74,37.82
+    .goto 1454/1,-4125.79,1920.10--c:Orgrimmar,31.74,37.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Thrall|r
     .accept 5729 >> Akzeptiert die Quest Verborgene Feinde
     .target Thrall
     .isQuestTurnedIn 5728
 step
-    .goto Orgrimmar,49.6,50.4
+    .goto 1454/1,-4376.29,1802.43--c:Orgrimmar,49.6,50.4
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Neeru Fireblade|r
     .turnin 5729 >> Gebt die Quest Verborgene Feinde ab
     .accept 5730 >> Akzeptiert die Quest Verborgene Feinde
     .target Neeru Fireblade
     .isQuestTurnedIn 5728
 step
-    .goto Orgrimmar,31.74,37.82
+    #label OrgTurnins
+    .goto 1454/1,-4125.79,1920.10--c:Orgrimmar,31.74,37.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Thrall|r
     .turnin 5730 >> Gebt die Quest Verborgene Feinde ab
     .target Thrall
@@ -2145,15 +2193,17 @@ RXPGuides.RegisterGuide([[
 << Horde
 #name 17-18 Ruinen von Lordaeron
 #version 11
-#group RestedXP Forever Dungeon Dungeonführer (H)
-#subgroup Dungeon Dungeonführer 1-22
+#group RestedXP Forever Dungeonführer (H)
+#subgroup Dungeonführer 1-22
 --#groupid RXP-SRGCE-H1
 #next 18-21 Das Brachland
 
 step
+    #optional
     #sticky
     #completewith EnterRoL
-    .subzone 16611 >> Jetzt solltet ihr eine Gruppe für die Ruinen von Lordaeron suchen
+    .subzone 16611 >> Sucht eine Gruppe für Ruinen von Lordaeron
+    .isQuestAvailable 447
 step
     #completewith next
     .zone Durotar >> Verlass Orgrimmar
@@ -2167,18 +2217,78 @@ step
     .zoneskip Undercity
     .zoneskip Silverpine Forest
 step
+    #completewith next
+    .subzone 159 >> Lauf nach Brill
+step
+    .goto 1420/0,265.15,2305.94--c:Tirisfal Glades,61.26,50.84
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Sevren|r
+    .turnin 440 >> Gebt die Quest Der gravierte Ring ab
+    .accept 441 >> Akzeptiert die Quest Raleigh und Undercity
+    .target Magistrate Sevren
+    .isOnQuest 440
+step
+    #optional
+    .goto 1420/0,265.15,2305.94--c:Tirisfal Glades,61.26,50.84
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Sevren|r
+    .accept 441 >> Akzeptiert die Quest Raleigh und Undercity
+    .target Magistrate Sevren
+    .isQuestTurnedIn 440
+step
+    .goto 1420/0,74.200,2022.700
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Deathguard Linnea::1495|r
+    >>|cRXP_WARN_Dies ist eine Vorquest für "Der Zorn von Rath'mael"|r
+    .accept 356 >>Akzeptiert die Quest Patrouille zur Rückendeckung
+    .target Deathguard Linnea::1495
+step
+    #loop
+	.goto 1420/0,-324.55,2000.48,0
+	.goto 1420/0,-324.55,2000.48,50,0
+	.goto 1420/0,-330.88,2040.84,50,0
+	.goto 1420/0,-359.34,2073.38,50,0
+	.goto 1420/0,-421.25,2070.07,50,0
+	.goto 1420/0,-464.63,2070.37,50,0
+	.goto 1420/0,-516.14,2017.05,50,0
+	.goto 1420/0,-466.44,1986.02,50,0
+	.goto 1420/0,-436.61,1951.670,50,0
+	.goto 1420/0,-355.28,1970.35,50,0
+    >>Tötet |cRXP_ENEMY_Blutender Schrecken|r und |cRXP_ENEMY_Wandernder Geist|r
+    .complete 356,1 --Bleeding Horror (8)
+    .mob +Bleeding Horror
+    .complete 356,2 --Wandering Spirit (8)
+    .mob +Wandering Spirit
+step
+    .goto 1420/0,73.800,2022.300
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Deathguard Linnea::1495|r
+    >>|cRXP_WARN_Dies ist eine Vorquest für "Der Zorn von Rath'mael"|r
+    .turnin 356 >>Gebt die Quest Patrouille zur Rückendeckung ab
+    .target Deathguard Linnea::1495
+    .accept 99156 >>Akzeptiert die Quest Patrouille zur Rückendeckung
+step
+    .goto 1420/0,-765.200,2518.700
+    >>Tötet |cRXP_ENEMY_Reißer|r |cRXP_WARN_(level 13 elite)|r. Plündert ihn für |T134339:0|t[|cRXP_LOOT_Reißers Herz|r]
+    >>|cRXP_WARN_Dies ist eine Vorquest für "Der Zorn von Rath'mael"|r
+    .complete 99156,1 --|1/1 Riptear's Heart
+    .mob Riptear
+step
+    .goto 1420/0,74.200,2022.400
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Deathguard Linnea::1495|r
+    >>|cRXP_WARN_Dies ist eine Vorquest für "Der Zorn von Rath'mael"|r
+    .turnin 99156 >>Gebt die Quest Patrouille zur Rückendeckung ab
+    .target Deathguard Linnea::1495
+step
     .goto 1420/0,84.900,2023.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Deathguard Kristof::251001|r
-    .accept 92422 >>Akzeptiert die Quest The Zorn of Rath'mael
+    .accept 92422 >>Akzeptiert die Quest Der Zorn von Rath'mael
     .target Deathguard Kristof::251001
+    .isQuestTurnedIn 99156
 step
     #completewith UCPickups
-    >>|cRXP_WARN_Falls möglich, lasst jemanden in der Gruppe von Euch den folgenden Quest freigeben|r
-    .accept 92401 >>Akzeptiert die Quest Eine erschrockene Bitte
+    >>|cRXP_WARN_Falls möglich, bittet jemanden in eurer Gruppe, die folgende Quest zu teilen|r
+    .accept 92401 >>Akzeptiert die Quest Eine erschrockene Anfrage
 step
     #completewith UCPickups
     .goto 1420/0,240.75,1877.57
-    .zone Undercity >>Reist nach Unterstadt
+    .zone Undercity >>Reist nach Undercity
 step
     #completewith UCPickups
     .goto 1458/0,239.14,1749.54,35,0
@@ -2187,27 +2297,44 @@ step
     .goto 1458/0,241.06,1660.12,10,0
     .goto 1458/0,257.08,1623.38,10,0
     .goto 1458/0,244.51,1598.73,15,0
-    .goto 1458/0,266.300,1567.200,20 >>Nehmt den Aufzug hinab nach Unterstadt
+    .goto 1458/0,266.300,1567.200,20 >>Nehmt den Aufzug hinab nach Undercity
+step
+    .goto 1458/0,278.19,1604.24--c:Undercity,62.02,42.76
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Raleigh|r
+    .turnin 441 >>Gebt die Quest Raleigh und Undercity ab
+    .accept 530 >>Akzeptiert die Quest Rache eines Ehemanns
+    .target Raleigh Andrean
+    .isQuestTurnedIn 440
 step << Tauren/Hunter/Orc Shaman/Troll Shaman
     .goto 1458/0,266.300,1567.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Michael Garrett::4551|r
-    .fp Undercity >>Erlernt die Flugroute Unterstadt
+    .fp Undercity >>Erlernt die Flugroute Undercity
     .target Michael Garrett::4551
 step
+    .goto 1458/0,404.63,1434.67
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Faranell|r und |cRXP_FRIENDLY_Zinge|r im Apothekarium
+    >>|cRXP_WARN_Dies ist eine Vorquest für "Die neue Seuche"|r
+    .accept 450 >>Akzeptiert die Quest Rezept für den Tod
+    .target Master Apothecary Faranell
+    .isQuestTurnedIn 447
+step
+    #optional
     .goto 1458/0,344.000,1423.800,50,0
     .goto 1458/0,373.200,1362.100,50,0
     .goto 1458/0,428.400,1417.700
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Theodore Griffs::11835|r
     .accept 95216 >>Akzeptiert die Quest Die neue Seuche
     .target Theodore Griffs::11835
+    .isQuestTurnedIn 451
 step
-    .goto 1458/0,415.400,1389.900,50,0
-    .goto 1458/0,373.500,1362.200,50,0
-    .goto 1458/0,341.400,1434.800,50,0
-    .goto 1458/0,369.400,1467.800,50,0
-    .goto 1458/0,427.900,1413.700,50,0
-    .goto 1458/0,438.100,1352.900,50,0
-    .goto 1458/0,396.100,1308.800,50,0
+    #completewith UCPickups
+    .goto 1458/0,374.41,1464.82,10,0
+    .goto 1458/0,429.48,1409.26,10,0
+    .goto 1458/0,438.40,1376.62,10,0
+    .goto 1458/0,429.39,1340.83,10,0
+    .goto 1458/0,402.81,1315.17,10,0
+    .goto 1458/0,365.30,1304.410,10 >>BETRETET das Königsviertel
+step
     .goto 1458/0,316.000,1304.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Morbin Lightbane::266484|r
     .accept 92421 >>Akzeptiert die Quest Gerechtigkeit des Lichts
@@ -2233,7 +2360,7 @@ step << Tauren/Hunter/Orc Shaman/Troll Shaman
     .goto 1458/0,610.42,1684.44,35,0
     .goto 1458/0,663.19,1600.46,35,0
     .goto 1420/0,724.25,1682.66,50,0
-    .zone Tirisfal Glades >>Verlasst die Unterstadt durch die Kanalisation
+    .zone Tirisfal Glades >>Verlasst Undercity durch die Abwasserkanäle
 step << Tauren/Hunter/Orc Shaman/Troll Shaman
     .isQuestAvailable 92401
     .isNotOnQuest 92401
@@ -2259,29 +2386,121 @@ step << !Tauren !Hunter !Shaman/Skyborne
     .subzoneskip 228
     .goto 1458/0,266.300,1567.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Michael Garrett::4551|r
-    .fly Sepulcher >>Fliegt nach Sepulcher
+    .fly Sepulcher >>Fliege zum Grabmal
     .target Michael Garrett::4551
 step
-    #label AFrightenedRequest
     .goto 1421/0,1579.600,461.700
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Tabitha Heartweaver::250686|r
-    .accept 92401 >>Akzeptiert die Quest Eine erschrockene Bitte
+    .accept 92401 >>Akzeptiert die Quest Eine erschrockene Anfrage
     .target Tabitha Heartweaver::250686
 step
+    .goto Silverpine Forest,42.98,73.22
+    >>Tötet |cRXP_ENEMY_Apotheker Berard|r. Plündert sein |cRXP_LOOT_Buch|r im Bücherregal
+    >>|cRXP_WARN_Dies sollte in einer Gruppe abgeschlossen werden|r
+    .complete 450,1 --Berard's Journal (1)
+    .mob Apothecary Berard
+    .isQuestTurnedIn 447
+step
+    .goto 1421/0,1649.400,522.500
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Apothecary Renferrel::1937|r
+    >>|cRXP_WARN_Dies ist eine Vorquest für "Die neue Seuche"|r
+    .turnin 450 >>Gebt die Quest Rezept für den Tod ab
+    .accept 451 >>Akzeptiert die Quest Rezept für den Tod
+    .target Apothecary Renferrel::1937
+    .isQuestTurnedIn 447
+step
+    #completewith LakeSkulkerMoss
+    >>Tötet die |cRXP_ENEMY_Finsterflossen|r. Plündert sie für den |T134339:0|t[|cRXP_LOOT_Verhärteten Tumor|r]
+    .complete 451,3 --|1/1 Hardened Tumor
+    .mob Vile Fin Shorecreeper
+    .mob Vile Fin Tidecaller
+    .mob Vile Fin Tidehunter
+    .mob Vile Fin Shredder
+    .mob Vile Fin Lakestalker
+    .mob Vile Fin Oracle
+    .isQuestTurnedIn 447
+step
+    #loop
+    .goto 1421/0,214.000,871.700,0
+    .goto 1421/0,214.000,871.700,35,0
+    .goto 1421/0,134.800,932.100,35,0
+    .goto 1421/0,287.100,1117.300,35,0
+    >>Tötet die |cRXP_ENEMY_Seekrabbler|r. Plündert sie für das |T134186:0|t[|cRXP_LOOT_Seekrabblermoos|r]
+    .complete 451,2 --|6/6 Lake Creeper Moss
+    .mob Lake Creeper
+    .mob Elder Lake Creeper
+    .isQuestTurnedIn 447
+step
+    #label LakeSkulkerMoss
+    #loop
+    .goto 1421/0,499.300,645.000,0
+    .goto 1421/0,499.300,645.000,35,0
+    .goto 1421/0,300.300,724.800,35,0
+    >>Tötet die |cRXP_ENEMY_Seeschleicher|r. Plündert sie für das |T134186:0|t[|cRXP_LOOT_Seeschleichermoos|r]
+    .complete 451,1 --|6/6 Lake Skulker Moss
+    .mob Lake Skulker
+    .mob Elder Lake Skulker
+    .isQuestTurnedIn 447
+step
+    #label AFrightenedRequest
+    #loop
+    .goto 1421/0,694.600,1323.800,0
+    .goto 1421/0,694.600,1323.800,30,0
+    .goto 1421/0,964.900,1167.900,30,0
+    .goto 1421/0,1061.100,1032.000,30,0
+    .goto 1421/0,1089.000,884.900,30,0
+    >>Tötet die |cRXP_ENEMY_Finsterflossen|r. Plündert sie für den |T134339:0|t[|cRXP_LOOT_Verhärteten Tumor|r]
+    .complete 451,3 --|1/1 Hardened Tumor
+    .mob Vile Fin Shorecreeper
+    .mob Vile Fin Tidecaller
+    .mob Vile Fin Tidehunter
+    .mob Vile Fin Shredder
+    .mob Vile Fin Lakestalker
+    .mob Vile Fin Oracle
+    .isQuestTurnedIn 447
+step
+    #optional
+    #sticky
+    #completewith EnterRoL
+    .subzone 16611 >> Sucht eine Gruppe für Ruinen von Lordaeron
+    .isQuestComplete 451
+step
+    #completewith EnterRoL
+    .zone Undercity >>Reist nach Undercity
+step
+    .goto 1458/0,344.000,1423.800,50,0
+    .goto 1458/0,373.200,1362.100,50,0
+    .goto 1458/0,404.500,1434.700
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
+    >>|cRXP_WARN_Dies ist eine Vorquest für "Die neue Seuche"|r
+    .target Master Apothecary Faranell::2055
+    .turnin 451 >>Gebt die Quest Rezept für den Tod ab
+    .isQuestComplete 451
+step
+    .goto 1458/0,428.400,1417.70
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Theodore Griffs::11835|r
+    .accept 95216 >>Akzeptiert die Quest Die neue Seuche
+    .target Theodore Griffs::11835
+    .isQuestTurnedIn 451
+step
+    #optional
     #completewith next
     .zoneskip Silverpine Forest,1
     .goto 1421/0,1533.96,474.43
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Karos Razok::2226|r
-    .fly Undercity >>Fliege nach Unterstadt
+    .fly Undercity >>Fliegt nach Undercity
     .target Karos Razok::2226
+    .zoneskip Undercity
 step
+.enabledungeon ROL
     #label EnterRoL
     .goto 1458/0,188.400,1804.500
-    .subzone 16611 >>Betretet Ruinen von Lordaeron
+    .subzone 16611 >>Betretet die Ruinen von Lordaeron über Undercity
 step
     #completewith RuinsRathma
     .isOnQuest 92421
     >>Tötet |cRXP_ENEMY_Undead|r. Plündert sie für |T458717:0|t[|cRXP_LOOT_Intact Limbs|r]
+    >>|cRXP_WARN_Stellt sicher, dass ihr alle Mobs im Verlies tötet, sonst könnte die Quest scheitern|r
     .complete 92421,1 --Intact Limbs (25)
     .mob Skeleton::250618
     --.mob Cadaver::250621
@@ -2299,8 +2518,8 @@ step
     #completewith RuinsLimbs
     .isQuestAvailable 95204
     .isNotOnQuest 95204
-    >>Sammelt |T4504543:0|t[|cRXP_LOOT_Crest of Lordaeron|r] und benutzt es, um die Quest zu starten
-    >>|cRXP_WARN_Es gibt 5 mögliche Spawnpunkte|r
+    >>Sammelt |T4504543:0|t[|cRXP_LOOT_Wappenschild von Lordaeron|r] und benutzt es, um die Quest zu starten
+    >>|cRXP_WARN_Es gibt 5 mögliche Spawnorte|r
     .collect 275521,1,95204 --Crest of Lordaeron (1)
     .accept 95204 >>Akzeptiert die Quest Crest of Lordaeron
     .use 275521
@@ -2312,7 +2531,7 @@ step
 step
     .isQuestAvailable 97288
     .isNotOnQuest 97288
-    >>Tötet |cRXP_ENEMY_The Baron::250660|r. Sammelt |T2492254:0|t[|cRXP_LOOT_Abominable Kopf|r] und benutzt ihn, um die Quest zu starten
+    >>Tötet |cRXP_ENEMY_Den Baron::250660|r. Plündert und benutzt seinen |T2492254:0|t[|cRXP_LOOT_Monströsen Kopf|r], um die Quest zu starten
     .collect 280438,1,97288 --Abominable Head (1)
     .accept 97288 >>Akzeptiert die Quest Endlose Qual
     .use 280438
@@ -2326,13 +2545,14 @@ step
     .target Edward Heartweaver::250842
 step
     .isOnQuest 92401
-    >>Nähert euch dem Körper von |cRXP_FRIENDLY_Edward Heartweaver::250842|r bei |cRXP_ENEMY_Rath'mael::250657|r
+    >>Nähert euch dem Körper von |cRXP_FRIENDLY_Edward Heartweaver::250842|r in der Nähe von |cRXP_ENEMY_Rath'mael::250657|r
     .complete 92401,1
     .target Edward Heartweaver::250842
 step
     #label RuinsLimbs
     .isOnQuest 92421
     >>Tötet |cRXP_ENEMY_Undead|r. Plündert sie für |T458717:0|t[|cRXP_LOOT_Intact Limbs|r]
+    >>|cRXP_WARN_Stellt sicher, dass ihr alle Mobs im Verlies tötet, sonst könnte die Quest scheitern|r
     .complete 92421,1 --Intact Limbs (25)
     .mob Skeleton::250618
     --.mob Cadaver::250621
@@ -2349,23 +2569,23 @@ step
 step
     .isQuestAvailable 95204
     .isNotOnQuest 95204
-    >>Sammelt |T4504543:0|t[|cRXP_LOOT_Crest of Lordaeron|r] und benutzt es, um die Quest zu starten
-    >>|cRXP_WARN_Es gibt 5 mögliche Spawnpunkte|r
+    >>Sammelt |T4504543:0|t[|cRXP_LOOT_Wappenschild von Lordaeron|r] und benutzt es, um die Quest zu starten
+    >>|cRXP_WARN_Es gibt 5 mögliche Spawnorte|r
     .collect 275521,1,95204 --Crest of Lordaeron (1)
     .accept 95204 >>Akzeptiert die Quest Crest of Lordaeron
     .use 275521
 step
     .goto 1458/0,188.400,1804.500
-    .zone Undercity >>Verlassen Ruinen von Lordaeron
+    .zone Undercity >>Verlasst Ruinen von Lordaeron
 step
     .isQuestComplete 92422
     .goto 1420/0,84.900,2023.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Deathguard Kristof::251001|r
-    .turnin 92422 >>Gebt die Quest The Zorn of Rath'mael ab
+    .turnin 92422 >>Gebt die Quest Der Zorn von Rath'mael ab
     .target Deathguard Kristof::251001
 step
     .goto 1420/0,240.75,1877.57
-    .zone Undercity >>Kehrt zu Unterstadt zurück
+    .zone Undercity >>Kehrt nach Undercity zurück
 step
     .goto 1458/0,239.14,1749.54,35,0
     .goto 1458/0,255.64,1724.70,35,0
@@ -2373,11 +2593,30 @@ step
     .goto 1458/0,241.06,1660.12,10,0
     .goto 1458/0,257.08,1623.38,10,0
     .goto 1458/0,244.51,1598.73,15,0
-    .goto 1458/0,266.300,1567.200,20 >>Nehmt den Aufzug hinab nach Unterstadt
+    .goto 1458/0,266.300,1567.200,20 >>Nehmt den Aufzug hinab nach Undercity
+step
+    .goto 1458/0,241.700,1633.200
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Tawny Grisette::4554|r
+    >>|cRXP_WARN_Sie patrouilliert im Handelsviertel|r
+    >>|cRXP_BUY_Kauft eine|r |T134522:0|t[|cRXP_LOOT_Giftige Schädelkappe|r]
+    .collect 281246,1,97291,1 --Toxic Skullcap (1)
+    .target Tawny Grisette::4554
+step
+    .isOnQuest 95204
+    .goto 1458/0,172.100,1667.800
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Oran Snakewrithe::7825|r
+    .turnin 95204 >>Gebt die Quest Crest of Lordaeron ab
+    .target Oran Snakewrithe::7825
+step
+    .goto 1458/0,151.500,1550.200
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Ezekiel Grago::4585|r
+    >>|cRXP_BUY_Kauft eine|r |T134799:0|t[|cRXP_LOOT_Essenz der Pein|r]
+    .collect 8923,1,97291,1 --Essence of Agony (1)
+    .target Ezekiel Graves::4585
 step
     .isQuestComplete 95216
-    .goto 1458/0,344.000,1423.800,50,0
-    .goto 1458/0,373.200,1362.100,50,0
+    .goto 1458/0,344.000,1423.800,15,0
+    .goto 1458/0,373.200,1362.100,15,0
     .goto 1458/0,428.400,1417.700
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Theodore Griffs::11835|r
     .turnin 95216 >>Gebt die Quest Die neue Seuche ab
@@ -2387,8 +2626,10 @@ step
     .goto 1458/0,404.800,1434.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
     .turnin 97288 >>Gebt die Quest Endlose Qual ab
+    .accept 97289 >>Akzeptiert die Quest Endlose Qual
     .target Master Apothecary Faranell::2055
 step
+    #optional
     .isQuestTurnedIn 97288
     .goto 1458/0,404.800,1434.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
@@ -2399,8 +2640,10 @@ step
     .goto 1458/0,433.300,1482.600
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Unfinished Monstrosität::271613|r
     .turnin 97289 >>Gebt die Quest Endlose Qual ab
+    .accept 97290 >>Akzeptiert die Quest Endlose Qual
     .target Unfinished Abomination::271613
 step
+    #optional
     .isQuestTurnedIn 97289
     .goto 1458/0,433.300,1482.600
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Unfinished Monstrosität::271613|r
@@ -2411,78 +2654,62 @@ step
     .goto 1458/0,404.800,1434.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
     .turnin 97290 >>Gebt die Quest Endlose Qual ab
+    .accept 97291 >>Akzeptiert die Quest Endlose Qual
     .target Master Apothecary Faranell::2055
 step
+    #optional
     .isQuestTurnedIn 97290
     .goto 1458/0,404.800,1434.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
     .accept 97291 >>Akzeptiert die Quest Endlose Qual
     .target Master Apothecary Faranell::2055
 step
-    .isQuestComplete 92421
-    .goto 1458/0,344.000,1423.800,50,0
-    .goto 1458/0,373.200,1362.100,50,0
-    .goto 1458/0,371.600,1465.600,50,0
-    .goto 1458/0,437.100,1399.300,50,0
-    .goto 1458/0,430.600,1342.100,50,0
-    .goto 1458/0,397.500,1311.400,50,0
-    .goto 1458/0,315.800,1304.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Morbin Lightbane::266484|r
-    .turnin 92421 >>Gebt die Quest Gerechtigkeit des Lichts ab
-    *Wählt |T133483:0|t[|cRXP_LOOT_The Stitcher|r] als Verbesserung für die Haupthand. Wählt Kriegshämmer, falls nötig. << Rogue
-    .target Morbin Lightbane::266484
+    .goto 1458/0,357.62,1529.15
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bel'dugur|r
+    .accept 1013 >>Das Buch von Ur annehmen
+    .target Keeper Bel'dugur
 step
-    .isOnQuest 97291
     .goto 1458/0,356.700,1563.500
-    >>|cRXP_WARN_Sammelt einen|r |T134181:0|t[|cRXP_LOOT_Blisterweed|r] |cRXP_WARN_aus dem Topf hinter|r |cRXP_FRIENDLY_Katrina Alliestar::4615|r
-    .complete 97291,2 --Blisterweed (1)
+    >>|cRXP_WARN_Sammelt ein|r |T134181:0|t[|cRXP_LOOT_Blasenkraut|r] |cRXP_WARN_aus dem Topf hinter|r |cRXP_FRIENDLY_Martha Alliestar|r
+    .collect 281300,1,97291,1 --Blisterweed (1)
+    .target Martha Alliestar
 step
     .isOnQuest 97291
-    .goto 1458/0,151.500,1550.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Ezekiel Grago::4585|r
-    >>|cRXP_BUY_Kauft ein|r |T134799:0|t[|cRXP_LOOT_Essence of Agonie|r]
-    .complete 97291,3 --Essence of Agony (1)
-    .target Ezekiel Graves::4585
-step
-    .isOnQuest 95204
-    .goto 1458/0,172.100,1667.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Oran Snakewrithe::7825|r
-    .turnin 95204 >>Gebt Crest of Lordaeron ab
-    .target Oran Snakewrithe::7825
-step
-    .isOnQuest 97291
-    .goto 1458/0,241.700,1633.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Tawny Grisette::4554|r
-    >>|cRXP_BUY_Kauft ein|r |T134522:0|t[|cRXP_LOOT_Toxic Murksling|r]
-    .complete 97291,1 --Toxic Skullcap (1)
-    .target Tawny Grisette::4554
-step
-    .isOnQuest 97291
-    .goto 1458/0,344.000,1423.800,50,0
-    .goto 1458/0,373.200,1362.100,50,0
     .goto 1458/0,404.800,1434.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
-    .turnin 97291 >>Gebt Endlose Qual ab
+    .turnin 97291 >>Gebt die Quest Endlose Qual ab
+    .accept 97292 >>Akzeptiert die Quest Endlose Qual
     .target Master Apothecary Faranell::2055
 step
+    #optional
     .isQuestTurnedIn 97291
     .goto 1458/0,404.800,1434.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
-    .accept 97292 >>Nehmt Endlose Qual an
+    .accept 97292 >>Akzeptiert die Quest Endlose Qual
     .target Master Apothecary Faranell::2055
 step
     .isOnQuest 97292
-    .goto 1458/0,442.700,1419.600,50,0
-    .goto 1458/0,458.900,1438.600,50,0
+    .goto 1458/0,444.300,1421.500,10,0
+    .goto 1458/0,455.400,1442.500,10,0
     .goto 1458/0,438.800,1468.700
-    .use 281327 >>|cRXP_WARN_Benutzen|r |T134837:0|t[|cRXP_LOOT_Hissing Serum|r] |cRXP_WARN_beim Wurm oben|r
+    .use 281327 >>|cRXP_WARN_Benutzt|r |T134837:0|t[|cRXP_LOOT_Zischendes Serum|r] |cRXP_WARN_bei dem Wurm oben|r
     .complete 97292,1
 step
     .isQuestComplete 97292
     .goto 1458/0,404.800,1434.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
-    .turnin 97292 >>Gebt Endlose Qual ab
+    .turnin 97292 >>Gebt die Quest Endlose Qual ab
     .target Master Apothecary Faranell::2055
+step
+    .isQuestComplete 92421
+    .goto 1458/0,377.100,1461.700,15,0
+    .goto 1458/0,431.500,1407.800,10,0
+    .goto 1458/0,429.200,1340.400,10,0
+    .goto 1458/0,368.600,1305.000,10,0
+    .goto 1458/0,315.600,1304.800
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Morbin Lightbane::266484|r
+    .turnin 92421 >>Gebt die Quest Gerechtigkeit des Lichts ab
+    .target Morbin Lightbane::266484
 step << Rogue
     #completewith RuinsRogueTurnin
     #optional
@@ -2490,7 +2717,7 @@ step << Rogue
     .zoneskip Undercity,1
     .goto 1458/0,266.300,1567.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Michael Garrett::4551|r
-    .fly Sepulcher >>Fliegt nach Sepulcher, falls ihr die Flugroute habt
+    .fly Sepulcher >>Fliege zum Grabmal, falls ihr die Flugroute habt
     .target Michael Garrett::4551
 step << Rogue
     #label RuinsRogueTurnin
@@ -2500,8 +2727,9 @@ step << Rogue
     >>|cRXP_WARN_Nur jetzt abgeben für ein Off-Hand-Upgrade|r
     >>Geht durch die Abwässer und folgt der Straße zum Sepulcher, falls ihr nicht fliegen könnt
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Tabitha Heartweaver::250686|r
-    .turnin 92401 >>Gebt die Quest Die Bitte eines Verängstigten ab
+    .turnin 92401 >>Gebt die Quest Ein beängstigendes Gesuch ab
     .target Tabitha Heartweaver::250686
+
 
     ]])
 
@@ -2510,14 +2738,14 @@ RXPGuides.RegisterGuide([[
 << Horde
 #name 18-21 Das Brachland
 #version 11
-#group RestedXP Forever Dungeon Dungeonführer (H)
-#subgroup Dungeon Dungeonführer 1-22
+#group RestedXP Forever Dungeonführer (H)
+#subgroup Dungeonführer 1-22
 --#groupid RXP-SRGCE-H1
 #next 21-22 Die Höhlen des Wehklagens
 
 step
     #completewith FoodandWater2
-    .hs >> Ruhestein nach Das Wegekreuz
+    .hs >> Ruhestein nach Crossroads
     .use 6948
     .bindlocation 380,1
     .zoneskip The Barrens
@@ -2529,6 +2757,12 @@ step
     .vendor >>|cRXP_BUY_Verkauft euren trash, dann füllt eure Nahrung auf, falls nötig|r << Rogue/Warrior
     .target Innkeeper Boorand Plainswind
     .isQuestAvailable 3281,865,905
+step << Orc/Troll
+    .goto 1413/1,-2709.24,-404.24
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Zargh|r
+    .turnin 6386 >> Gebt die Quest Kehrt nach Crossroads zurück ab
+    .target Zargh
+    .isOnQuest 6386
 step << !Tauren !Hunter !Shaman/Skyborne
     #completewith Ignition
     >>Tötet jeden |cRXP_ENEMY_Raptor|r, den ihr seht. Plündert sie für ihren |cRXP_LOOT_Kopf|r
@@ -2662,8 +2896,17 @@ step << !Tauren !Hunter !Shaman/Skyborne
     .mob Sunscale Screecher
     .mob Sunscale Scytheclaw
 step << !Tauren !Hunter !Shaman/Skyborne
+    #optional
+    #completewith FoodandWater2
+    .hs >> Ruhestein nach Crossroads
+    .use 6948
+    .bindlocation 380,1
+    .zoneskip The Barrens
+    .cooldown item,6948,>0
+step << !Tauren !Hunter !Shaman/Skyborne
     #completewith
     .subzone 380 >>Reist zum Kreuzweg
+    .cooldown item,6948,<0
 step
     .goto 1413/1,-2639.32,-436.00
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Gazrog|r
@@ -2690,13 +2933,13 @@ step
     #completewith RapHornsPickup
     .goto 1413/1,-2595.75,-437.35
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
-    .fly Ratchet >>Fliege nach Ratschet
+    .fly Ratchet >>Fliegt nach Ratchet
     .target Devrak
     .subzoneskip 392
 step << Rogue
     .goto 1413/1,-3767.800,-842.900
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Wrenix|r
-    .turnin 2382 >>Gebt die Quest Wrenix aus Ratschet ab
+    .turnin 2382 >>Gebt die Quest Wrenix aus Ratchet ab
     .accept 2381 >>Akzeptiert die Quest Das Ausplündern der Plünderer
     .target Wrenix the Wretched
 step << Rogue
@@ -2706,33 +2949,24 @@ step << Rogue
     .collect 7970,1,888,1 --E.C.A.C. (1)
     .collect 5060,1,888,1 --Thieves' Tools (1)
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Sputtervalve|r und |cRXP_FRIENDLY_Dizzywig|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Sputtervalve|r
     .turnin 902 >>Gebt die Quest Samophlang ab
     .turnin 863 >> Gebt die Quest Die Flucht ab
     .target +Sputtervalve
     .goto 1413/1,-3759.06,-902.18
-    .turnin 896 >> Gebt die Quest Des Minenarbeiters Vermögen ab
-    .target +Wharfmaster Dizzywig
-    .goto 1413/1,-3796.55,-985.28
-    .isQuestComplete 896
     .isQuestComplete 863
-step
-    #optional
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Sputtervalve|r und |cRXP_FRIENDLY_Dizzywig|r
-    .turnin 902 >>Gebt die Quest Samophlang ab
-    .target +Sputtervalve
-    .goto 1413/1,-3759.06,-902.18
-    .turnin 896 >> Gebt die Quest Des Minenarbeiters Vermögen ab
-    .target +Wharfmaster Dizzywig
-    .goto 1413/1,-3796.55,-985.28
-    .isQuestComplete 896
 step
     #optional
     .goto 1413/1,-3759.06,-902.18
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Sputtervalve|r
-    .turnin 863 >> Gebt die Quest Die Flucht ab
+    .turnin 902 >>Gebt die Quest Samophlang ab
     .target Sputtervalve
-    .isQuestComplete 863
+step << Tauren/Hunter/Orc Shaman/Troll Shaman
+    .goto 1413/1,-3796.55,-985.28
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Dizzywig|r
+    .turnin 896 >> Gebt die Quest Des Minenarbeiters Vermögen ab
+    .target Wharfmaster Dizzywig
+    .isQuestComplete 896
 step
     #label RapHornsPickup
     .goto 1413/1,-3697.24,-929.20
@@ -2948,7 +3182,7 @@ step
     .goto 1413/1,-1881.35,-2384.50
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Omusa|r
     .fp Camp Taurajo >> Erlernt die Camp Taurajo-Flugroute << !Tauren
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
     .target Omusa Thunderhorn
     .zoneskip The Barrens,1
     .subzoneskip 380
@@ -3016,7 +3250,7 @@ step
     .cooldown item,6948,>0
 step
     #completewith JornSkyseerTurnin
-    .goto The Barrens,51.50,30.34
+    .goto 1413/1,-2595.75,-437.35--c:The Barrens,51.50,30.34
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
     .fly Camp Taurajo >> Fliege nach Camp Taurajo
     .subzoneskip 378
@@ -3226,7 +3460,7 @@ step
     .mob Ishamuhale
 step
     #completewith BootyTurnin
-    .subzone 392 >> Reist nach Ratschet
+    .subzone 392 >> Reist nach Ratchet
 step
     .goto 1413/1,-3767.800,-842.900
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Wrenix|r
@@ -3304,9 +3538,9 @@ step
     .goto 1413/1,-3951.600,-1093.500
     .goto 1413/1,-4012.800,-1081.800
     .goto 1413/1,-3973.000,-1028.700
-    >>Tötet |cRXP_PICK_Bruuz|r (lvl 20 elite) im Meer neben Ratschet
+    >>Tötet |cRXP_PICK_Bruuz|r (lvl 20 elite) im Meer neben Ratchet
     >>|cRXP_WARN_Das ist schwierig! Bildet eine Gruppe, wenn möglich|r << !Rogue !Warrior
-    >>|cRXP_WARN_Versucht, ihn nach Ratschet zu den Wachen zu locken, die euch helfen werden, aber stellt sicher, dass ihr mindestens 50 % Schaden anrichtet!|r
+    >>|cRXP_WARN_Versucht, ihn nach Ratchet zu den Wachen zu locken, die euch helfen werden, aber stellt sicher, dass ihr mindestens 50% des Schadens verursacht!|r
     .complete 92706,1 --Kill Bruuz
     .mob Bruuz
     .isOnQuest 92706
@@ -3328,7 +3562,7 @@ step
     #completewith XroadsHS2
     .goto 1413/1,-3770.20,-898.12
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 380
 step << Hunter
@@ -3356,7 +3590,7 @@ step
 step
     .goto 1413/1,-2645.40,-406.94
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Boorand|r
-    .home >>Setzt euren Ruhestein im Wegekreuz
+    .home >>Setzt euren Ruhestein in Crossroads
 	.vendor >>|cRXP_BUY_Verkauft euren trash, dann füllt euer Essen und Trinken auf, wenn nötig|r << !Rogue !Warrior
     .vendor >>|cRXP_BUY_Verkauft euren trash, dann füllt eure Nahrung auf, falls nötig|r << Rogue/Warrior
     .target Innkeeper Boorand Plainswind
@@ -3478,7 +3712,7 @@ step << Rogue
     .xp <20,1
     .dungeon DM
 step << Warlock
-    .goto Orgrimmar,47.98,45.93
+    .goto 1454/1,-4353.57,1844.24--c:Orgrimmar,47.98,45.93
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Zevrost|r
     .train 1014 >> Trainiere deine Klassenfähigkeiten
 	.target Zevrost
@@ -3487,7 +3721,7 @@ step << Warlock
     .dungeon DM
 step << Warlock
     #optional
-    .goto Orgrimmar,47.98,45.93
+    .goto 1454/1,-4353.57,1844.24--c:Orgrimmar,47.98,45.93
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Zevrost|r
     .train 706 >> Trainiere deine Klassenfähigkeiten
 	.target Zevrost
@@ -3630,7 +3864,7 @@ step << Warlock
     #completewith TurninDogran
     .goto 1454/1,-4313.60,1676.24
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Doras|r
-	.fly Crossroads >> Fliege nach Das Wegekreuz
+	.fly Crossroads >> Fliegt nach Crossroads
     .zoneskip Orgrimmar,1
     .target Doras
 step << Warlock
@@ -3661,7 +3895,7 @@ step
     .target Devrak
 step
     .goto 1413/1,-2515.7,-2076.41
-    >>Tötet |cRXP_ENEMY_Stacheleber der Borstennacken|r. Plündert sie für einen |T134128:0|t[|cRXP_LOOT_Blutsplitter|r
+    >>Kill |cRXP_ENEMY_Bristleback Quilboars|r. Loot them for a |T134128:0|t[|cRXP_LOOT_Blood Shard|r]
     .collect 5075,1,5052,1 --Blood Shard (1)
     .mob Bristleback Water Seeker
     .mob Bristleback Thornweaver
@@ -3718,9 +3952,9 @@ step
     .unitscan Owatanka
 step
     #label SleepingBag1
-    .goto The Barrens,46.361,73.904
-    >>Klickt die |cRXP_PICK_Verbrannten Überreste|r auf dem Boden an
-    .accept 79007 >> Nehmt an ...und diese Notiz, die Ihr gefunden habt.
+    .goto 1413/1,-2075.00,-3380.64--c:The Barrens,46.361,73.904
+    >>Klickt die |cRXP_PICK_Ausgebrannten Überreste|r auf dem Boden
+    .accept 79007 >> Akzeptiert die Quest ... und diese Notiz, die Ihr gefunden habt.
 step
     #label LizardBlood
     #loop
@@ -3793,7 +4027,7 @@ step
     .turnin 884 >>Gebt die Quest Owatanka ab
     .turnin 913 >>Gebt die Quest Der Ruf des Donnerfalken ab
     .accept 874 >>Akzeptiert die Quest Mahren Skyseer
-    .accept 6382 >>Akzeptiert die Quest Die Jagd im Eschental << Hunter
+    .accept 6382 >>Akzeptiert die Quest Die Jagd in Ashenvale << Hunter
     .target Jorn Skyseer
     .isOnQuest 884
 step
@@ -3802,7 +4036,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Jorn Himmelsdeuter|r
     .turnin 913 >>Gebt die Quest Der Ruf des Donnerfalken ab
     .accept 874 >>Akzeptiert die Quest Mahren Skyseer
-    .accept 6382 >>Akzeptiert die Quest Die Jagd im Eschental << Hunter
+    .accept 6382 >>Akzeptiert die Quest Die Jagd in Ashenvale << Hunter
     .target Jorn Skyseer
 step
     #optional
@@ -3810,8 +4044,8 @@ step
 step << !Tauren !Skyborne
     .goto 1413/1,-1891.48,-2391.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Quetschzahn|r
-    .aura 16618 >>|cRXP_WARN_Falls ihr 10|r |T134128:0|t[|cRXP_LOOT_Blutsplitter|r übrig habt, benutzt sie, um|cRXP_WARN_ |T136022:0|t[Geist des Windes] |rvon|cRXP_WARN_ Quetschzahn|r |cRXP_FRIENDLY_zu erhalten|r
-    >>|cRXP_WARN_Überspringen diesen Schritt, falls ihr die Donnerfels-Flugroute habt|r
+    .aura 16618 >>|cRXP_WARN_Falls ihr 10|r |T134128:0|t[|cRXP_LOOT_Blutsplitter|r] |cRXP_WARN_übrig habt, benutzt sie, um|r |T136022:0|t[Geist des Windes] |cRXP_WARN_von|r |cRXP_FRIENDLY_Quetschzahn|r zu erhalten
+    >>|cRXP_WARN_Überspringt diesen Schritt, falls ihr die Thunder Bluff Flugroute habt|r
     .itemcount 5075,10
     .target Mangletooth
     .train 2645,1 << Shaman --skip if ghost wolf trained
@@ -3823,13 +4057,13 @@ step << !Tauren !Skyborne
 step << !Tauren !Skyborne
     #completewith DeathDUPpickup
     .goto 1456/1,184.96,-1308.69
-    .zone Thunder Bluff >>Nehmt den Aufzug nach Donnerfels
-    >>|cRXP_WARN_Wenn ihr die Donnerfels Flugroute habt, fliegt stattdessen dorthin|r
+    .zone Thunder Bluff >>Nehmt den Aufzug nach Thunder Bluff
+    >>|cRXP_WARN_Wenn ihr die Thunder Bluff Flugroute habt, fliegt stattdessen dorthin|r
 step << Tauren/Skyborne
     #completewith DeathDUPpickup
     .goto 1413/1,-1881.35,-2384.50
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Omusa|r
-    .fly Thunder Bluff >>Fliege nach Donnerfels
+    .fly Thunder Bluff >>Fliegt nach Thunder Bluff
     .target Omusa Thunderhorn
     .zoneskip Thunder Bluff
 step << Undead Warrior/Orc Warrior/Troll Warrior/Troll Shaman/Orc Shaman
@@ -3848,7 +4082,7 @@ step << Rogue !Skyborne
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Ansekhwa|r
     .train 198 >>Erlernt Streitkolben
     .target Ansekhwa
-step << Rogue
+step << skip --Rogue
     .goto 1456/1,110.13,-1299.65
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Sprecht mit|r |cRXP_FRIENDLY_Kuruk|r|cRXP_BUY_. Kauft |r |T135423:0|t[Tödliche Wurfaxt] |cRXP_BUY_von ihm|r
     .collect 3137,1,6562,1 --Deadly Throwing Axe (200)
@@ -3886,11 +4120,42 @@ step
 step
     .goto 1456/1,38.32,-1300.48
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirtin Pala|r
-    .home >>Setzt euren Ruhestein in Donnerfels
+    .home >>Setzt euren Ruhestein in Thunder Bluff
     .target Innkeeper Pala
     .bindlocation 1638
     .isQuestAvailable 6442
-    .dungeon !WC
+step << Hunter
+    #completewith HunterTraining2
+    .goto 1456/1,-123.26,-1394.49,60 >> Reist zur Anhöhe der Jäger
+step << Hunter
+    .goto 1456/1,-100.50,-1454.75
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Urek|r
+    .train 5118 >> Trainiere deine Klassenfähigkeiten
+    .target Urek Thunderhorn
+    .xp <20,1
+    .xp >22,1
+step << Hunter
+    #label HunterTraining2
+    #optional
+    .goto 1456/1,-100.50,-1454.75
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Urek|r
+    .train 5118 >> Trainiere deine Klassenfähigkeiten
+    .target Urek Thunderhorn
+    .xp <22,1
+step << Hunter
+    .goto 1456/1,-47.69,-1434.64
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Hesuwa|r
+    .train 24494 >> Erlernt eure Begleiterfähigkeiten
+    .target Hesuwa Thunderhorn
+step << Warrior
+    #completewith next
+    .goto 1456/1,-123.26,-1394.49,60 >> Reist zur Anhöhe der Jäger
+step << Warrior
+    .goto 1456/1,-81.09,-1457.74
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Torm|r
+    .train 845 >>Trainiere deine Klassenfähigkeiten
+    .accept 1823 >>Akzeptiert die Quest Gespräch mit Ruga
+    .target Torm Ragetotem
 step
     #completewith next
     .goto 1456/1,222.96,-1079.42,40,0
@@ -3969,7 +4234,7 @@ step << Shaman
     .target Tigor Skychaser
     .xp <22,1
 step << Shaman
-    .goto Thunder Bluff,25.21,20.45
+    .goto 1456/1,253.54,-992.30--c:Thunder Bluff,25.21,20.45
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Xanis|r
     .accept 1529 >>Akzeptiert die Quest Ruf des Wassers
     .target Xanis Flameweaver
@@ -3981,7 +4246,7 @@ step
     .skill firstaid,<1,1
 step
     .goto 1456/1,206.88,-997.45
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit|r |cRXP_FRIENDLY_Pand|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |r |cRXP_FRIENDLY_Pand|r
     >>|cRXP_WARN_Überspringt diesen Schritt, wenn ihr nicht genug|r |T132889:0|t[Leinenstoff] |cRXP_WARN_hattet, um Skill 80 zu erreichen|r
     .train 3277 >> Erlernt |T133684:0|t[Wollverband]
     .train 7934 >> Erlernt |T134437:0|t[Gegengift] << Rogue
@@ -3996,7 +4261,7 @@ step
     #completewith NaraWild
     .goto 1456/1,-212.71,-1065.010,80 >> Reist zur Anhöhe der Ältesten
 step
-    .goto Thunder Bluff,70.4,29.6
+    .goto 1456/1,-218.13,-1055.97--c:Thunder Bluff,70.4,29.6
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Rahauro|r
     .turnin 5724 >> Gebt die Quest Wiederbeschaffung des verloren gegangenen Ranzens ab
     .turnin 5723 >> Gebt die Quest Die Kraft des Feindes wird auf die Probe gestellt ab
@@ -4005,7 +4270,7 @@ step
     .isQuestComplete 5723
 step
     #optional
-    .goto Thunder Bluff,70.4,29.6
+    .goto 1456/1,-218.13,-1055.97--c:Thunder Bluff,70.4,29.6
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Rahauro|r
     .turnin 5724 >> Gebt die Quest Wiederbeschaffung des verloren gegangenen Ranzens ab
     .target Rahauro
@@ -4013,7 +4278,7 @@ step
 step
     #optional
     #label RFCTurninsTB1
-    .goto Thunder Bluff,70.4,29.6
+    .goto 1456/1,-218.13,-1055.97--c:Thunder Bluff,70.4,29.6
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Rahauro|r
     .turnin 5723 >> Gebt die Quest Die Kraft des Feindes wird auf die Probe gestellt ab
     .target Rahauro
@@ -4129,10 +4394,10 @@ step << Druid
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Dendrite Starblaze::11802|r
     .turnin 98738 >>Gebt die Quest Segnungen des Großen windgetragenen Katzengeists ab << Skyborne
     .turnin 98739 >>Gebt die Quest Segnungen des Großen Katzengeists ab << !Skyborne
-    .accept 98362 >>Akzeptiert die Quest Nach Donnerfels
+    .accept 98362 >>Akzeptiert die Quest Nach Thunder Bluff
     .target Dendrite Starblaze::11802
 step << Druid
-    .hs >> Ruhestein nach Donnerfels
+    .hs >> Ruhestein nach Thunder Bluff
     .use 6948
     .cooldown item,6948,>0
     .bindlocation 1638,1
@@ -4141,7 +4406,7 @@ step << Druid
     #completewith next
     .goto 1450/1,-2403.61,7785.31
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Bunthen|r
-    .fly Thunder Bluff >> Fliege nach Donnerfels
+    .fly Thunder Bluff >> Fliegt nach Thunder Bluff
     .target Bunthen Plainswind
     .zoneskip Thunder Bluff
     .cooldown item,6948,<0
@@ -4150,38 +4415,6 @@ step << Druid
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Turak|r
     .turnin 98362 >>Gebt die Quest Nach Donnerfels ab
     .target Turak Runetotem
-step << Hunter
-    #completewith HunterTraining2
-    .goto 1456/1,-123.26,-1394.49,60 >> Reist zur Anhöhe der Jäger
-step << Hunter
-    .goto 1456/1,-100.50,-1454.75
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Urek|r
-    .train 5118 >> Trainiere deine Klassenfähigkeiten
-    .target Urek Thunderhorn
-    .xp <20,1
-    .xp >22,1
-step << Hunter
-    #label HunterTraining2
-    #optional
-    .goto 1456/1,-100.50,-1454.75
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Urek|r
-    .train 5118 >> Trainiere deine Klassenfähigkeiten
-    .target Urek Thunderhorn
-    .xp <22,1
-step << Hunter
-    .goto 1456/1,-47.69,-1434.64
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Hesuwa|r
-    .train 24494 >> Erlernt eure Begleiterfähigkeiten
-    .target Hesuwa Thunderhorn
-step << Warrior
-    #completewith next
-    .goto 1456/1,-123.26,-1394.49,60 >> Reist zur Anhöhe der Jäger
-step << Warrior
-    .goto 1456/1,-81.09,-1457.74
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Torm|r
-    .train 845 >>Trainiere deine Klassenfähigkeiten
-    .accept 1823 >>Akzeptiert die Quest Gespräch mit Ruga
-    .target Torm Ragetotem
 step << Rogue
     .goto 1456/1,-36.52,-1244.05
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Sprecht mit|r |cRXP_FRIENDLY_Kard|r|cRXP_BUY_. Kauft ein|r |T135324:0|t[Langschwert] |cRXP_BUY_von ihm.|r
@@ -4262,10 +4495,10 @@ step << Hunter
     .collect 2515,1600,493,1 << Hunter --Sharp Arrow (1600)
     .target Kuna Thunderhorn
 step
-    #completewith next
+    #completewith Leaders
     .goto 1456/1,26.1,-1196.66
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Tal|r
-    .fly Crossroads >>Fliege nach Das Wegekreuz
+    .fly Crossroads >>Fliegt nach Crossroads
     .target Tal
     .zoneskip The Barrens
 step
@@ -4307,10 +4540,10 @@ RXPGuides.RegisterGuide([[
 #forever
 << Horde
 #name 21-22 Die Höhlen des Wehklagens
-#next RestedXP Horde 22-30\22-24 Hügellandhof
+#next 22-24 Hillsbrad
 #version 11
-#group RestedXP Forever Dungeon Dungeonführer (H)
-#subgroup Dungeon Dungeonführer 1-22
+#group RestedXP Forever Dungeonführer (H)
+#subgroup Dungeonführer 1-22
 --#groupid RXP-SRGCE-H1
 
 step
@@ -4432,6 +4665,7 @@ step
     .mob Mad Magglish
     .isOnQuest 959
 step
+.enabledungeon WC
     #label EnterWC
     .goto 1414/1,-2028.82,-636.93,20,0
     .goto 1414/1,-2050.90,-585.41,20,0
@@ -4510,8 +4744,8 @@ step
     #optional
     #completewith Ectoplasms
     >>Sammelt |cRXP_PICK_Schlangenflaum|r vom Boden
-    >>|cRXP_WARN_Es wird empfohlen, dass maximal 3 Spieler diese Quest versuchen zu vollenden, wenn ihr nur 1 Durchlauf macht. Es gibt nicht genug|r |cRXP_PICK_Schlangenflaum|r |cRXP_WARN_für alle|r
     >>|cRXP_WARN_Wirkt|r |T133939:0|t[Kräutersuche] |cRXP_WARN_um sie auf der Minikarte von euch zu sehen|r
+    >>|cRXP_WARN_Die meisten |cRXP_PICK_Schlangenflaum|r sollten erneut erschienen sein, nachdem ihr den Endboss besiegt habt!|r
     .complete 962,1 --Serpentbloom (10)
     .skill herbalism,<1,1
     .isOnQuest 962
@@ -4519,13 +4753,13 @@ step
     #optional
     #completewith Ectoplasms
     >>Sammelt |cRXP_PICK_Schlangenflaum|r vom Boden
-    >>|cRXP_WARN_Es wird empfohlen, dass maximal 3 Spieler diese Quest versuchen zu vollenden, wenn ihr nur 1 Durchlauf macht. Es gibt nicht genug|r |cRXP_PICK_Schlangenflaum|r |cRXP_WARN_für alle|r
+    >>|cRXP_WARN_Die meisten |cRXP_PICK_Schlangenflaum|r sollten erneut erschienen sein, nachdem ihr den Endboss besiegt habt!|r
     .complete 962,1 --Serpentbloom (10)
     .skill herbalism,1,1
     .isOnQuest 962
 step
     #optional
-    >>Tötet |cRXP_ENEMY_Deviatverheerer|r, |cRXP_ENEMY_Deviatviper|r, |cRXP_ENEMY_Deviatschlurfer|r und |cRXP_ENEMY_Deviatschreckensfang|r .Plündert sie für ihre|cRXP_ENEMY_Balg|r
+    >>Tötet |cRXP_ENEMY_Deviatverheerer|r, |cRXP_ENEMY_Deviatviper|r, |cRXP_ENEMY_Deviatschlurfer|r und |cRXP_ENEMY_Deviatschreckensfang|r. Plündert sie für |cRXP_ENEMY_Bälge|r
     .complete 1487,1 --Deviate Ravager (7)
     .mob +Deviate Ravager
     .complete 1487,2 --Deviate Viper (7)
@@ -4609,13 +4843,13 @@ step
     .isOnQuest 97003
 step
     #completewith GShard
-    .subzone 392 >>Reist nach Ratschet
+    .subzone 392 >>Reist nach Ratchet
     .subzoneskip 1699,1 --Thorn Hill
 step
     #completewith GShard
     .goto 1413/1,-2595.75,-437.35
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Devrak|r
-    .fly Ratchet >> Fliege nach Ratschet
+    .fly Ratchet >> Fliegt nach Ratchet
     .target Devrak
     .subzoneskip 392
     .subzoneskip 1699 --Thorn Hill
@@ -4628,10 +4862,31 @@ step
     .isQuestComplete 1491
 step
     #optional
-    .goto The Barrens,62.370,37.615
+    .goto 1413/1,-3697.24,-928.86--c:The Barrens,62.370,37.615
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Mebok|r
     .accept 1221 >> Blaulaubknollen annehmen
     .target Mebok Mizzyrix
+step
+    #label RatchetPickups
+    >>Sammelt |cRXP_LOOT_Schnüffelnasenleitstecken|r, |cRXP_LOOT_Schnüffelnasenbesitzeranleitung|r und |cRXP_LOOT_Kiste Mit Löchern|r neben |cRXP_FRIENDLY_Mebok|r
+    .collect 6684,1,1221,1 -- Snufflenose Command Stick
+    .goto 1413/1,-3694.20,-928.32--c:The Barrens,62.340,37.607
+    .collect 5897,1,1221,1 -- Snufflenose Owner's Manual
+    .goto 1413/1,-3693.39,-929.40
+    .collect 5880,1,1221,1 -- Crate With Holes
+    .goto 1413/1,-3692.48,-929.200
+    .isOnQuest 1221
+step
+    .goto The Barrens,62.639,37.421,-1
+    .goto The Barrens,62.680,37.395,-1
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Fuzzruckel|r oder |cRXP_FRIENDLY_Zikkel|r
+    .bankdeposit 6684,5897,5880 >> Pack folgende Items in deine Bank:
+    >>|T135474:0|t[Schnüffelnase-Befehl Stock]
+    >>|T133735:0|t[Snufflenose Owner's Manuell]
+    >>|T132765:0|t[Kiste With Holes]
+    .target Fuzruckle
+    .target Zikkel
+    .isOnQuest 1221
 step
     .goto 1413/1,-3770.20,-928.53
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Bigglefuzz|r
@@ -4651,11 +4906,11 @@ step << Shaman
     .turnin 1529 >>Gebt die Quest Ruf des Wassers ab
     .accept 1530 >>Akzeptiert die Quest Ruf des Wassers
     .target +Islen Waterseer
-    .goto The Barrens,65.83,43.78
-    .turnin 874 >>Gebt Mahren Himmelsdeuter ab
+    .goto 1413/1,-4047.86,-1345.39--c:The Barrens,65.83,43.78
+    .turnin 874 >>Gebt Mahren Skyseer ab
     .accept 873 >>Akzeptiert die Quest Isha Awak
     .target +Mahren Skyseer
-    .goto The Barrens,65.83,43.86
+    .goto 1413/1,-4047.86,-1350.79--c:The Barrens,65.83,43.86
     .isOnQuest 1529
 step << Shaman
     #optional
@@ -4663,39 +4918,39 @@ step << Shaman
     .turnin 1528 >>Gebt die Quest Ruf des Wassers ab
     .accept 1530 >>Akzeptiert die Quest Ruf des Wassers
     .target +Islen Waterseer
-    .goto The Barrens,65.83,43.78
-    .turnin 874 >>Gebt Mahren Himmelsdeuter ab
+    .goto 1413/1,-4047.86,-1345.39--c:The Barrens,65.83,43.78
+    .turnin 874 >>Gebt Mahren Skyseer ab
     .accept 873 >>Akzeptiert die Quest Isha Awak
     .target +Mahren Skyseer
-    .goto The Barrens,65.83,43.86
+    .goto 1413/1,-4047.86,-1350.79--c:The Barrens,65.83,43.86
     .isOnQuest 1528
 step << Shaman
     #optional
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Islen|r und |cRXP_FRIENDLY_Mahren Skyseer|r
     .accept 1530 >>Akzeptiert die Quest Ruf des Wassers
     .target +Islen Waterseer
-    .goto The Barrens,65.83,43.78
-    .turnin 874 >>Gebt Mahren Himmelsdeuter ab
+    .goto 1413/1,-4047.86,-1345.39--c:The Barrens,65.83,43.78
+    .turnin 874 >>Gebt Mahren Skyseer ab
     .accept 873 >>Akzeptiert die Quest Isha Awak
     .target +Mahren Skyseer
-    .goto The Barrens,65.83,43.86
+    .goto 1413/1,-4047.86,-1350.79--c:The Barrens,65.83,43.86
     .isQuestTurnedIn 1529
 step << Shaman
     #optional
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Islen|r und |cRXP_FRIENDLY_Mahren Skyseer|r
     .accept 1530 >>Akzeptiert die Quest Ruf des Wassers
     .target +Islen Waterseer
-    .goto The Barrens,65.83,43.78
-    .turnin 874 >>Gebt Mahren Himmelsdeuter ab
+    .goto 1413/1,-4047.86,-1345.39--c:The Barrens,65.83,43.78
+    .turnin 874 >>Gebt Mahren Skyseer ab
     .accept 873 >>Akzeptiert die Quest Isha Awak
     .target +Mahren Skyseer
-    .goto The Barrens,65.83,43.86
+    .goto 1413/1,-4047.86,-1350.79--c:The Barrens,65.83,43.86
     .isQuestTurnedIn 1528
 step
     #optional << Shaman
     .goto 1413/1,-4048.87,-1350.79
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Mahren|r
-    .turnin 874 >>Gebt Mahren Himmelsdeuter ab
+    .turnin 874 >>Gebt Mahren Skyseer ab
     .accept 873 >>Akzeptiert die Quest Isha Awak
     .target Mahren Skyseer
     .isOnQuest 874
@@ -4715,7 +4970,7 @@ step
     .goto 1413/1,-4031.64,-1537.94,50,0
     .goto 1413/1,-3937.4,-1789.27,50,0
     .goto 1413/1,-3821.88,-2004.8,50,0
-    >>Tötet |cRXP_ENEMY_Isha Awak|r. Plündert ihn, um das |cRXP_LOOT_Herz von Isha Awak|r zu erhalten
+    >>Tötet |cRXP_ENEMY_Isha Awak|r. Plündert ihn, für das |cRXP_LOOT_Herz von Isha Awak|r
     >>|cRXP_WARN_Es gibt vier verschiedene Spawnpunkte entlang der Küste|r
     .complete 873,1 --Heart of Isha Awak
     .unitscan Isha Awak
@@ -4730,13 +4985,13 @@ step
     #completewith TopofWCturnins
     .goto 1413/1,-3770.20,-898.12
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fly Crossroads >> Fliege nach Das Wegekreuz
+    .fly Crossroads >> Fliegt nach Crossroads
     .target Bragok
     .subzoneskip 380
 step
     .goto 1413/1,-2711.800,-350.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Gur'ak|r
-    .accept 97003 >>Akzeptiert die Quest Chol'aruk the Ravener
+    .turnin 97003 >>Gebt Chol'aruk the Ravener ab
     .target Gur'ak
     .isQuestComplete 97003
 step
@@ -4767,6 +5022,7 @@ step
     >>Tötet |cRXP_ENEMY_Kriegsherr Krom'zar|r, sobald er erscheint. Plündert die |cRXP_PICK_Flagge|r, welche er auf dem Boden fallen lässt
     >>|cRXP_WARN_Seid vorsichtig! Er ist ein starker Elite und wird von mindestens zwei|r |cRXP_ENEMY_Kolkar|r |cRXP_WARN_mobs|r beschützt
     >>|cRXP_WARN_Es kann bis zu 3 Minuten dauern, bis er erscheint|r
+    .link https://www.youtube.com/watch?v=xrm0PWe5wf4 >>|cRXP_WARN_Klickt hier für ein Anleitungsvideo zum Kiten von|r |cRXP_ENEMY_Kriegsherr Krom'zar|r
     .complete 4021,1 --Piece of Krom'zar's Banner (1)
     .unitscan Warlord Krom'zar
     .isQuestTurnedIn 852
@@ -4787,6 +5043,14 @@ step
     #optional
     #completewith TopofWCturnins
     .abandon 855 >>Brecht die Quest Zentaurenarmschienen ab
+step
+    #optional
+    #completewith TopofWCturnins
+    .abandon 97003 >>Brecht die Quest Chol'aruk the Ravener ab
+step
+    #optional
+    #completewith TopofWCturnins
+    .abandon 4021 >>Brecht die Quest Gegenangriff ab!
 step
     #completewith next
     .goto 1413/1,-2493.40,-708.95,20,0
@@ -4836,7 +5100,7 @@ step
     .isQuestComplete 1486
 step
     #completewith WCEnd
-    .hs >> Ruhestein nach Donnerfels
+    .hs >> Ruhestein nach Thunder Bluff
     .bindlocation 1638,1
     .zoneskip Thunder Bluff
     .use 6948
@@ -4922,6 +5186,16 @@ step << Shaman
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Brine|r
     .turnin 1530 >>Gebt die Quest Ruf des Wassers ab
     .accept 1535 >>Akzeptiert die Quest Ruf des Wassers
+    .target Brine
+step << Shaman
+    .goto 1413/1,-1858.04,-3572.92
+    .use 7766 >> |cRXP_WARN_Füllt euren|r |T132825:0|t[Leerer brauner Wasserschlauch] |cRXP_WARN_in der Wasserstelle unterhalb von Brines Hütte|r
+    .complete 1535,1 --Filled Brown Waterskin (1)
+step << Shaman
+    .goto 1413/1,-1776.98,-3617.51
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Brine|r
+    .turnin 1535 >>Gebt die Quest Ruf des Wassers ab
+    .accept 1536 >>Akzeptiert die Quest Ruf des Wassers
     .target Brine
 step << Warlock/Shaman
     #completewith next
@@ -5173,6 +5447,12 @@ step << Troll Warrior/Undead Warrior/Tauren Warrior/Undead Paladin
     .goto 1454/1,-4824.00,2090.540
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Hanashi|r
     .train 197 >>Erlernt Zweihandäxte
+    .train 2567 >> Erlernt Wurfwaffen << !Paladin
+    .target Hanashi
+step << Orc Warrior
+    .goto 1454/1,-4824.00,2090.540
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Hanashi|r
+    .train 2567 >> Erlernt Wurfwaffen
     .target Hanashi
 step << Warrior
     .goto 1454/1,-4801.42,1980.53
@@ -5208,7 +5488,7 @@ step << Hunter
     .train 24558 >> Erlernt eure Begleiterfähigkeiten
     .target Xao'tsu
     .xp <24,1
-step << Rogue
+step << skip --Rogue
     .goto 1454/1,-4355.53,1520.68
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Sprecht mit|r |cRXP_FRIENDLY_Trak'gen|r|cRXP_BUY_. Kauft|r |T135423:0|t[Tödliche Wurfaxt] |cRXP_BUY_von ihm|r
     .collect 3137,1,6544,1 --Deadly Throwing Axe (200)

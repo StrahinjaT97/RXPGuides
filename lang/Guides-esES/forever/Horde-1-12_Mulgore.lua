@@ -5,7 +5,7 @@ if faction == "Alliance" then return end
 
 RXPGuides.RegisterGuide([[
 #forever
-#era/som--h
+#disabledungeons
 << Horde
 #name 1-6 Mulgore
 #version 11
@@ -108,6 +108,13 @@ step
     .target Chief Hawkwind
 step << Shaman
     .goto 1412/1,-216.18,-2926.26--c:Mulgore,44.07,77.47
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Marjak|r
+    .vendor >> Vende la basura. Vende tu arma si te da suficiente dinero para un |T135139:0|t[Bastón corto] (1s 02c). Volverás más tarde si aún no tienes suficiente
+    .itemStat 16,QUALITY,<7
+    .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<1.9
+    .target Marjak Keenblade
+step << Shaman
+    .goto 1412/1,-216.18,-2926.26--c:Mulgore,44.07,77.47
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Habla con|r |cRXP_FRIENDLY_Marjak Buenfilo|r|cRXP_BUY_. Compra un|r |T135139:0|t[Bastón corto] |cRXP_BUY_a este vendedor|r
     .collect 2132,1,750,1 --Collect Short Staff (1)
     .money <0.0102
@@ -122,6 +129,20 @@ step << Shaman
     .itemcount 2132,1
     .itemStat 16,QUALITY,<7
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<1.9
+step
+    #completewith next
+    >>Mata |cRXP_ENEMY_Puma monteses|r. Despójalos para obtener sus |cRXP_LOOT_Pelambres|r
+    .complete 750,1 --Mountain Cougar Pelt (10)
+    .mob Mountain Cougar
+step
+    #label RitesoftheEarthmother
+    .goto 1412/1,-139.63,-3430.08--c:Mulgore,42.58,92.18
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Vidente Lenguagris|r
+    >>|cRXP_WARN_Esto inicia una misión con tiempo límite de 10 minutos|r
+    .turnin 755 >>Entrega la misión Los ritos de la Madre Tierra
+    .accept 757 >>Acepta la misión Rito de la fuerza
+    .accept 95805 >>Acepta la misión Gracia de An'she y Mu'sha
+    .target Seer Graytongue
 step
     #loop
     .goto 1412/1,-243.41,-3384.87,0--c:Mulgore,44.60,90.86
@@ -139,15 +160,6 @@ step
     >>Mata |cRXP_ENEMY_Puma monteses|r. Despójalos para obtener sus |cRXP_LOOT_Pelambres|r
     .complete 750,1 --Mountain Cougar Pelt (10)
     .mob Mountain Cougar
-step
-    #label RitesoftheEarthmother
-    .goto 1412/1,-139.63,-3430.08--c:Mulgore,42.58,92.18
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Vidente Lenguagris|r
-    >>|cRXP_WARN_Esto inicia una misión con tiempo límite de 10 minutos|r
-    .turnin 755 >>Entrega la misión Los ritos de la Madre Tierra
-    .accept 757 >>Acepta la misión Rito de la fuerza
-    .accept 95805 >>Acepta la misión Gracia de An'she y Mu'sha
-    .target Seer Graytongue
 step
     #loop
 	.goto 1412/1,-292.73,-3285.20,40,0--c:Mulgore,45.56,87.95
@@ -234,6 +246,13 @@ step << Shaman
     .turnin 3093 >>Entrega la misión La nota con runas grabadas
     .train 8042 >>Aprende |T136026:0|t[Choque de tierra]
     .target Meela Dawnstrider
+step << Druid
+    .goto 1412/1,-279.37,-2893.73--c:Mulgore,45.30,76.52
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kawnie Brisaleve|r
+    >>|cRXP_BUY_Compra|r |T132794:0|t[Agua de manantial refrescante] |cRXP_BUY_a esta vendedora|r
+	.collect 159,5,383,1 --Collect Refreshing Spring Water (10)
+    .target Kawnie Softbreeze
+    .money <0.0025
 step
     #completewith next
     >>Mata |cRXP_ENEMY_Jabaguerreros|r. Despójalos para obtener sus |cRXP_LOOT_Costillares|r y |cRXP_LOOT_Hocicos|r
@@ -456,7 +475,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
-#era/som--h
+#disabledungeons
 << Horde
 #name 6-12 Mulgore
 #version 11
@@ -478,7 +497,7 @@ step
 step
     #hardcore
     .goto 1412/1,-363.000,-2490.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kaga Wildhoof|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kuga Cascosalvaje|r
     .turnin 96659 >>Entrega la misión El aventurero
     .accept 96605 >>Acepta la misión Bendita naturaleza
     .target Kaga Wildhoof
@@ -493,20 +512,20 @@ step
 step
     #hardcore
     .goto 1412/1,-363.000,-2490.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kaga Wildhoof|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kuga Cascosalvaje|r
     .turnin 96605 >>Entrega la misión Bendita naturaleza
     .accept 96661 >>Acepta la misión Campamento básico: Cocina
     .target Kaga Wildhoof
 step
     #softcore
     .goto 1412/1,-408.900,-2179.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Yaw Crinafilada|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Yaw Crinafilada|r
     .accept 96130 >>Acepta la misión Chakuyak
     .target Yaw Sharpmane
 step
     #softcore
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ahab Pezuña de Trigo|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ahab Pezuña de Trigo|r
     .accept 99411 >>Acepta la misión ¡Kyle ha desaparecido!
     .target Ahab Wheathoof
 step
@@ -629,13 +648,13 @@ step
 step
     #hardcore
     .goto 1412/1,-408.900,-2179.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Yaw Crinafilada|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Yaw Crinafilada|r
     .accept 96130 >>Acepta la misión Chakuyak
     .target Yaw Sharpmane
 step
     #hardcore
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ahab Pezuña de Trigo|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ahab Pezuña de Trigo|r
     .accept 99411 >>Acepta la misión ¡Kyle ha desaparecido!
     .target Ahab Wheathoof
 step
@@ -645,8 +664,8 @@ step
     .target Harken Windtotem
 step
     .goto 1412/1,-496.200,-2347.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Krang Pezuña Pétrea|r 
-    .accept 99108 >>Acepta la misión Combate de práctica
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Krang Pezuña Pétrea|r
+    .accept 99108 >>Acepta la misión Combate de entrenamiento
     .target Krang Stonehoof
 step
     .goto 1412/1,-521.600,-2345.400
@@ -657,7 +676,7 @@ step
 step
     .goto 1412/1,-496.100,-2348.100
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Krang Pezuña Pétrea|r
-    .turnin 99108 >>Entrega la misión Entrenamiento Partida
+    .turnin 99108 >>Entrega la misión Combate de entrenamiento
     .target Krang Stonehoof
 step << Tauren
     .goto 1412/1,-445.31,-2341.62--c:Mulgore,48.53,60.40
@@ -668,7 +687,7 @@ step
     .goto 1412/1,-426.800,-2373.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Valiente Corresalvaje|r
     >>|cRXP_WARN_Patrulla por la zona|r
-    .accept 99079 >>Acepta la misión Longwalker Malah
+    .accept 99079 >>Acepta la misión Zancalargo Malah
     .target Brave Wildrunner
 step
     #softcore
@@ -679,7 +698,7 @@ step
 step
     #softcore
     .goto 1412/1,-363.000,-2490.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kaga Wildhoof|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kuga Cascosalvaje|r
     .turnin 96659 >>Entrega la misión El aventurero
     .accept 96605 >>Acepta la misión Bendita naturaleza
     .target Kaga Wildhoof
@@ -694,7 +713,7 @@ step
 step
     #softcore
     .goto 1412/1,-363.000,-2490.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kaga Wildhoof|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kuga Cascosalvaje|r
     .turnin 96605 >>Entrega la misión Bendita naturaleza
     .accept 96661 >>Acepta la misión Campamento básico: Cocina
     .target Kaga Wildhoof
@@ -708,8 +727,8 @@ step
     .complete 766,4 --Swoop Gizzard (1)
 step << Tauren
     #completewith Ambercorns
-    >>Mata a los |cRXP_ENEMY_Prairie Wolves|r. Despoja para obtener sus |cRXP_LOOT_Paws|r
-    >>Mata a los |cRXP_ENEMY_Adult Plainstriders|r. Despójalos para obtener su |T134028:0|t[|cRXP_LOOT_Carne de zancudo tierna|r] y sus |cRXP_LOOT_Garras|r
+    >>Mata a los |cRXP_ENEMY_Lobos de pradera|r. Despójalos para obtener sus |cRXP_LOOT_Garras|r
+    >>Mata a los |cRXP_ENEMY_Zancudos de llanura adultos|r. Despójalos para obtener su |T134028:0|t[|cRXP_LOOT_Carne de zancudo tierna|r] y sus |cRXP_LOOT_Garfas|r
     .complete 748,1 --Prairie Wolf Paw (6)
     .mob +Prairie Wolf
     .complete 748,2 --Plainstrider Talon (4)
@@ -717,7 +736,7 @@ step << Tauren
     .mob +Adult Plainstrider
 step << !Tauren
     #completewith Ambercorns
-    >>Mata a los |cRXP_ENEMY_Adult Plainstriders|r. Despójalos para obtener su |T134028:0|t[|cRXP_LOOT_Carne de zancudo tierna|r]
+    >>Mata a los |cRXP_ENEMY_Zancudos de llanura adultos|r. Despójalos para obtener su |T134028:0|t[|cRXP_LOOT_Carne de zancudo tierna|r]
     .collect 287505,1,99411,1 --Collect Tender Strider Meat (1)
     .mob Adult Plainstrider
 step
@@ -754,8 +773,8 @@ step << Tauren
 	.goto 1412/1,-448.91,-2650.89,50,0--c:Mulgore,48.60,69.43
 	.goto 1412/1,-314.31,-2660.14,50,0--c:Mulgore,45.98,69.70
 	.goto 1412/1,-447.88,-2580.34,50,0--c:Mulgore,48.58,67.37
-    >>Mata a los |cRXP_ENEMY_Prairie Wolves|r. Despoja para obtener sus |cRXP_LOOT_Paws|r
-    >>Mata a los |cRXP_ENEMY_Adult Plainstriders|r. Despójalos para obtener su |T134028:0|t[|cRXP_LOOT_Carne de zancudo tierna|r] y sus |cRXP_LOOT_Garras|r
+    >>Mata a los |cRXP_ENEMY_Lobos de pradera|r. Despójalos para obtener sus |cRXP_LOOT_Garras|r
+    >>Mata a los |cRXP_ENEMY_Zancudos de llanura adultos|r. Despójalos para obtener su |T134028:0|t[|cRXP_LOOT_Carne de zancudo tierna|r] y sus |cRXP_LOOT_Garfas|r
     .complete 748,1 --Prairie Wolf Paw (6)
     .mob +Prairie Wolf
     .complete 748,2 --Plainstrider Talon (4)
@@ -777,7 +796,7 @@ step << !Tauren
 	.goto 1412/1,-448.91,-2650.89,50,0--c:Mulgore,48.60,69.43
 	.goto 1412/1,-314.31,-2660.14,50,0--c:Mulgore,45.98,69.70
 	.goto 1412/1,-447.88,-2580.34,50,0--c:Mulgore,48.58,67.37
-    >>Mata a los |cRXP_ENEMY_Adult Plainstriders|r. Despójalos para obtener su |T134028:0|t[|cRXP_LOOT_Carne de zancudo tierna|r]
+    >>Mata a los |cRXP_ENEMY_Zancudos de llanura adultos|r. Despójalos para obtener su |T134028:0|t[|cRXP_LOOT_Carne de zancudo tierna|r]
     .collect 287505,1,99411,1 --Collect Tender Strider Meat (1)
     .mob Adult Plainstrider
 step << Tauren
@@ -912,6 +931,7 @@ step
     .train 2550 >>Aprende Cocina
     .turnin 96661 >>Entrega la misión Campamento básico: Cocina
     .target Pyall Silentstride
+    .money <0.01
 step
     #label Vision
     .goto 1412/1,-405.75,-2243.32--c:Mulgore,47.76,57.53
@@ -922,7 +942,7 @@ step
     .target Zarlman Two-Moons
 step
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ahab Pezuña de Trigo|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ahab Pezuña de Trigo|r
     .turnin 99411 >>Entrega la misión ¡Kyle ha desaparecido!
     .target Ahab Wheathoof
     .isQuestComplete 99411
@@ -969,8 +989,8 @@ step
 step
     .goto 1412/1,-1066.400,-2325.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Malah Ventolongo|r
-    .turnin 99079 >>Entrega la misión Longwalker Malah
-    .accept 99081 >>Acepta la misión Grim Tidings
+    .turnin 99079 >>Entrega la misión Zancalargo Malah
+    .accept 99081 >>Acepta la misión Novedades funestas
     .target Malah Longwind
 step
     #completewith EnterCave
@@ -1010,8 +1030,40 @@ step << Tauren
     .complete 756,2 --Cougar Claws (6)
     .mob +Flatland Cougar
 step
+    #softcore
+	#completewith Escort1
+    .deathskip >> Muere y reaparece en el |cRXP_FRIENDLY_Ángel de la Resurrección|r
+step << Hunter
+    #softcore
+    .goto 1412/1,-408.32,-2180.30--c:Mulgore,47.81,55.69
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Yaw|r
+    .train 5116 >> Aprende tus hechizos de clase
+    .target Yaw Sharpmane
+    .xp <8,1
+step << Druid
+    #softcore
+    .goto 1412/1,-442.74,-2315.59--c:Mulgore,48.48,59.64
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Gennia|r
+    .train 5186 >>Aprende tus hechizos de clase
+    .target Gennia Runetotem
+    .xp <8,1
+step << Warrior
+    #softcore
+    .goto 1412/1,-496.17,-2347.78--c:Mulgore,49.52,60.58
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Krang|r
+    .train 284 >> Aprende tus hechizos de clase
+    .target Krang Stonehoof
+    .xp <8,1
+step << Shaman
+    #softcore
+    .goto 1412/1,-437.61,-2298.80--c:Mulgore,48.38,59.15
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Narm|r
+    .train 8044 >> Aprende tus hechizos de clase
+    .target Narm Skychaser
+    .xp <8,1
+step
     .goto 1412/1,54.800,-2442.200
-    >>Mata a |cRXP_ENEMY_Chakuyak|r. Despoja para obtener su |cRXP_LOOT_Pelt|r
+    >>Mata a |cRXP_ENEMY_Chakuyak|r. Despójalo para obtener su |cRXP_LOOT_Pelambre|r
     .complete 96130,1 --|1/1 Chakuyak's Pelt
     .mob Chakuyak
 step
@@ -1172,18 +1224,24 @@ step
     .vendor >> Vende la basura y repara
     .target Harant Ironbrace
 step
+    .goto 1412/1,-285.000,-2263.400
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Pyall|r
+    .train 2550 >>Aprende Cocina
+    .turnin 96661 >>Entrega la misión Campamento básico: Cocina
+    .target Pyall Silentstride
+step
     .goto 1412/1,-392.500,-2318.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Valiente Corresalvaje|r
     >>|cRXP_WARN_Patrulla por la zona|r
-    .turnin 99081 >>Entrega la misión Grim Tidings
-    .accept 99101 >>Acepta la misión Our Ancient Enemy
+    .turnin 99081 >>Entrega la misión Novedades funestas
+    .accept 99101 >>Acepta la misión Nuestro enemigo ancestral
     .target Brave Wildrunner
 step
     .goto 1412/1,-392.900,-2333.600
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Baine Pezuña de Sangre|r
     .turnin 745 >>Entrega la misión Compartir la tierra
-    .turnin 99101 >>Entrega la misión Our Ancient Enemy
-    .accept 99080 >>Acepta la misión Drive Them Fuera
+    .turnin 99101 >>Entrega la misión Nuestro enemigo ancestral
+    .accept 99080 >>Acepta la misión Échenlos
     .target Baine Bloodhoof
 step
     .goto 1412/1,-454.56,-2304.63--c:Mulgore,48.71,59.32
@@ -1251,7 +1309,7 @@ step
     .unitscan Kyle the Frenzied
 step
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ahab Pezuña de Trigo|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Ahab Pezuña de Trigo|r
     .turnin 99411 >>Entrega la misión ¡Kyle ha desaparecido!
     .target Ahab Wheathoof
 step
@@ -1318,7 +1376,7 @@ step
 step
     .goto 1456/1,104.500,-1308.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con Boarton Totemsombrío|cRXP_FRIENDLY_
-    >>|cRXP_WARN_Está|r |T132320:0|t[En sigilo] 
+    >>|cRXP_WARN_Está|r |T132320:0|t[En sigilo]
     .accept 76156 >>Acepta la misión Acechanzas con la Madre Tierra
     .target Boarton Shadetotem
 step
@@ -1542,7 +1600,7 @@ step
     #sofcore
     #completewith Bloodhoofturnins1
     .goto 1412/1,-598.900,-1603.700
-    .deathskip >> Die at the waypoint arrow (or further south of it) and respawn at the |cRXP_FRIENDLY_Spirit Healer|r
+    .deathskip >> Muere en la flecha de navegación (o más al sur) y resucita en el |cRXP_FRIENDLY_Ángel de la Resurrección|r
 step
     #hardcore
     #completewith Bloodhoofturnins1
@@ -1826,7 +1884,7 @@ step
     >>|cRXP_WARN_Usa los|r |T134332:0|t[|cRXP_LOOT_Planes de expansión de Mulgore|r] |cRXP_WARN_para iniciar la misión|r
     .complete 765,1 --Fizsprocket's Clipboard (1)
     .collect 281031,1,98424 --Mulgore Expansion Plans (x1)
-    .accept 98424 >>Acepta la misión Fizsprocket's Notes
+    .accept 98424 >>Acepta la misión Notas de Saltatuercas
     .mob Supervisor Saltatuercas
 step
     .goto 1412/1,-1128.700,-1674.600
@@ -1839,7 +1897,7 @@ step
 step
     #label Fizsprocket
     .goto 1412/1,-1153.900,-1637.800
-    >>Despoja los |cRXP_PICK_Documents|r en el suelo
+    >>Despoja los |cRXP_PICK_Documentos|r del suelo
     .complete 98424,3 --|1/1 One "Gerenzo", of Stonetalon
 step
     #label VentureCos
@@ -1859,16 +1917,16 @@ step
     .mob +Venture Co. Supervisor
 step
     #loop
-    .goto Mulgore,63.77,43.97,0
-    .goto Mulgore,63.77,43.97,15,0
-    .goto Mulgore,62.81,42.81,15,0
-    .goto Mulgore,60.38,42.78,15,0
-    .goto Mulgore,61.64,41.33,15,0
-    .goto Mulgore,63.51,39.29,15,0
-    .goto Mulgore,63.39,40.80,15,0
-    .goto Mulgore,60.99,37.00,15,0
-    .goto Mulgore,59.64,36.05,15,0 --Outside
-    .goto Mulgore,61.72,35.15,15,0 --Outside
+    .goto 1412/1,-1228.27,-1778.89,0--c:Mulgore,63.77,43.97
+    .goto 1412/1,-1228.27,-1778.89,15,0--c:Mulgore,63.77,43.97
+    .goto 1412/1,-1178.95,-1739.16,15,0--c:Mulgore,62.81,42.81
+    .goto 1412/1,-1054.11,-1738.13,15,0--c:Mulgore,60.38,42.78
+    .goto 1412/1,-1118.84,-1688.47,15,0--c:Mulgore,61.64,41.33
+    .goto 1412/1,-1214.91,-1618.60,15,0--c:Mulgore,63.51,39.29
+    .goto 1412/1,-1208.74,-1670.32,15,0--c:Mulgore,63.39,40.80
+    .goto 1412/1,-1085.44,-1540.17,15,0--c:Mulgore,60.99,37.00
+    .goto 1412/1,-1016.09,-1507.63,15,0 --Outside--c:Mulgore,59.64,36.05
+    .goto 1412/1,-1122.95,-1476.80,15,0 --Outside--c:Mulgore,61.72,35.15
     >>Abre los |cRXP_PICK_Suministros explosivos|r dentro de la mina y fuera en el otro lado. Despójalos para obtener las |cRXP_LOOT_Cargas mineras de seforio|r
     >>|cRXP_WARN_Permanece en los niveles superiores de la cueva si es posible|r
     .complete 76156,1 --Seaforium Mining Charge (5)
@@ -1885,7 +1943,7 @@ step
     >>|cRXP_WARN_Patrulla a lo largo del camino oriental|r
     .turnin 764 >>Entrega la misión Los Ventura y Cía.
     .turnin 765 >>Entrega la misión Supervisor Saltatuercas
-    .turnin 98424 >>Entrega la misión Fizsprocket's Notes
+    .turnin 98424 >>Entrega la misión Notas de Saltatuercas
 	.unitscan Morin Cloudstalker
 step << skip -- Tauren
     #softcore
@@ -1921,7 +1979,7 @@ step << Druid
 step
     .goto 1456/1,104.500,-1308.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Boarton Totemsombrío|r
-    >>|cRXP_WARN_Está|r |T132320:0|t[En sigilo] 
+    >>|cRXP_WARN_Está|r |T132320:0|t[En sigilo]
     .turnin 76156 >>Entrega la misión Acechanzas con la Madre Tierra
     .accept 76160 >>Acepta la misión Acechanzas con la Madre Tierra
     .target Boarton Shadetotem
@@ -2110,7 +2168,7 @@ step
     .mob Flatland Prowler
 step
     #completewith next
-    >>Recoge las |cRXP_PICK_Piñas de Viento Furioso|r del suelo
+    >>Despoja los |cRXP_PICK_Conos de viento furioso|r del suelo
     >>|cRXP_WARN_Se pueden encontrar principalmente bajo/cerca de los árboles|r
     .collect 206170,8,76160,1 --Windfury Cone (8)
 step
@@ -2188,7 +2246,7 @@ step
     .turnin 744 >>Entrega la misión Preparación para la ceremonia
     .target Eyahn Eagletalon
 step
-    .goto Thunder Bluff,39.45,65.86
+    .goto 1456/1,104.91,-1308.28--c:Thunder Bluff,39.45,65.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Boarton Totemsombrío|r
     >>|cRXP_WARN_Está|r |T132320:0|t[En sigilo]
     .turnin 76160 >>Entrega la misión Acechanzas con la Madre Tierra
@@ -2196,8 +2254,8 @@ step
     .target Boarton Shadetotem
 step
     #ah
-    .goto Thunder Bluff,45.23,59.40,0
-    .goto Thunder Bluff,40.41,51.78
+    .goto 1456/1,44.58,-1263.32,0--c:Thunder Bluff,45.23,59.40
+    .goto 1456/1,94.89,-1210.30--c:Thunder Bluff,40.41,51.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Subastador Stampi|r
     >>|cRXP_BUY_Compra un|r |T133894:0|t[Pececito luminoso crudo] |cRXP_BUY_en la Casa de Subastas|r
     .collect 6291,1,76240,1 --Raw Brilliant Smallfish (1)
@@ -2205,24 +2263,24 @@ step
 step
     #ssf
     #completewith Sewa
-    .goto Thunder Bluff,46.13,51.59,12,0
-    .goto Thunder Bluff,47.09,50.07,4,0
-    .goto Thunder Bluff,46.49,49.16,4,0
-    .goto Thunder Bluff,46.05,49.74,4,0
-    .goto Thunder Bluff,46.34,50.50,4,0
-    .goto Thunder Bluff,55.78,47.02,15 >>Viaja hacia |cRXP_FRIENDLY_Seua Correbruma|r
+    .goto 1456/1,35.18,-1208.98,12,0--c:Thunder Bluff,46.13,51.59
+    .goto 1456/1,25.16,-1198.40,4,0--c:Thunder Bluff,47.09,50.07
+    .goto 1456/1,31.43,-1192.07,4,0--c:Thunder Bluff,46.49,49.16
+    .goto 1456/1,36.02,-1196.11,4,0--c:Thunder Bluff,46.05,49.74
+    .goto 1456/1,32.99,-1201.40,4,0--c:Thunder Bluff,46.34,50.50
+    .goto 1456/1,-65.54,-1177.18,15 >>Viaja hacia |cRXP_FRIENDLY_Seua Correbruma|r--c:Thunder Bluff,55.78,47.02
 step
     #ssf
     #sticky
     #label Kah
-    .goto Thunder Bluff,56.13,46.39,-1
+    .goto 1456/1,-69.19,-1172.80,-1--c:Thunder Bluff,56.13,46.39
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Kah Correbruma|r
     .train 7734 >>Aprende |T136245:0|t[Pesca]
     .target Kah Mistrunner
 step
     #ssf
     #label Sewa
-    .goto Thunder Bluff,55.78,47.02,-1
+    .goto 1456/1,-65.54,-1177.18,-1--c:Thunder Bluff,55.78,47.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Seua Correbruma|r
     >>|cRXP_BUY_Compra una|r |T132932:0|t[Caña de pescar] |cRXP_BUY_y|r |T134335:0|t[Adorno lustroso] |cRXP_BUY_a esta vendedora|r
     .collect 6256,1 --Fishing Pole (1)
@@ -2245,15 +2303,15 @@ step
     #ssf
     #label Fish
     #requires Kah
-    .goto Thunder Bluff,40.42,58.55
+    .goto 1456/1,94.78,-1257.41--c:Thunder Bluff,40.42,58.55
     >>Pesca en el estanque hasta que obtengas un |T133894:0|t[|cRXP_LOOT_Pececito luminoso crudo|r]
     .collect 6291,1,76240,1 --Raw Brilliant Smallfish (1)
 step
-    >>|cRXP_WARN_Usa el|r |T132147:0|t[Cuchillo Set] |cRXP_WARN_para crear|r |T134007:0|t[Pez Chunks]
+    >>|cRXP_WARN_Usa el|r |T132147:0|t[Conjunto de cuchillos] |cRXP_WARN_para crear|r |T134007:0|t[Trozos de pescado]
     .complete 76240,1 --Fish Chunks (1)
     .use 206344
 step
-    .goto Thunder Bluff,39.45,65.86
+    .goto 1456/1,104.91,-1308.28--c:Thunder Bluff,39.45,65.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Boarton Totemsombrío|r
     >>|cRXP_WARN_Está|r |T132320:0|t[En sigilo]
     .turnin 76240 >>Entrega la misión Acechanzas con la Madre Tierra
@@ -2268,8 +2326,8 @@ step
     #completewith next
     .goto 1456/1,-141.400,-1432.700,10,0
     .goto 1456/1,-161.300,-1454.200,10,0
-    .zone Mulgore >>Salta desde la Loma del Cazador a la pequeña colina para salir de Cima del Trueno
-    >>|cRXP_WARN_Sigue la flecha precisamente para evitar morir. Recupera algo de salud antes del segundo salto|r
+    .zone Mulgore >>Salta desde el Alto de los Cazadores hacia la pequeña colina para salir de Cima del Trueno
+    >>|cRXP_WARN_Sigue la flecha con precisión para evitar morir. Recupera algo de salud antes del segundo salto|r
 step
     #completewith WildManeTurnIn
     .subzone 222 >>Viaja al Poblado Pezuña de Sangre
@@ -2347,7 +2405,7 @@ step << Tauren Druid
     .turnin 6002 >>Entrega la misión Cuerpo y corazón
     .target Turak Runetotem
 step << Tauren Druid
-    .goto Thunder Bluff,47.00,49.82
+    .goto 1456/1,26.10,-1196.66--c:Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Tal|r
     .fly Camp Taurajo >>Vuela al Campamento Taurajo
     .target Tal

@@ -1,7 +1,7 @@
 if GetLocale() ~= "deDE" then return end
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Eislanze - 2 (Wald von Elwynn)
 #title Eislanze
@@ -9,8 +9,8 @@ RXPGuides.RegisterGuide([[
 
 
 step
-    +|cRXP_WARN_Ihr müsst mindestens Stufe 2 sein, um|r |T133816:0|t[Handschuhe prägen - Eislanze] |cRXP_WARN_zu erwerben, da dies die Stufenvoraussetzung für den Erhalt von|r |T133736:0|t[Verständnis Primer]
-    >>|cRXP_WARN_Ihr braucht eine höhere Stufe, bevor ihr versucht zu erwerben|r |T133816:0|t[Handschuhe prägen - Eislanze]
+    +|cRXP_WARN_Ihr müsst mindestens Stufe 2 sein, um|r |T133816:0|t[Handschuhe prägen - Eislanze] |cRXP_WARN_zu erwerben, da dies die Stufenvoraussetzung für den Erhalt von|r |T133736:0|t[Verständnisfibel] ist
+    >>|cRXP_WARN_Ihr braucht eine höhere Stufe, bevor ihr versucht|r |T133816:0|t[Handschuhe prägen - Eislanze] zu erwerben
     .train 401760,1
     .xp >2,1
 step
@@ -22,7 +22,7 @@ step
     #optional
     #label IceLance1
     #completewith Research
-    .goto Elwynn Forest,48.33,41.90,15 >>Betretet Abtei von Nordhain
+    .goto Elwynn Forest,48.33,41.90,15 >>Betretet die Abtei von Nordhain
     .train 401760,1
     .xp <2,1
 step
@@ -51,7 +51,7 @@ step
 step
     #optional
     #completewith next
-    .goto 1429,48.303,42.098,15 >>Verlassen Abtei von Nordhain
+    .goto 1429,48.303,42.098,15 >>Verlasst die Abtei von Nordhain
     .train 401760,1
     .xp <2,1
 step
@@ -63,13 +63,13 @@ step
     .goto Elwynn Forest,55.09,49.00,50,0
     .goto Elwynn Forest,55.43,45.87,50,0
     .goto Elwynn Forest,53.86,47.05,50,0
-    >>Tötet |cRXP_ENEMY_Defias Thugs|r. Plündert sie für |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r
+    >>Tötet |cRXP_ENEMY_Rohlinge der Defias|r. Plündert sie für die |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r
     .collect 203751,1,77620,1 -- Spell Notes: CALE ENCI (1)
     .mob Defias Thug
     .train 401760,1
     .xp <2,1
 step
-    .train 401760 >>|cRXP_WARN_Benutzt die|r |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r |cRXP_WARN_um zu erlernen|r |T133816:0|t[Handschuhe prägen - Eislanze]
+    .train 401760 >>|cRXP_WARN_Benutzt die|r |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r |cRXP_WARN_zum Erlernen von|r |T133816:0|t[Handschuhe prägen - Eislanze]
     .use 203751
     .itemcount 203751,1 -- Spell Notes: CALE ENCI (1)
     .xp <2,1
@@ -77,7 +77,7 @@ step
     #optional
     #label IceLance2
     #completewith Research2
-    .goto Elwynn Forest,48.33,41.90,15 >>Betretet Abtei von Nordhain
+    .goto Elwynn Forest,48.33,41.90,15 >>Betretet die Abtei von Nordhain
     .isOnQuest 77620
     .xp <2,1
 step
@@ -107,7 +107,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Eislanze - 2 (Dun Morogh)
 #title Eislanze
@@ -155,7 +155,7 @@ step
     .train 401760,1
     .xp <2,1
 step
-    .train 401760 >>|cRXP_WARN_Benutzt die|r |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r |cRXP_WARN_um zu erlernen|r |T133816:0|t[Handschuhe prägen - Eislanze]
+    .train 401760 >>|cRXP_WARN_Benutzt die|r |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r |cRXP_WARN_zum Erlernen von|r |T133816:0|t[Handschuhe prägen - Eislanze]
     .use 203751
     .itemcount 203751,1 -- Spell Notes: CALE ENCI (1)
     .xp <2,1
@@ -179,7 +179,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Eislanze - 2 (Durotar)
 #title Eislanze
@@ -229,7 +229,7 @@ step
     .train 401760,1
     .xp <2,1
 step
-    .train 401760 >>|cRXP_WARN_Benutzt die|r |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r |cRXP_WARN_um zu erlernen|r |T133816:0|t[Handschuhe prägen - Eislanze]
+    .train 401760 >>|cRXP_WARN_Benutzt die|r |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r |cRXP_WARN_zum Erlernen von|r |T133816:0|t[Handschuhe prägen - Eislanze]
     .use 203751
     .itemcount 203751,1 -- Spell Notes: CALE ENCI (1)
     .xp <2,1
@@ -255,7 +255,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Eislanze - 2 (Tirisfal)
 #title Eislanze
@@ -312,7 +312,7 @@ step
     .train 401760,1
     .xp <2,1
 step
-    .train 401760 >>|cRXP_WARN_Benutzt die|r |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r |cRXP_WARN_um zu erlernen|r |T133816:0|t[Handschuhe prägen - Eislanze]
+    .train 401760 >>|cRXP_WARN_Benutzt die|r |T134939:0|t|cRXP_FRIENDLY_[Zaubernotizen: NSZEIELA]|r |cRXP_WARN_zum Erlernen von|r |T133816:0|t[Handschuhe prägen - Eislanze]
     .use 203751
     .itemcount 203751,1 -- Spell Notes: CALE ENCI (1)
     .xp <2,1
@@ -333,7 +333,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Regeneration - 12 (Westfall)
 #title Regeneration
@@ -407,7 +407,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Regeneration - 13 (Loch Modan)
 #title Regeneration
@@ -466,7 +466,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Regeneration - 12 (The Barrens)
 #title Regeneration
@@ -546,7 +546,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Regeneration - 12 (Silberwald)
 #title Regeneration
@@ -561,7 +561,7 @@ step
     #optional
     #label Charm
     #completewith next
-    .zone Undercity >> Reist zur Unterstadt
+    .zone Undercity >> Reist nach Undercity
     .train 401767,1
 step
     #label Comprehension
@@ -609,7 +609,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Eisige Finger - 10 (Wald von Elwynn)
 #title Eisige Finger
@@ -667,7 +667,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Eisige Finger - 5 (Dun Morogh)
 #title Eisige Finger
@@ -739,7 +739,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Eisige Finger - 8 (Tirisfal)
 #title Eisige Finger
@@ -754,7 +754,7 @@ step
     #optional
     #label Charm
     #completewith next
-    .zone Undercity >> Reist zur Unterstadt
+    .zone Undercity >> Reist nach Undercity
     .train 401765,1
 step
     #label Comprehension
@@ -791,7 +791,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Horde Mage SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Eisige Finger - 8 (Durotar)
 #title Eisige Finger
@@ -844,7 +844,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Ausgebrannt - 6 (Dun Morogh)
 #title Ausgebrannt
@@ -875,7 +875,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Ausgebrannt - 6 (Wald von Elwynn)
 #title Ausgebrannt
@@ -905,7 +905,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Ausgebrannt - 6 (Durotar)
 #title Ausgebrannt
@@ -935,7 +935,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Ausgebrannt - 6 (Tirisfal)
 #title Ausgebrannt
@@ -966,7 +966,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Erleuchtung - 8 (Wald von Elwynn)
 #title Erleuchtung
@@ -1055,7 +1055,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Brust
 #name Erleuchtung - 8 (Tirisfal)
 #title Erleuchtung
@@ -1121,7 +1121,7 @@ step
 
 RXPGuides.RegisterGuide[[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 <<Alliance Mage SoD
 #subgroup Beine/Stiefel/Helm
 #name Eisige Adern/Zaubermacht/Tieffrieren - 40 (Azeroth)
@@ -1411,7 +1411,7 @@ step
     #completewith next
     .isQuestAvailable 78146
     .zone Stonetalon Mountains >>Reist nach |cFFfa9602Steinkrallengebirge|r |cRXP_WARN_zu Fuß, falls keine Flugroute freigeschaltet ist|r
-    .fly Stonetalon Mountains >>Fliegt nach |cFFfa9602Steinkrallengebirge|r |cRXP_WARN_falls ihr die Flugroute freigeschaltet habt.|r
+    .fly Stonetalon Mountains >>Fliegt ins |cFFfa9602Steinkrallengebirge|r |cRXP_WARN_, falls ihr die Flugroute freigeschaltet habt.|r
     .disablecheckbox
 step
     .goto 1442,74.27,85.72,5,0
@@ -1433,12 +1433,12 @@ step
 step
     #completewith next
     .zone The Barrens >>Reist nach |cFFfa9602Das Brachland|r |cRXP_WARN_zu Fuß, wenn ihr keine Flugroute habt.|r
-    .fly Ratchet >>Erlernt die Flugroute nach |cFFfa9602Ratschet|r |cRXP_WARN_falls ihr sie bereits freigeschalten habt.|r
+    .fly Ratchet >>Nehmt die Flugroute nach |cFFfa9602Ratchet|r |cRXP_WARN_falls ihr sie bereits freigeschaltet habt.|r
     .disablecheckbox
     .isQuestAvailable 79097
 step
     .goto The Barrens,62.665,36.222
-    >>Klickt |cRXP_PICK_Goblin Foliant|r |cFFfa9602in Ratschet neben|r |cRXP_FRIENDLY_Gazlowe|r um |T133744:0|t[Baxtan on Destructive Magics.] zu erhalten.
+    >>Klickt |cRXP_PICK_Goblin Foliant|r |cFFfa9602in Ratchet neben|r |cRXP_FRIENDLY_Gazlowe|r um |T133744:0|t[Baxtan: Über zerstörerische Magie] zu erhalten.
     .collect 208800,1
     .isQuestAvailable 79097
 step
@@ -1509,7 +1509,7 @@ step
     -- .zone Silverpine Forest >>Travel to |cFFfa9602Silverpine Forest|r primarily on foot.
     -- .fly Hillsbrad Foothills >> |cRXP_WARN_Fly to Hillsbrad Foothills if you have the flight path unlocked.|r
     -- .disablecheckbox
-    .fly Arathi Highlands >> |cRXP_WARN_Fliegt nach Arathihochland, falls ihr nicht die Flugroute nach Hügellandhof Foothils freigeschaltet habt.|r
+    .fly Arathi Highlands >> |cRXP_WARN_Fliegt ins Arathihochland, falls ihr nicht die Flugroute zum Vorgebirge von Hillsbrad freigeschaltet habt.|r
     .disablecheckbox
     .fly Wetlands >> |cRXP_WARN_Fliegt nach Sumpfland, falls ihr Arathihochland nicht freigeschaltet habt.|r
     .disablecheckbox
@@ -1607,7 +1607,7 @@ step
 
 RXPGuides.RegisterGuide[[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine/Stiefel
 #subgroup Beine/Stiefel/Helm
 #name Eisige Adern/Zaubermacht/Tieffrieren - 40 (Azeroth)
@@ -1649,13 +1649,13 @@ step
 step
     #completewith next
     .zone The Barrens >>Reist nach |cFFfa9602The Barrens|r |cRXP_WARN_zu Fuß, falls ihr keine Flugrouten habt.|r
-    .fly Ratchet >>Erlernt die Flugroute nach |cFFfa9602Ratschet|r |cRXP_WARN_wenn ihr sie freigeschaltet habt.|r
-    .fly Crossroads >>Erlernt die Flugroute nach |cFFfa9602Kreuzweg|r |cRXP_WARN_wenn ihr die nach Ratschet noch nicht habt.|r
+    .fly Ratchet >>Nehmt die Flugroute nach |cFFfa9602Ratchet|r |cRXP_WARN_falls ihr sie bereits freigeschaltet habt.|r
+    .fly Crossroads >>Nehmt die Flugroute nach |cFFfa9602Ratchet|r |cRXP_WARN_falls ihr sie bereits freigeschaltet habt.|r
     .disablecheckbox
     .isQuestAvailable 79097
 step
     .goto The Barrens,62.665,36.222
-    >>Klickt |cRXP_PICK_Goblin Foliant|r |cFFfa9602in Ratschet neben|r |cRXP_FRIENDLY_Gazlowe|r um |T133744:0|t[Baxtan on Destructive Magics.] zu erhalten.
+    >>Klickt |cRXP_PICK_Goblin Foliant|r |cFFfa9602in Ratchet neben|r |cRXP_FRIENDLY_Gazlowe|r um |T133744:0|t[Baxtan: Über zerstörerische Magie] zu erhalten.
     .collect 208800,1
     .isQuestAvailable 79097
 step
@@ -1710,7 +1710,7 @@ step
 step
     #completewith next
     .zone The Barrens >>Reist nach |cFFfa9602Das Brachland|r |cRXP_WARN_zu Fuß, wenn ihr keine Flugroute habt.|r
-    .fly Ratchet >>Erlernt die Flugroute nach |cFFfa9602Ratschet|r |cRXP_WARN_falls ihr sie bereits freigeschalten habt.|r
+    .fly Ratchet >>Nehmt die Flugroute nach |cFFfa9602Ratchet|r |cRXP_WARN_falls ihr sie bereits freigeschaltet habt.|r
     .disablecheckbox
     .isQuestAvailable 79097
 step
@@ -1782,8 +1782,8 @@ step
     .collect 220346,1
     .isQuestAvailable 81949
 step
-    .zone Undercity >>Reist nach |cFFfa9602Unterstadt|r
-    .cast 3563 >>Benutzt [Teleporter Unterstadt] |cRXP_WARN_wenn ihr|r |T134419:0|t[Rune der Teleportation] habt.
+    .zone Undercity >>Reist nach |cFFfa9602Undercity|r
+    .cast 3563 >>Benutzt [Teleportieren: Undercity] |cRXP_WARN_wenn ihr|r |T134419:0|t[Rune der Teleportation] habt
     .disablecheckbox
 step
     .goto Undercity,69.8,27.6
@@ -1798,7 +1798,7 @@ step
 step
     #completewith next
     .zone Silverpine Forest >>Reist zu Fuß nach |cFFfa9602Silberwald|r, |cRXP_WARN_falls ihr in|r |cFFfa9602Tirisfal|r seid.
-    .fly Silverpine Forest >>Erlernt die Flugroute zu |cFFfa9602Silberwald|r |cRXP_WARN_falls ihr in|r |cFFfa9602Unterstadt seid.|r
+    .fly Silverpine Forest >>Erlernt die Flugroute nach |cFFfa9602Silberwald|r |cRXP_WARN_falls ihr in|r |cFFfa9602Undercity|r seid.
     .disablecheckbox
     .isQuestAvailable 79096
 step
@@ -1812,7 +1812,7 @@ step
 step
     #completewith next
     .zone Silverpine Forest >>Reist nach |cFFfa9602Silberwald.|r
-    .fly Silverpine Forest >>Erlernt die Flugroute nach |cFFfa9602Silberwald|r |cRXP_WARN_wenn ihr in|r |cFFfa9602Unterstadt|r seid.
+    .fly Silverpine Forest >>Erlernt die Flugroute nach |cFFfa9602Silberwald|r |cRXP_WARN_falls ihr in|r |cFFfa9602Undercity|r seid.
     .disablecheckbox
     .isQuestAvailable 78127
 step
@@ -1886,7 +1886,7 @@ step
     .isQuestAvailable 78142
 step
     #completewith next
-    .zone Duskwood >>Reist nach |cFFfa9602Dämmerwald|r
+    .zone Duskwood >>Reist zum |cFFfa9602Dämmerwald|r
     .fly Westfall >>Erlernt die Flugroute zum |cFFfa9602Westfall|r, |cRXP_WARN_falls ihr sie freigeschaltet habt und ihr noch nicht dort seid.|r
     .disablecheckbox
     .isQuestAvailable 78147
@@ -1982,12 +1982,12 @@ step
     .isQuestAvailable 81953
 step
     #completewith next
-    .zone Undercity >>Reist nach |cFFfa9602Unterstadt|r
-    .cast 3563 >>Benutzt |T135766:0|t[Teleporter Unterstadt] |cRXP_WARN_falls ihr|r |T134419:0|t[Rune der Teleportation] habt.
+    .zone Undercity >>Reist nach |cFFfa9602Undercity|r
+    .cast 3563 >>Benutzt |T135766:0|t[Teleportieren: Undercity] |cRXP_WARN_wenn ihr|r |T134419:0|t[Rune der Teleportation] habt
     .disablecheckbox
 step
     .goto 1458,73.47,33.54
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Owen Thadd|r |cFFfa9602in Unterstadt, magischer Schaden Quarter.|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Owen Thadd|r |cFFfa9602in Undercity, Magieviertel.|r
     --x .accept is correct here because its a special kind of quest shiek
     .accept 78124 >>Gebt die Quest Almanach von Nar'thalas ab
     .accept 78127 >>Gebt die Quest Die Dalaranauswahl ab
@@ -2034,7 +2034,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Lebende Flamme - 6 (Wald von Elwynn)
 #title Lebende Flamme
@@ -2083,7 +2083,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Lebende Flamme - 7 (Dun Morogh)
 #title Lebende Flamme
@@ -2135,7 +2135,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Lebende Flamme - 6 (Durotar)
 #title Lebende Flamme
@@ -2186,7 +2186,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Beine
 #name Lebende Flamme - 6 (Tirisfal)
 #title Lebende Flamme
@@ -2241,7 +2241,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Arkanschlag - 18 (Eschental)
 #title Arkanschlag
@@ -2306,7 +2306,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Lebende Bombee - 11 (Loch Modan)
 #title Lebende Bombe
@@ -2367,7 +2367,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Lebende Bombee - 18 (Westfall)
 #title Lebende Bombe
@@ -2440,7 +2440,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Lebende Bombee - 17 (Silberwald)
 #title Lebende Bombe
@@ -2479,7 +2479,7 @@ step
 step
     .train 415936,1
     #completewith next
-    .zone Undercity >>Reist nach |cFFfa9602Unterstadt|r (falls ihr die Unterstadt-Flugroute habt, könnt ihr zum Grabmal sterben und von dort ausfliegen)
+    .zone Undercity >>Reist nach |cFFfa9602Undercity|r (falls ihr die Undercity Flugroute habt, könnt ihr einen Deathskip zum Grabmal machen und von dort aus fliegen)
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Bethor Iceshard|r.
     .goto Undercity,83.8,16.2
@@ -2492,7 +2492,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Handschuhe
 #name Lebende Bombe - 20 (Das Brachland)
 #title Lebende Bombe
@@ -2542,7 +2542,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Mage SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #title Zauberfrostblitz/Frostfeuerblitz
 #name Zauberfrostblitz/Frostfeuerblitz - 37 (Schlingendorntal)
@@ -2646,7 +2646,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Mage SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #name Kampfeshitze - 32 (Alteracgebirge)
 #title Kampfeshitze
@@ -2680,7 +2680,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Mage SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Gürtel
 #name Kampfeshitze - 37 (Arathihochland)
 #title Kampfeshitze
@@ -2710,7 +2710,7 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Mage SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Stiefel
 #name Chronostatische Bewahrung - 30 (Tausend Nadeln)
 #title Chronostatische Bewahrung
@@ -2777,7 +2777,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Helm
 #name Zeitanomalie - 42 (Azeroth)
 
@@ -2821,7 +2821,7 @@ step
 step << Horde
     .train 429306,1
     .goto 1458,73.47,33.54
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Owen Thadd|r |cFFfa9602in Unterstadt, magischer Schaden Quarter.|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Owen Thadd|r |cFFfa9602in Undercity, Magieviertel.|r
     .accept 82054
 step << Alliance
     .train 429306,1
@@ -2832,7 +2832,7 @@ step << Alliance
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 15 (Westfall)
 
@@ -2845,7 +2845,7 @@ step << Alliance
 step << Horde
     .train 429311,1
     #completewith Scroll of Spatial Mending
-    .zone Undercity >> Reist nach Unterstadt
+    .zone Undercity >> Reist nach Undercity
 step
     .train 429311,1
     #label Scroll of Spatial Mending
@@ -2892,13 +2892,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_zum Trainieren von|r |T135809:0|t[Qualfeuerblitz]
+    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_um|r |T135809:0|t[Qualfeuerblitz] zu erlernen
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 35 (Desolace)
 
@@ -2945,13 +2945,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 45 (Feralas)
 
@@ -2998,13 +2998,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 45 (Azshara)
 
@@ -3049,13 +3049,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 35 (Verwüstete Lande)
 
@@ -3068,7 +3068,7 @@ step << Alliance
 step << Horde
     .train 429311,1
     #completewith Scroll of Spatial Mending
-    .zone Undercity >> Reist nach Unterstadt
+    .zone Undercity >> Reist nach Undercity
 step
     .train 429311,1
     #label Scroll of Spatial Mending
@@ -3100,13 +3100,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 15 (Barrens)
 
@@ -3159,13 +3159,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 15 (Dunkelküste)
 
@@ -3210,13 +3210,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 15 (Silberwald)
 
@@ -3229,7 +3229,7 @@ step << Alliance
 step << Horde
     .train 429311,1
     #completewith Scroll of Spatial Mending
-    .zone Undercity >> Reist nach Unterstadt
+    .zone Undercity >> Reist nach Undercity
 step
     .train 429311,1
     #label Scroll of Spatial Mending
@@ -3261,13 +3261,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 35 (Sümpfe des Elends)
 
@@ -3280,7 +3280,7 @@ step << Alliance
 step << Horde
     .train 429311,1
     #completewith Scroll of Spatial Mending
-    .zone Undercity >> Reist nach Unterstadt
+    .zone Undercity >> Reist nach Undercity
 step
     .train 429311,1
     #label Scroll of Spatial Mending
@@ -3325,13 +3325,13 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Bracers(Qualfeuerblitz)
 #name Qualfeuerblitz - 28 (Rotkammgebirge)
 
@@ -3344,7 +3344,7 @@ step << Alliance
 step << Horde
     .train 429311,1
     #completewith Scroll of Spatial Mending
-    .zone Undercity >> Reist nach Unterstadt
+    .zone Undercity >> Reist nach Undercity
 step
     .train 429311,1
     #label Scroll of Spatial Mending
@@ -3375,14 +3375,14 @@ step
     .collect 223147,1 --Spell Notes: Balefire Bolt
     .mob Fel Interloper
 step
-    .train 429311 >>|cRXP_WARN_Benutzt die|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r |cRXP_WARN_um zu trainieren|r |T135809:0|t[Qualfeuerblitz.]
+    .train 429311 >>|cRXP_WARN_Benutzt|r |T134939:0|t[|cRXP_FRIENDLY_Zaubernotizen: Qualfeuerblitz|r] |cRXP_WARN_zum Trainieren|r |T135809:0|t[Qualfeuerblitz.]
     .use 223147
 ]])
 
 RXPGuides.RegisterGuide([[
 #classic
 << Mage SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #name Überhitzen - 55 (Westliche Pestländer)
 #title Überhitzen
@@ -3421,9 +3421,9 @@ step
 RXPGuides.RegisterGuide([[
 #classic
 << Mage SoD
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
-#name Gefrorene Kugel - 55 (Teufelswald/Winterquell)
+#name Gefrorene Kugel - 55 (Teufelswald/Winterspring)
 #title Gefrorene Kugel
 
 step
@@ -3433,7 +3433,7 @@ step
 step
     .train 440858,1
     .goto Felwood,63.0,9.0
-    >>Tötet |cRXP_ENEMY_Deadwood Avengers|r und |cRXP_ENEMY_Deadwood Shamans|r. Plündert sie für |T237446:0|t[|cRXP_LOOT_Mysterious Darnassian Rolle|r]
+    >>Tötet |cRXP_ENEMY_Rächer der Totenwaldfelle|r und |cRXP_ENEMY_Schamane der Totenwaldfelle|r. Plündert sie für |T237446:0|t[|cRXP_LOOT_Mysteriöse darnassische Schriftrolle|r]
     .collect 227796,1 -- Mysterious Darnassian Scroll 1/1
     .mob Deadwood Shaman
     .mob Deadwood Avenger
@@ -3459,7 +3459,7 @@ step
 step
     .train 440858,1
     #completewith next
-    .zone Winterspring >> Reist nach Winterquell
+    .zone Winterspring >> Reist nach Winterspring
 step
     .train 440858,1
     .goto Winterspring,29.0,35.0
@@ -3479,7 +3479,7 @@ step
 
 RXPGuides.RegisterGuide([[
 #classic
-#group RestedXP Rune & Books Dungeonführer
+#group RestedXP Runen & Bücher Guide
 #subgroup Verschleierung
 #name Arkanbeschuss - 60 (Azeroth)
 #title Arkanbeschuss
@@ -3540,7 +3540,7 @@ step
 step
     .train 401722,1
     #completewith next
-    .zone Winterspring >> Reist nach Winterquell
+    .zone Winterspring >> Reist nach Winterspring
 step
     .train 401722,1
     .goto Winterspring,60.7,37.7

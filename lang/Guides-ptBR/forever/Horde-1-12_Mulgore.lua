@@ -5,12 +5,12 @@ if faction == "Alliance" then return end
 
 RXPGuides.RegisterGuide([[
 #forever
-#era/som--h
+#disabledungeons
 << Horde
 #name 1-6 Mulgore
 #version 11
-#group Guia Forever (H)
-#subgroup Guia Speedrun 1-22
+#group Guia de Progressão Rápida do RestedXP Forever (H)
+#subgroup Guia de Progressão Rápida 1-22
 --#groupid RXP-SRGCE-H1
 #defaultfor Tauren
 #next 6-12 Mulgore;6-13 Mulgore
@@ -108,6 +108,13 @@ step
     .target Chief Hawkwind
 step << Shaman
     .goto 1412/1,-216.18,-2926.26--c:Mulgore,44.07,77.47
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Marjak Lâmina Mordaz|r
+    .vendor >> Venda seu lixo. Venda sua arma se isso der dinheiro suficiente para comprar um |T135139:0|t[Cajado Curto] (1 prata e 2 cobres). Se ainda faltar dinheiro, volte mais tarde
+    .itemStat 16,QUALITY,<7
+    .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<1.9
+    .target Marjak Keenblade
+step << Shaman
+    .goto 1412/1,-216.18,-2926.26--c:Mulgore,44.07,77.47
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|cRXP_BUY_Fale com|r |cRXP_FRIENDLY_Marjak Lâmina Mordaz|r|cRXP_BUY_. Compre um|r |T135139:0|t[Cajado Curto] |cRXP_BUY_dele|r
     .collect 2132,1,750,1 --Collect Short Staff (1)
     .money <0.0102
@@ -122,6 +129,20 @@ step << Shaman
     .itemcount 2132,1
     .itemStat 16,QUALITY,<7
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<1.9
+step
+    #completewith next
+    >>Mate |cRXP_ENEMY_Pumas da Montanha|r. Pegue suas |cRXP_LOOT_Pelagens|r
+    .complete 750,1 --Mountain Cougar Pelt (10)
+    .mob Mountain Cougar
+step
+    #label RitesoftheEarthmother
+    .goto 1412/1,-139.63,-3430.08--c:Mulgore,42.58,92.18
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Vidente Grislíngua|r
+    >>|cRXP_WARN_Isso inicia uma missão com limite de 10 minutos|r
+    .turnin 755 >>Entregue Ritos da Mãe Terra
+    .accept 757 >>Aceite Rito de força
+    .accept 95805 >>Aceite Graça de An'she e Mu'sha
+    .target Seer Graytongue
 step
     #loop
     .goto 1412/1,-243.41,-3384.87,0--c:Mulgore,44.60,90.86
@@ -139,15 +160,6 @@ step
     >>Mate |cRXP_ENEMY_Pumas da Montanha|r. Pegue suas |cRXP_LOOT_Pelagens|r
     .complete 750,1 --Mountain Cougar Pelt (10)
     .mob Mountain Cougar
-step
-    #label RitesoftheEarthmother
-    .goto 1412/1,-139.63,-3430.08--c:Mulgore,42.58,92.18
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Vidente Grislíngua|r
-    >>|cRXP_WARN_Isso inicia uma missão com limite de 10 minutos|r
-    .turnin 755 >>Entregue Ritos da Mãe Terra
-    .accept 757 >>Aceite Rito de força
-    .accept 95805 >>Aceite Graça de An'she e Mu'sha
-    .target Seer Graytongue
 step
     #loop
 	.goto 1412/1,-292.73,-3285.20,40,0--c:Mulgore,45.56,87.95
@@ -234,6 +246,13 @@ step << Shaman
     .turnin 3093 >>Entregue Bilhete inscrito em runas
     .train 8042 >>Aprenda |T136026:0|t[Choque Terreno]
     .target Meela Dawnstrider
+step << Druid
+    .goto 1412/1,-279.37,-2893.73--c:Mulgore,45.30,76.52
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Kaunie Brisa Suave|r
+    >>|cRXP_BUY_Compre|r |T132794:0|t[Água Refrescante da Fonte] |cRXP_BUY_dela|r
+	.collect 159,5,383,1 --Collect Refreshing Spring Water (10)
+    .target Kawnie Softbreeze
+    .money <0.0025
 step
     #completewith next
     >>Mate |cRXP_ENEMY_Javaliços|r. Pegue seus |cRXP_LOOT_Flancos|r e |cRXP_LOOT_Focinhos|r
@@ -456,12 +475,12 @@ step
 
 RXPGuides.RegisterGuide([[
 #forever
-#era/som--h
+#disabledungeons
 << Horde
 #name 6-12 Mulgore
 #version 11
-#group Guia Forever (H)
-#subgroup Guia Speedrun 1-22
+#group Guia de Progressão Rápida do RestedXP Forever (H)
+#subgroup Guia de Progressão Rápida 1-22
 --#groupid RXP-SRGCE-H1
 #defaultfor Tauren
 #next 12-17 Sertões
@@ -500,14 +519,14 @@ step
 step
     #softcore
     .goto 1412/1,-408.900,-2179.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Yaw Crina Cortante|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Yaw Crina Cortante|r
     .accept 96130 >>Aceite Chakuyak
     .target Yaw Sharpmane
 step
     #softcore
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ahab Casco Trigo|r 
-    .accept 99411 >>Aceite Quico Sumiu!
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ahab Casco Trigo|r
+    .accept 99411 >>Aceite Kyle Sumiu!
     .target Ahab Wheathoof
 step
     #softcore
@@ -629,14 +648,14 @@ step
 step
     #hardcore
     .goto 1412/1,-408.900,-2179.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Yaw Crina Cortante|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Yaw Crina Cortante|r
     .accept 96130 >>Aceite Chakuyak
     .target Yaw Sharpmane
 step
     #hardcore
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ahab Casco Trigo|r 
-    .accept 99411 >>Aceite Quico Sumiu!
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ahab Casco Trigo|r
+    .accept 99411 >>Aceite Kyle Sumiu!
     .target Ahab Wheathoof
 step
     .goto 1412/1,-454.56,-2304.63--c:Mulgore,48.71,59.32
@@ -645,7 +664,7 @@ step
     .target Harken Windtotem
 step
     .goto 1412/1,-496.200,-2347.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Krang Casco de Pedra|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Krang Casco de Pedra|r
     .accept 99108 >>Aceite Treinamento de pugilato
     .target Krang Stonehoof
 step
@@ -708,8 +727,8 @@ step
     .complete 766,4 --Swoop Gizzard (1)
 step << Tauren
     #completewith Ambercorns
-    >>Mate os |cRXP_ENEMY_Prairie Wolves|r. Saque-os por suas |cRXP_LOOT_Paws|r
-    >>Mate os |cRXP_ENEMY_Adult Plainstriders|r. Saqueie-os pela |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] e pelas |cRXP_LOOT_Garras|r
+    >>Mate |cRXP_ENEMY_Lobos-da-pradaria|r. Pegue as |cRXP_LOOT_Patas|r deles
+    >>Mate |cRXP_ENEMY_Pinotes Adultos|r. Pegue |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] e |cRXP_LOOT_Garras de Pinote|r deles
     .complete 748,1 --Prairie Wolf Paw (6)
     .mob +Prairie Wolf
     .complete 748,2 --Plainstrider Talon (4)
@@ -717,7 +736,7 @@ step << Tauren
     .mob +Adult Plainstrider
 step << !Tauren
     #completewith Ambercorns
-    >>Mate os |cRXP_ENEMY_Adult Plainstriders|r. Saqueie-os pela |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r]
+    >>Mate |cRXP_ENEMY_Pinotes Adultos|r. Pegue a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] deles
     .collect 287505,1,99411,1 --Collect Tender Strider Meat (1)
     .mob Adult Plainstrider
 step
@@ -754,8 +773,8 @@ step << Tauren
 	.goto 1412/1,-448.91,-2650.89,50,0--c:Mulgore,48.60,69.43
 	.goto 1412/1,-314.31,-2660.14,50,0--c:Mulgore,45.98,69.70
 	.goto 1412/1,-447.88,-2580.34,50,0--c:Mulgore,48.58,67.37
-    >>Mate os |cRXP_ENEMY_Prairie Wolves|r. Saque-os por suas |cRXP_LOOT_Paws|r
-    >>Mate os |cRXP_ENEMY_Adult Plainstriders|r. Saqueie-os pela |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] e pelas |cRXP_LOOT_Garras|r
+    >>Mate |cRXP_ENEMY_Lobos-da-pradaria|r. Pegue as |cRXP_LOOT_Patas|r deles
+    >>Mate |cRXP_ENEMY_Pinotes Adultos|r. Pegue |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] e |cRXP_LOOT_Garras de Pinote|r deles
     .complete 748,1 --Prairie Wolf Paw (6)
     .mob +Prairie Wolf
     .complete 748,2 --Plainstrider Talon (4)
@@ -777,13 +796,13 @@ step << !Tauren
 	.goto 1412/1,-448.91,-2650.89,50,0--c:Mulgore,48.60,69.43
 	.goto 1412/1,-314.31,-2660.14,50,0--c:Mulgore,45.98,69.70
 	.goto 1412/1,-447.88,-2580.34,50,0--c:Mulgore,48.58,67.37
-    >>Mate os |cRXP_ENEMY_Adult Plainstriders|r. Saqueie-os pela |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r]
+    >>Mate |cRXP_ENEMY_Pinotes Adultos|r. Pegue a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] deles
     .collect 287505,1,99411,1 --Collect Tender Strider Meat (1)
     .mob Adult Plainstrider
 step << Tauren
     #completewith next
-    .use 33009>> Procure |cRXP_FRIENDLY_Quico|r. Usar a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] para alimentá-lo
-    >>|cRXP_WARN_Ele corre em círculos no sentido horário ao redor de Bloodhoof Village|r
+    .use 33009>> Encontre |cRXP_FRIENDLY_Kyle|r. Use a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] para alimentá-lo
+    >>|cRXP_WARN_Ele corre em círculos no sentido horário ao redor da Aldeia Casco Sangrento|r
     .complete 99411,1 --1/1 Kyle fed
     .unitscan Kyle the Frenzied
 step << Tauren
@@ -814,8 +833,8 @@ step
     .complete 771,1 --Well Stone (2)
 step
     #completewith KyleFed
-    .use 33009>> Procure |cRXP_FRIENDLY_Quico|r. Usar a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] para alimentá-lo
-    >>|cRXP_WARN_Ele corre em círculos no sentido horário ao redor de Bloodhoof Village|r
+    .use 33009>> Encontre |cRXP_FRIENDLY_Kyle|r. Use a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] para alimentá-lo
+    >>|cRXP_WARN_Ele corre em círculos no sentido horário ao redor da Aldeia Casco Sangrento|r
     .complete 99411,1 --1/1 Kyle fed
     .unitscan Kyle the Frenzied
 step
@@ -912,6 +931,7 @@ step
     .train 2550 >>Aprenda Culinária
     .turnin 96661 >>Entregue Introdução ao Acampamento: Cozinha
     .target Pyall Silentstride
+    .money <0.01
 step
     #label Vision
     .goto 1412/1,-405.75,-2243.32--c:Mulgore,47.76,57.53
@@ -922,8 +942,8 @@ step
     .target Zarlman Two-Moons
 step
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ahab Casco Trigo|r 
-    .turnin 99411 >>Entregue Quico Sumiu!
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ahab Casco Trigo|r
+    .turnin 99411 >>Entregue Kyle Sumiu!
     .target Ahab Wheathoof
     .isQuestComplete 99411
 step << Hunter
@@ -970,11 +990,11 @@ step
     .goto 1412/1,-1066.400,-2325.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Malah Vento Longo|r
     .turnin 99079 >>Entregue Passo-longo Malah
-    .accept 99081 >>Aceite Grim Tidings
+    .accept 99081 >>Aceite Augúrios sinistros
     .target Malah Longwind
 step
     #completewith EnterCave
-    >>|cRXP_WARN_Obtenha os itens para Mazzranache enquanto faz missões por toda a zona|r
+    >>|cRXP_WARN_Pegue os itens para Mazzranache enquanto faz missões por toda a zona|r
     .complete 766,1 --Prairie Wolf Heart (1)
     .complete 766,2 --Flatland Cougar Femur (1)
     .complete 766,3 --Plainstrider Scale (1)
@@ -1010,8 +1030,40 @@ step << Tauren
     .complete 756,2 --Cougar Claws (6)
     .mob +Flatland Cougar
 step
+    #softcore
+	#completewith Escort1
+    .deathskip >> Morra e reviva no |cRXP_FRIENDLY_Anjo da Cura|r
+step << Hunter
+    #softcore
+    .goto 1412/1,-408.32,-2180.30--c:Mulgore,47.81,55.69
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Yaw Crina Cortante|r
+    .train 5116 >> Treine suas magias de classe
+    .target Yaw Sharpmane
+    .xp <8,1
+step << Druid
+    #softcore
+    .goto 1412/1,-442.74,-2315.59--c:Mulgore,48.48,59.64
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Gennia Runa Totem|r
+    .train 5186 >>Treine suas magias de classe
+    .target Gennia Runetotem
+    .xp <8,1
+step << Warrior
+    #softcore
+    .goto 1412/1,-496.17,-2347.78--c:Mulgore,49.52,60.58
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Krang Casco de Pedra|r
+    .train 284 >> Treine suas magias de classe
+    .target Krang Stonehoof
+    .xp <8,1
+step << Shaman
+    #softcore
+    .goto 1412/1,-437.61,-2298.80--c:Mulgore,48.38,59.15
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Narm Persegue-céus|r
+    .train 8044 >> Treine suas magias de classe
+    .target Narm Skychaser
+    .xp <8,1
+step
     .goto 1412/1,54.800,-2442.200
-    >>Mate o |cRXP_ENEMY_Chakuyak|r. Saque-o por sua |cRXP_LOOT_Pelt|r
+    >>Mate |cRXP_ENEMY_Chakuyak|r. Pegue sua |cRXP_LOOT_Pelagem|r
     .complete 96130,1 --|1/1 Chakuyak's Pelt
     .mob Chakuyak
 step
@@ -1040,7 +1092,7 @@ step
 step
     #label Escort1
     .goto 1412/1,192.500,-2394.000
-    >>Escorte |cRXP_FRIENDLY_Perith Casco Feroz|r para fora da caverna
+    >>Escolte |cRXP_FRIENDLY_Perith Casco Feroz|r para fora da caverna
     .complete 98430,1 --escort (manually entered cords where its completed)
     .target Perith Stormhoof
 step
@@ -1064,15 +1116,15 @@ step
 step
     #softcore
 	#completewith Thunderhorn
-    .deathskip >> Morra e reviva no |cRXP_FRIENDLY_Anjo da Cura|r
+    .deathskip >> Morra e ressuscite no |cRXP_FRIENDLY_Anjo da Cura|r
 step
     #hardcore
     #completewith Thunderhorn
     .subzone 222 >> Volte à Aldeia Casco Sangrento
 step
     #completewith KyleFed2
-    .use 33009>> Procure |cRXP_FRIENDLY_Quico|r. Usar a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] para alimentá-lo
-    >>|cRXP_WARN_Ele corre em círculos no sentido horário ao redor de Bloodhoof Village|r
+    .use 33009>> Encontre |cRXP_FRIENDLY_Kyle|r. Use a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] para alimentá-lo
+    >>|cRXP_WARN_Ele corre em círculos no sentido horário ao redor da Aldeia Casco Sangrento|r
     .complete 99411,1 --1/1 Kyle fed
     .unitscan Kyle the Frenzied
 step
@@ -1172,17 +1224,23 @@ step
     .vendor >> Venda os lixos e repare seu equipamento
     .target Harant Ironbrace
 step
+    .goto 1412/1,-285.000,-2263.400
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Pyall Passo Tranquilo|r
+    .train 2550 >>Aprenda Culinária
+    .turnin 96661 >>Entregue Introdução ao Acampamento: Cozinha
+    .target Pyall Silentstride
+step
     .goto 1412/1,-392.500,-2318.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Valente Trilha Selvagem|r
     >>|cRXP_WARN_Ele patrulha um pouco pela área|r
-    .turnin 99081 >>Entregue Grim Tidings
-    .accept 99101 >>Aceite Our Ancient Enemy
+    .turnin 99081 >>Entregue Augúrios sinistros
+    .accept 99101 >>Aceite Nosso inimigo ancestral
     .target Brave Wildrunner
 step
     .goto 1412/1,-392.900,-2333.600
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Baine Casco Sangrento|r
     .turnin 745 >>Entregue Dividindo a terra
-    .turnin 99101 >>Entregue Our Ancient Enemy
+    .turnin 99101 >>Entregue Nosso inimigo ancestral
     .accept 99080 >>Aceite Expulse todos
     .target Baine Bloodhoof
 step
@@ -1245,14 +1303,14 @@ step
     .goto 1412/1,-438.600,-2387.500,30,0
     .goto 1412/1,-491.400,-2326.900,30,0
     .goto 1412/1,-469.300,-2256.000,30,0
-    .use 33009>> Procure |cRXP_FRIENDLY_Quico|r. Usar a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] para alimentá-lo
-    >>|cRXP_WARN_Ele corre em círculos no sentido horário ao redor de Bloodhoof Village|r
+    .use 33009>> Encontre |cRXP_FRIENDLY_Kyle|r. Use a |T134028:0|t[|cRXP_LOOT_Carne Tenra de Moa|r] para alimentá-lo
+    >>|cRXP_WARN_Ele corre em círculos no sentido horário ao redor da Aldeia Casco Sangrento|r
     .complete 99411,1 --1/1 Kyle fed
     .unitscan Kyle the Frenzied
 step
     .goto 1412/1,-430.600,-2097.600
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ahab Casco Trigo|r 
-    .turnin 99411 >>Entregue Quico Sumiu!
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Ahab Casco Trigo|r
+    .turnin 99411 >>Entregue Kyle Sumiu!
     .target Ahab Wheathoof
 step
     #completewith Burial
@@ -1276,7 +1334,7 @@ step
     .goto 1412/1,441.42,-1980.96--c:Mulgore,31.27,49.87
     >>Mate |cRXP_ENEMY_Escavadores de Bael'Dun|r e |cRXP_ENEMY_Avaliadores de Bael'Dun|r. Pegue suas |cRXP_LOOT_Picaretas do Prospector|r
     .use 4702 >> |cRXP_WARN_Quebre as|r |T134707:0|t[Picaretas] |cRXP_WARN_na forja|r
-    >>|cRXP_WARN_Tenha cuidado pois |cRXP_ENEMY_Bael'dun Appraisers|r lançam|r |T135929:0|t[Cura Inferior] |cRXP_WARN_(Lançamento à distância: Curam a si mesmos ou um inimigo próximo abaixo de 50% dos pontos de vida por cerca de 75 pontos de vida)|r
+    >>|cRXP_WARN_Cuidado, pois |cRXP_ENEMY_Avaliadores de Bael'Dun|r lançam|r |T135929:0|t[Cura Inferior] |cRXP_WARN_(à distância: restaura cerca de 75 de vida deles ou de um inimigo próximo com menos de 50% de vida)|r
     .complete 746,1 --Broken Tools (5)
     .mob Bael'dun Digger
     .mob Bael'dun Appraiser
@@ -1318,7 +1376,7 @@ step
 step
     .goto 1456/1,104.500,-1308.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com Javaton Totem das Sombras|cRXP_FRIENDLY_
-    >>|cRXP_WARN_Ele está|r |T132320:0|t[Furtivo] 
+    >>|cRXP_WARN_Ele está|r |T132320:0|t[Furtivo]
     .accept 76156 >>Aceite À espreita com a Mãe Terra
     .target Boarton Shadetotem
 step
@@ -1542,7 +1600,7 @@ step
     #sofcore
     #completewith Bloodhoofturnins1
     .goto 1412/1,-598.900,-1603.700
-    .deathskip >> Die at the waypoint arrow (or further south of it) and respawn at the |cRXP_FRIENDLY_Spirit Healer|r
+    .deathskip >> Morra na seta (ou mais ao sul) e ressuscite no |cRXP_FRIENDLY_Anjo da Cura|r
 step
     #hardcore
     #completewith Bloodhoofturnins1
@@ -1859,16 +1917,16 @@ step
     .mob +Venture Co. Supervisor
 step
     #loop
-    .goto Mulgore,63.77,43.97,0
-    .goto Mulgore,63.77,43.97,15,0
-    .goto Mulgore,62.81,42.81,15,0
-    .goto Mulgore,60.38,42.78,15,0
-    .goto Mulgore,61.64,41.33,15,0
-    .goto Mulgore,63.51,39.29,15,0
-    .goto Mulgore,63.39,40.80,15,0
-    .goto Mulgore,60.99,37.00,15,0
-    .goto Mulgore,59.64,36.05,15,0 --Outside
-    .goto Mulgore,61.72,35.15,15,0 --Outside
+    .goto 1412/1,-1228.27,-1778.89,0--c:Mulgore,63.77,43.97
+    .goto 1412/1,-1228.27,-1778.89,15,0--c:Mulgore,63.77,43.97
+    .goto 1412/1,-1178.95,-1739.16,15,0--c:Mulgore,62.81,42.81
+    .goto 1412/1,-1054.11,-1738.13,15,0--c:Mulgore,60.38,42.78
+    .goto 1412/1,-1118.84,-1688.47,15,0--c:Mulgore,61.64,41.33
+    .goto 1412/1,-1214.91,-1618.60,15,0--c:Mulgore,63.51,39.29
+    .goto 1412/1,-1208.74,-1670.32,15,0--c:Mulgore,63.39,40.80
+    .goto 1412/1,-1085.44,-1540.17,15,0--c:Mulgore,60.99,37.00
+    .goto 1412/1,-1016.09,-1507.63,15,0 --Outside--c:Mulgore,59.64,36.05
+    .goto 1412/1,-1122.95,-1476.80,15,0 --Outside--c:Mulgore,61.72,35.15
     >>Abra os |cRXP_PICK_Suprimentos de Demolição|r dentro da mina e do lado de fora, na outra saída. Pegue neles as |cRXP_LOOT_Cargas de Mineração de Cequatrum|r
     >>|cRXP_WARN_Fique nos níveis superiores da caverna se possível|r
     .complete 76156,1 --Seaforium Mining Charge (5)
@@ -1921,7 +1979,7 @@ step << Druid
 step
     .goto 1456/1,104.500,-1308.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Javaton Totem das Sombras|r
-    >>|cRXP_WARN_Ele está|r |T132320:0|t[Furtivo] 
+    >>|cRXP_WARN_Ele está|r |T132320:0|t[Furtivo]
     .turnin 76156 >>Entregue À espreita com a Mãe Terra
     .accept 76160 >>Aceite À espreita com a Mãe Terra
     .target Boarton Shadetotem
@@ -2188,7 +2246,7 @@ step
     .turnin 744 >>Entregue Os preparativos da cerimônia
     .target Eyahn Eagletalon
 step
-    .goto Thunder Bluff,39.45,65.86
+    .goto 1456/1,104.91,-1308.28--c:Thunder Bluff,39.45,65.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Javaton Totem das Sombras|r
     >>|cRXP_WARN_Ele está|r |T132320:0|t[Furtivo]
     .turnin 76160 >>Entregue À espreita com a Mãe Terra
@@ -2196,8 +2254,8 @@ step
     .target Boarton Shadetotem
 step
     #ah
-    .goto Thunder Bluff,45.23,59.40,0
-    .goto Thunder Bluff,40.41,51.78
+    .goto 1456/1,44.58,-1263.32,0--c:Thunder Bluff,45.23,59.40
+    .goto 1456/1,94.89,-1210.30--c:Thunder Bluff,40.41,51.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Leiloeiro Stampi|r
     >>|cRXP_BUY_Compre um|r |T133894:0|t[Peixinho Brilhante Cru] |cRXP_BUY_na Casa de Leilões|r
     .collect 6291,1,76240,1 --Raw Brilliant Smallfish (1)
@@ -2205,24 +2263,24 @@ step
 step
     #ssf
     #completewith Sewa
-    .goto Thunder Bluff,46.13,51.59,12,0
-    .goto Thunder Bluff,47.09,50.07,4,0
-    .goto Thunder Bluff,46.49,49.16,4,0
-    .goto Thunder Bluff,46.05,49.74,4,0
-    .goto Thunder Bluff,46.34,50.50,4,0
-    .goto Thunder Bluff,55.78,47.02,15 >>Vá até |cRXP_FRIENDLY_Sewa Corre com a Névoa|r
+    .goto 1456/1,35.18,-1208.98,12,0--c:Thunder Bluff,46.13,51.59
+    .goto 1456/1,25.16,-1198.40,4,0--c:Thunder Bluff,47.09,50.07
+    .goto 1456/1,31.43,-1192.07,4,0--c:Thunder Bluff,46.49,49.16
+    .goto 1456/1,36.02,-1196.11,4,0--c:Thunder Bluff,46.05,49.74
+    .goto 1456/1,32.99,-1201.40,4,0--c:Thunder Bluff,46.34,50.50
+    .goto 1456/1,-65.54,-1177.18,15 >>Vá até |cRXP_FRIENDLY_Sewa Corre com a Névoa|r--c:Thunder Bluff,55.78,47.02
 step
     #ssf
     #sticky
     #label Kah
-    .goto Thunder Bluff,56.13,46.39,-1
+    .goto 1456/1,-69.19,-1172.80,-1--c:Thunder Bluff,56.13,46.39
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Kah Corre com a Névoa|r
     .train 7734 >>Aprenda |T136245:0|t[Pesca]
     .target Kah Mistrunner
 step
     #ssf
     #label Sewa
-    .goto Thunder Bluff,55.78,47.02,-1
+    .goto 1456/1,-65.54,-1177.18,-1--c:Thunder Bluff,55.78,47.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Sewa Corre com a Névoa|r
     >>|cRXP_BUY_Compre uma|r |T132932:0|t[Vara de Pescar] |cRXP_BUY_e uma|r |T134335:0|t[Miçanga Brilhosa] |cRXP_BUY_dela|r
     .collect 6256,1 --Fishing Pole (1)
@@ -2245,7 +2303,7 @@ step
     #ssf
     #label Fish
     #requires Kah
-    .goto Thunder Bluff,40.42,58.55
+    .goto 1456/1,94.78,-1257.41--c:Thunder Bluff,40.42,58.55
     >>Pesque no lago até pegar um |T133894:0|t[|cRXP_LOOT_Peixinho Brilhante Cru|r]
     .collect 6291,1,76240,1 --Raw Brilliant Smallfish (1)
 step
@@ -2253,7 +2311,7 @@ step
     .complete 76240,1 --Fish Chunks (1)
     .use 206344
 step
-    .goto Thunder Bluff,39.45,65.86
+    .goto 1456/1,104.91,-1308.28--c:Thunder Bluff,39.45,65.86
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Javaton Totem das Sombras|r
     >>|cRXP_WARN_Ele está|r |T132320:0|t[Furtivo]
     .turnin 76240 >>Entregue À espreita com a Mãe Terra
@@ -2347,7 +2405,7 @@ step << Tauren Druid
     .turnin 6002 >>Entregue Corpo e Coração
     .target Turak Runetotem
 step << Tauren Druid
-    .goto Thunder Bluff,47.00,49.82
+    .goto 1456/1,26.10,-1196.66--c:Thunder Bluff,47.00,49.82
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Tal|r
     .fly Camp Taurajo >>Voe para o Acampamento Taurajo
     .target Tal
