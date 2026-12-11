@@ -137,7 +137,7 @@ step << !Undead !Tauren
     .accept 870 >>接受任务 遗忘之池
     .target 图加·符文图腾
     .goto The Barrens,52.26,31.94
-    .accept 899 >>接受任务 复仇的怒火
+    .accept 899 >>接受任务复仇的怒火
     .accept 4921 >>接受任务 在战斗中失踪
     .target 曼科里克
     .goto The Barrens,52.00,31.60
@@ -162,7 +162,7 @@ step << !Undead !Tauren
     .accept 870 >>接受任务 遗忘之池
     .target 图加·符文图腾
     .goto The Barrens,52.26,31.94
-    .accept 899 >>接受任务 复仇的怒火
+    .accept 899 >>接受任务复仇的怒火
     .accept 4921 >>接受任务 在战斗中失踪
     .target 曼科里克
     .goto The Barrens,52.00,31.60
@@ -178,7 +178,7 @@ step
     .accept 870 >>接受任务 遗忘之池
     .target 图加·符文图腾
     .goto The Barrens,52.26,31.94
-    .accept 899 >>接受任务 复仇的怒火
+    .accept 899 >>接受任务复仇的怒火
     .accept 4921 >>接受任务 在战斗中失踪
     .target 曼科里克
     .goto The Barrens,52.00,31.60
@@ -200,7 +200,7 @@ step
     .accept 870 >>接受任务 遗忘之池
     .target 图加·符文图腾
     .goto The Barrens,52.26,31.94
-    .accept 899 >>接受任务 复仇的怒火
+    .accept 899 >>接受任务复仇的怒火
     .accept 4921 >>接受任务 在战斗中失踪
     .target 曼科里克
     .goto The Barrens,52.00,31.60
@@ -222,7 +222,7 @@ step
 step
     .goto The Barrens,51.44,30.15
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赫布瑞姆|r 对话
-    .accept 848 >>接受任务 菌类孢子
+    .accept 848 >>接受任务菌类孢子
     .accept 1492 >>接受任务 码头主管迪兹维格
 	.turnin 1358 >>交任务 给赫布瑞姆的样本
     .target 药剂师赫布瑞姆
@@ -1830,7 +1830,7 @@ step << Rogue
     .target 卑鄙的维尼克斯
 step << Rogue
     .goto The Barrens,63.12,36.32
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_雷尼克斯的基莫特隆装置|r交谈
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_维尼克斯的机械设备|r 对话
     >>|cRXP_WARN_获取一个|r |T134059:0|t|T134065:0|t[E.C.A.C.] |cRXP_WARN_和一个|r |T134065:0|t|T134065:0|t[潜行者工具]
     .collect 7970,1,888,1 --E.C.A.C. (1)
     .collect 5060,1,888,1 --Thieves' Tools (1)
@@ -2055,7 +2055,7 @@ step
     .target 曼科里克
     .goto The Barrens,52.00,31.60
     .turnin 877 >>交任务  死水绿洲
-    .accept 880 >>接受任务变异的生物
+    .accept 880 >>接受任务 变异的生物
     .target 图加·符文图腾
     .goto The Barrens,52.26,31.93
     .turnin 905 >>交任务  在迅猛龙的巢穴里
@@ -2099,7 +2099,7 @@ step
 step
     #map Stonetalon Mountains
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_希雷斯|r 和 |cRXP_FRIENDLY_玛卡巴|r 对话
-    .turnin 1061 >> 交任务石爪之灵
+    .turnin 1061 >> 交任务  石爪之灵
     .accept 1062 >> 接受任务地精侵略者
     .target 希雷斯·碎石
     .goto The Barrens,35.26,27.88
@@ -2168,7 +2168,7 @@ step
 step
     .goto Stonetalon Mountains,73.48,85.59
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_卡雅|r对话
-    .accept 6523,1 >> 接受任务 保护卡雅
+    .accept 6523,1 >> 接受任务保护卡雅
     .target 卡雅·扁蹄
 step
     .goto Stonetalon Mountains,71.82,86.79,40,0
@@ -2692,7 +2692,7 @@ step << Warrior
 step << Rogue/Hunter/Warrior/Shaman/Druid
     #optional
     #completewith FlytoXroads
-    +|cRXP_WARN_装备|r |T132603:0|t[|cRXP_FRIENDLY_野狼护腕|r]
+    +|cRXP_WARN_装备 |T132603:0|t[|r野狼护腕|cRXP_FRIENDLY_]|r
     .use 4794
     .itemcount 4794,1
     .itemStat 9,ITEM_MOD_ARMOR_SHORT,<37
@@ -2716,7 +2716,7 @@ step
     .turnin 899 >>交任务复仇的怒火
     .target 曼科里克
     .goto The Barrens,51.95,31.58
-    .turnin 880 >>交任务  变异的生物
+    .turnin 880 >>交任务变异的生物
     .accept 1489 >>接受任务 哈缪尔·符文图腾
     .accept 3301 >>接受任务 茉拉·符文图腾
     .target 图加·符文图腾
@@ -2772,7 +2772,7 @@ step << Warlock
 step << Warlock
     .goto Orgrimmar,47.05,46.47
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_卡祖尔|r 对话
-    .turnin 1507 >>交任务  噬魂者
+    .turnin 1507 >>交任务 噬魂者
     .accept 1508 >>接受任务 盲眼卡祖尔
     .target 卡祖尔
 step << Warlock
@@ -2786,7 +2786,7 @@ step << Warlock
 step << Warlock
     .goto Orgrimmar,37.03,59.48
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_赞卡沙|r 对话
-    .turnin 1508 >>交任务  盲眼卡祖尔
+    .turnin 1508 >>交任务盲眼卡祖尔
     .accept 1509 >>接受任务多格兰的消息
     .target 赞卡沙
 step
@@ -3127,7 +3127,7 @@ step
     #label TribesTurnin
     .goto The Barrens,44.55,59.27
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_碎牙|r 对话
-    .turnin 878 >>交任务野猪人的内战
+    .turnin 878 >>交任务  野猪人的内战
     .accept 5052 >>接受任务 阿迦玛甘的血岩碎片
     .turnin 5052 >>交任务  阿迦玛甘的血岩碎片
     .target 碎牙
@@ -3151,7 +3151,7 @@ step
     .goto The Barrens,44.85,59.14
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
     .accept 883 >>接受任务 拉克塔曼尼
-    .turnin 883 >>交任务拉克塔曼尼
+    .turnin 883 >>交任务  拉克塔曼尼
     .target 乔恩·星眼
     .itemcount 5099,1
 step
@@ -3300,7 +3300,7 @@ step
 step
     .goto Thunder Bluff,22.82,20.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_药剂师扎玛|r 对话
-    .turnin 853 >> 交任务药剂师扎玛
+    .turnin 853 >> 交任务 药剂师扎玛
     .accept 962 >> 接受任务 毒蛇花
     .target 药剂师扎玛
     .isOnQuest 853
@@ -3317,7 +3317,7 @@ step
     #label ZamahTurnin
     .goto Thunder Bluff,22.82,20.88
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_药剂师扎玛|r 对话
-    .turnin 853 >> 交任务药剂师扎玛
+    .turnin 853 >> 交任务 药剂师扎玛
     .target 药剂师扎玛
     .isOnQuest 853
 step << Priest
@@ -3381,7 +3381,7 @@ step
 step
     .goto Thunder Bluff,78.61,28.55
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_哈缪尔|r 对话
-    .turnin 1489 >> 交任务哈缪尔·符文图腾
+    .turnin 1489 >> 交任务  哈缪尔·符文图腾
     .accept 1490 >> 接受任务 纳拉·蛮鬃
     .target 大德鲁伊哈缪尔·符文图腾
 step
@@ -3653,7 +3653,7 @@ step
     .accept 1486 >> 接受任务 变异皮革
     .target 纳尔帕克
     .goto Kalimdor,51.91,55.42
-    .accept 1487 >> 接受任务 清除变异者
+    .accept 1487 >> 接受任务清除变异者
     .goto Kalimdor,51.92,55.44
     .target 厄布鲁
     .dungeon WC
@@ -3900,7 +3900,7 @@ step
 step
     .goto The Barrens,63.09,37.61
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_比戈弗兹|r 对话
-    .turnin 959 >> 交任务 港口的麻烦
+    .turnin 959 >> 交任务  港口的麻烦
     .target 起重机操作员比戈弗兹
     .isQuestComplete 959
     .dungeon WC
@@ -3943,7 +3943,7 @@ step
 step
     .goto The Barrens,48.18,32.78
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_菲拉|r 对话
-    .turnin 6981 >> 交任务发光的碎片
+    .turnin 6981 >> 交任务 发光的碎片
     .accept 3369 >> 接受任务在噩梦中
     .target 菲拉·古风
     .isOnQuest 6981
@@ -4007,7 +4007,7 @@ step
     .dungeon WC
 step
     .goto Thunder Bluff,23.0,21.0
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_药剂师扎玛|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|cRXP_FRIENDLY_药剂师扎玛|r 对话
     .turnin 962 >>交任务  毒蛇花
     .target 药剂师扎玛
     .isQuestComplete 962
@@ -4141,7 +4141,7 @@ step << Warlock
 step
     .goto Stonetalon Mountains,71.25,95.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_辛吉拉|r 对话
-    .turnin 6461 >>交任务  盗窃的蜘蛛
+    .turnin 6461 >>交任务盗窃的蜘蛛
     .target 辛吉拉
 step << skip
     .goto Stonetalon Mountains,74.69,98.10
@@ -4359,7 +4359,7 @@ step
     .goto Stonetalon Mountains,71.25,43.45,50,0
     .goto Stonetalon Mountains,64.82,47.23,50,0
     .goto Stonetalon Mountains,64.82,47.23,0
-    >>击杀 |cRXP_ENEMY_XT:4|r。它在河的北侧巡逻
+    >>击杀 |cRXP_ENEMY_XT:4|r。它在河北侧巡逻
     >>|cRXP_WARN_该任务现在不需要完成|r
     .complete 1068,1 --XT:4 (1)
     .unitscan XT:4
@@ -4458,7 +4458,7 @@ step
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_耶努萨克雷|r, |cRXP_FRIENDLY_凯朗|r, |cRXP_FRIENDLY_米苏瓦|r 和 |cRXP_FRIENDLY_玛鲁凯|r 对话
     .turnin 6562 >> 交任务帮助耶努萨克雷
-    .accept 6563 >> 接受任务 阿库麦尔的精华
+    .accept 6563 >> 接受任务阿库麦尔的精华
     .target 耶努萨克雷
     .goto Ashenvale,11.56,34.29
     .accept 216 >> 接受任务蓟皮熊怪的麻烦
@@ -4703,7 +4703,7 @@ step << !Warlock
 step << Warlock
     .goto The Barrens,44.62,59.27
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_劳格玛|r 对话
-    .turnin 1511 >>交任务  肯兹格拉的伤药
+    .turnin 1511 >>交任务肯兹格拉的伤药
     .accept 1515 >>接受任务多格兰之囚
     .target 步兵劳格玛
 step << Warlock
@@ -4740,7 +4740,7 @@ step << Warlock
 step << Warlock
     .goto Orgrimmar,48.25,45.27
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_甘鲁尔|r 对话
-    .turnin 1513 >>交任务 誓缚
+    .turnin 1513 >>交任务誓缚
     .target 甘鲁尔·血眼
 step << Warlock
     .goto Orgrimmar,48.62,46.95
@@ -4771,7 +4771,7 @@ step << Rogue
     .train 1856 >> 学习 |T132331:0|t[消失]
     .train 1725 >> 学习 |T132289:0|t[扰乱]
     .train 1785 >> 学习 |T132320:0|t[潜行 等级2]
-    .accept 2460 >>接受任务碎手军礼
+    .accept 2460 >>接受任务 碎手军礼
     .target 申苏尔
 step << Rogue
     .goto Orgrimmar,43.05,53.73
@@ -4782,7 +4782,7 @@ step << Rogue
     .goto Orgrimmar,43.05,53.73
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_申苏尔|r 对话
     .turnin 2460 >>交任务  碎手军礼
-    .accept 2458 >>接受任务 卧底密探
+    .accept 2458 >>接受任务卧底密探
     .target 申苏尔
 step << Rogue
     .goto Orgrimmar,42.10,49.49
@@ -4821,7 +4821,7 @@ step << Mage
     .xp <24,1
 step << Mage
     .goto Orgrimmar,38.66,85.41
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与|r |cRXP_FRIENDLY_索乌|r 在小屋顶部对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与位于小屋顶部的|r |cRXP_FRIENDLY_索乌|r 对话
     .train 3567 >> 训练 |T135759:0|t[传送：奥格瑞玛]
     .target 索乌
 step << Troll Priest
@@ -4868,7 +4868,7 @@ step << Rogue
     .goto The Barrens,55.44,5.56
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |r|cRXP_FRIENDLY_工头费苏勒|r 对话
     .turnin 2458 >>交任务  卧底密探
-    .accept 2478 >>接受任务基本不可能的任务
+    .accept 2478 >>接受任务 基本不可能的任务
     .target 工头费苏勒
 step << Rogue/Druid
     #optional
@@ -4965,7 +4965,7 @@ step << Rogue
     .goto Orgrimmar,43.05,53.73
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_申苏尔|r 对话
     .turnin 2478 >>交任务基本不可能的任务
-    .accept 2479 >>接受任务 希诺特的帮助
+    .accept 2479 >>接受任务希诺特的帮助
     .target 申苏尔
 step << Rogue
     .goto Orgrimmar,42.10,49.49

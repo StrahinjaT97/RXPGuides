@@ -756,7 +756,7 @@ step << !Paladin !Warlock !Hunter
     #requires Grelin << Rogue
     #completewith next
     >|cRXP_WARN_>Make sure you will have two silver after vendoring to be able to train level 4 spells|r << Warrior
-    .deathskip >> 死掉并在|cRXP_FRIENDLY_灵魂医者|r 处复生
+    .deathskip >> 死亡并在 |cRXP_FRIENDLY_灵魂医者|r 处重生
     .target 灵魂医者
 step
     #hardcore << !Paladin !Warlock !Hunter
@@ -1867,7 +1867,7 @@ step << Dwarf Hunter
 step << Dwarf Hunter
     .goto Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_格瑞夫|r 对话
-    .turnin 6064 >>交任务 驯服野兽
+    .turnin 6064 >>交任务  驯服野兽
     .accept 6084 >>接受任务 驯服野兽
     .target 格瑞夫
 step << Dwarf Hunter
@@ -1879,7 +1879,7 @@ step << Dwarf Hunter
 step << Dwarf Hunter
     .goto Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_格瑞夫|r 对话
-    .turnin 6084 >>交任务 驯服野兽
+    .turnin 6084 >>交任务  驯服野兽
     .accept 6085 >>接受任务 驯服野兽
     .target 格瑞夫
 step << Dwarf Hunter
@@ -1891,7 +1891,7 @@ step << Dwarf Hunter
 step << Dwarf Hunter
     .goto Dun Morogh,45.810,53.039
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_格瑞夫|r 对话
-    .turnin 6085 >>交任务 驯服野兽
+    .turnin 6085 >>交任务  驯服野兽
     .accept 6086 >>接受任务 训练野兽
     .target 格瑞夫
 step << Rogue

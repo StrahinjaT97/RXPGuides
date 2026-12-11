@@ -67,7 +67,7 @@ step
     .goto The Barrens,51.5,30.1
 .target 药剂师赫布瑞姆
 >>与 |cRXP_FRIENDLY_药剂师赫布瑞姆|r 对话
-    .accept 848 >>接受任务 菌类孢子
+    .accept 848 >>接受任务菌类孢子
     .accept 1492 >>接受任务 码头主管迪兹维格
 step
     #sticky
@@ -475,7 +475,7 @@ step
     .goto The Barrens,52.00,31.60
 .target 曼科里克
 >>与 |cRXP_FRIENDLY_曼科里克|r 对话
-    .accept 899 >> 接受任务 复仇的怒火
+    .accept 899 >> 接受任务复仇的怒火
     .accept 4921 >> 接受任务 在战斗中失踪
 step
     >>塔顶
@@ -615,7 +615,7 @@ step
 >>与 |cRXP_FRIENDLY_图加·符文图腾|r 对话
     .turnin 877 >>交任务  死水绿洲
 .target 图加·符文图腾
-    .accept 880 >>接受任务变异的生物
+    .accept 880 >>接受任务 变异的生物
 step
     .goto The Barrens,52.0,31.6
 .target 曼科里克
@@ -697,7 +697,7 @@ step
 step
     .goto The Barrens,35.3,27.9
 >>与 |cRXP_FRIENDLY_希雷斯·碎石|r 对话
-    .turnin 1061 >> 交任务石爪之灵
+    .turnin 1061 >> 交任务  石爪之灵
 .target 希雷斯·碎石
     .accept 1062 >> 接受任务地精侵略者
 .target 玛卡巴·扁蹄
@@ -744,7 +744,7 @@ step
     .goto Stonetalon Mountains,73.5,85.8
 .target 卡雅·扁蹄
 >>与 |cRXP_FRIENDLY_卡雅·扁蹄|r 对话
-    .accept 6523 >> 接受任务 保护卡雅
+    .accept 6523 >> 接受任务保护卡雅
 step
      >>护送卡雅并紧跟在她身边。篝火处会刷出3个恐怖图腾。在她到达营地之前，先吃喝恢复好状态
     .goto Stonetalon Mountains,75.8,91.4
@@ -906,7 +906,7 @@ step
 step
     .goto The Barrens,52.2,31.9
 >>与 |cRXP_FRIENDLY_图加·符文图腾|r 对话
-    .turnin 880 >>交任务  变异的生物
+    .turnin 880 >>交任务变异的生物
 .target 图加·符文图腾
     .accept 1489 >>接受任务 哈缪尔·符文图腾
     .accept 3301 >>接受任务 茉拉·符文图腾
@@ -939,7 +939,7 @@ step
 step
     .goto The Barrens,44.6,59.2
 >>与 |cRXP_FRIENDLY_碎牙|r 对话
-    .turnin 878 >>交任务野猪人的内战
+    .turnin 878 >>交任务  野猪人的内战
 .target 碎牙
     .accept 5052 >>接受任务 阿迦玛甘的血岩碎片
     .turnin 5052 >>交任务  阿迦玛甘的血岩碎片
@@ -956,7 +956,7 @@ step
     .isOnQuest 883
 .target 乔恩·星眼
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 883 >>交任务拉克塔曼尼
+    .turnin 883 >>交任务  拉克塔曼尼
 step
     .goto The Barrens,44.8,59.1
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
@@ -990,7 +990,7 @@ step
     .goto The Barrens,44.9,59.1
 .target 乔恩·星眼
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 884 >>交任务  奥瓦坦卡
+    .turnin 884 >>交任务奥瓦坦卡
     .isOnQuest 884
 step
     .goto The Barrens,44.9,59.1
@@ -1030,14 +1030,14 @@ step
 >>与 |cRXP_FRIENDLY_梅洛·石蹄|r 对话
     .turnin 1130 >>交任务 梅洛的关注
 .target 梅洛·石蹄
-    .accept 1131 >>接受任务 钢齿土狼
+    .accept 1131 >>接受任务钢齿土狼
 step
  	>>进入幻象之池
 	.goto Thunder Bluff,30.1,30.0,30,0
 	.goto Thunder Bluff,23.00,21.00
 .target 药剂师扎玛
 >>与 |cRXP_FRIENDLY_药剂师扎玛|r 对话
-    .turnin 853 >> 交任务药剂师扎玛
+    .turnin 853 >> 交任务 药剂师扎玛
 step
     .goto Thunder Bluff,25.16,20.95
     .trainer >> 训练你的职业技能
@@ -1071,7 +1071,7 @@ step
     .goto Stonetalon Mountains,71.3,95.1
 .target 辛吉拉
 >>与 |cRXP_FRIENDLY_辛吉拉|r 对话
-    .turnin 6461 >>交任务  盗窃的蜘蛛
+    .turnin 6461 >>交任务盗窃的蜘蛛
 step
     .goto Stonetalon Mountains,58.989,62.599
 .target 菲兹克斯
@@ -1097,7 +1097,7 @@ step
 step
     .goto Thunder Bluff,78.62,28.56
 >>与 |cRXP_FRIENDLY_大德鲁伊哈缪尔·符文图腾|r 对话
-    .turnin 1489 >> 交任务哈缪尔·符文图腾
+    .turnin 1489 >> 交任务  哈缪尔·符文图腾
 .target 大德鲁伊哈缪尔·符文图腾
     .accept 1490 >> 接受任务 纳拉·蛮鬃
 step

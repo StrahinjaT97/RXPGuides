@@ -349,7 +349,7 @@ step << !Hunter
 step << Hunter
     .goto 1429/0,-112.800,-8901.601
     >>|interface/worldmap/chatbubble_64grey.blp:20|t Fale com |cRXP_FRIENDLY_Irmão Dânio|r
-    .vendor >> |cRXP_BUY_Compre 2 pilhas de|r |T132382:0|t[Rough Flechas]
+    .vendor >> |cRXP_BUY_Compre 2 pilhas de|r |T132382:0|t[Flechas Rústicas]
     .target Brother Danil
 step
     #requires xp3
@@ -846,27 +846,25 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Sam Sarsaparilla|r
     .turnin 95998 >> Entregue Os Territórios Selvagens
     .accept 96626 >> Aceite Acampamento 101: Culinária
-    .accept 97924 >> Aceite Acampamento 101: Esfolamento
+--    .accept 97924 >> Accept Camping 101: Skinning
     .target Sam Sarsaparilla
-    .skill skinning,<1,1 -- shows if skinning is >1
-step
-    .goto 1429/0,-22.99,-9404.71
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Sam Sarsaparilla|r
-    .turnin 95998 >> Entregue Os Territórios Selvagens
-    .accept 96626 >> Aceite Acampamento 101: Culinária
-    .accept 97921 >> Aceite Acampamento 101: Herborismo
-    .target Sam Sarsaparilla
-    .skill herbalism,<1,1 -- shows if herbalism is >1
-step
-    .goto 1429/0,-22.99,-9404.71
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Sam Sarsaparilla|r
-    .turnin 95998 >> Entregue Os Territórios Selvagens
-    .accept 96626 >> Aceite Acampamento 101: Culinária
-    .accept 97923 >> Aceite Acampamento 101: Mineração
-    .target Sam Sarsaparilla
-    .skill mining,<1,1 -- shows if mining is >1
-
---Add turnins for skinning/herb/mining later
+--    .skill skinning,<1,1 -- shows if skinning is >1
+--step
+--    .goto 1429/0,-22.99,-9404.71
+--    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Sam Sarsaparilla|r
+--    .turnin 95998 >> Turn in The Great Outdoors
+--    .accept 96626 >> Accept Camping 101: Cooking
+--    .accept 97921 >> Accept Camping 101: Herbalism
+--    .target Sam Sarsaparilla
+--    .skill herbalism,<1,1 -- shows if herbalism is >1
+--step
+--    .goto 1429/0,-22.99,-9404.71
+--    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Sam Sarsaparilla|r
+--    .turnin 95998 >> Turn in The Great Outdoors
+--    .accept 96626 >> Accept Camping 101: Cooking
+--    .accept 97923 >> Accept Camping 101: Mining
+--    .target Sam Sarsaparilla
+--    .skill mining,<1,1 -- shows if mining is >1
 
 step
     .goto 1429/0,-22.99,-9404.71
@@ -926,7 +924,7 @@ step << Rogue
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.8
 step << Rogue
     #completewith GSHS
-    +|cRXP_WARN_Equipe o|r |T135641:0|t[Estilete]
+    +|cRXP_WARN_Equipe o|r |T135641:0|t [Estilete]
     .use 2494
     .itemcount 2494,1
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.3
@@ -1087,7 +1085,7 @@ step << Warrior
     .target Lyria Du Lac
 step << Paladin
     .goto 1429/0,109.04,-9468.16
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Irmão Guilhermino|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Irmão Guilhermino|r
     .trainer >> Treine suas magias de classe
     .target Brother Wilhelm
 step
@@ -1613,7 +1611,7 @@ step << Rogue
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.3
 step << Rogue
     #completewith CandlesEnd
-    +|cRXP_WARN_Equipe o|r |T135641:0|t[Estilete]
+    +|cRXP_WARN_Equipe o|r |T135641:0|t [Estilete]
     .use 2494
     .itemcount 2494,1
     .itemStat 16,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<3.3
@@ -1658,7 +1656,7 @@ step << Warrior
 step << Paladin
     #season 0,1
     .goto 1429/0,109.04,-9468.16
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Irmão Guilhermino|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Irmão Guilhermino|r
     .trainer >> Treine suas magias de classe
     .target Brother Wilhelm
 step << Warlock
@@ -1793,9 +1791,9 @@ step
     .goto 1429/0,-347.02,-9487.76,50,0--c:1429,54.236,66.888
     >>Mate os |cRXP_ENEMY_Murlocs|r e os |cRXP_ENEMY_Murloc Streamrunners|r. Saqueie-os para obter |cRXP_LOOT_Crystal Alga Fronds|r
     >>Pegue as |cRXP_PICK_Junk Piles|r no chão para obter |cRXP_LOOT_Shiny Sucata|r. |cRXP_WARN_Se você não conseguir pegá-las por haver |cRXP_ENEMY_Murlocs|r demais, pule este objetivo|r
-    .complete 99128,2 -- Murloc slain (7)
+    .complete 99128,1 -- Murloc slain (7)
     .mob +Murloc
-    .complete 99128,1 -- Murloc Streamrunners slain (4)
+    .complete 99128,2 -- Murloc Streamrunners slain (4)
     .mob +Murloc Streamrunner
     .complete 112,1 --Collect Crystal Kelp Frond (x4)
     .mob +Murloc
@@ -1820,9 +1818,9 @@ step
     .goto 1429/0,-380.59,-9471.17,50,0--c:1429,55.203,66.171
     .goto 1429/0,-347.02,-9487.76,50,0--c:1429,54.236,66.888
     >>Mate os |cRXP_ENEMY_Murlocs|r e os |cRXP_ENEMY_Murloc Streamrunners|r. Saqueie-os para obter |cRXP_LOOT_Crystal Alga Fronds|r
-    .complete 99128,2 -- Murloc slain (7)
+    .complete 99128,1 -- Murloc slain (7)
     .mob +Murloc
-    .complete 99128,1 -- Murloc Streamrunners slain (4)
+    .complete 99128,2 -- Murloc Streamrunners slain (4)
     .mob +Murloc Streamrunner
     .complete 112,1 --Collect Crystal Kelp Frond (x4)
     .mob +Murloc
@@ -2550,7 +2548,7 @@ step << Rogue
     >>|interface/worldmap/chatbubble_64grey.blp:20|t Fale com |cRXP_FRIENDLY_Anabela Cabreira|r
     >>|cRXP_WARN_Aprenda apenas|r |T132147:0|t[Empunhar Duas Armas] |cRXP_WARN_e|r |T132307:0|t[Disparada]|cRXP_WARN_. Não aprenda outras habilidades para economizar seu dinheiro para depois|r
     .train 674 >> Aprenda |T132147:0|t[Empunhar Duas Armas]
-    .train 2983 >> Treine |T132307:0|t[Disparada]
+    .train 2983 >> Aprenda |T132307:0|t[Disparada]
     .target Keryn Sylvius
     .xp <10,1
 step
@@ -2609,7 +2607,7 @@ step << Hunter
     .goto 1429/0,107.200,-9472.400
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Josephine Carson::251507|r
     .target Josephine Carson::251507
-    .accept 94792 >>Aceite Domando a Fera
+    .accept 94792 >>Aceite Domando a fera
     .trainer >> Treine suas magias de classe
 step << Hunter
     #loop
@@ -2623,7 +2621,7 @@ step << Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Josephine Carson::251507|r
     .target Josephine Carson::251507
     .turnin 94792 >>Entregue Domando a fera
-    .accept 94863 >>Aceite Domando a Fera
+    .accept 94863 >>Aceite Domando a fera
 step << Hunter
     #loop
     .goto 1429/0,-556.600,-9524.300,40,0
@@ -2637,7 +2635,7 @@ step << Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Josephine Carson::251507|r
     .target Josephine Carson::251507
     .turnin 94863 >>Entregue Domando a fera
-    .accept 94864 >>Aceite Domando a Fera
+    .accept 94864 >>Aceite Domando a fera
 step << Hunter
     #loop
     .goto 1429/0,-14.600,-9797.800,40,0
@@ -2652,7 +2650,7 @@ step << Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Josephine Carson::251507|r
     .target Josephine Carson::251507
     .turnin 94864 >>Entregue Domando a fera
-    .accept 94793 >>Aceite Treinamento da Fera - Missão
+    .accept 94793 >>Aceite Treinando a fera
 step << Hunter
     .goto 1429/0,85.000,-9475.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Isaac Chan::258930|r
@@ -2677,7 +2675,7 @@ step << Paladin
     #optional
     #requires GoldshireVendor
     .goto 1429/0,109.04,-9468.16
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Irmão Guilhermino|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Irmão Guilhermino|r
     .trainer >> Treine suas magias de classe
     .target Brother Wilhelm
     .xp <10,1
@@ -2686,7 +2684,7 @@ step << Paladin
     #optional
     #requires GoldshireVendor
     .goto 1429/0,109.04,-9468.16
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Irmão Guilhermino|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Irmão Guilhermino|r
     .accept 2998 >> Aceite Tomo de Divindade
     .trainer >> Treine suas magias de classe
     .target Brother Wilhelm
@@ -2733,7 +2731,7 @@ step << skip --Rogue
     >>|interface/worldmap/chatbubble_64grey.blp:20|t Fale com |cRXP_FRIENDLY_Anabela Cabreira|r
     >>|cRXP_WARN_apenas treine|r |T132147:0|t[Empunhar Duas Armas] |cRXP_WARN_e|r |T132307:0|t[Disparada]|cRXP_WARN_. Não treine outros feitiços para economizar dinheiro para depois|r
     .train 674 >> Aprenda |T132147:0|t[Empunhar Duas Armas]
-    .train 2983 >> Treine |T132307:0|t[Disparada]
+    .train 2983 >> Aprenda |T132307:0|t[Disparada]
     .target Keryn Sylvius
 --XX skip quest, not worth going inside for
 step << !Warlock
@@ -2999,7 +2997,7 @@ step
 step << Human
     #optional
     .goto 1436/0,1055.27,-10128.70
-    .xp 10 >> Farme até o nível 10
+    .xp 10 >> Mate inimigos até atingir o nível 10
 step
     .goto 1436/0,1021.60,-10500.61
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Intendente Ludovico|r
@@ -3028,7 +3026,7 @@ step
     .target Morgan Pestle
 step << Rogue
     .goto 1453/0,596.43,-8831.70
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Túlio Malheiros|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Túlio Malheiros|r
     >>|cRXP_BUY_Compre|r |T135425:0|t[Keen Arremessando Knives] |cRXP_BUY_dele|r
     .collect 3107,1 --Collect Keen Throwing Knife (1)
     .target Thurman Mullby
@@ -3038,7 +3036,7 @@ step << Rogue
 --XX (WARR ONLY): 90 1638, 90 1639, 210 1640, 420 1665
 step << Rogue
     .goto 1453/0,596.43,-8831.70
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Túlio Malheiros|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Túlio Malheiros|r
     >>|cRXP_BUY_Compre|r |T135641:0|t[Equilibrado Arremessando Adagas] |cRXP_BUY_dele|r
     .collect 2946,1 --Collect Balanced Throwing Dagger (1)
     .target Thurman Mullby
@@ -3403,7 +3401,7 @@ step << Warlock
     .use 6928
 step << Warlock
     .goto 1453/0,1042.83,-8972.68
-    .use 6928 >> Abate o |cRXP_ENEMY_Invocado Emissário do Caos|r
+    .use 6928 >> Mate o |cRXP_ENEMY_Emissário do Caos Evocado|r
     .complete 1689,1 --Kill Summoned Voidwalker (x1)
     .mob Summoned Voidwalker
 step << Warlock
@@ -3421,14 +3419,14 @@ step << Rogue
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Osborne, o Homem da Madrugada|r
     >>|cRXP_WARN_Treine apenas|r |T132147:0|t[Empunhar Duas Armas] |cRXP_WARN_e|r |T132307:0|t[Disparada]
     .train 674 >> Aprenda |T132147:0|t[Empunhar Duas Armas]
-    .train 2983 >> Treine |T132307:0|t[Disparada]
+    .train 2983 >> Aprenda |T132307:0|t[Disparada]
     .target Osborne the Night Man
 step << Rogue
     #xprate >1.59
     .goto 1453/0,377.47,-8752.39
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Osborne, o Homem da Madrugada|r
     .train 674 >> Aprenda |T132147:0|t[Empunhar Duas Armas]
-    .train 2983 >> Treine |T132307:0|t[Disparada]
+    .train 2983 >> Aprenda |T132307:0|t[Disparada]
     .target Osborne the Night Man
     .xp <10,1
     .xp >12,1
@@ -3715,7 +3713,7 @@ step << Warrior
 step
     .goto 1455/0,-1152.40,-4821.13
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Trovino|r
-    .fp Ironforge >> Aprenda a rota de voo para Ironforge
+    .fp Ironforge >> Pegue o ponto de voo de Altaforja
     .target Gryth Thurden
 step << Mage/Paladin
     #optional
@@ -4640,7 +4638,7 @@ step
 
 step << Hunter
     .goto 1453/0,596.400,-8831.700
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Túlio Malheiros|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Túlio Malheiros|r
     >>|cRXP_BUY_Compre um|r [Simple Wood] |cRXP_BUY_and a|r [Flint and Tinder] |cRXP_BUY_from him|r
     >>|cRXP_WARN_Isto é usado para fazer|r |T135805:0|t[Fogueira de Acampamento Básica] |cRXP_WARN_em Barcos para subir seu nível de|r |T133971:0|t[Culinária] |cRXP_WARN_habilidade sem perder tempo|r
     >>Você precisa de 50 em [Culinária] para uma missão mais tarde na Floresta do Crepúsculo
@@ -4763,19 +4761,19 @@ step << Priest/Paladin
 step << Human Paladin
     .goto 1453/0,845.95,-8545.70
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com Benedito Brião|r
-    .accept 1641 >> Aceite Tomo de Divindade
-    .turnin 1641 >> Entregue Tomo de Divindade
+    .accept 1641 >> Aceite Tomo da Divindade
+    .turnin 1641 >> Entregue Tomo da Divindade
     .target Duthorian Rall
 step << Human Paladin
     .goto 1453/0,845.95,-8545.70
     >>|cRXP_WARN_Use [|cRXP_LOOT_O Tomo da Divindade|r]| para iniciar a missão|r
-    .accept 1642 >>Aceite Tomo de Divindade
+    .accept 1642 >>Aceite Tomo da Divindade
     .use 6775
 step << Human Paladin
     .goto 1453/0,845.95,-8545.70
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com Benedito Brião|r
-    .turnin 1642 >>Entregue Tomo de Divindade
-    .accept 1643 >>Aceite Tomo de Divindade
+    .turnin 1642 >>Entregue Tomo da Divindade
+    .accept 1643 >>Aceite Tomo da Divindade
     .target Duthorian Rall
 step << Paladin
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Artur, o Fiel|r
@@ -4826,11 +4824,11 @@ step << Warrior
 step << Human Paladin
     .goto 1453/0,613.66,-8832.26
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Stephanie Turner|r
-    .turnin 1643 >> Entregue Tomo de Divindade
+    .turnin 1643 >> Entregue Tomo da Divindade
     .target Stephanie Turner
-    .accept 1644 >> Aceite Tomo de Divindade
-    .turnin 1644 >> Entregue Tomo de Divindade
-    .accept 1780 >> Aceite Tomo de Divindade
+    .accept 1644 >> Aceite Tomo da Divindade
+    .turnin 1644 >> Entregue Tomo da Divindade
+    .accept 1780 >> Aceite Tomo da Divindade
 step << Rogue
     #ah
     .goto 1453/0,609.63,-8787.71

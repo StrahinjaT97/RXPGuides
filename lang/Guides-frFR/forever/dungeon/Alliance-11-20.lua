@@ -14,7 +14,7 @@ RXPGuides.RegisterGuide([[
 step
     #include RestedXP Guide Forever (A)\14-16 Sombrivage@WashedA-DarkshoreEndNE
 step
-    #include RestedXP Guide Forever (A)\15-16 Loch Modan@SWBoat-IFExit
+    #include RestedXP Guide Forever (A)\14-16 Loch Modan@SWBoat-IFExit
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Innkeeper Firebrew|r
     .goto 1455/0,-856.69,-4841.490
@@ -103,7 +103,7 @@ step
     .turnin 96390 >> Rendez la quête Étouffer le mal dans l’œuf
     .target Earthseer Farsen
 step
-    #include RestedXP Guide Forever (A)\15-16 Loch Modan@LochEnter-LochEnd
+    #include RestedXP Guide Forever (A)\14-16 Loch Modan@LochEnter-LochEnd
 step << NightElf Druid
     #completewith next
 	.cast 18960 >> Lancez [Téléportation : Reflet-de-lune]
@@ -113,6 +113,7 @@ step << Druid
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Silva Fil'naveth|r
 	.fly Teldrassil >>Volez jusqu'au village de Rut'theran
 	.target Silva Fil'naveth
+    .skipgossipid 97066
 step << Druid
     #completewith next
     .goto 1438/1,965.7958,8780.9475
@@ -182,7 +183,7 @@ step << NightElf Hunter
     .target Regnus Thundergranite
 step << NightElf Priest
     .goto 1455/0,-897.200,-4607.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Grandprêtre Rohan|r  
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Grandprêtre Rohan|r
     .trainer >> Apprenez vos sorts de classe
     .target High Priest Rohan
 step << NightElf Rogue
@@ -660,7 +661,7 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Alliance !NightElf
-#name 13-15 Marche de l’Ouest 
+#name 13-15 Marche de l’Ouest
 #displayname 14-15 Marche de l’Ouest << Gnome/Dwarf !Hunter
 #group Guide de donjon Forever RestedXP (A)
 #subgroup Guide de donjon 1-20
@@ -709,7 +710,7 @@ step << Human
 step << !Skyborne
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dungar Longdrink|r
-    .fly Westfall >> Volez vers la Marche de l'Ouest << !NightElf !Dwarf/!Hunter
+    .fly Westfall >> Volez vers la Marche de l'Ouest << !NightElf !(Dwarf Hunter)
     .fp Stormwind >> Apprenez le chemin de vol de Stormwind << NightElf/Dwarf Hunter
     .target Dungar Longdrink
 step
@@ -763,6 +764,14 @@ step
     .target Gryan Stoutmantle
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gryan Stoutmantle|r
     .accept 12 >> Acceptez la quête La milice du peuple
+    .turnin -98021 >>Rendez la quête En route pour la colline des Sentinelles << Skyborne
+step
+    #optional
+    .goto 1436/0,1045.12,-10508.80
+    .target Gryan Stoutmantle
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gryan Stoutmantle|r
+    .accept 65 >> La Confrérie défias
+    .xp <14,1
 step << skip
     .goto 1436/0,1041.97,-10511.13
     .target Captain Danuvin
@@ -792,6 +801,7 @@ step
     .accept 92744 >>Acceptez la quête Des branchies de Murloc
 step
     #optional
+    #sticky
     .abandon 102 >> Abandonnez la quête Patrouilles dans la marche de l'Ouest
     >>|cRXP_WARN_Vous ne ferez pas cette quête dans ce guide|r
 step
@@ -827,6 +837,22 @@ step
     .goto 1436/0,1602.67,-10629.67,75 >> Allez à la ferme des Alexston
     >>|cRXP_WARN_Avancez sur les autres quêtes sur votre trajet|r
 step
+    .goto 1436/0,1748.27,-10672.13
+    >>Ouvrez le |cRXP_PICK_Coffre d'Alexston|r. Dépouillez-le pour |cRXP_LOOT_Une simple boussole|r
+    >>|cRXP_WARN_Évitez les mobs devant le bâtiment brûlé. Ramassez-le en restant en arrière, à côté de la cheminée. Utilisez la cheminée pour vous cacher (LoS) des sorts des |cRXP_ENEMY_Pilleurs|r si vous en avez besoin|r
+    .complete 399,1 --A Simple Compass (1)
+    .isOnQuest 399
+step
+    #optional
+    .goto 1436/0,1707.2116,-10583.0227
+    >>Cliquez sur les |cRXP_PICK_Restes brûlés|r au sol
+    .accept 79008 >> Acceptez la quête … et cette note que vous avez trouvée
+    .subzoneskip 219,1 -- Alexston Farmstead
+step
+    .goto 1436/0,1404.200,-10290.900
+    .use 254545 >>|cRXP_WARN_Utilisez l'|r |T236996:0|t[Échantillon d’eau du puits] |cRXP_WARN_au puits de la ferme des Molsen|r
+    .complete 92742,2 --|1/1 Molsen Farm Water Sample
+step
     #optional
     .itemcount 255007,10 -- only accepting this quest if they bought a bunch of isosprings from AH
     .goto 1436/0,1213.400,-10153.800
@@ -854,12 +880,6 @@ step
     .collect 814,5,103,1,1 --Flask of Oil (5)
     .complete 92909,1 -- Golem Isosprings (14)
     .complete 92909,2 -- Harvester Gyrostabilizer (5)
-step
-    .goto 1436/0,1748.27,-10672.13
-    >>Ouvrez le |cRXP_PICK_Coffre d'Alexston|r. Dépouillez-le pour |cRXP_LOOT_Une simple boussole|r
-    >>|cRXP_WARN_Évitez les mobs devant le bâtiment brûlé. Ramassez-le en restant en arrière, à côté de la cheminée. Utilisez la cheminée pour vous cacher (LoS) des sorts des |cRXP_ENEMY_Pilleurs|r si vous en avez besoin|r
-    .complete 399,1 --A Simple Compass (1)
-    .isOnQuest 399
 step
     #completewith bennytime
     >>Tuez les |cRXP_ENEMY_Jeunes Broche-tripess|r et les |cRXP_ENEMY_Jeunes déchireurs|r. Dépouillez-les pour leur |cRXP_LOOT_Viande de vautour|r, leur |cRXP_LOOT_Groins|r et leur |cRXP_LOOT_Foies|r
@@ -1111,21 +1131,6 @@ step
     .itemcount 255007,14 -- Golem Isospring (14)
     .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
 step
-    #completewith next
-    >>Tuez les |cRXP_ENEMY_Trappeurs défias|r et les |cRXP_ENEMY_Contrebandiers défias|r. Dépouillez-les pour leur |T133694:0|t|cRXP_LOOT_Masques en cuir rouge|r
-    >>|cRXP_WARN_Il s'agit d'une zone de respawn dynamique, ce qui veut dire que si vous en tuez assez, ils continueront à réapparaître|r
-    .complete 12,1 -- Defias Trapper slain (15)
-    .mob +Defias Trapper
-    .complete 12,2 -- Defias Smuggler slain (15)
-    .mob +Defias Smuggler
-    .complete 153,1 -- Red Leather Bandana (15)
-    .mob +Defias Trapper
-    .mob +Defias Smuggler
-step
-    .goto 1436/0,1404.200,-10290.900
-    .use 254545 >>|cRXP_WARN_Utilisez l'|r |T236996:0|t[Échantillon d’eau du puits] |cRXP_WARN_au puits de la ferme des Molsen|r
-    .complete 92742,2 --|1/1 Molsen Farm Water Sample
-step
     .isOnQuest 153
     .goto 1436/0,1324.200,-10490.400
     >>Tuez les |cRXP_ENEMY_Trappeurs défias|r et les |cRXP_ENEMY_Contrebandiers défias|r. Dépouillez-les pour leur |T133694:0|t|cRXP_LOOT_Masques en cuir rouge|r
@@ -1221,7 +1226,7 @@ step << Human Rogue
     .target Marda Weller
 step << Rogue
     .goto 1453/0,377.47,-8752.39
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     .train 1758,1
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
@@ -1348,7 +1353,7 @@ step
     .target Auctioneer Jaxon
 step
     .goto 1453/0,1193.100,-8328.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Responsable des manifestes Philmor::268511|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Responsable des manifestes Philmor::268511|r
     .target Manifest Clerk Philmor::268511
     .accept 97220 >>Acceptez la quête La faveur de Philmor
 step
@@ -1407,7 +1412,7 @@ step
     >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisiner] les objets suivants:
     >>|T133971:0|t[Cuisiner] les |cRXP_LOOT_[Morceau de viande de sanglier]|r en [Viande de sanglier rôtie]
-    >>|T133971:0|t[Cuisiner] les |cRXP_LOOT_[Viande de loup maigre]|r en [Viande de loup grillée]
+    >>|T133971:0|t[Cuisinez] les |cRXP_LOOT_[Stringy Wolf Meat]|r en [Viande de loup grillée]
     .usespell 2550
     .zoneskip Darkshore
     .itemcount 769,1 --Chunk of Boar Meat (1+)
@@ -1420,7 +1425,7 @@ step
     #label DarkshoreCook5
     #completewith DarkshoreBoat
     >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
-    >>|T133971:0|t[Cuisiner] les |cRXP_LOOT_[Viande de loup maigre]|r en [Viande de loup grillée]
+    >>|T133971:0|t[Cuisinez] les |cRXP_LOOT_[Stringy Wolf Meat]|r en [Viande de loup grillée]
     .usespell 2550
     .zoneskip Darkshore
     .itemcount 769,<1 --Chunk of Boar Meat (<1)
@@ -1654,10 +1659,13 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Cerellean Whiteclaw|r
     .accept 963 >> Acceptez For Love Eternal
     .target Cerellean Whiteclaw
+--step
+--    #optional
+--    #completewith SeaT1
+--    .goto 1439/1,817.37,6423.18,15 >> Travel to the end of the dock, then jump into the water--c:1439,32.432,43.744
 step
-    #optional
     #completewith SeaT1
-    .goto 1439/1,817.37,6423.18,15 >> Allez au bout du quai, puis sautez dans l'eau--c:1439,32.432,43.744
+    .goto 1439/1,856.08,6311.39,40 >> Nagez vers la |cRXP_PICK_Tortue de mer squelettique|r
 step
     #optional
     #completewith washed1
@@ -1705,7 +1713,7 @@ step
     .target Terenthis
 step
     .goto 1439/1,445.66,6535.79--c:1439,38.107,41.165
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gorbold Steelhand|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à|cRXP_FRIENDLY_Gorbold Steelhand|r
     .accept 982 >> Acceptez la quête Océan profond, mer immense
     .target Gorbold Steelhand
 step
@@ -2081,7 +2089,7 @@ step
 step
     #optional
     .goto 1439/1,445.66,6535.79--c:1439,38.107,41.165
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gorbold Steelhand|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à|cRXP_FRIENDLY_Gorbold Steelhand|r
     .turnin 982 >> Rendez la quête Océan profond, mer immense
     .target Gorbold Steelhand
     .isQuestComplete 982
@@ -2287,16 +2295,18 @@ step
 
 ----Start of Druid Quest section----
 step << Druid
-    #completewith TotL
-    .goto 1439/1,766.22,6591.78--c:1439,33.213,39.883
-    .zone Teldrassil >> Prenez le bateau pour Darnassus
-    .zoneskip Darnassus
+    #completewith next
+	.cast 18960 >> Lancez [Téléportation : Reflet-de-lune]
 step << Druid
-    #optional
-    #label DruidLesson
-    #completewith TotL
-    .goto 1438/1,965.80,8780.95
-    .zone Darnassus >> Prenez le portail violet pour Darnassus
+    #completewith next
+    .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Silva Fil'naveth|r
+    .fly Teldrassil >> Volez à Darnassus
+    .timer 153,Darnassus
+    .skipgossipid 97066
+    .target Silva Fil'naveth
+    .zoneskip Darnassus
+    .zoneskip Teldrassil
 step << Druid
     .goto 1457/1,2563.98,10179.00
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mathrengyl Bearwalker|r
@@ -2425,7 +2435,7 @@ step << Hunter
     .zoneskip Ironforge
 step << Rogue
     .goto 1453/0,377.47,-8752.39
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
     .zoneskip Dun Morogh
@@ -2711,7 +2721,7 @@ step << Priest/Paladin/Mage
     .target Brandur Ironhammer << Paladin
     .target Dink << Mage
 step << Warlock/Rogue
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Briarthorn|r << Warlock
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Eglantine|r << Warlock
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Fenthwick|r << Rogue
     .goto 1455/0,-1117.60,-4615.14,15,0 << Warlock
     .goto 1455/0,-1111.62,-4599.09 << Warlock
@@ -2825,7 +2835,7 @@ step
     #completewith next
     .goto 1424/0,-136.700,-535.800,125 >> |cRXP_WARN_NOTE : Vous pouvez croiser des |cRXP_ENEMY_Lions|r et des |cRXP_ENEMY_Ours|r de niveaux supérieurs sur la route pour les Champs de Hautebrande|r
     >>|cRXP_WARN_Méfiez-vous des joueurs de la Horde si vous êtes sur un serveur JcJ|r
-    .zoneskip 1424,1 
+    .zoneskip 1424,1
 step
     #label EnterRoL
     .enabledungeon ROL
@@ -2857,7 +2867,7 @@ step
 step
     >>Dépouillez tous les mobs pour l' |T133328:0|t[|cRXP_LOOT_Insigne ensanglanté|r]
     .use 268535 >> |cRXP_WARN_Utilisez l'|r |T133328:0|t[|cRXP_LOOT_Insigne ensanglanté|r] |cRXP_WARN_pour lancer une quête|r
-    .collect 268535,1,95195,1 -- Bloodied Insignia (1)  
+    .collect 268535,1,95195,1 -- Bloodied Insignia (1)
     .accept 95195 >> Acceptez la quête Insigne ensanglanté
 step
     #sticky
@@ -2900,7 +2910,7 @@ step
     .hs >> Utilisez votre Pierre de foyer pour revenir à Ironforge << NightElf
     .zoneskip Ironforge
     .zoneskip Stormwind City
-step 
+step
     #optional
     .goto 1455/0,-1319.2893,-4839.7968,10,0
     .zone Stormwind City >> Prenez le Tram des profondeurs pour Stormwind
@@ -2950,7 +2960,7 @@ step << NightElf
     .target Orphan Matron Nightingale
 step << NightElf Rogue
     .goto 1453/0,377.61,-8752.30
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     >>|cRXP_WARN_Assurez-vous d'apprendre|r |T136058:0|t[Crochetage] |cRXP_WARN_comme vous en aurez besoin pour votre quête de classe Voleur bientôt|r
     .train 1804 >> Apprenez [Crochetage]
     .target Osborne the Night Man
@@ -2958,7 +2968,7 @@ step << NightElf Rogue
     .xp <18,1
 step << NightElf Rogue
     .goto 1453/0,377.61,-8752.30
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     >>|cRXP_WARN_Assurez-vous d'apprendre|r |T136058:0|t[Crochetage] |cRXP_WARN_comme vous en aurez besoin pour votre quête de classe Voleur bientôt|r
     .train 1804 >> Apprenez [Crochetage]
     .trainer >> Apprenez vos sorts de classe
@@ -3036,7 +3046,7 @@ step << !NightElf
     .target General Marcus Jonathan
 step << !NightElf Rogue
     .goto 1453/0,377.61,-8752.30
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     >>|cRXP_WARN_Assurez-vous d'apprendre|r |T136058:0|t[Crochetage] |cRXP_WARN_comme vous en aurez besoin pour votre quête de classe Voleur bientôt|r
     .train 1804 >> Apprenez [Crochetage]
     .target Osborne the Night Man
@@ -3044,7 +3054,7 @@ step << !NightElf Rogue
     .xp <18,1
 step << !NightElf Rogue
     .goto 1453/0,377.61,-8752.30
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     >>|cRXP_WARN_Assurez-vous d'apprendre|r |T136058:0|t[Crochetage] |cRXP_WARN_comme vous en aurez besoin pour votre quête de classe Voleur bientôt|r
     .train 1804 >> Apprenez [Crochetage]
     .trainer >> Apprenez vos sorts de classe
@@ -3139,7 +3149,7 @@ step
     .home >> Liez votre Pierre de foyer à Stormwind
     .target Innkeeper Allison
     .bindlocation 16509
-step << !NightElf !Dwarf/!Hunter
+step << !NightElf !(Dwarf Hunter)
     #completewith TDB1
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dungar Longdrink|r
@@ -3160,7 +3170,7 @@ step << !Skyborne
     .goto 1453/0,484.200,-8832.500,-1
     .goto 1436/0,1037.42,-10628.27,-1
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dungar Longdrink|r ou à |cRXP_FRIENDLY_Thor|r
-    .fly Redridge >> Volez vers Les Carmines << !NightElf !Dwarf/!Hunter
+    .fly Redridge >> Volez vers Les Carmines << !NightElf !(Dwarf Hunter)
     .fp Westfall >> Prenez le chemin de vol de la Marche de l'Ouest << NightElf/Dwarf Hunter
     .target Dungar Longdrink
     .target Thor
@@ -3189,7 +3199,7 @@ step
     #label RRDB
     .goto 1433/0,-2164.56,-9213.10,8,0
     .goto 1433/0,-2145.67,-9231.49
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Wiley the Black|r à l'intérieur, en haut des escaliers
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Wiley the Black|r dans le bâtiment en haut des escaliers
     .turnin 65 >> Rendez la quête La Confrérie défias
     .accept 132 >> Acceptez la quête La Confrérie défias
 	.target Wiley the Black
@@ -3469,19 +3479,11 @@ step << Druid
     >>Ouvrez la |cRXP_PICK_Strange Lockbox|r. Récupérez le |cRXP_LOOT_Half Pendant of Aquatic Endurance|r
     .collect 15882,1,272,1 --Collect Half Pendant of Aquatic Endurance (x1)
 step << Druid
-    #completewith next
-	.cast 18960 >> Lancez [Téléportation : Reflet-de-lune]
-step << Druid
-    .goto 1450/1,-2593.82,7867.06
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Loganaar|r
-    .trainer >> Apprenez vos sorts de classe
-    .target Loganaar
-step << Druid
     .hs >> Utilisez votre Pierre de foyer pour revenir à la Colline des Sentinelles
 step << !Druid
     .goto 1436/0,1707.2116,-10583.0227
-    >>Cliquez sur les |cRXP_PICK_Restes brûlés|r au sol
-    .accept 79008 >> Acceptez la quête … et cette note que vous avez trouvée
+    >>Cliquez sur les |cRXP_PICK_Restes calcinés|r sur le sol
+    .accept 79008 >> Acceptez la quête... et cette note que vous avez trouvée
 step
     #completewith RSB
     .goto 1436/0,1045.12,-10508.80,100 >> Voyagez vers la Colline des Sentinelles
@@ -3632,7 +3634,7 @@ step
 step << Rogue
     .isNotOnQuest 2360
     .goto 1453/0,377.47,-8752.39
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
     .train 1785,1
@@ -3687,9 +3689,9 @@ step << Rogue
     .goto 1436/0,531.32,-11166.80,30,0
     .goto 1436/0,581.37,-11104.97,30,0
     >>|T133644:0|tUtilisez [Vol à la tire] sur le |cRXP_ENEMY_Malformed Defias Drone|r. Volez-lui la |cRXP_LOOT_Defias Tower Key|r
-    >>Vous devez être en [Camouflage] pour utiliser [Vol à la tire]
+    >>Vous devez être en [Camouflage] pour utiliser votre [Vol à la tire]
     >>|cRXP_WARN_Le |cRXP_ENEMY_Malformed Defias Drone|r apparaissent à l'entrée de la tour, puis font le tour de celle-ci|r
-    >>Faites attention car il fait BEAUCOUP de dégâts. Si vous perdez votre [Camouflage], utilisez vite votre [Sprint] pour vous enfuir
+    >>Faites attention, il tape TRÈS fort. Si vous perdez votre [Camouflage], utilisez rapidement votre [Sprint] et enfuyez-vous
     .complete 2359,2 --Collect Defias Tower Key (x1)
     .link https://www.youtube.com/watch?v=5sIew15IcG0 >> Cliquez ICI pour un guide vidéo
     .mob Malformed Defias Drone
@@ -3704,7 +3706,7 @@ step << Rogue
     .goto 1436/0,551.93,-11127.39--c:1436,70.421,74.031
     >>Allez jusqu'à l'avant dernier étage de la tour. Lorsque vous êtes en [Camouflage] |cRXP_WARN_et que les |cRXP_ENEMY_Defias Tower Sentries|r ne sont pas proches de vous, sautez sur la chaise, puis sur la lampe, et ensuite sur la bibliothèque au-dessus du point de repère|r
     >>Enlevez votre [Camouflage] manuellement|cRXP_WARN_, puis appuyez sur votre touche "Interagir avec la cible" pour ouvrir le |cRXP_PICK_Duskwood Chest|r. Récupérez le|r |cRXP_LOOT_Klaven Mortwake's Journal|r
-    >>NOTE: Votre [Camouflage] ne marchera pas plus temporairement après avoir récupéré le |cRXP_LOOT_Klaven Mortwake's Journal|r
+    >>NOTE: Votre [Camouflage] ne fonctionnera pas un moment après avoir récupéré le |cRXP_LOOT_Klaven Mortwake's Journal|r
     >>|cRXP_WARN_Soyez prêt à courir si vous ne voulez pas tuer les |cRXP_ENEMY_Defias Tower Sentries|r au deuxième étage. Ils vont sûrement vous aggro de manière permanente (mais sans vous attaquer) lorsque vous êtes en haut de la bibliothèque comme il s'agit d'un evade spot|r
     >>Si vous avez une [Dague] dans vos sacs ou déjà équipée, vous pouvez lancez [Embuscade] |cRXP_WARN_sur le |cRXP_ENEMY_Defias Tower Patrollers|r et sur les |cRXP_ENEMY_Defias Tower Sentries|r à l'intérieur pour les tuer instantanément. Soyez prêt à vous enfuir après avoir tué le premier|cRXP_ENEMY_Defias Tower Sentry|r  et n'oubliez pas que vous pouvez être touché d'en dessous. Cette technique est plus lente, mais BEAUCOUP plus sure|r
     >>|cRXP_WARN_Faites attention car les |cRXP_ENEMY_Malformed Defias Drone|r et les |cRXP_ENEMY_Defias Drones|r peuvent se trouver à l'entrée de la tour si vous devez vous enfuir de celle-ci|r
@@ -3782,7 +3784,7 @@ step << !Dwarf Rogue
     .itemcount 6452,1 --Anti-Venom (1)
 step << Rogue
     .goto 1453/0,377.47,-8752.39
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
     .train 1785,1
@@ -3790,7 +3792,7 @@ step << Rogue
     .xp >22,1
 step << Rogue
     .goto 1453/0,377.47,-8752.39
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
     .train 1759,1
@@ -3955,8 +3957,8 @@ step << Druid
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Volez à Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -4044,8 +4046,8 @@ step << Druid
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Volez à Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -4054,8 +4056,8 @@ step << Druid
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Volez à Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -4639,18 +4641,18 @@ step -- only want to do this if turned in 950 and already next to onu
     >>|cRXP_WARN_Il s'agit d'une quête chronométrée, vous devez l'escorter jusqu'à son sac en 20 minutes|r
     .accept 5321 >> Acceptez la quête Le dormeur s'est éveillé
     .target Kerlonian Evershade
-step
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>Ouvrez le |cRXP_PICK_Kerlonian's Chest|r. Récupérez y l'[|cRXP_LOOT_Horn of Awakening|r]
-    .complete 5321,1 -- Horn of Awakening (1)
+--step
+--    .isOnQuest 5321
+--    .goto 1439/1,34.78,5001.570
+--    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
+--    .complete 5321,1 -- Horn of Awakening (1)
 step
     #label Kerlonian
     .goto 1439/1,206.400,4402.500
     >>|cRXP_WARN_Escortez |cRXP_FRIENDLY_Kerlonian|r vers son sac |cRXP_WARN_à Sombrivage|r|r
     .use 13536 >> |cRXP_WARN_Utilisez la|r |T134229:0|t[|cRXP_LOOT_Corne de l'éveil|r] |cRXP_WARN_dès que |cRXP_FRIENDLY_Kerlonian|r s'endort|r
     >>|cRXP_WARN_Évitez de rester sur la route principale autant que possible. Les ennemis n'apparaîtront que si vous restez sur la route|r
-    .complete 5321,2
+    .complete 5321,1
     .isOnQuest 5321
 step
     #optional
@@ -4737,13 +4739,13 @@ step
 	.target Delgren the Purifier
     .goto 1440/1,189.71,3185.77
     .turnin 970 >> Rendez la quête La Tour d'Althalaxx
-    .accept 973 >> Acceptez la quête La Tour d'Althalaxx
-step
-    .isQuestTurnedIn 970
-	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Delgren the Purifier|r
-	.target Delgren the Purifier
-    .goto 1440/1,189.71,3185.77
-    .accept 973 >> Acceptez la quête La Tour d'Althalaxx
+--    .accept 973 >> Accept The Tower of Althalaxx
+--step
+--    .isQuestTurnedIn 970
+--	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Delgren the Purifier|r
+--	.target Delgren the Purifier
+--    .goto 1440/1,189.71,3185.77
+--    .accept 973 >> Accept The Tower of Althalaxx
 step
     #optional
     .goto 1440/1,-138.99,3806.92

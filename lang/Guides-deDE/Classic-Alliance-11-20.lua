@@ -2197,7 +2197,7 @@ step
     .goto 1439,39.191,56.382,50,0
     .goto 1439,39.957,55.300,50,0
     .goto 1439,39.332,54.079,50,0
-    >>Farmt die |cRXP_ENEMY_Furbolgs|r im Camp. |cRXP_WARN_Dies ist ein Hyperspawn-Gebiet|r – das bedeutet, dass das Spiel Respawns erzwingt, wenn genügend Mobs tot sind. Dies macht es zu einem |cRXP_WARN_ÄUSSERST effizienten Farmspot|r für dieses Level (XP/Std. ist mit Questen vergleichbar)
+    >>Grind |cRXP_ENEMY_Furbolgs|r in the camp. |cRXP_WARN_This is a hyperspawn area|r meaning that the game will force respawns if enough mobs are dead. This makes it an |cRXP_WARN_EXTREMELY efficient grinding spot|r for the level (xp/hr is comparable to questing)
     >>|cRXP_WARN_Das Abschließen dieses Grinds wird euch ermöglichen, später ganz Dunkelküste durch zu questen, ohne gegen höherstufige Mobs kämpfen zu müssen|r
     >>Passt auf, da die |cRXP_ENEMY_Pfadfinder der Schwarzfelle|r |T132152:0|t[Hauen] nutzen und die kann euch bis zu 3 Mal gleichzeitig treffen
     >>|cRXP_ENEMY_Windsprecher der Schwarzfelle|r wirken |T136022:0|t[Windstoß] - einen Nahkampf-Stun, |cRXP_WARN_bewegt euch aus der Nahkampfreichweite, wenn sie ihn wirken|r, um nicht betäubt zu werden
@@ -2220,7 +2220,7 @@ step
     .goto 1439,39.191,56.382,50,0
     .goto 1439,39.957,55.300,50,0
     .goto 1439,39.332,54.079,50,0
-    >>Farmt die |cRXP_ENEMY_Furlbogs|r im Camp. |cRXP_WARN_Dies ist ein Hyperspawn-Gebiet|r – das bedeutet, dass das Spiel Respawns erzwingt, wenn genügend Mobs tot sind. Dies macht es zu einem |cRXP_WARN_ÄUSSERST effizienten Farmspot|r für dieses Level (XP/Std. ist mit Questen vergleichbar)
+    >>Grind |cRXP_ENEMY_Furbolgs|r in the camp. |cRXP_WARN_This is a hyperspawn area|r meaning that the game will force respawns if enough mobs are dead. This makes it an |cRXP_WARN_EXTREMELY efficient grinding spot|r for the level (xp/hr is comparable to questing)
     >>|cRXP_WARN_Das Abschließen dieses Grinds wird euch ermöglichen, später ganz Dunkelküste durch zu questen, ohne gegen höherstufige Mobs kämpfen zu müssen|r
     >>Passt auf, da die |cRXP_ENEMY_Pfadfinder der Schwarzfelle|r |T132152:0|t[Hauen] nutzen und die kann euch bis zu 3 Mal gleichzeitig treffen
     >>|cRXP_ENEMY_Windsprecher der Schwarzfelle|r wirken |T136022:0|t[Windstoß] - einen Nahkampf-Stun, |cRXP_WARN_bewegt euch aus der Nahkampfreichweite, wenn sie ihn wirken|r, um nicht betäubt zu werden
@@ -2243,7 +2243,7 @@ step
     .goto 1439,39.191,56.382,50,0
     .goto 1439,39.957,55.300,50,0
     .goto 1439,39.332,54.079,50,0
-    >>Farmt die |cRXP_ENEMY_Furlbogs|r im Camp. |cRXP_WARN_Dies ist ein Hyperspawn-Gebiet|r – das bedeutet, dass das Spiel Respawns erzwingt, wenn genügend Mobs tot sind. Dies macht es zu einem |cRXP_WARN_ÄUSSERST effizienten Farmspot|r für dieses Level (XP/Std. ist mit Questen vergleichbar)
+    >>Grind |cRXP_ENEMY_Furbolgs|r in the camp. |cRXP_WARN_This is a hyperspawn area|r meaning that the game will force respawns if enough mobs are dead. This makes it an |cRXP_WARN_EXTREMELY efficient grinding spot|r for the level (xp/hr is comparable to questing)
     >>|cRXP_WARN_Das Abschließen dieses Grinds wird euch ermöglichen, später ganz Dunkelküste durch zu questen, ohne gegen höherstufige Mobs kämpfen zu müssen|r
     >>Passt auf, da die |cRXP_ENEMY_Pfadfinder der Schwarzfelle|r |T132152:0|t[Hauen] nutzen und die kann euch bis zu 3 Mal gleichzeitig treffen
     >>|cRXP_ENEMY_Windsprecher der Schwarzfelle|r wirken |T136022:0|t[Windstoß] - einen Nahkampf-Stun, |cRXP_WARN_bewegt euch aus der Nahkampfreichweite, wenn sie ihn wirken|r, um nicht betäubt zu werden
@@ -2266,7 +2266,7 @@ step
     .goto 1439,39.191,56.382,50,0
     .goto 1439,39.957,55.300,50,0
     .goto 1439,39.332,54.079,50,0
-    >>Farmt die |cRXP_ENEMY_Furlbogs|r im Camp. |cRXP_WARN_Dies ist ein Hyperspawn-Gebiet|r – das bedeutet, dass das Spiel Respawns erzwingt, wenn genügend Mobs tot sind. Dies macht es zu einem |cRXP_WARN_ÄUSSERST effizienten Farmspot|r für dieses Level (XP/Std. ist mit Questen vergleichbar)
+    >>Grind |cRXP_ENEMY_Furbolgs|r in the camp. |cRXP_WARN_This is a hyperspawn area|r meaning that the game will force respawns if enough mobs are dead. This makes it an |cRXP_WARN_EXTREMELY efficient grinding spot|r for the level (xp/hr is comparable to questing)
     >>|cRXP_WARN_Das Abschließen dieses Grinds wird euch ermöglichen, später ganz Dunkelküste durch zu questen, ohne gegen höherstufige Mobs kämpfen zu müssen|r
     >>Passt auf, da die |cRXP_ENEMY_Pfadfinder der Schwarzfelle|r |T132152:0|t[Hauen] nutzen und die kann euch bis zu 3 Mal gleichzeitig treffen
     >>|cRXP_ENEMY_Windsprecher der Schwarzfelle|r wirken |T136022:0|t[Windstoß] - einen Nahkampf-Stun, |cRXP_WARN_bewegt euch aus der Nahkampfreichweite, wenn sie ihn wirken|r, um nicht betäubt zu werden
@@ -3506,7 +3506,7 @@ step << Hunter
     #xprate <1.5
     #season 0
     .goto 1439,31.251,87.419
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4733 >> Akzeptiert die Quest Gestrandete Meereskreatur
     >>|cRXP_WARN_Diese Quest kann SEHR schwierig sein. Bekämpft die |cRXP_ENEMY_Murlocs|r einzeln, Andernfalls könntest du die Aggro von mehreren gleichzeitig auf dich ziehen.|r
     >>|cRXP_WARN_Achtet auf |cRXP_ENEMY_Orakel der Grauflossen|r'|r |T136048:0|t[Blitzschlag] |cRXP_WARN_Schaden, sie können auch mit|r |T136052:0|t[Welle der Heilung]|r heilen
@@ -5170,7 +5170,7 @@ step << !Dwarf Rogue
     .goto Duskwood,15.90,72.10,60,0
     .goto Duskwood,14.86,64.56,50,0
     .goto Duskwood,10.43,53.97
-    >>Tötet |cRXP_ENEMY_Zwerggiftweberspinne|r und |cRXP_ENEMY_Giftweberspinne|r. Plündert sie für |cRXP_LOOT_kleiner Giftbeutel|r und ihre |cRXP_LOOT_Klebriges Spinnenbein|r
+    >>Tötet |cRXP_ENEMY_Zwerggiftweberspinnen|r und |cRXP_ENEMY_Giftweberspinnen|r. Plündert sie für einen |cRXP_LOOT_Kleinen Giftbeutel|r und ihre |cRXP_LOOT_Klebrigen Spinnenbeine|r
     >>|cRXP_WARN_You need a |cRXP_LOOT_kleiner Giftbeutel|r um das|r |T134437:0|t[Gegengift] herzustellen |cRXP_WARN_um später den|r |T136230:0|t[Die Berührung von Zanzil] |cRXP_WARN_debuff zu heilen|r
     >>|cRXP_WARN_Behaltet die |cRXP_LOOT_Klebriges Spinnenbeine|r für später|r
     >>|cRXP_WARN_Falls ihr einen|r |T626003:0|t|cFFF48CBAPaladin|r |cRXP_WARN_oder|r |T625999:0|t|cFFFF7C0ADruiden|r |cRXP_WARN_als Freund habt, könnt ihr diesen Schritt überspringen und sie bitten, es später für euch zu entfernen|r
@@ -6715,7 +6715,7 @@ step << Paladin
 step << Paladin
     #xprate >1.59
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r. Er wird dir den [|cRXP_LOOT_Foliant der Ehre|r] geben
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r. Er wird euch den |T133739:0|t[|cRXP_LOOT_Foliant der Ehre|r] geben
     .use 6776 >>|cRXP_WARN_Benutzt die |T133739:0|t[|cRXP_LOOT_Der Foliant der Ehre|r] um die Quest zu starten|r
     .collect 6776,1,1649 --Tome of Valor (1)
     .accept 1649 >>Der Foliant der Ehre annehmen
@@ -6724,7 +6724,7 @@ step << Paladin
 step << Paladin
     #xprate >1.59
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .turnin 1649 >>Gebt die Quest Der Foliant der Ehre ab
     .accept 1650 >>Der Foliant der Ehre annehmen
     .target Duthorian Rall
@@ -7122,7 +7122,7 @@ step << !Dwarf Rogue
     .goto Duskwood,15.90,72.10,60,0
     .goto Duskwood,14.86,64.56,50,0
     .goto Duskwood,10.43,53.97
-    >>Tötet |cRXP_ENEMY_Zwerggiftweberspinne|r und |cRXP_ENEMY_Giftweberspinne|r. Plündert sie für |cRXP_LOOT_kleiner Giftbeutel|r und ihre |cRXP_LOOT_Klebriges Spinnenbein|r
+    >>Tötet |cRXP_ENEMY_Zwerggiftweberspinnen|r und |cRXP_ENEMY_Giftweberspinnen|r. Plündert sie für einen |cRXP_LOOT_Kleinen Giftbeutel|r und ihre |cRXP_LOOT_Klebrigen Spinnenbeine|r
     >>|cRXP_WARN_You need a |cRXP_LOOT_kleiner Giftbeutel|r um das|r |T134437:0|t[Gegengift] herzustellen |cRXP_WARN_um später den|r |T136230:0|t[Die Berührung von Zanzil] |cRXP_WARN_debuff zu heilen|r
     >>|cRXP_WARN_Behaltet die |cRXP_LOOT_Klebriges Spinnenbeine|r für später|r
     >>|cRXP_WARN_Falls ihr einen|r |T626003:0|t|cFFF48CBAPaladin|r |cRXP_WARN_oder|r |T625999:0|t|cFFFF7C0ADruiden|r |cRXP_WARN_als Freund habt, könnt ihr diesen Schritt überspringen und sie bitten, es später für euch zu entfernen|r
@@ -7777,7 +7777,7 @@ step << Paladin
     #xprate >1.59
     #optional
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .turnin 1652 >>Gebt die Quest Der Foliant der Ehre ab
     .accept 1653 >>Akzeptiert die Quest Die Prüfung der Rechtschaffenheit
     .target Duthorian Rall
@@ -7882,7 +7882,7 @@ step << Paladin
 step << Paladin
     #xprate >1.59
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .turnin 1652 >>Gebt die Quest Der Foliant der Ehre ab
     .accept 1653 >>Akzeptiert die Quest Die Prüfung der Rechtschaffenheit
     .target Duthorian Rall
@@ -8908,7 +8908,7 @@ step << Paladin/Priest
 step << Paladin
 .dungeon DM
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r. Er wird dir den [|cRXP_LOOT_Foliant der Ehre|r] geben
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r. Er wird euch den |T133739:0|t[|cRXP_LOOT_Foliant der Ehre|r] geben
     use 6776 >>|cRXP_WARN_Use the |T133739:0|t[|cRXP_LOOT_Tome of Valor|r] to start the quest|r
     .collect 6776,1,1649 --Tome of Valor (1)
     .accept 1649 >>Der Foliant der Tapferkeit annehmen
@@ -8916,7 +8916,7 @@ step << Paladin
 step << Paladin
 .dungeon DM
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .turnin 1649 >>Gebt die Quest Der Foliant der Ehre ab
     .accept 1650 >>Der Foliant der Ehre annehmen
     .target Duthorian Rall
@@ -9579,7 +9579,7 @@ step << Paladin/Priest
 step << Paladin
 .dungeon !DM
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r. Er wird dir den [|cRXP_LOOT_Foliant der Ehre|r] geben
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r. Er wird euch den |T133739:0|t[|cRXP_LOOT_Foliant der Ehre|r] geben
     use 6776 >>|cRXP_WARN_Use the |T133739:0|t[|cRXP_LOOT_Tome of Valor|r] to start the quest|r
     .collect 6776,1,1649 --Tome of Valor (1)
     .accept 1649 >>Der Foliant der Tapferkeit annehmen
@@ -9587,7 +9587,7 @@ step << Paladin
 step << Paladin
 .dungeon !DM
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .turnin 1649 >>Gebt die Quest Der Foliant der Ehre ab
     .accept 1650 >>Der Foliant der Ehre annehmen
     .target Duthorian Rall
@@ -9658,7 +9658,7 @@ step << !Dwarf Rogue
     .goto Duskwood,15.90,72.10,60,0
     .goto Duskwood,14.86,64.56,50,0
     .goto Duskwood,10.43,53.97
-    >>Tötet |cRXP_ENEMY_Zwerggiftweberspinne|r und |cRXP_ENEMY_Giftweberspinne|r. Plündert sie für |cRXP_LOOT_kleiner Giftbeutel|r und ihre |cRXP_LOOT_Klebriges Spinnenbein|r
+    >>Tötet |cRXP_ENEMY_Zwerggiftweberspinnen|r und |cRXP_ENEMY_Giftweberspinnen|r. Plündert sie für einen |cRXP_LOOT_Kleinen Giftbeutel|r und ihre |cRXP_LOOT_Klebrigen Spinnenbeine|r
     >>|cRXP_WARN_You need a |cRXP_LOOT_kleiner Giftbeutel|r um das|r |T134437:0|t[Gegengift] herzustellen |cRXP_WARN_um später den|r |T136230:0|t[Die Berührung von Zanzil] |cRXP_WARN_debuff zu heilen|r
     >>|cRXP_WARN_Behaltet die |cRXP_LOOT_Klebriges Spinnenbeine|r für später|r
     >>|cRXP_WARN_Falls ihr einen|r |T626003:0|t|cFFF48CBAPaladin|r |cRXP_WARN_oder|r |T625999:0|t|cFFFF7C0ADruiden|r |cRXP_WARN_als Freund habt, könnt ihr diesen Schritt überspringen und sie bitten, es später für euch zu entfernen|r
@@ -10030,7 +10030,7 @@ step
 step
     #xprate >1.49
     .goto 1439,32.644,80.711
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4730 >> Akzeptiert die Quest Gestrandete Meereskreatur
 step
     #xprate >1.49
@@ -10071,7 +10071,7 @@ step
     #xprate >1.49
     #label SeaCreatureEnd
     .goto 1439,31.251,87.419
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4733 >> Akzeptiert die Quest Gestrandete Meereskreatur
     >>|cRXP_WARN_Diese Quest kann SEHR schwierig sein. Bekämpft die |cRXP_ENEMY_Murlocs|r einzeln, Andernfalls könntest du die Aggro von mehreren gleichzeitig auf dich ziehen.|r
     .link https://youtu.be/lfQM3Q-Ag5A >> |cRXP_WARN_Klickt hier für einen Videoleitfaden|r
@@ -10149,7 +10149,7 @@ step
     #xprate <1.5
     #optional
     .goto 1439,31.251,87.419
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4733 >> Akzeptiert die Quest Gestrandete Meereskreatur
     >>|cRXP_WARN_Diese Quest kann SEHR schwierig sein. Bekämpft die |cRXP_ENEMY_Murlocs|r einzeln, Andernfalls könntest du die Aggro von mehreren gleichzeitig auf dich ziehen.|r
     .link https://youtu.be/lfQM3Q-Ag5A >> |cRXP_WARN_Klickt hier für einen Videoleitfaden|r
@@ -10169,7 +10169,7 @@ step
     #xprate <1.5
     #optional
     .goto 1439,32.644,80.711
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4730 >> Akzeptiert die Quest Gestrandete Meereskreatur
 step
 	#xprate <1.5
@@ -10243,7 +10243,7 @@ step
     .goto 1439,42.004,81.688
     >>Eskortiert |cRXP_FRIENDLY_Volcor|r
     >>Nachdem ihr die 3. Fackel überquert und die Höhle verlassen habt, spawnet ein |cRXP_ENEMY_Furbog|r von beiden Seiten und greift |cRXP_FRIENDLY_Volcor|r an
-    >>Auf halbem Weg zur Straße spawnen |cRXP_ENEMY_Furbolgs|r von beiden Seiten und greifen |cRXP_FRIENDLY_Volcor|r an
+    >>Halfway to the road, a |cRXP_ENEMY_Furbolgs|r will spawn from both sides and attack |cRXP_FRIENDLY_Volcor|r
     .complete 994,1 --Help Volcor to the road (1)
     .isQuestTurnedIn 993
 step
@@ -10500,7 +10500,7 @@ step
     #xprate <1.59
     .goto Ashenvale,33.30,67.79
     >>Loote die |cRXP_PICK_Mit Sternenstaub bedeckter Busch|r für |cRXP_LOOT_Hand voll Sternenstaub|r
-    >>|cRXP_WARN_Ihre Spawpunkte sind über die gesamte Insel verstreut|r
+    >>|cRXP_WARN_Ihre Spawnpunkte sind über die gesamte Insel verstreut|r
     .complete 1034,1
 step
     #xprate <1.59
@@ -11041,7 +11041,7 @@ step
 step
     #xprate >1.49
     .goto 1439,32.644,80.711
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4730 >> Akzeptiert die Quest Gestrandete Meereskreatur
 step
     #xprate >1.49
@@ -11080,7 +11080,7 @@ step
     .accept 4732 >> Akzeptiert die Quest Gestrandete Meeresschildkröte
 step
     .goto 1439,31.251,87.419
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4733 >> Akzeptiert die Quest Gestrandete Meereskreatur
     >>|cRXP_WARN_Diese Quest kann SEHR schwierig sein. Bekämpft die |cRXP_ENEMY_Murlocs|r einzeln, Andernfalls könntest du die Aggro von mehreren gleichzeitig auf dich ziehen.|r
     .link https://youtu.be/lfQM3Q-Ag5A >> |cRXP_WARN_Klickt hier für einen Videoleitfaden|r
@@ -11099,7 +11099,7 @@ step
     #xprate <1.5
     #optional
     .goto 1439,32.644,80.711
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4730 >> Akzeptiert die Quest Gestrandete Meereskreatur
 step
     #xprate <1.5

@@ -199,7 +199,7 @@ step << Hunter
     .goto Teldrassil,58.659,40.449
     >>爬上奥达希尔之树
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_阿亚娜·远途|r 对话
-    .turnin 3117 >> 交任务 风化符记
+    .turnin 3117 >> 交任务  风化符记
     .train 1978 >>训练 毒蛇钉刺
     .target 阿亚娜·远途
 step
@@ -1114,7 +1114,7 @@ step << Hunter
 #xprate >1.99
     .goto Teldrassil,56.676,59.489
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6063 >> 交任务 驯服野兽
+    .turnin 6063 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6101 >> 接受任务 驯服野兽
 step << Hunter
@@ -1128,7 +1128,7 @@ step << Hunter
 #xprate >1.99
     .goto Teldrassil,56.676,59.489
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6101 >> 交任务 驯服野兽
+    .turnin 6101 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6102 >> 接受任务 驯服野兽
 step << Hunter
@@ -1142,7 +1142,7 @@ step << Hunter
 #xprate >1.99
     .goto Teldrassil,56.676,59.489
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6102 >> 交任务 驯服野兽
+    .turnin 6102 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6103 >> 接受任务 训练野兽
     .train 1130 >> |cRXP_WARN_确保你已经学习了猎人印记。你很快会需要它来获取一个符文|r
@@ -1448,7 +1448,7 @@ step << Hunter
     #requires beast2
     .goto Teldrassil,56.676,59.489
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6063 >> 交任务 驯服野兽
+    .turnin 6063 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6101 >> 接受任务 驯服野兽
 step
@@ -1534,7 +1534,7 @@ step << Hunter
 #xprate <1.99
     .goto Teldrassil,56.676,59.489
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6063 >> 交任务 驯服野兽
+    .turnin 6063 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6101 >> 接受任务 驯服野兽
 step << Hunter
@@ -1548,7 +1548,7 @@ step << Hunter
 #xprate <1.99
     .goto Teldrassil,56.676,59.489
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6101 >> 交任务 驯服野兽
+    .turnin 6101 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6102 >> 接受任务 驯服野兽
 step << Hunter
@@ -1562,7 +1562,7 @@ step << Hunter
 #xprate <1.99
     .goto Teldrassil,56.676,59.489
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_达扎拉|r 对话
-    .turnin 6102 >> 交任务 驯服野兽
+    .turnin 6102 >> 交任务  驯服野兽
     .target 达扎拉
     .accept 6103 >> 接受任务 训练野兽
 step << Warrior

@@ -15,7 +15,7 @@ RXPGuides.RegisterGuide([[
 step << Paladin
     .goto Stormwind City,74.182,7.465 << Alliance
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Milton Garbenbund|r << Alliance
-    >>Kauft die |T133745:0|t|cRXP_LOOT_[MoP - Gegenstände]|r von ihm und erlernt |T135956:0|t[Exorzist] << Paladin
+    >>Kauft das |T133745:0|t|cRXP_LOOT_[Testament des Exorzisten]|r von ihm und erlernt |T135956:0|t[Exorzist] << Paladin
     .collect 226398,1 << Paladin
     .train 415076,1 << Paladin
 step
@@ -32,14 +32,14 @@ step << Priest !NightElf
 step << Human Paladin
     #optional
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .turnin -2998 >> Gebt die Quest Foliant der Offenbarung ab
     .accept 1641 >> Akzeptiert die Quest Der Foliant der Offenbarung
     .turnin 1641 >> Gebt die Quest Der Foliant der Offenbarung ab
     .target Duthorian Rall
 step << Human Paladin
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .accept 1641 >> Akzeptiert die Quest Der Foliant der Offenbarung
     .turnin 1641 >> Gebt die Quest Der Foliant der Offenbarung ab
     .target Duthorian Rall
@@ -50,7 +50,7 @@ step << Human Paladin
     .use 6775
 step << Human Paladin
     .goto StormwindClassic,39.80,29.77
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .turnin 1642 >>Gebt die Quest Der Foliant der Offenbarung ab
     .accept 1643 >>Akzeptiert die Quest Der Foliant der Offenbarung
     .target Duthorian Rall

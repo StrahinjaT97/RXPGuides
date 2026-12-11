@@ -27,7 +27,7 @@ step
     .goto Elwynn Forest,48.35,41.97,15,0
     .goto Elwynn Forest,48.87,41.75,12,0
     .goto Elwynn Forest,49.61,41.87,12,0
-    .goto Elwynn Forest,50.433,42.124,10 >>Reisen toward |cRXP_FRIENDLY_Brother Sammuel|r inside
+    .goto Elwynn Forest,50.433,42.124,10 >>Reist zu |cRXP_FRIENDLY_Bruder Sammuel|r innerhalb
     .train 410002,1
     .xp <4,1
 step
@@ -229,7 +229,7 @@ step
 step
     #completewith next
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zu niedriger Gesundheit an. Wirke|r |T135963:0|t[Hammer der Gerechtigkeit] |cRXP_WARN_auf sie, töte sie 10-mal, während sie betäubt sind, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .itemStat 18,QUALITY,2
     .train 410001,1
     .xp <11,1
@@ -252,7 +252,7 @@ step
     .goto Loch Modan,35.36,71.21,40,0
     .goto Loch Modan,32.86,79.70,40,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zu niedriger Gesundheit an. Wirke|r |T135963:0|t[Hammer der Gerechtigkeit] |cRXP_WARN_auf sie, töte sie 10-mal, während sie betäubt sind, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Stonesplinter Trogg
     .mob Stonesplinter Scout
     .itemStat 18,QUALITY,2
@@ -266,7 +266,7 @@ step
     .goto Loch Modan,36.50,80.01,30,0
     .goto Loch Modan,33.96,81.82,30,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zu niedriger Gesundheit an. Wirke|r |T135963:0|t[Hammer der Gerechtigkeit] |cRXP_WARN_auf sie, töte sie 10-mal, während sie betäubt sind, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Stonesplinter Skullthumper
     .mob Stonesplinter Seer
     .itemStat 18,QUALITY,2
@@ -284,7 +284,7 @@ step
     .goto Loch Modan,70.41,62.93,40,0
     .goto Loch Modan,69.69,65.52,40,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zu niedriger Gesundheit an. Wirke|r |T135963:0|t[Hammer der Gerechtigkeit] |cRXP_WARN_auf sie, töte sie 10-mal, während sie betäubt sind, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Stonesplinter Geomancer
     .mob Stonesplinter Digger
     .mob Berserk Trogg
@@ -309,7 +309,7 @@ step
     .goto Wetlands,19.24,41.29,50,0
     .goto Wetlands,13.69,41.37,50,0
     .aura 408828 >>|cRXP_WARN_Greift Feinde bis zu niedriger Gesundheit an. Wirke|r |T135963:0|t[Hammer der Gerechtigkeit] |cRXP_WARN_auf sie, töte sie 10-mal, während sie betäubt sind, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Young Wetlands Crocolisk
     .mob Fen Dweller
     .mob Bluegill Murloc
@@ -1371,7 +1371,7 @@ step
     .xp <24,1
 step
     #completewith next
-    .zone Duskwood >> Lauf zum Teufelswald
+    .zone Duskwood >> Reist zum Dämmerwald
     .train 416037,1
     .xp <24,1
 step
@@ -1405,7 +1405,7 @@ step
     .goto Duskwood,22.95,40.55,50,0
     >>Tötet |cRXP_ENEMY_Skeletal Fiends|r und |cRXP_ENEMY_Skeletal Horrors|r
     .aura 408828 >>|cRXP_WARN_Wirkt|r |T135983:0|t[Untote vertreiben] |cRXP_WARN_und tötet sie dann mit|r |T135903:0|t[Exorzismus] |cRXP_WARN_5-mal, um den|r |T136116:0|t[Inspiriert] |cRXP_WARN_Stärkungszauber zu erhalten|r
-    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde, die Erfahrung geben, anwenden, um Stapel zu erhalten|r
+    >>|cRXP_WARN_HINWEIS: Ihr müsst dies auf Feinde wirken, die Erfahrung geben, um Stapel zu erhalten|r
     .mob Skeletal Fiend
     .mob Skeletal Horror
     .itemStat 18,QUALITY,2

@@ -14,7 +14,7 @@ RXPGuides.RegisterGuide([[
 step
     #include RestedXP Forever Route (A)\14-16 Dunkelküste@WashedA-DarkshoreEndNE
 step
-    #include RestedXP Forever Route (A)\15-16 Loch Modan@SWBoat-IFExit
+    #include RestedXP Forever Route (A)\14-16 Loch Modan@SWBoat-IFExit
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gastwirt Feuerbräu|r
     .goto 1455/0,-856.69,-4841.490
@@ -103,7 +103,7 @@ step
     .turnin 96390 >> Gebt die Quest Erstickt sie im Keim ab
     .target Earthseer Farsen
 step
-    #include RestedXP Forever Route (A)\15-16 Loch Modan@LochEnter-LochEnd
+    #include RestedXP Forever Route (A)\14-16 Loch Modan@LochEnter-LochEnd
 step << NightElf Druid
     #completewith next
 	.cast 18960 >> Caste Teleportieren: Moonglade
@@ -113,6 +113,7 @@ step << Druid
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Silva Fil'naveth|r
 	.fly Teldrassil >>Fliegt nach Rutheran
 	.target Silva Fil'naveth
+    .skipgossipid 97066
 step << Druid
     #completewith next
     .goto 1438/1,965.7958,8780.9475
@@ -182,7 +183,7 @@ step << NightElf Hunter
     .target Regnus Thundergranite
 step << NightElf Priest
     .goto 1455/0,-897.200,-4607.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Hohepriester Rohan|r  
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Hohepriester Rohan|r
     .trainer >> Trainiere deine Klassenfähigkeiten
     .target High Priest Rohan
 step << NightElf Rogue
@@ -660,7 +661,7 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Alliance !NightElf
-#name 13-15 Westfall 
+#name 13-15 Westfall
 #displayname 14-15 Westfall << Gnome/Dwarf !Hunter
 #group RestedXP Forever Dungeonführer (A)
 #subgroup Dungeonführer 1-20
@@ -709,7 +710,7 @@ step << Human
 step << !Skyborne
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Dungar Trinkfest|r
-    .fly Westfall >> Fliegt nach Westfall << !NightElf !Dwarf/!Hunter
+    .fly Westfall >> Fliegt nach Westfall << !NightElf !(Dwarf Hunter)
     .fp Stormwind >> Erlernt die Flugroute in Sturmwind << NightElf/Dwarf Hunter
     .target Dungar Longdrink
 step
@@ -763,6 +764,14 @@ step
     .target Gryan Stoutmantle
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gryan Starkmantel|r
     .accept 12 >> Akzeptiert die Quest Die Volksmiliz
+    .turnin -98021 >>Gebt die Quest Reise zur Späherkuppe ab << Skyborne
+step
+    #optional
+    .goto 1436/0,1045.12,-10508.80
+    .target Gryan Stoutmantle
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gryan Starkmantel|r
+    .accept 65 >> Die Bruderschaft der Defias
+    .xp <14,1
 step << skip
     .goto 1436/0,1041.97,-10511.13
     .target Captain Danuvin
@@ -792,6 +801,7 @@ step
     .accept 92744 >>Akzeptiert die Quest Murlochkiemen
 step
     #optional
+    #sticky
     .abandon 102 >> Brecht die Quest Auf Patrouille durch Westfall ab
     >>|cRXP_WARN_Ihr werdet diese Quest in diesem Guide nicht abschließen|r
 step
@@ -827,6 +837,22 @@ step
     .goto 1436/0,1602.67,-10629.67,75 >> Reist zu Alexston's Bauernhof
     >>|cRXP_WARN_Arbeitet an der Vervollständigung der anderen Questziele, während ihr dorthin reist|r
 step
+    .goto 1436/0,1748.27,-10672.13
+    >>Öffne |cRXP_PICK_Alexstons Truhe|r. Plündert sie für |cRXP_LOOT_Ein einfacher Kompass|r
+    >>|cRXP_WARN_Vermeidet die Mobs vor dem brennenden Gebäude. Sammelt die Beute von hinten, neben dem Schornstein. Benutzt den Schornstein, um den Zaubern der |cRXP_ENEMY_Plünderer|r auszuweichen, falls nötig|r
+    .complete 399,1 --A Simple Compass (1)
+    .isOnQuest 399
+step
+    #optional
+    .goto 1436/0,1707.2116,-10583.0227
+    >>Klickt die |cRXP_PICK_Ausgebrannten Überreste|r auf dem Boden
+    .accept 79008 >> Akzeptiert die Quest ... und diese Notiz, die Ihr gefunden habt.
+    .subzoneskip 219,1 -- Alexston Farmstead
+step
+    .goto 1436/0,1404.200,-10290.900
+    .use 254545 >>|cRXP_WARN_Benutzt das|r |T236996:0|t[Set für Brunnenwasserproben] |cRXP_WARN_am Brunnen von Molsens-Hof|r
+    .complete 92742,2 --|1/1 Molsen Farm Water Sample
+step
     #optional
     .itemcount 255007,10 -- only accepting this quest if they bought a bunch of isosprings from AH
     .goto 1436/0,1213.400,-10153.800
@@ -854,12 +880,6 @@ step
     .collect 814,5,103,1,1 --Flask of Oil (5)
     .complete 92909,1 -- Golem Isosprings (14)
     .complete 92909,2 -- Harvester Gyrostabilizer (5)
-step
-    .goto 1436/0,1748.27,-10672.13
-    >>Öffne |cRXP_PICK_Alexstons Truhe|r. Plündert sie für |cRXP_LOOT_Ein einfacher Kompass|r
-    >>|cRXP_WARN_Vermeidet die Mobs vor dem brennenden Gebäude. Sammelt die Beute von hinten, neben dem Schornstein. Benutzt den Schornstein, um den Zaubern der |cRXP_ENEMY_Plünderer|r auszuweichen, falls nötig|r
-    .complete 399,1 --A Simple Compass (1)
-    .isOnQuest 399
 step
     #completewith bennytime
     >>Tötet |cRXP_ENEMY_Junger Geiferzahn|r und |cRXP_ENEMY_Junger Fleischreißer|r. Plündert sie für |cRXP_LOOT_Sehniges Geierfleisch|r, |cRXP_LOOT_Geiferzahnschnauze|r und |cRXP_LOOT_Geiferzahnleber|r
@@ -1111,21 +1131,6 @@ step
     .itemcount 255007,14 -- Golem Isospring (14)
     .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
 step
-    #completewith next
-    >>Tötet |cRXP_ENEMY_Fallensteller der Defias|r und |cRXP_ENEMY_Schmuggler der Defias|r. Plündert sie für |T133694:0|t|cRXP_LOOT_Rotes Lederkopftuch|r
-    >>|cRXP_WARN_Dies ist ein dynamisches Respawn-Gebiet, was bedeutet, dass die Gegner erneut erscheinen, wenn ihr genug von ihnen tötet|r
-    .complete 12,1 -- Defias Trapper slain (15)
-    .mob +Defias Trapper
-    .complete 12,2 -- Defias Smuggler slain (15)
-    .mob +Defias Smuggler
-    .complete 153,1 -- Red Leather Bandana (15)
-    .mob +Defias Trapper
-    .mob +Defias Smuggler
-step
-    .goto 1436/0,1404.200,-10290.900
-    .use 254545 >>|cRXP_WARN_Benutzt das|r |T236996:0|t[Set für Brunnenwasserproben] |cRXP_WARN_am Brunnen von Molsens-Hof|r
-    .complete 92742,2 --|1/1 Molsen Farm Water Sample
-step
     .isOnQuest 153
     .goto 1436/0,1324.200,-10490.400
     >>Tötet |cRXP_ENEMY_Fallensteller der Defias|r und |cRXP_ENEMY_Schmuggler der Defias|r. Plündert sie für |T133694:0|t|cRXP_LOOT_Rotes Lederkopftuch|r
@@ -1287,7 +1292,7 @@ step << Priest/Paladin
 step << Human Paladin
     .isOnQuest 1780
     .goto 1453/0,845.800,-8545.800
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Duthorian Rall|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Duthorian Rall|r
     .turnin 1780 >>Gebt die Quest Der Foliant der Offenbarung ab
     .target Duthorian Rall
 step << Paladin
@@ -1348,7 +1353,7 @@ step
     .target Auctioneer Jaxon
 step
     .goto 1453/0,1193.100,-8328.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Ladungsbuchhalter Philmor::268511|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Ladungsbuchhalter Philmor::268511|r
     .target Manifest Clerk Philmor::268511
     .accept 97220 >>Akzeptiert die Quest Philmors Bitte
 step
@@ -1654,10 +1659,13 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Cerellean Whiteclaw|r
     .accept 963 >> Akzeptiert die Quest In ewiger Liebe
     .target Cerellean Whiteclaw
+--step
+--    #optional
+--    #completewith SeaT1
+--    .goto 1439/1,817.37,6423.18,15 >> Travel to the end of the dock, then jump into the water--c:1439,32.432,43.744
 step
-    #optional
     #completewith SeaT1
-    .goto 1439/1,817.37,6423.18,15 >> Reist zum Ende des Stegs, dann springt ins Wasser--c:1439,32.432,43.744
+    .goto 1439/1,856.08,6311.39,40 >> Schwimmt zu der |cRXP_PICK_skelettartigen Meeresschildkröte|r
 step
     #optional
     #completewith washed1
@@ -1807,7 +1815,7 @@ step
     .isOnQuest 1001
 step
     .goto 1439/1,197.15,6964.86--c:1439,41.901,31.339
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4723 >> Akzeptiert die Quest Gestrandete Meereskreatur
 step
     .goto 1439/1,193.29,7083.77--c:1439,41.960,28.616
@@ -2287,16 +2295,18 @@ step
 
 ----Start of Druid Quest section----
 step << Druid
-    #completewith TotL
-    .goto 1439/1,766.22,6591.78--c:1439,33.213,39.883
-    .zone Teldrassil >> Nehmt das Boot nach Darnassus
-    .zoneskip Darnassus
+    #completewith next
+	.cast 18960 >> Caste Teleportieren: Moonglade
 step << Druid
-    #optional
-    #label DruidLesson
-    #completewith TotL
-    .goto 1438/1,965.80,8780.95
-    .zone Darnassus >> Nimm das Lila Portal nach Darnassus
+    #completewith next
+    .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Silva Fil'naveth|r
+    .fly Teldrassil >> Fliege nach Darnassus
+    .timer 153,Darnassus
+    .skipgossipid 97066
+    .target Silva Fil'naveth
+    .zoneskip Darnassus
+    .zoneskip Teldrassil
 step << Druid
     .goto 1457/1,2563.98,10179.00
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Mathrengyl Bärenfährte|r
@@ -2696,7 +2706,7 @@ step
 
 step << Shaman
     .goto 1455/0,-1086.500,-4642.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eldrun Stormbreaker|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eldrun Stormbreaker::258098|r
     .target Eldrun Stormbreaker::258098
     .trainer >> Trainiere deine Klassenfähigkeiten
 step << Priest/Paladin/Mage
@@ -2825,7 +2835,7 @@ step
     #completewith next
     .goto 1424/0,-136.700,-535.800,125 >> |cRXP_WARN_HINWEIS: Ihr könnt auf dem Weg zu den Feldern von Hillsbrad auf höherstufige |cRXP_ENEMY_Löwen|r und |cRXP_ENEMY_Bären|r stoßen|r
     >>|cRXP_WARN_Seid vorsichtig vor Horde-Spielern, falls ihr auf einem PvP-Server seid|r
-    .zoneskip 1424,1 
+    .zoneskip 1424,1
 step
     #label EnterRoL
     .enabledungeon ROL
@@ -2843,7 +2853,7 @@ step
     .goto 1458/0,170.700,1804.700,20 >>Reist zu den Ruinen von Lordaeron in Undercity. Betretet die Instanz
     >>|cRXP_WARN_Seid vorsichtig vor hochstufigen |cRXP_ENEMY_Löwen|r, |cRXP_ENEMY_Bären|r, |cRXP_ENEMY_Spinnen|r oder |cRXP_ENEMY_Murlocs|r, während ihr hinüber lauft|r
     >>|cRXP_WARN_Sobald ihr Undercity betretet, werdet ihr automatisch für PvP markiert und seid angreifbar durch die|r |cRXP_ENEMY_Horde|r
-    .link https://www.youtube.com/watch?v=jxmG6_JPFMc >> |cRXP_WARN_Klickt hier für eine Videoanleitung zum Betreten des Ruinen von Lordaeron Dungeons|r
+    .link https://www.youtube.com/watch?v=jxmG6_JPFMc >> |cRXP_WARN_Klickt hier für einen Videoguide, wie man die Ruinen von Lordaeron betritt|r
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Captain Truman|r
     .accept 95250 >> Akzeptiert die Quest Scheußliche Kreaturen
@@ -2857,7 +2867,7 @@ step
 step
     >>Plündert alle Mobs für die |T133328:0|t[|cRXP_LOOT_Blutverschmierte Insigne|r]
     .use 268535 >> |cRXP_WARN_Benutzt die|r |T133328:0|t[|cRXP_LOOT_Blutverschmierte Insigne|r] |cRXP_WARN_um die Quest zu starten|r
-    .collect 268535,1,95195,1 -- Bloodied Insignia (1)  
+    .collect 268535,1,95195,1 -- Bloodied Insignia (1)
     .accept 95195 >> Akzeptiert die Quest Blutverschmiertes Insigne
 step
     #sticky
@@ -2900,7 +2910,7 @@ step
     .hs >> Ruhestein nach Eisenschmiede << NightElf
     .zoneskip Ironforge
     .zoneskip Stormwind City
-step 
+step
     #optional
     .goto 1455/0,-1319.2893,-4839.7968,10,0
     .zone Stormwind City >> Nimm die Bahn Richtung Sturmwind
@@ -3139,7 +3149,7 @@ step
     .home >> Setzt euren Ruhestein in Sturmwind
     .target Innkeeper Allison
     .bindlocation 16509
-step << !NightElf !Dwarf/!Hunter
+step << !NightElf !(Dwarf Hunter)
     #completewith TDB1
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Dungar Trinkfest|r
@@ -3160,7 +3170,7 @@ step << !Skyborne
     .goto 1453/0,484.200,-8832.500,-1
     .goto 1436/0,1037.42,-10628.27,-1
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Dungar Longdrink|r oder |cRXP_FRIENDLY_Thor|r
-    .fly Redridge >> Fliegt ins Rotkammgebirge << !NightElf !Dwarf/!Hunter
+    .fly Redridge >> Fliegt ins Rotkammgebirge << !NightElf !(Dwarf Hunter)
     .fp Westfall >> Erlernt die Flugroute nach Westfall << NightElf/Dwarf Hunter
     .target Dungar Longdrink
     .target Thor
@@ -3460,7 +3470,7 @@ step
 step << Druid
     .goto 1436/0,1707.2116,-10583.0227
     >>Klickt die |cRXP_PICK_Ausgebrannten Überreste|r auf dem Boden
-    .accept 79008 >> Akzeptiert ...und diese Notiz, die Ihr gefunden habt
+    .accept 79008 >> Akzeptiert die Quest ... und diese Notiz, die Ihr gefunden habt.
 step << Druid
     #completewith next
     .goto 1436/0,2389.19,-10172.31,50 >> Schwimmt hinaus aufs Meer
@@ -3469,19 +3479,11 @@ step << Druid
     >>Öffnet die |cRXP_PICK_Merkwürdige Schließkassette|r.Plündert sie für den |cRXP_LOOT_Halber Anhänger der Wasser-Belastbarkeit|r
     .collect 15882,1,272,1 --Collect Half Pendant of Aquatic Endurance (x1)
 step << Druid
-    #completewith next
-	.cast 18960 >> Caste Teleportieren: Moonglade
-step << Druid
-    .goto 1450/1,-2593.82,7867.06
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Loganaar|r
-    .trainer >> Trainiere deine Klassenfähigkeiten
-    .target Loganaar
-step << Druid
     .hs >> Benutzt euren Ruhestein zur Späherkuppe
 step << !Druid
     .goto 1436/0,1707.2116,-10583.0227
-    >>Klickt die |cRXP_PICK_Ausgebrannten Überreste|r auf dem Boden
-    .accept 79008 >> Akzeptiert ...und diese Notiz, die Ihr gefunden habt
+    >>Hebt |cRXP_PICK_Verbrannte Überreste|r vom Boden auf
+    .accept 79008 >> Akzeptiert ...und diese Notiz, die Ihr gefunden habt.
 step
     #completewith RSB
     .goto 1436/0,1045.12,-10508.80,100 >> Reist zur Späherkuppe
@@ -3653,7 +3655,7 @@ step << !Dwarf Rogue
     .goto 1431/0,404.03,-11014.47,60,0
     .goto 1431/0,432.11,-10878.75,50,0
     .goto 1431/0,551.72,-10688.13
-    >>Tötet |cRXP_ENEMY_Zwerggiftweberspinne|r und |cRXP_ENEMY_Giftweberspinne|r. Plündert sie für |cRXP_LOOT_kleiner Giftbeutel|r und ihre |cRXP_LOOT_Klebriges Spinnenbein|r
+    >>Tötet |cRXP_ENEMY_Zwerggiftweberspinnen|r und |cRXP_ENEMY_Giftweberspinnen|r. Plündert sie für einen |cRXP_LOOT_Kleinen Giftbeutel|r und ihre |cRXP_LOOT_Klebrigen Spinnenbeine|r
     >>|cRXP_WARN_You need a |cRXP_LOOT_kleiner Giftbeutel|r um das|r |T134437:0|t[Gegengift] herzustellen |cRXP_WARN_um später den|r |T136230:0|t[Die Berührung von Zanzil] |cRXP_WARN_debuff zu heilen|r
     >>|cRXP_WARN_Behaltet die |cRXP_LOOT_Klebriges Spinnenbeine|r für später|r
     >>|cRXP_WARN_Falls ihr einen|r |T626003:0|t|cFFF48CBAPaladin|r|cRXP_WARN_,|r |T625999:0|t|cFFFF7C0ADruide|r |cRXP_WARN_oder|r |T626006:0|t|cFF0070DDSchamane|r |cRXP_WARN_Freund habt, könnt ihr diesen Schritt überspringen und ihn bitten, es für euch zu entfernen|r
@@ -3854,7 +3856,7 @@ step << Shaman
     .zone Ironforge >> Geh zur Tiefeneisenbahn. Nehme sie in Richtung Ironforge
 step << Shaman
     .goto 1455/0,-1086.500,-4642.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eldrun Stormbreaker|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eldrun Stormbreaker::258098|r
     .target Eldrun Stormbreaker::258098
     .accept 94494 >>Akzeptiert die Quest Ruf des Wassers
     .trainer >> Trainiere deine Klassenfähigkeiten
@@ -3862,7 +3864,7 @@ step << Shaman
 step << Shaman
     #label ShamTrain
     .goto 1455/0,-1086.500,-4642.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eldrun Stormbreaker|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Eldrun Stormbreaker::258098|r
     .target Eldrun Stormbreaker::258098
     .trainer >> Trainiere deine Klassenfähigkeiten
     .train 408342,1 -- fire nova r2
@@ -3955,8 +3957,8 @@ step << Druid
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Fliege nach Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -4044,8 +4046,8 @@ step << Druid
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Fliege nach Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -4054,8 +4056,8 @@ step << Druid
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Fliege nach Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -4449,7 +4451,7 @@ step
     .target Gwennyth Bly'Leggonde
 step
     .goto 1439/1,585.76,5241.43--c:1439,35.968,70.807
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4728 >> Akzeptiert die Quest Gestrandete Meereskreatur
     .isQuestTurnedIn 4681
 step
@@ -4593,7 +4595,7 @@ step
 step
     .isQuestTurnedIn 4681
     .goto 1439/1,803.48,4808.95--c:1439,32.644,80.711
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4730 >> Akzeptiert die Quest Gestrandete Meereskreatur
     .maxlevel 21
 step
@@ -4613,7 +4615,7 @@ step
 step
     .isQuestTurnedIn 4681
     .goto 1439/1,894.73,4516.04--c:1439,31.251,87.419
-    >>Klickt auf die |cRXP_PICK_Gestrandete Meereskreatur|r
+    >>Klickt die |cRXP_PICK_Gestrandete Meereskreatur|r
     .accept 4733 >> Akzeptiert die Quest Gestrandete Meereskreatur
     >>|cRXP_WARN_Achtet auf |cRXP_ENEMY_Orakel der Grauflossen|r'|r |T136048:0|t[Blitzschlag] |cRXP_WARN_Schaden, sie können auch mit|r |T136052:0|t[Welle der Heilung]|r heilen
     .maxlevel 21
@@ -4639,18 +4641,18 @@ step -- only want to do this if turned in 950 and already next to onu
     >>|cRXP_WARN_Dies ist eine Zeitquest, ihr müsst ihn in 20 Minuten zu seinem Beutel bringen|r
     .accept 5321 >> Akzeptiert die Quest Der Schläfer ist erwacht
     .target Kerlonian Evershade
-step
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>Öffnet |cRXP_PICK_Kerlonians Truhe|r. Plündert sie für |T134229:0|t[|cRXP_LOOT_Horn der Erweckung|r]
-    .complete 5321,1 -- Horn of Awakening (1)
+--step
+--    .isOnQuest 5321
+--    .goto 1439/1,34.78,5001.570
+--    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
+--    .complete 5321,1 -- Horn of Awakening (1)
 step
     #label Kerlonian
     .goto 1439/1,206.400,4402.500
     >>|cRXP_WARN_Eskortiert |cRXP_FRIENDLY_Kerlonian|r zu seinen Beutel |cRXP_WARN_in Dunkelküste|r|r
     .use 13536 >> |cRXP_WARN_Benutzt das|r |T134229:0|t[|cRXP_LOOT_Horn der Erweckung|r] |cRXP_WARN_wenn |cRXP_FRIENDLY_Kerlonian|r neben euch einschläft|r
     >>|cRXP_WARN_Vermeidet es so weit wie möglich, auf der Hauptstraße zu laufen. Feinde spawnen nur, wenn ihr auf der Straße seid|r
-    .complete 5321,2
+    .complete 5321,1
     .isOnQuest 5321
 step
     #optional
@@ -4737,13 +4739,13 @@ step
 	.target Delgren the Purifier
     .goto 1440/1,189.71,3185.77
     .turnin 970 >> Gebt die Quest Der Turm von Althalaxx ab
-    .accept 973 >> Der Turm von Althalaxx annehmen
-step
-    .isQuestTurnedIn 970
-	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Delgren der Läuterer|r
-	.target Delgren the Purifier
-    .goto 1440/1,189.71,3185.77
-    .accept 973 >> Der Turm von Althalaxx annehmen
+--    .accept 973 >> Accept The Tower of Althalaxx
+--step
+--    .isQuestTurnedIn 970
+--	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Delgren the Purifier|r
+--	.target Delgren the Purifier
+--    .goto 1440/1,189.71,3185.77
+--    .accept 973 >> Accept The Tower of Althalaxx
 step
     #optional
     .goto 1440/1,-138.99,3806.92

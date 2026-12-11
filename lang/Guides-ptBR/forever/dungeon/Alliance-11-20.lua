@@ -14,7 +14,7 @@ RXPGuides.RegisterGuide([[
 step
     #include Guia RestedXP Forever (A)\14-16 Costa Negra@WashedA-DarkshoreEndNE
 step
-    #include Guia RestedXP Forever (A)\15-16 Loch Modan@SWBoat-IFExit
+    #include Guia RestedXP Forever (A)\14-16 Loch Modan@SWBoat-IFExit
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Estalajadeiro Aguardente|r
     .goto 1455/0,-856.69,-4841.490
@@ -103,16 +103,17 @@ step
     .turnin 96390 >> Entregue Nip 'Em in the Migo
     .target Earthseer Farsen
 step
-    #include Guia RestedXP Forever (A)\15-16 Loch Modan@LochEnter-LochEnd
+    #include Guia RestedXP Forever (A)\14-16 Loch Modan@LochEnter-LochEnd
 step << NightElf Druid
     #completewith next
-	.cast 18960 >> Use Teleporte: Clareira da Lua
+	.cast 18960 >> Lance Teleporte: Clareira da Lua
 	.zoneskip Moonglade
 step << Druid
 	.goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Silva Fil'naveth|r
 	.fly Teldrassil >>Voe para Rutheran Village
 	.target Silva Fil'naveth
+    .skipgossipid 97066
 step << Druid
     #completewith next
     .goto 1438/1,965.7958,8780.9475
@@ -125,7 +126,7 @@ step << Druid
 	.target Mathrengyl Bearwalker
 step << Druid
 	#completewith next
-	.cast 18960 >> Use Teleporte: Clareira da Lua
+	.cast 18960 >> Lance Teleporte: Clareira da Lua
 	.zoneskip Moonglade
 step << Druid
     .goto 1450/1,-2676.22,8019.01
@@ -142,7 +143,7 @@ step << Druid
 step << Druid
     #optional
     #completewith next
-    .cast 18960 >> Use Teleporte: Clareira da Lua
+    .cast 18960 >> Lance Teleporte: Clareira da Lua
     .itemcount 15877,1 -- Shrine Bauble (1)
 step << Druid
     .goto 1450/1,-2212.85,7854.68
@@ -182,7 +183,7 @@ step << NightElf Hunter
     .target Regnus Thundergranite
 step << NightElf Priest
     .goto 1455/0,-897.200,-4607.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Sumo Sacerdote Rohan|r  
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Sumo Sacerdote Rohan|r
     .trainer >> Treine suas magias de classe
     .target High Priest Rohan
 step << NightElf Rogue
@@ -660,7 +661,7 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Alliance !NightElf
-#name 13-15 Cerro Oeste 
+#name 13-15 Cerro Oeste
 #displayname 14-15 Cerro Oeste << Gnome/Dwarf !Hunter
 #group Guia de Masmorras do RestedXP Forever (A)
 #subgroup Guia da Masmorra 1-20
@@ -709,7 +710,7 @@ step << Human
 step << !Skyborne
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Dungar Tragolongo|r
-    .fly Westfall >> Voe para Cerro Oeste << !NightElf !Dwarf/!Hunter
+    .fly Westfall >> Voe para Cerro Oeste << !NightElf !(Dwarf Hunter)
     .fp Stormwind >> Aprenda o Ponto de Voo de Ventabela << NightElf/Dwarf Hunter
     .target Dungar Longdrink
 step
@@ -763,6 +764,14 @@ step
     .target Gryan Stoutmantle
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Miguel Mantoforte|r
     .accept 12 >> Aceite A Milícia do Povo
+    .turnin -98021 >>Entregue Jornada para Sentinela Hill << Skyborne
+step
+    #optional
+    .goto 1436/0,1045.12,-10508.80
+    .target Gryan Stoutmantle
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Miguel Mantoforte|r
+    .accept 65 >> The Defias Brotherhood
+    .xp <14,1
 step << skip
     .goto 1436/0,1041.97,-10511.13
     .target Captain Danuvin
@@ -771,11 +780,11 @@ step << skip
 step << Human
     #requires Lewis
     .goto 1436/0,1126.67,-10636.670
-	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Batedor Galiaan|r
+	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Batedor Galiaan|r
     .target Scout Galiaan
     .accept 153 >> Aceite Bandanas de Couro Vermelho
 step << !Human
-	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Batedor Galiaan|r
+	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Batedor Galiaan|r
     .target Scout Galiaan
     .goto 1436/0,1126.67,-10636.670
     .accept 153 >> Aceite Bandanas de Couro Vermelho
@@ -792,6 +801,7 @@ step
     .accept 92744 >>Aceite Brânquias de Murloc
 step
     #optional
+    #sticky
     .abandon 102 >> Abandone Patrulhando Cerro Oeste
     >>|cRXP_WARN_Você não vai completar esta missão neste guia|r
 step
@@ -827,6 +837,22 @@ step
     .goto 1436/0,1602.67,-10629.67,75 >> Vá para Alexston's Farmstead
     >>|cRXP_WARN_Complete os outros objetivos de missão conforme vai para lá|r
 step
+    .goto 1436/0,1748.27,-10672.13
+    >>Abra o |cRXP_PICK_Alexston's Baú|r. Saqueie-o para obter o |cRXP_LOOT_A Simple Compass|r
+    >>|cRXP_WARN_Evasão dos inimigos em frente ao edifício queimado. Saque-o da parte de trás, ao lado da chaminé. Usar a chaminé para se ocultar dos feitiços de |cRXP_ENEMY_Pillagers|r se necessário|r
+    .complete 399,1 --A Simple Compass (1)
+    .isOnQuest 399
+step
+    #optional
+    .goto 1436/0,1707.2116,-10583.0227
+    >>Clique nos |cRXP_PICK_Restos Queimados|r no chão
+    .accept 79008 >> Aceite ... e aquele bilhete, hein?
+    .subzoneskip 219,1 -- Alexston Farmstead
+step
+    .goto 1436/0,1404.200,-10290.900
+    .use 254545 >>|cRXP_WARN_Use o|r |T236996:0|t[Well Amostra de Água Kit] |cRXP_WARN_no poço Molsen Farm|r
+    .complete 92742,2 --|1/1 Molsen Farm Water Sample
+step
     #optional
     .itemcount 255007,10 -- only accepting this quest if they bought a bunch of isosprings from AH
     .goto 1436/0,1213.400,-10153.800
@@ -854,12 +880,6 @@ step
     .collect 814,5,103,1,1 --Flask of Oil (5)
     .complete 92909,1 -- Golem Isosprings (14)
     .complete 92909,2 -- Harvester Gyrostabilizer (5)
-step
-    .goto 1436/0,1748.27,-10672.13
-    >>Abra o |cRXP_PICK_Alexston's Baú|r. Saqueie-o para obter o |cRXP_LOOT_A Simple Compass|r
-    >>|cRXP_WARN_Evasão dos inimigos em frente ao edifício queimado. Saque-o da parte de trás, ao lado da chaminé. Usar a chaminé para se ocultar dos feitiços de |cRXP_ENEMY_Pillagers|r se necessário|r
-    .complete 399,1 --A Simple Compass (1)
-    .isOnQuest 399
 step
     #completewith bennytime
     >>Mate os |cRXP_ENEMY_Jovens Goretusks|r e os |cRXP_ENEMY_Jovens Fleshrippers|r. Saqueie-os para obter |cRXP_LOOT_Vulture Carne|r, |cRXP_LOOT_Snouts|r e |cRXP_LOOT_Livers|r
@@ -1111,21 +1131,6 @@ step
     .itemcount 255007,14 -- Golem Isospring (14)
     .itemcount 255010,5 -- Harvester Gyrostabilizer (5)
 step
-    #completewith next
-    >>Mate os |cRXP_ENEMY_Defias Trapeiros|r e os |cRXP_ENEMY_Defias Contrabandistas|r. Saqueie-os para obter |T133694:0|t|cRXP_LOOT_Red Couro Bandanas|r
-    >>|cRXP_WARN_É uma área de ressurgimento dinâmico, significando que se você matar o suficiente, continuarão ressurgindo|r
-    .complete 12,1 -- Defias Trapper slain (15)
-    .mob +Defias Trapper
-    .complete 12,2 -- Defias Smuggler slain (15)
-    .mob +Defias Smuggler
-    .complete 153,1 -- Red Leather Bandana (15)
-    .mob +Defias Trapper
-    .mob +Defias Smuggler
-step
-    .goto 1436/0,1404.200,-10290.900
-    .use 254545 >>|cRXP_WARN_Use o|r |T236996:0|t[Well Amostra de Água Kit] |cRXP_WARN_no poço Molsen Farm|r
-    .complete 92742,2 --|1/1 Molsen Farm Water Sample
-step
     .isOnQuest 153
     .goto 1436/0,1324.200,-10490.400
     >>Mate os |cRXP_ENEMY_Defias Trapeiros|r e os |cRXP_ENEMY_Defias Contrabandistas|r. Saqueie-os para obter |T133694:0|t|cRXP_LOOT_Red Couro Bandanas|r
@@ -1288,7 +1293,7 @@ step << Human Paladin
     .isOnQuest 1780
     .goto 1453/0,845.800,-8545.800
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com Benedito Brião|r
-    .turnin 1780 >>Entregue Tomo de Divindade
+    .turnin 1780 >>Entregue Tomo da Divindade
     .target Duthorian Rall
 step << Paladin
     #label train19742
@@ -1348,7 +1353,7 @@ step
     .target Auctioneer Jaxon
 step
     .goto 1453/0,1193.100,-8328.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Manifest Clerk Philmor::268511|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Manifest Clerk Philmor::268511|r
     .target Manifest Clerk Philmor::268511
     .accept 97220 >>Aceite O Simpatia de Philmor
 step
@@ -1654,10 +1659,13 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Cerellean Garralva|r
     .accept 963 >> Aceite Por Amor Eterno
     .target Cerellean Whiteclaw
+--step
+--    #optional
+--    #completewith SeaT1
+--    .goto 1439/1,817.37,6423.18,15 >> Travel to the end of the dock, then jump into the water--c:1439,32.432,43.744
 step
-    #optional
     #completewith SeaT1
-    .goto 1439/1,817.37,6423.18,15 >> Viaje até o final da doca, depois pule na água--c:1439,32.432,43.744
+    .goto 1439/1,856.08,6311.39,40 >> Nade até a |cRXP_PICK_Tartaruga Marinha Esquelética|r
 step
     #optional
     #completewith washed1
@@ -2129,7 +2137,7 @@ step
 step
     .goto 1439/1,384.35,6431.43--c:1439,39.043,43.555
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com a |cRXP_FRIENDLY_Sentinela Elissa Brisastral|r acima
-    .accept 965 >> Aceite The Torre of Althalaxx
+    .accept 965 >> Aceite A Torre de Althalaxx
     .target Sentinel Elissa Starbreeze
 step
     .goto 1439/1,-157.40,6207.81--c:1439,47.314,48.676
@@ -2157,7 +2165,7 @@ step
     .accept 4725 >> Aceite Tartaruga Marinha Encalhada
 step
     .goto 1439/1,-386.39,7219.830
-    >>Use o [Tubo de Amostragem Vazio] na base do Rio Fontescarpa
+    >>Use o [Tubo de Amostragem Vazio] na base do **Rio Fontescarpa**
     .complete 4762,1 --Cliffspring River Sample (1)
     .use 12350
 step
@@ -2287,16 +2295,18 @@ step
 
 ----Start of Druid Quest section----
 step << Druid
-    #completewith TotL
-    .goto 1439/1,766.22,6591.78--c:1439,33.213,39.883
-    .zone Teldrassil >> Pegue o barco para Darnassus
-    .zoneskip Darnassus
+    #completewith next
+	.cast 18960 >> Lance Teleporte: Clareira da Lua
 step << Druid
-    #optional
-    #label DruidLesson
-    #completewith TotL
-    .goto 1438/1,965.80,8780.95
-    .zone Darnassus >> Entre no portal roxo para Darnassus
+    #completewith next
+    .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Silva Fil'naveth|r
+    .fly Teldrassil >> Voe para Darnassus
+    .timer 153,Darnassus
+    .skipgossipid 97066
+    .target Silva Fil'naveth
+    .zoneskip Darnassus
+    .zoneskip Teldrassil
 step << Druid
     .goto 1457/1,2563.98,10179.00
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Mathrengyl Ursivagus|r
@@ -2310,7 +2320,7 @@ step << Druid
 step << Druid
     #optional
 	#completewith TotL
-	.cast 18960 >> Use Teleporte: Clareira da Lua
+	.cast 18960 >> Lance Teleporte: Clareira da Lua
 	.zoneskip Moonglade
 step << Druid
     .goto 1450/1,-2676.22,8019.01
@@ -2327,7 +2337,7 @@ step << Druid
 step << Druid
     #optional
     #completewith next
-    .cast 18960 >> Use Teleporte: Clareira da Lua
+    .cast 18960 >> Lance Teleporte: Clareira da Lua
     .itemcount 15877,1 -- Shrine Bauble (1)
 step << Druid
     .goto 1450/1,-2212.85,7854.68
@@ -2507,7 +2517,7 @@ RXPGuides.RegisterGuide([[
 step << Skyborne
     .goto 1455/0,-1152.40,-4821.13
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Grif Trovino|r
-    .fp Ironforge >> Aprenda a rota de voo para Ironforge
+    .fp Ironforge >> Pegue o ponto de voo de Altaforja
     .target Gryth Thurden
 step << !NightElf
     #completewith OII
@@ -2825,7 +2835,7 @@ step
     #completewith next
     .goto 1424/0,-136.700,-535.800,125 >> |cRXP_WARN_NOTA: Você pode encontrar |cRXP_ENEMY_Leões|r de nível mais alto e |cRXP_ENEMY_Ursos|r de nível mais alto no caminho para Hillsbrad Fields|r
     >>|cRXP_WARN_Cuidado com jogadores da Horda se você estiver em um servidor PvP|r
-    .zoneskip 1424,1 
+    .zoneskip 1424,1
 step
     #label EnterRoL
     .enabledungeon ROL
@@ -2843,7 +2853,7 @@ step
     .goto 1458/0,170.700,1804.700,20 >>Viaje para as Ruínas de Lordaeron em Undercity. Entre na masmorra
     >>|cRXP_WARN_Cuidado com |cRXP_ENEMY_Leões|r de nível muito alto, |cRXP_ENEMY_Ursos|r, |cRXP_ENEMY_Aranhas|r ou |cRXP_ENEMY_Murlocs|r enquanto você corre sobre|r
     >>|cRXP_WARN_Assim que você entra em Undercity, você será automaticamente sinalizado em PvP, ficando atacável por|r |cRXP_ENEMY_Horda|r
-    .link https://www.youtube.com/watch?v=jxmG6_JPFMc >> |cRXP_WARN_Clique aqui para um guia em vídeo sobre como entrar na masmorra Ruins of Lordaeon|r
+    .link https://www.youtube.com/watch?v=jxmG6_JPFMc >> |cRXP_WARN_Clique aqui para um guia de vídeo sobre como entrar na masmorra Ruins of Lordaeron|r
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Capitão Truman|r
     .accept 95250 >> Aceite Criaturas Abomináveis
@@ -2857,7 +2867,7 @@ step
 step
     >>Saque todos os inimigos pela |T133328:0|t[|cRXP_LOOT_Insígnia Ensanguentada|r]
     .use 268535 >> |cRXP_WARN_Use o|r |T133328:0|t[|cRXP_LOOT_Insígnia Ensanguentada|r] |cRXP_WARN_para iniciar a missão|r
-    .collect 268535,1,95195,1 -- Bloodied Insignia (1)  
+    .collect 268535,1,95195,1 -- Bloodied Insignia (1)
     .accept 95195 >> Aceite Insígnia Ensanguentada
 step
     #sticky
@@ -2897,10 +2907,10 @@ step
     .target Captain Truman
 step
     .hs >> Use a Pedra de Regresso para Ventobravo << !NightElf
-    .hs >> Use sua Pedra de Retorno para ir a Ironforge << NightElf
+    .hs >> Use a Pedra de Regresso para Altaforja << NightElf
     .zoneskip Ironforge
     .zoneskip Stormwind City
-step 
+step
     #optional
     .goto 1455/0,-1319.2893,-4839.7968,10,0
     .zone Stormwind City >> Pegue o bonde para Ventobravo
@@ -3139,7 +3149,7 @@ step
     .home >> Defina sua Pedra de Regresso para a Cidade de Ventobravo
     .target Innkeeper Allison
     .bindlocation 16509
-step << !NightElf !Dwarf/!Hunter
+step << !NightElf !(Dwarf Hunter)
     #completewith TDB1
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Dungar Tragolongo|r
@@ -3160,7 +3170,7 @@ step << !Skyborne
     .goto 1453/0,484.200,-8832.500,-1
     .goto 1436/0,1037.42,-10628.27,-1
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Dungar Tragolongo|r ou |cRXP_FRIENDLY_Thor|r
-    .fly Redridge >> Voe para Montanhas Cristarrubra << !NightElf !Dwarf/!Hunter
+    .fly Redridge >> Voe para Montanhas Cristarrubra << !NightElf !(Dwarf Hunter)
     .fp Westfall >> Aprenda a rota de voo para Cerro Oeste << NightElf/Dwarf Hunter
     .target Dungar Longdrink
     .target Thor
@@ -3181,7 +3191,7 @@ step << NightElf/Skyborne/Dwarf Hunter
     .turnin 244 >> Entregue Gnolls Invasores
     .target Deputy Feldon
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Encarregado Oslow|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Encarregado Oslow|r
     .goto 1433/0,-2268.32,-9279.12
     .accept 125 >> Aceite As Ferramentas Perdidas
     .target Foreman Oslow
@@ -3236,7 +3246,7 @@ step << Rogue
     .complete 2282,1 --Token of Thievery
     .skill lockpicking,<80,1
 step
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com o |cRXP_FRIENDLY_Encarregado Oslow|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Encarregado Oslow|r
     .goto 1433/0,-2268.32,-9279.12
     .turnin 125 >> Entregue As Ferramentas Perdidas
     .target Foreman Oslow
@@ -3459,8 +3469,8 @@ step
     .isQuestComplete 104
 step << Druid
     .goto 1436/0,1707.2116,-10583.0227
-    >>Clique no |cRXP_PICK_Burned-Saída Remains|r no chão
-    .accept 79008 >> Aceite ...e aquele bilhete que você encontrou
+    >>Clique nos |cRXP_PICK_Restos Queimados|r no chão
+    .accept 79008 >> Aceite ... e aquele bilhete, hein?
 step << Druid
     #completewith next
     .goto 1436/0,2389.19,-10172.31,50 >> Nade mar adentro
@@ -3469,19 +3479,11 @@ step << Druid
     >>Abra o |cRXP_PICK_Caixa-forte Estranha|r. Saqueie-o para obter o |cRXP_LOOT_Meio-pingente da Resistência Aquática|r
     .collect 15882,1,272,1 --Collect Half Pendant of Aquatic Endurance (x1)
 step << Druid
-    #completewith next
-	.cast 18960 >> Use Teleporte: Clareira da Lua
-step << Druid
-    .goto 1450/1,-2593.82,7867.06
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Loganaar|r
-    .trainer >> Treine suas magias de classe
-    .target Loganaar
-step << Druid
     .hs >> Use sua Pedra de Retorno para Colina do Sentinela
 step << !Druid
     .goto 1436/0,1707.2116,-10583.0227
-    >>Clique no |cRXP_PICK_Burned-Saída Remains|r no chão
-    .accept 79008 >> Aceite ...e aquele bilhete que você encontrou
+    >>Clique nos |cRXP_PICK_Restos Queimados|r no chão
+    .accept 79008 >> Aceite ... e aquele bilhete, hein?
 step
     #completewith RSB
     .goto 1436/0,1045.12,-10508.80,100 >> Viaje até a Colina da Sentinela
@@ -3565,7 +3567,7 @@ step
     #label orcs
     #loop
     >>Mate |cRXP_ENEMY_Brutos Rocha Negra|r e |cRXP_ENEMY_Vanguardeiros Rocha Negra|r. Saqueie-os em busca de seus |cRXP_LOOT_Machados|r
-	>>|cRXP_WARN_Tenha cuidado, os |cRXP_ENEMY_Blackrock Outrunners|r lançarão |T132149:0|t[Rede] em você|r
+	>>|cRXP_WARN_Cuidado, os |cRXP_ENEMY_Vanguardeiros Rocha Negra|r lançarão |T132149:0|t[Rede] em você|r
     .goto 1433/0,-3177.25,-9718.85,60,0
     .goto 1433/0,-3224.57,-9782.42,60,0
     .goto 1433/0,-3259.74,-9566.82,60,0
@@ -3706,7 +3708,7 @@ step << Rogue
     >>Saia manualmente de [Furtividade]|cRXP_WARN_, depois pressione sua tecla de atalho "Interagir com Alvo" para abrir o |cRXP_PICK_Baú da Floresta do Crepúsculo|r. Saqueie-o para obter |cRXP_LOOT_Diário de Filipe Pinel|r |r
     >>OBS.: Sua [Furtividade] vai parar de funcionar temporariamente após saquear |cRXP_LOOT_Diário de Filipe Pinel|r
     >>|cRXP_WARN_Esteja preparado para correr se você não matar as |cRXP_ENEMY_Sentinelas da Torre Défias|r no 2º andar. Elas provavelmente vão te manter em aggro permanente (mas sem te atacar) quando você estiver em cima da estante pois é um ponto de evade|r
-    >>|cRXP_WARN_Se você tiver um|r |T135641:0|t[Adaga] |cRXP_WARN_nas suas bolsas ou equipado, você pode lançar|r |T132282:0|t[Emboscada] |cRXP_WARN_no |cRXP_ENEMY_Patrulheiros da Torre Défias|r e |cRXP_ENEMY_Sentinelas da Torre Défias|r lá dentro para matá-los instantaneamente. Prepare-se para correr depois de matar o primeiro |cRXP_ENEMY_Sentinela da Torre Défias|r e lembre-se de que você pode ser atingido de cima. É mais lento, mas MUITO mais seguro|r
+    >>Se você tiver uma [Adaga] na bolsa ou equipada, você pode usar [Emboscada] |cRXP_WARN_nos |cRXP_ENEMY_Patrulheiros da Torre Défias|r e nas |cRXP_ENEMY_Sentinelas da Torre Défias|r lá dentro para matá-los instantaneamente. Esteja pronto para correr depois de matar a primeira |cRXP_ENEMY_Sentinela da Torre Défias|r e lembre-se você pode levar golpes vindos de cima. É mais lento, mas MUITO mais seguro|r
     >>|cRXP_WARN_Tome cuidado, pois |cRXP_ENEMY_Parasita Défias Mal Formado|r e |cRXP_ENEMY_Parasita Défias|r podem ficar na entrada da torre, caso você precise sair correndo dela|r
     .complete 2359,1 --Collect Klaven Mortwake's Journal (x1)
     .link https://www.youtube.com/watch?v=5sIew15IcG0 >> Clique AQUI para o guia em vídeo
@@ -3808,7 +3810,7 @@ step << Rogue
     #requires AntiVenomEnd2 << Rogue
     .goto 1453/0,362.28,-8815.23
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Mestre Mathias Shaw|r
-    >>|cRXP_WARN_Lembre-se|r de re-equipar sua arma principal se você trocou para uma |T135641:0|t[Adaga] |cRXP_WARN_anteriormente|r << Rogue
+    >>|cRXP_WARN_Lembre-se de reequipar sua arma principal caso você tenha trocado para uma|r |T135641:0|t[Adaga] |cRXP_WARN_anteriormente|r << Rogue
     .turnin 2359 >> Entregue A Torre de Klaven
     .target Master Mathias Shaw
 step << Warrior
@@ -3949,14 +3951,14 @@ RXPGuides.RegisterGuide([[
 
 step << Druid
     #completewith catspirit1
-	.cast 18960 >> Use Teleporte: Clareira da Lua
+	.cast 18960 >> Lance Teleporte: Clareira da Lua
 step << Druid
     #completewith next
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Voe para Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -3974,7 +3976,7 @@ step << Druid
     .accept 98393 >>Aceite O Espírito do Grande Felino
 step << Druid
     #completewith next
-	.cast 18960 >> Use Teleporte: Clareira da Lua
+	.cast 18960 >> Lance Teleporte: Clareira da Lua
     .zoneskip Moonglade
 step << Druid
     .goto 1450/1,-2678.900,8020.000
@@ -4044,8 +4046,8 @@ step << Druid
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Voe para Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -4054,8 +4056,8 @@ step << Druid
     .goto 1450/1,-2400.33,7795.33--c:Moonglade,44.148,45.229
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Silva Fil'naveth|r
     .fly Teldrassil >> Voe para Darnassus
-    .skipgossip
     .timer 153,Darnassus
+    .skipgossipid 97066
     .target Silva Fil'naveth
     .zoneskip Darnassus
     .zoneskip Teldrassil
@@ -4128,7 +4130,7 @@ step
 step
     .goto 1439/1,384.35,6431.43--c:1439,39.043,43.555
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Sentinela Elissa Brisastral|r acima
-    .accept 965 >> Aceite The Torre of Althalaxx
+    .accept 965 >> Aceite A Torre de Althalaxx
     .target Sentinel Elissa Starbreeze
 step
     .isOnQuest 4763
@@ -4243,7 +4245,7 @@ step
     .goto 1439/1,-659.06,7246.69--c:1439,54.973,24.885
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Balthule Umbrataque|r
     .turnin 965 >> Entregue A Torre de Althalaxx
-    .accept 966 >> Aceite The Torre of Althalaxx
+    .accept 966 >> Aceite A Torre de Althalaxx
     .target Balthule Shadowstrike
 step
     #loop
@@ -4268,7 +4270,7 @@ step
     .goto 1439/1,-659.06,7246.69--c:1439,54.973,24.885
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Balthule Umbrataque|r
     .turnin 966 >> Entregue A Torre de Althalaxx
-    .accept 967 >> Aceite The Torre of Althalaxx
+    .accept 967 >> Aceite A Torre de Althalaxx
     .target Balthule Shadowstrike
 step
     .goto 1439/1,-769.17,7744.53--c:1439,56.654,13.484
@@ -4376,7 +4378,7 @@ step << Druid
     .collect 15883,1,272,1 --Collect Half Pendant of Aquatic Agility (x1)
 step << Druid
     #completewith next
-	.cast 18960 >> Use Teleporte: Clareira da Lua
+	.cast 18960 >> Lance Teleporte: Clareira da Lua
 step << Druid
     .goto 1450/1,-2593.82,7867.06
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Loganaar|r
@@ -4388,7 +4390,7 @@ step << Druid
     .complete 272,1 --Collect Pendant of the Sea Lion (x1)
 step << Druid
     #completewith next
-	.cast 18960 >> Use Teleporte: Clareira da Lua
+	.cast 18960 >> Lance Teleporte: Clareira da Lua
     >>|cRXP_WARN_Isso economizará seu tempo, evitando que você precise voltar correndo|r
 step << Druid
     .goto 1450/1,-2678.74,8020.00
@@ -4639,18 +4641,18 @@ step -- only want to do this if turned in 950 and already next to onu
     >>|cRXP_WARN_Esta é uma missão cronometrada, você tem que escoltá-lo até a mochila dele em 20 minutos|r
     .accept 5321 >> Aceite A Adormecida Despertou
     .target Kerlonian Evershade
-step
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>Abra |cRXP_PICK_Baú de Kerlonian|r. Pegue-o para o |T134229:0|t[|cRXP_LOOT_Corneta do Despertar|r]
-    .complete 5321,1 -- Horn of Awakening (1)
+--step
+--    .isOnQuest 5321
+--    .goto 1439/1,34.78,5001.570
+--    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
+--    .complete 5321,1 -- Horn of Awakening (1)
 step
     #label Kerlonian
     .goto 1439/1,206.400,4402.500
     >>|cRXP_WARN_Escorte |cRXP_FRIENDLY_Kerlonian|r até a mochila dele em Costa Negra|r
     .use 13536 >> |cRXP_WARN_Use a|r |T134229:0|t[|cRXP_LOOT_Corneta do Despertar|r] |cRXP_WARN_sempre que |cRXP_FRIENDLY_Kerlonian|r adormecer, ao lado dele|r
     >>|cRXP_WARN_Evasão: não corra na estrada principal tanto quanto possível. Inimigos só aparecerão se você estiver na estrada|r
-    .complete 5321,2
+    .complete 5321,1
     .isOnQuest 5321
 step
     #optional
@@ -4672,7 +4674,7 @@ step
     .goto 1440/1,189.71,3185.77
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Dinis, o Purificador|r
     .turnin 967 >> Entregue A Torre de Althalaxx
-    .accept 970 >> Aceite The Torre of Althalaxx
+    .accept 970 >> Aceite A Torre de Althalaxx
     .target Delgren the Purifier
 step
     #optional
@@ -4737,13 +4739,13 @@ step
 	.target Delgren the Purifier
     .goto 1440/1,189.71,3185.77
     .turnin 970 >> Entregue A Torre de Althalaxx
-    .accept 973 >> Aceite The Torre of Althalaxx
-step
-    .isQuestTurnedIn 970
-	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Dinis, o Purificador|r
-	.target Delgren the Purifier
-    .goto 1440/1,189.71,3185.77
-    .accept 973 >> Aceite The Torre of Althalaxx
+--    .accept 973 >> Accept The Tower of Althalaxx
+--step
+--    .isQuestTurnedIn 970
+--	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Delgren the Purifier|r
+--	.target Delgren the Purifier
+--    .goto 1440/1,189.71,3185.77
+--    .accept 973 >> Accept The Tower of Althalaxx
 step
     #optional
     .goto 1440/1,-138.99,3806.92
@@ -4795,7 +4797,7 @@ step
     #label TZS
     .goto 1440/1,-299.30,2796.01
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Shindrell Fogofugaz|r
-    .accept 1008 >> Aceite The Zoram Strand
+    .accept 1008 >> Aceite A Praia de Zoram
     .target Shindrell Swiftfire
 step
     .goto 1440/1,-311.99,2759.11

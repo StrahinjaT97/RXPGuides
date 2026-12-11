@@ -13,18 +13,31 @@ local fmt, tinsert, ipairs, pairs, next, type, wipe, tonumber, strlower, smatch 
                                                                                   pairs, next, type, wipe, tonumber,
                                                                                   strlower, string.match
 
-local GetItemInfo = C_Item and C_Item.GetItemInfo or _G.GetItemInfo
-local GetItemInfoInstant = C_Item and C_Item.GetItemInfoInstant or _G.GetItemInfoInstant
-local GetItemLinkByGUID = C_Item and C_Item.GetItemLinkByGUID
-local IsEquippedItem = C_Item and C_Item.IsEquippedItem or _G.IsEquippedItem
-local GetItemStats = C_Item and C_Item.GetItemStats or _G.GetItemStats
 local GetCombatRatingBonusForCombatRatingValue = _G.GetCombatRatingBonusForCombatRatingValue
 local UnitLevel = _G.UnitLevel
-local GetInventoryItemLink = _G.GetInventoryItemLink
 local AddTooltipPostCall = _G.TooltipDataProcessor and _G.TooltipDataProcessor.AddTooltipPostCall
 local C_AuctionHouse = _G.C_AuctionHouse
 
 local ItemArmorSubclass, ItemWeaponSubclass = Enum.ItemArmorSubclass, Enum.ItemWeaponSubclass
+local IsPlayerSpellKnown = C_SpellBook and C_SpellBook.IsSpellKnown or _G.IsPlayerSpell
+local GetSkillLineInfoByID = C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID
+
+local WEAPON_PROFICIENCIES = {
+    [ItemWeaponSubclass.Axe1H] = {spellID = 196, skillLineID = 44},
+    [ItemWeaponSubclass.Axe2H] = {spellID = 197, skillLineID = 172},
+    [ItemWeaponSubclass.Bows] = {spellID = 264, skillLineID = 45},
+    [ItemWeaponSubclass.Guns] = {spellID = 266, skillLineID = 46},
+    [ItemWeaponSubclass.Mace1H] = {spellID = 198, skillLineID = 54},
+    [ItemWeaponSubclass.Mace2H] = {spellID = 199, skillLineID = 160},
+    [ItemWeaponSubclass.Polearm] = {spellID = 200, skillLineID = 229},
+    [ItemWeaponSubclass.Sword1H] = {spellID = 201, skillLineID = 43},
+    [ItemWeaponSubclass.Sword2H] = {spellID = 202, skillLineID = 55},
+    [ItemWeaponSubclass.Staff] = {spellID = 227, skillLineID = 136},
+    [ItemWeaponSubclass.Unarmed] = {spellID = 15590, skillLineID = 473},
+    [ItemWeaponSubclass.Dagger] = {spellID = 1180, skillLineID = 173},
+    [ItemWeaponSubclass.Thrown] = {spellID = 2567, skillLineID = 176},
+    [ItemWeaponSubclass.Crossbow] = {spellID = 5011, skillLineID = 226}
+}
 
 addon.itemUpgrades = addon:NewModule("ItemUpgrades", "AceEvent-3.0")
 
@@ -518,17 +531,20 @@ local function TooltipSetItem(tooltip, data)
     if not addon.settings.profile.enableItemUpgrades or not addon.settings.profile.enableTips or
         addon.settings.profile.disableUpgradeTooltip then return end
 
-    local itemLink
+    local itemLink, itemData
     if data then
         if tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip and tooltip ~= ShoppingTooltip1 then return end
 
         itemLink = data.hyperlink
 
-        if not itemLink and data.guid and GetItemLinkByGUID then
-            itemLink = GetItemLinkByGUID(data.guid)
+        if not itemLink and data.guid then
+            itemLink = addon.GetItemLinkByGUID(data.guid)
         end
 
-        if not itemLink and data.id then itemLink = select(2, GetItemInfo(data.id)) end
+        if not itemLink and data.id then
+            itemData = addon.GetItemData(data.id)
+            itemLink = itemData and itemData.itemLink
+        end
     elseif tooltip.GetItem then
         _, itemLink = tooltip:GetItem()
     end
@@ -536,13 +552,13 @@ local function TooltipSetItem(tooltip, data)
     if not itemLink then return end
     -- print("TooltipSetItem", tooltip:GetName(), itemLink)
 
-    local itemData = addon.itemUpgrades:GetItemData(itemLink, tooltip)
+    itemData = addon.itemUpgrades:GetItemData(itemLink, tooltip)
     if not (itemData and itemData.totalWeight) then return end
 
     local lines = {}
     -- Exclude addon text when looking at an equipped item
     --  Unless enableTotalEP
-    if IsEquippedItem(itemLink) then
+    if addon.IsEquippedItem(itemLink) then
         if addon.settings.profile.enableTotalEP then
             enableTotalEPLines(itemData, lines)
 
@@ -888,26 +904,35 @@ local function GetComparisonTip()
     return session.comparisonTip
 end
 
-local function IsUsableForClass(itemSubTypeID, itemEquipLoc)
-    if type(itemSubTypeID) ~= "number" then
-        addon.error("IsUsableForClass, itemSubTypeID number required")
-        return
+local function IsWeaponTrained(itemSubTypeID)
+    if addon.game == "CATA" then return true, true end
+
+    local proficiency = WEAPON_PROFICIENCIES[itemSubTypeID]
+    if not proficiency then return true, true end
+
+    local trained
+    if GetSkillLineInfoByID then
+        local skill = GetSkillLineInfoByID(proficiency.skillLineID)
+        trained = skill ~= nil and skill.rank > 0
+    else
+        trained = IsPlayerSpellKnown(proficiency.spellID)
     end
 
-    if type(itemEquipLoc) ~= "string" then
-        addon.error("IsUsableForClass, itemEquipLoc string required")
-        return
-    end
+    return trained, trained or addon.settings.profile.allowUntrainedWeaponRecommendations
+end
+
+local function IsUsableByPlayer(itemSubTypeID, itemEquipLoc)
+    if type(itemSubTypeID) ~= "number" then return end
+    if type(itemEquipLoc) ~= "string" then return end
 
     if IsWeaponSlot(itemEquipLoc) then
         if not session.equippableWeapons[itemSubTypeID] then return end
-    else
-        if not session.equippableArmor[itemSubTypeID] then return end
+        local _, recommendable = IsWeaponTrained(itemSubTypeID)
+        if not recommendable then return end
+    elseif not session.equippableArmor[itemSubTypeID] then
+        return
     end
 
-    -- A fully trained class will get to here, but that's not the case when leveling
-    -- TODO exclude untrained weapon types
-    -- https://www.wowhead.com/classic/spells/proficiencies?filter=22;1;0
     return true
 end
 
@@ -1044,46 +1069,41 @@ function addon.itemUpgrades:GetItemData(itemLink, tooltip)
         return session.itemCache[itemLink]
     end
 
-    local _, _, _, itemLevel, itemMinLevel, _, _, _, itemEquipLoc, _, sellPrice, _, itemSubTypeID, _, _, setID =
-        GetItemInfo(itemLink)
+    local itemData = addon.GetItemData(itemLink)
+    if not itemData then return end
+    local itemEquipLoc, itemSubTypeID = itemData.itemEquipLoc, itemData.itemSubTypeID
 
     -- Not an equippable item
     if not itemEquipLoc or itemEquipLoc == "" or itemEquipLoc == "INVTYPE_AMMO" or itemEquipLoc == "INVTYPE_BAG" or
         itemEquipLoc == "INVTYPE_NON_EQUIP_IGNORE" then return end
 
-    local itemData
+    itemData.itemLink = itemLink
+    if not IsUsableByPlayer(itemSubTypeID, itemEquipLoc) and not
+        (tooltip and addon.settings.profile.debug and IsWeaponSlot(itemEquipLoc) and
+         session.equippableWeapons[itemSubTypeID] and not IsWeaponTrained(itemSubTypeID)) then
+        itemData.unusable = true
 
-    if not IsUsableForClass(itemSubTypeID, itemEquipLoc) then
-        itemData = {
-            unusable = true,
-            itemLink = itemLink,
-            itemSubTypeID = itemSubTypeID,
-            itemEquipLoc = itemEquipLoc,
-            sellPrice = sellPrice,
-            itemMinLevel = itemMinLevel,
-            setID = setID
-        }
-
-        session.itemCache[itemLink] = itemData
+        if not IsWeaponSlot(itemEquipLoc) then session.itemCache[itemLink] = itemData end
 
         return itemData
     end
 
     if addon.game == "CLASSIC" then
         -- Classic: itemLevel is generally 5 levels highter than required
-        if itemMinLevel > addon.player.level + 5 or itemLevel > addon.player.level + 10 then return end
+        if itemData.itemMinLevel > addon.player.level + 5 or itemData.itemLevel > addon.player.level + 10 then return end
     else
-        if itemMinLevel > addon.player.level + 5 then return end
+        if itemData.itemMinLevel > addon.player.level + 5 then return end
     end
 
     -- Need itemID for easier code lookups
-    local itemID = GetItemInfoInstant(itemLink)
+    local itemID = addon.GetItemID(itemLink)
+    if not itemID then return end
 
     -- Exclude skinning knife, mining pick, and blacksmith hammer
     if itemID == 7005 or itemID == 2901 or itemID == 5956 then return end
 
     -- Parse API stats first before processing tooltip text
-    local stats = GetItemStats(itemLink)
+    local stats = addon.GetItemStats(itemLink)
 
     -- Failed to query stats, wait for next run
     if stats == nil then
@@ -1111,15 +1131,7 @@ function addon.itemUpgrades:GetItemData(itemLink, tooltip)
         totalWeight = session.activeStatWeights.extraWeight[itemID]
     end
 
-    itemData = {
-        itemID = itemID,
-        itemLink = itemLink,
-        itemSubTypeID = itemSubTypeID,
-        itemEquipLoc = itemEquipLoc,
-        sellPrice = sellPrice,
-        itemMinLevel = itemMinLevel,
-        setID = setID
-    }
+    itemData.itemID = itemID
 
     -- Parse tooltip for all additional stats
     if tooltip then
@@ -1225,7 +1237,9 @@ function addon.itemUpgrades:GetItemData(itemLink, tooltip)
     itemData.stats = stats
 
     -- TODO validate edge cases or failures before return
-    session.itemCache[itemLink] = itemData
+    if not IsWeaponSlot(itemEquipLoc) or IsWeaponTrained(itemSubTypeID) then
+        session.itemCache[itemLink] = itemData
+    end
 
     return itemData
 end
@@ -1296,6 +1310,7 @@ function addon.itemUpgrades:CompareItemWeight(itemLink, tooltip)
         -- print("CompareItemWeight: Failed to query comparedStats", itemLink)
         return nil, "query failed"
     end
+    if comparedData.unusable then return end
 
     -- Not an equippable item
     if not comparedData.itemEquipLoc then
@@ -1303,11 +1318,6 @@ function addon.itemUpgrades:CompareItemWeight(itemLink, tooltip)
         return nil, "not itemEquipLoc"
     end
     -- print("comparedData.itemEquipLoc", comparedData.itemEquipLoc)
-
-    if not IsUsableForClass(comparedData.itemSubTypeID, comparedData.itemEquipLoc) then
-        -- print("CompareItemWeight: not usable by class")
-        return nil, "unusable"
-    end
 
     local statComparisons = {
         -- { ['Ratio'] = 1.23, ['WeightIncrease'] = 23.4, ['ItemLink'] = 'item:1234', ['itemEquipLoc'] = itemEquipLoc },
@@ -1331,10 +1341,10 @@ function addon.itemUpgrades:CompareItemWeight(itemLink, tooltip)
     -- Will be 1 for most and 1-2 for rings
     for itemEquipLoc, slotId in pairs(slotNamesToCompare) do
         -- print("Stack2.2, CompareItemWeight pairs(slotNamesToCompare)", slotId or itemEquipLoc)
-        equippedItemLink = GetInventoryItemLink("player", slotId or itemEquipLoc)
+        equippedItemLink = addon.GetEquippedItemLink(slotId or itemEquipLoc)
 
         if comparedData.itemEquipLoc == "INVTYPE_2HWEAPON" and
-            (not equippedItemLink or select(4, GetItemInfoInstant(equippedItemLink)) ~= "INVTYPE_2HWEAPON") then
+            addon.GetItemEquipInfo(equippedItemLink) ~= "INVTYPE_2HWEAPON" then
             return statComparisons
         end
 
@@ -1358,6 +1368,11 @@ function addon.itemUpgrades:CompareItemWeight(itemLink, tooltip)
 
         -- Even if ratio nil, add to comparisons for upstream handling based on debug value
         if ratio or equippedItemLink == _G.EMPTY or equippedItemLink == _G.NONE then
+            if addon.settings.profile.debug and IsWeaponSlot(comparedData.itemEquipLoc) and
+                not IsWeaponTrained(comparedData.itemSubTypeID) then
+                debug = "untrained"
+            end
+
             tinsert(statComparisons, {
                 ['Ratio'] = ratio,
                 ['WeightIncrease'] = weightIncrease or 0,
@@ -1457,7 +1472,7 @@ local function getAHCache()
     for _, slotData in pairs(session.equippableSlots) do
         if type(slotData) == "table" then
             for _, nestedSlotId in pairs(slotData) do
-                equippedItemLink = GetInventoryItemLink("player", nestedSlotId) or false
+                equippedItemLink = addon.GetEquippedItemLink(nestedSlotId) or false
 
                 if not cache.gear or cache.gear[nestedSlotId] ~= equippedItemLink then
                     RXPCData.itemUpgradeAHCache = nil
@@ -1467,7 +1482,7 @@ local function getAHCache()
             end
         else
             slotId = slotData
-            equippedItemLink = GetInventoryItemLink("player", slotId) or false
+            equippedItemLink = addon.GetEquippedItemLink(slotId) or false
 
             if not cache.gear or cache.gear[slotId] ~= equippedItemLink then
                 RXPCData.itemUpgradeAHCache = nil
@@ -1478,8 +1493,7 @@ local function getAHCache()
     end
 
     if cache.results and cache.results["INVTYPE_2HWEAPON"] then
-        equippedItemLink = cache.gear[_G.INVSLOT_MAINHAND]
-        if not equippedItemLink or select(4, GetItemInfoInstant(equippedItemLink)) ~= "INVTYPE_2HWEAPON" then
+        if addon.GetItemEquipInfo(cache.gear[_G.INVSLOT_MAINHAND]) ~= "INVTYPE_2HWEAPON" then
             cache.results["INVTYPE_2HWEAPON"] = nil
         end
     end
@@ -1807,7 +1821,7 @@ local function calculate(itemLink, scanData)
     if itemData.unusable then return end
 
     if scanData.itemKey then
-        scanData.name, _, _, scanData.level, _, _, _, _, _, scanData.itemIcon = GetItemInfo(itemLink)
+        scanData.name, scanData.level, scanData.itemIcon = itemData.name, itemData.itemLevel, itemData.itemIcon
     end
 
     scanData.totalWeight = itemData.totalWeight
@@ -1936,11 +1950,11 @@ function addon.itemUpgrades.AH:Analyze()
     for _, slotData in pairs(session.equippableSlots) do
         if type(slotData) == "table" then
             for _, nestedSlotId in pairs(slotData) do
-                cache.gear[nestedSlotId] = GetInventoryItemLink("player", nestedSlotId) or false
+                cache.gear[nestedSlotId] = addon.GetEquippedItemLink(nestedSlotId) or false
             end
         else
             slotId = slotData
-            cache.gear[slotId] = GetInventoryItemLink("player", slotId) or false
+            cache.gear[slotId] = addon.GetEquippedItemLink(slotId) or false
         end
     end
 
@@ -2007,7 +2021,7 @@ end
 local function getColorizedName(itemLink, itemName)
     if not (itemLink and itemName) then return end
 
-    local quality = C_Item.GetItemQualityByID(itemLink)
+    local quality = addon.GetItemQuality(itemLink)
     if quality then
         local h = ITEM_QUALITY_COLORS[quality].hex
 
@@ -2363,39 +2377,48 @@ local function processReplicateResults()
 
     local function processBatch()
         if scanGeneration ~= ahSession.scanGeneration or not ahSession.isScanning then return end
+
         if ahSession.cancelRequested then
             finishAHScan(true)
+
             return
         end
 
         local quality, usable, buyout, itemID, itemLink, equipSlot, classID, subclassID
-        local itemLevel, requiredLevel, suffix, groupKey, group
+        local itemData, itemLevel, requiredLevel, suffix, groupKey, group
         local batchEnd = math.min(processed + 1000, total)
         for index = processed, batchEnd - 1 do
             _, _, _, quality, usable, _, _, _, _, buyout, _, _, _, _, _, _, itemID = GetReplicateItemInfo(index)
+
             if usable ~= false and quality and quality >= Enum.ItemQuality.Uncommon and
                 buyout and buyout > 0 and itemID and itemID > 0 then
-                _, _, _, equipSlot, _, classID, subclassID = GetItemInfoInstant(itemID)
+                equipSlot, classID, subclassID = addon.GetItemEquipInfo(itemID)
+
                 if (classID == Enum.ItemClass.Armor or classID == Enum.ItemClass.Weapon) and
-                    session.equippableSlots[equipSlot] and IsUsableForClass(subclassID, equipSlot) then
+                    session.equippableSlots[equipSlot] and IsUsableByPlayer(subclassID, equipSlot) then
+
                     itemLink = GetReplicateItemLink(index)
-                    if itemLink then
-                        _, _, _, itemLevel, requiredLevel = GetItemInfo(itemLink)
-                        if requiredLevel and requiredLevel >= minLevel and requiredLevel <= maxLevel then
-                            -- The suffix follows the enchant and four gem fields.
-                            suffix = tonumber(itemLink:match("item:%d+:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:([%-]?%d+)")) or 0
-                            groupKey = fmt("%d:%d:%d", itemID, itemLevel, suffix)
-                            group = listingGroups[groupKey]
-                            if not group then
-                                group = {itemKey = MakeItemKey(itemID, itemLevel, suffix)}
-                                listingGroups[groupKey] = group
-                            end
-                            tinsert(group, {itemLink = itemLink, lowestPrice = buyout})
+                    itemData = addon.GetItemData(itemLink)
+                    requiredLevel = itemData and itemData.itemMinLevel
+
+                    if requiredLevel and requiredLevel >= minLevel and requiredLevel <= maxLevel then
+                        itemLevel = itemData.itemLevel
+
+                        suffix = tonumber(itemLink:match("item:%d+:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:([%-]?%d+)")) or 0
+                        groupKey = fmt("%d:%d:%d", itemID, itemLevel, suffix)
+                        group = listingGroups[groupKey]
+
+                        if not group then
+                            group = {itemKey = MakeItemKey(itemID, itemLevel, suffix)}
+                            listingGroups[groupKey] = group
                         end
+
+                        tinsert(group, {itemLink = itemLink, lowestPrice = buyout})
                     end
                 end
             end
         end
+
         processed = batchEnd
 
         if processed < total then
@@ -2403,14 +2426,17 @@ local function processReplicateResults()
                                                            _G.AUCTION_CATEGORY_ARMOR, _G.AUCTION_CATEGORY_WEAPONS,
                                                            processed, total))
             C_Timer.After(0, processBatch)
+
             return
         end
 
         local listing
         for _, listings in pairs(listingGroups) do
             table.sort(listings, function(first, second) return first.lowestPrice < second.lowestPrice end)
+
             for listingIndex = 1, math.min(5, #listings) do
                 listing = listings[listingIndex]
+
                 if not ahSession.scanData[listing.itemLink] then
                     listing.itemID = listings.itemKey.itemID
                     listing.itemKey = listings.itemKey
@@ -2418,11 +2444,13 @@ local function processReplicateResults()
                 end
             end
         end
+
         RXPCData.itemUpgradeAHScan = {
             createdAt = RXPData.itemUpgradeAHReplicateAt or time(),
             level = maxLevel,
             listings = CopyTable(ahSession.scanData)
         }
+
         finishAHScan(false)
     end
 

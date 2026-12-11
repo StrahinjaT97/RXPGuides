@@ -68,7 +68,7 @@ step
     .goto 1413/1,-2595.75,-421.13
 .target 药剂师赫布瑞姆
 >>与 |cRXP_FRIENDLY_药剂师赫布瑞姆|r 对话
-    .accept 848 >>接受任务 菌类孢子
+    .accept 848 >>接受任务菌类孢子
     .accept 1492 >>接受任务 码头主管迪兹维格
 step
     #sticky
@@ -476,7 +476,7 @@ step
     .goto 1413/1,-2646.42,-522.480
 .target 曼科里克
 >>与 |cRXP_FRIENDLY_曼科里克|r 对话
-    .accept 899 >> 接受任务 复仇的怒火
+    .accept 899 >> 接受任务复仇的怒火
     .accept 4921 >> 接受任务 在战斗中失踪
 step
     >>塔顶
@@ -616,7 +616,7 @@ step
 >>与 |cRXP_FRIENDLY_图加·符文图腾|r 对话
     .turnin 877 >>交任务  死水绿洲
 .target 图加·符文图腾
-    .accept 880 >>接受任务变异的生物
+    .accept 880 >>接受任务 变异的生物
 step
     .goto 1413/1,-2646.42,-522.48
 .target 曼科里克
@@ -698,7 +698,7 @@ step
 step
     .goto 1413/1,-954.15,-272.49
 >>与 |cRXP_FRIENDLY_希雷斯·碎石|r 对话
-    .turnin 1061 >> 交任务石爪之灵
+    .turnin 1061 >> 交任务  石爪之灵
 .target 希雷斯·碎石
     .accept 1062 >> 接受任务地精侵略者
 .target 玛卡巴·扁蹄
@@ -746,7 +746,7 @@ step
     .goto 1442/1,-343.42,122.80
 .target 卡雅·扁蹄
 >>与 |cRXP_FRIENDLY_卡雅·扁蹄|r 对话
-    .accept 6523 >> 接受任务 保护卡雅
+    .accept 6523 >> 接受任务保护卡雅
 step
      >>护送卡雅并紧跟在她身边。篝火处会刷出3个恐怖图腾。在她到达营地之前，先吃喝恢复好状态
     .goto 1442/1,-455.73,-59.55
@@ -908,7 +908,7 @@ step
 step
     .goto 1413/1,-2666.68,-481.94--??
 >>与 |cRXP_FRIENDLY_图加·符文图腾|r 对话
-    .turnin 880 >>交任务  变异的生物
+    .turnin 880 >>交任务变异的生物
 .target 图加·符文图腾
     .accept 1489 >>接受任务 哈缪尔·符文图腾
     .accept 3301 >>接受任务 茉拉·符文图腾
@@ -941,7 +941,7 @@ step
 step
     .goto 1413/1,-1896.55,-2387.20
 >>与 |cRXP_FRIENDLY_碎牙|r 对话
-    .turnin 878 >>交任务野猪人的内战
+    .turnin 878 >>交任务  野猪人的内战
 .target 碎牙
     .accept 5052 >>接受任务 阿迦玛甘的血岩碎片
     .turnin 5052 >>交任务  阿迦玛甘的血岩碎片
@@ -958,7 +958,7 @@ step
     .isOnQuest 883
 .target 乔恩·星眼
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 883 >>交任务拉克塔曼尼
+    .turnin 883 >>交任务  拉克塔曼尼
 step
     .goto 1413/1,-1916.82,-2380.44
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
@@ -992,7 +992,7 @@ step
     .goto 1413/1,-1926.95,-2380.44
 .target 乔恩·星眼
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 884 >>交任务  奥瓦坦卡
+    .turnin 884 >>交任务奥瓦坦卡
     .isOnQuest 884
 step
     .goto 1413/1,-1926.95,-2380.44
@@ -1032,14 +1032,14 @@ step
 >>与 |cRXP_FRIENDLY_梅洛·石蹄|r 对话
     .turnin 1130 >>交任务 梅洛的关注
 .target 梅洛·石蹄
-    .accept 1131 >>接受任务 钢齿土狼
+    .accept 1131 >>接受任务钢齿土狼
 step
  	>>进入幻象之池
 	.goto 1456/1,202.5,-1058.75,30,0
 	.goto 1456/1,276.6,-996.120
 .target 药剂师扎玛
 >>与 |cRXP_FRIENDLY_药剂师扎玛|r 对话
-    .turnin 853 >> 交任务药剂师扎玛
+    .turnin 853 >> 交任务 药剂师扎玛
 step
     .goto 1456/1,254.06,-995.78
     .trainer >> 训练你的职业技能
@@ -1073,7 +1073,7 @@ step
     .goto 1442/1,-235.98,-180.03
 .target 辛吉拉
 >>与 |cRXP_FRIENDLY_辛吉拉|r 对话
-    .turnin 6461 >>交任务  盗窃的蜘蛛
+    .turnin 6461 >>交任务盗窃的蜘蛛
 step
     .goto 1442/1,365.2,878.29
 .target 菲兹克斯
@@ -1099,7 +1099,7 @@ step
 step
     .goto 1456/1,-303.93,-1048.73
 >>与 |cRXP_FRIENDLY_大德鲁伊哈缪尔·符文图腾|r 对话
-    .turnin 1489 >> 交任务哈缪尔·符文图腾
+    .turnin 1489 >> 交任务  哈缪尔·符文图腾
 .target 大德鲁伊哈缪尔·符文图腾
     .accept 1490 >> 接受任务 纳拉·蛮鬃
 step

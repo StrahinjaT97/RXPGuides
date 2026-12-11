@@ -4,7 +4,7 @@ RXPGuides.RegisterGuide([[
 #season 2
 #group RestedXP Endgame Guides
 #subgroup Zutrittsvoraussetzungen
-#name Karazhan Crypts Attunement
+#name Karazhangruften Zutrittsvoraussetzungen
 #guideKind attunement
 
 step
@@ -20,19 +20,19 @@ step
     .zone Deadwind Pass >> Reist zum |cRXP_PICK_Gebirgspass der Totenwinde|r
     .isOnQuest 86964
 step
-    .goto Deadwind Pass,47.36,75.60,100 >> Reisen south towards |cRXP_LOOT_Karazhan|r
+    .goto Deadwind Pass,47.36,75.60,100 >> Reist südlich nach |cRXP_LOOT_Karazhan|r
     .isOnQuest 86964
 step
     .goto Deadwind Pass,39,74
-    >>Sucht nach der Leiche eines |cRXP_FRIENDLY_Verstorbener Abenteurer|r
-    .turnin 86964 >> Gebt die Quest For Gold and Ruhm ab
+    >>Sucht nach der Leiche einer |cRXP_FRIENDLY_Verstorbenen Abenteurerin|r
+    .turnin 86964 >> Gebt die Quest Für Gold und Ehre! ab
     .accept 86965 >> Akzeptiert die Quest Keine natürlichen Schatten
     .target Deceased Adventurer
 step
     .goto Deadwind Pass,51.28,39.91,20,0
     .goto Deadwind Pass,52.09,34.10
     >>Reist nach Norden zum Lager des Dalaran-Agenten
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Agent Keanna|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Agentin Keanna|r
     .turnin 86965 >> Gebt die Quest Keine natürlichen Schatten ab
     .accept 86966 >> Akzeptiert die Quest Die Überlebenden suchen
 step
@@ -40,14 +40,14 @@ step
     .isOnQuest 86966
 step
     .goto Deadwind Pass,65.0,78.0
-    >>BETRETET die Höhle, sucht nach dem |cRXP_FRIENDLY_Verletzter Abenteurer|r, er sitzt in einem Käfig
+    >>Betretet die Höhle, sucht nach dem |cRXP_FRIENDLY_Verletzten Abenteurer|r, er ist in einem Käfig eingesperrt
     .turnin 86966 >> Gebt die Quest Die Überlebenden suchen ab
     .accept 86967 >> Akzeptiert die Quest Zur Hilfe
     .target Injured Adventurer
 step
     .goto Deadwind Pass,65.0,78.0
-    >>Tötet beliebige |cRXP_ENEMY_Ogres|r und plündert sie, bis ihr einen |cRXP_LOOT_Deadwind Käfig "Schlüssel"|r findet. Benutzt ihn am Käfig, um die Quest abzuschließen.
-    >>|cRXP_WARN_Falls jemand anderes diese Aufgabe abschließt, während ihr in der Nähe seid, erhaltet ihr Kredit, auch wenn ihr nicht in einer Gruppe mit dieser Person seid|r
+    >>Tötet sämtliche der |cRXP_ENEMY_Oger|r und plündert sie, bis ihr einen |cRXP_LOOT_"Schlüssel" für Totenwindkäfig|r findet. Benutzt ihn am Käfig, um die Quest abzuschließen
+    >>|cRXP_WARN_Falls jemand anderes diese Aufgabe abschließt, während ihr in der Nähe seid, erhaltet ihr Fortschritt, auch wenn ihr nicht in einer Gruppe mit dieser Person seid|r
     .complete 86967,1
     .collect 235785,1 --Deadwind Cage "Key"
     .disablecheckbox
@@ -61,12 +61,12 @@ step
     >>Reist nördlich zurück zum Lager des Dalaran-Agenten
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Harrison Jones|r
     .turnin 86967 >> Gebt die Quest Zur Hilfe ab
-    .accept 86968 >> Akzeptiert die Quest Angst vor der Dunkelheit
+    .accept 86968 >> Akzeptiert die Quest Angst vor der Dunkelheit?
     .target Harrison Jones
 step
     .goto Deadwind Pass,52.09,34.10
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Agent Keanna|r
-    .turnin 86968 >> Gebt die Quest Angst vor der Dunkelheit ab
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Agentin Keanna|r
+    .turnin 86968 >> Gebt die Quest Angst vor der Dunkelheit? ab
     .accept 86969 >> Akzeptiert die Quest Die Hypothese
     .target Agent Keanna
 step
@@ -184,9 +184,9 @@ step
     .goto Deadwind Pass,51.28,39.91,20,0
     .goto Deadwind Pass,52.09,34.10
     >>Reist zum Dalaran-Agentenlager
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Agent Keanna|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Agentin Keanna|r
     .turnin 86969 >> Gebt die Quest Die Hypothese ab
-    .accept 86970 >> Akzeptiert die Quest Testen unserer Hypothese
+    .accept 86970 >> Akzeptiert die Quest Überprüfung der Hypothese
 step
     .goto Deadwind Pass,45.10,77.96,20,0
     .goto Deadwind Pass,42.20,77.41,20,0
@@ -202,12 +202,12 @@ step
     .goto Deadwind Pass,51.28,39.91,20,0
     .goto Deadwind Pass,52.32,34.09
     >>Reist zurück nach Norden zum Dalaran-Agentenlager
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Agent Keanna|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Agentin Keanna|r
     .turnin 86970 >> Gebt die Quest Testen unserer Hypothese ab
     .target Agent Keanna
 step
     >>|cRXP_WARN_Glückwunsch, ihr seid jetzt bestätigt für die Karazhan Krypten!|r
-    >>Ihr könnt |Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Harrison Jones|r, um eine Quest von ihm aufzunehmen, die in der Instanz abgeschlossen werden kann
+    >>Ihr könnt |Tinterface/worldmap/chatbubble_64grey.blp:20|tmit |cRXP_FRIENDLY_Harrison Jones|r sprechen, um eine Quest von ihm anzunehmen, die in der Instanz abgeschlossen werden kann
     .accept 86971 >> Akzeptiert die Quest Kuriose Karazhankuriositäten!
     .target Harrison Jones
 ]])
