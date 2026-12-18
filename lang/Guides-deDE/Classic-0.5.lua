@@ -29,7 +29,7 @@ step
     >>Sammelt die |T132601:0|t[|cRXP_LOOT_Bindungen der Elemente|r]. Sie sind ein beim-Anlegen-gebunden-Drop (BoE) aus|cFFfa9602Stratholme|r << Shaman
     >>Sammelt die |T132612:0|t[|cRXP_LOOT_Armschienen der Furcht|r]. Sie sind ein beim-Anlegen-gebunden-Drop (BoE) aus |cFFfa9602Blackrockspitze|r << Warlock
     >>Sammelt die |T132617:0|t[|cRXP_LOOT_Armschienen der Ehre|r]. Sie sind ein beim-Anlegen-gebunden-Drop (BoE) aus|cFFfa9602Blackrockspitze|r << Warrior
-    >>|cRXP_WARN_Alternativ kauft sie aus dem Auktionshaus << !sod
+    >>|cRXP_WARN_Kauft sie alternativ beim Auktionshaus|r << !sod
     >>|cRXP_WARN_Alternativ kauft sie aus dem Auktionshaus oder von |cRXP_FRIENDLY_Pix Xizzix|r in Booty Bay gegen|r |T133799:0|t[|cRXP_FRIENDLY_Angelaufener Real aus Undermine|r] << sod
     .collect 16714,1,8905,1 << Alliance Druid --Wildheart Bracers (x1)
     .collect 16681,1,8906,1 << Alliance Hunter --Beaststalker's Bindings (x1)
@@ -189,7 +189,7 @@ step << Horde
     .goto 1454/1,-4170.95,1915.80--c:Orgrimmar,34.96,38.28
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Mokvar|r
     >>|cRXP_WARN_Ihr benötigt 20 Gold und|r |T132608:0|t[|cRXP_LOOT_Armschienen des Wildherzens|r] |cRXP_WARN_um diese Quest abzugeben|r << Druid
-    >>|cRXP_WARN_Ihr werdet 20 Gold benötigen und|r |T132616:0|t[|cRXP_LOOT_Bestienjägerbindungen|r] |cRXP_WARN_um diese Quest abzugeben|r << Hunter
+    >>|cRXP_WARN_Ihr benötigt 20 Gold und|r |T132616:0|t[|cRXP_LOOT_Bestienjägerbindungen|r] |cRXP_WARN_um diese Quest abzugeben|r << Hunter
     >>|cRXP_WARN_Ihr werdet 20 Gold benötigen und|r |T133365:0|t[|cRXP_LOOT_Bindungen des Magisters|r] |cRXP_WARN_um diese Quest abzugeben|r << Mage
     >>|cRXP_WARN_Ihr benötigt 20 Gold und|r |T132520:0|t[|cRXP_LOOT_Armschienen des Gläubigen|r] |cRXP_WARN_um diese Quest abzugeben|r << Priest
     >>|cRXP_WARN_Ihr benötigt 20 Gold und|r |T132606:0|t[|cRXP_LOOT_Armschienen der Schattenkunst|r] |cRXP_WARN_um diese Quest abzugeben|r << Rogue
@@ -258,16 +258,16 @@ step
     .isQuestAvailable 8919 << Horde Warlock
     .isQuestAvailable 8920 << Horde Warrior
 step
-    >>Erhaltet den |T132504:0|t[|cRXP_LOOT_Gürtel des Wildherzens|r]. Das ist ein beim Anlegen gebunden Loot aus |cFFfa9602Scholomance|r und |cFFfa9602Schwarzfelsspitze|r << Druid
-    >>Erhaltet den |T132517:0|t[|cRXP_LOOT_Gürtel des Bestienjägers|r]. Das ist ein beim Anlegen gebunden Loot aus |cFFfa9602Schwarzfelsspitze|r << Hunter
-    >>Erhaltet den |T132497:0|t[|cRXP_LOOT_Gürtel des Magisters|r]. Das ist ein beim Anlegen gebunden Loot aus |cFFfa9602Stratholme|r und |cFFfa9602Schwarzfelsspitze|r << Mage
+    >>Erhaltet den |T132504:0|t[|cRXP_LOOT_Gürtel des Wildherzens|r]. Das ist ein beim Anlegen gebunden Loot aus |cFFfa9602Scholomance|r und |cFFfa9602Blackrockspitze|r << Druid
+    >>Erhaltet den |T132517:0|t[|cRXP_LOOT_Gürtel des Bestienjägers|r]. Das ist ein beim Anlegen gebunden Loot aus |cFFfa9602Blackrockspitze|r << Hunter
+    >>Erhaltet den |T132497:0|t[|cRXP_LOOT_Gürtel des Magisters|r]. Das ist ein beim Anlegen gebunden Loot aus |cFFfa9602Stratholme|r und |cFFfa9602Blackrockspitze|r << Mage
     >>Erhaltet den |T132500:0|t[|cRXP_LOOT_Gürtel der Lichts|r]. Das ist ein beim Anlegen gebunden Loot aus |cFFfa9602Stratholme|r << Paladin
     >>Sammelt den |T132499:0|t[|cRXP_LOOT_Gürtel des Gläubigen|r]. Er ist ein beim-Anlegen-gebunden-Drop (BoE) aus |cFFfa9602Blackrockspitze|r << Priest
     >>Sammelt den |T132492:0|t[|cRXP_LOOT_Gürtel der Schattenkunst|r]. Er ist ein beim-Anlegen-gebunden-Drop (BoE) aus|cFFfa9602Blackrockspitze|r << Rogue
     >>Sammelt die |T132505:0|t[|cRXP_LOOT_Kordel der Elemente|r]. Sie ist ein beim-Anlegen-gebunden-Drop (BoE) aus|cFFfa9602Blackrockspitze|r << Shaman
     >>Sammelt den|T132501:0|t[|cRXP_LOOT_Gürtel der Furcht|r]. Er ist ein beim-Anlegen-gebunden-Drop (BoE) aus |cFFfa9602Stratholme|r << Warlock
     >>Sammelt den |T132523:0|t[|cRXP_LOOT_Gürtel der Ehre|r]. Er ist ein beim-Anlegen-gebunden-Drop (BoE) aus |cFFfa9602Blackrockspitze|r und |cFFfa9602Stratholme|r << Warrior
-    >>|cRXP_WARN_Alternativ kauft sie aus dem Auktionshaus << !sod
+    >>|cRXP_WARN_Kauft sie alternativ beim Auktionshaus|r << !sod
     >>|cRXP_WARN_Alternativ kauft sie aus dem Auktionshaus oder von |cRXP_FRIENDLY_Pix Xizzix|r in Booty Bay gegen|r |T133799:0|t[|cRXP_FRIENDLY_Angelaufener Real aus Undermine|r] << sod
     .collect 16716,1,8926,1 << Alliance Druid --Wildheart Belt (x1)
     .collect 16680,1,8931,1 << Alliance Hunter --Beaststalker's Belt (x1)
@@ -304,7 +304,7 @@ step
     >>Sammelt die |T132945:0|t[|cRXP_LOOT_Stulpen der Elemente|r]. Sie sind ein beim-Anlegen-gebunden-Drop (BoE) aus |cFFfa9602Obere Blackrockspitze|r << Shaman
     >>Sammelt die |T132966:0|t[|cRXP_LOOT_Wickeltücher der Furcht|r]. Sie sind ein beim-Anlegen-gebunden-Drop (BoE) aus |cFFfa9602Scholomance|r << Warlock
     >>Sammelt die |T132960:0|t[|cRXP_LOOT_Stulpen der Ehre|r]. Sie sind ein beim-Anlegen-gebunden-Drop (BoE) aus |cFFfa9602Stratholme|r << Warrior
-    >>|cRXP_WARN_Alternativ kauft sie aus dem Auktionshaus << !sod
+    >>|cRXP_WARN_Kauft sie alternativ beim Auktionshaus|r << !sod
     >>|cRXP_WARN_Alternativ kauft sie aus dem Auktionshaus oder von |cRXP_FRIENDLY_Pix Xizzix|r in Booty Bay gegen|r |T133799:0|t[|cRXP_FRIENDLY_Angelaufener Real aus Undermine|r] << sod
     .collect 16717,1,8926,1 << Alliance Druid --Wildheart Gloves (x1)
     .collect 16676,1,8931,1 << Alliance Hunter --Beaststalker's Gloves (x1)
@@ -448,7 +448,7 @@ step
 step
     #completewith next
     .cast 27433 >>|cRXP_WARN_Platziert den|r |T133882:0|t[Ektoplasmadestillierer] |cRXP_WARN_auf dem Boden. Er hält 5 Minuten lang|r
-    .use 21946 >>Ein |T132621:0|t[Goblin-Raketentreibstoff] |cRXP_WARN_wird jedes Mal benötigt, wenn ihr den|r |T133882:0|t[Ektoplasmadestillierer] |cRXP_WARN_benutzt|r
+    .use 21946 >>|cRXP_WARN_Eins|r |T132621:0|t[Goblin-Raketentreibstoff] |cRXP_WARN_wird jedesmal benötigt, wenn ihr |r |T133882:0|t[Ektoplasmadestillierer] benutzt
 step
     #loop
     .goto 1452/1,-4251.49,6478.59,0--c:Winterspring,55.42,43.41
@@ -488,7 +488,7 @@ step
 step
     #completewith next
     .cast 27433 >>|cRXP_WARN_Platziert den|r |T133882:0|t[Ektoplasmadestillierer] |cRXP_WARN_auf dem Boden. Er hält 5 Minuten lang|r
-    .use 21946 >>Ein |T132621:0|t[Goblin-Raketentreibstoff] |cRXP_WARN_wird jedes Mal benötigt, wenn ihr den|r |T133882:0|t[Ektoplasmadestillierer] |cRXP_WARN_benutzt|r
+    .use 21946 >>|cRXP_WARN_Eins|r |T132621:0|t[Goblin-Raketentreibstoff] |cRXP_WARN_wird jedesmal benötigt, wenn ihr |r |T133882:0|t[Ektoplasmadestillierer] benutzt
 step
     #loop
     .goto Eastern Plaguelands,60.67,67.35,0
@@ -581,7 +581,7 @@ step << Alliance
     >>Ihr benötigt |T132499:0|t[|cRXP_LOOT_Gürtel des Gläubigen|r] und |T132948:0|t[|cRXP_LOOT_Handschuhe des Gläubigen|r] um diese Quest abzugeben << Priest
     >>Ihr benötigt |T132492:0|t[|cRXP_LOOT_Gürtel der Schattenkunst|r] und |T132958:0|t[|cRXP_LOOT_Handschuhe der Schattenkunst|r] um diese Quest abzugeben << Rogue
     >>Ihr benötigt |T132501:0|t[|cRXP_LOOT_Gürtel der Furcht|r] und |T132966:0|t[|cRXP_LOOT_Wickeltücher der Furcht|r], um diese Quest abzugeben << Warlock
-    >>Ihr benötigt |T132523:0|t[|cRXP_LOOT_Gürtel der Ehre|r] und |T132960:0|t[|cRXP_LOOT_Stulpen der Ehre|r] um diese Quest abzugeben << Warrior
+    >>Ihr braucht |T132523:0|t[|cRXP_LOOT_Gürtel der Ehre|r] und |T132960:0|t[|cRXP_LOOT_Stulpen der Ehre|r], um diese Quest abzugeben << Warrior
     .collect 16716,1,8926,1 << Alliance Druid --Wildheart Belt (x1)
     .collect 16717,1,8926,1 << Alliance Druid --Wildheart Gloves (x1)
     .collect 16680,1,8931,1 << Alliance Hunter --Beaststalker's Belt (x1)
@@ -634,7 +634,7 @@ step << Horde
     >>Ihr benötigt |T132492:0|t[|cRXP_LOOT_Gürtel der Schattenkunst|r] und |T132958:0|t[|cRXP_LOOT_Handschuhe der Schattenkunst|r] um diese Quest abzugeben << Rogue
     >>Ihr benötigt |T132505:0|t[|cRXP_LOOT_Kordel der Elemente|r] und |T132945:0|t[|cRXP_LOOT_Stulpen der Elemente|r], um diese Quest abzugeben << Shaman
     >>Ihr benötigt |T132501:0|t[|cRXP_LOOT_Gürtel der Furcht|r] und |T132966:0|t[|cRXP_LOOT_Wickeltücher der Furcht|r], um diese Quest abzugeben << Warlock
-    >>Ihr benötigt |T132523:0|t[|cRXP_LOOT_Gürtel der Ehre|r] und |T132960:0|t[|cRXP_LOOT_Stulpen der Ehre|r] um diese Quest abzugeben << Warrior
+    >>Ihr braucht |T132523:0|t[|cRXP_LOOT_Gürtel der Ehre|r] und |T132960:0|t[|cRXP_LOOT_Stulpen der Ehre|r], um diese Quest abzugeben << Warrior
     .collect 16716,1,8927,1 << Horde Druid --Wildheart Belt (x1)
     .collect 16717,1,8927,1 << Horde Druid --Wildheart Gloves (x1)
     .collect 16680,1,8938,1 << Horde Hunter --Beaststalker's Belt (x1)
@@ -704,14 +704,14 @@ step
     .isQuestAvailable 8943 << Horde Warlock
     .isQuestAvailable 8944 << Horde Warrior
 step
-    >>Sammelt |T132542:0|t[|cRXP_LOOT_Stiefel des Wildherzens|r]. Diese werden von |cRXP_ENEMY_Mutter Glimmernetz|r in der |cFFfa9602Unteren Schwarzfelsspitze|r fallen gelassen << Druid
+    >>Sammelt |T132542:0|t[|cRXP_LOOT_Stiefel des Wildherzens|r]. Diese werden von |cRXP_ENEMY_Mutter Glimmernetz|r in der |cFFfa9602Unteren Blackrockspitze|r fallen gelassen << Druid
     >>Sammelt |T132588:0|t[|cRXP_LOOT_Bestienjägerstiefel|r]. Diese werden von |cRXP_ENEMY_Nerub'enkan|r in |cFFfa9602Stratholme|r fallen gelassen << Hunter
     >>Sammelt |T132536:0|t[|cRXP_LOOT_Stiefel des Magisters|r]. Diese werden von |cRXP_ENEMY_Herdsinger Forresten|r (rar mob) in |cFFfa9602Stratholme|r fallen gelassen << Mage
     >>|cRXP_WARN_Hinweis: Vor dem AQ-Patch soll dieser Gegenstand von|r |cRXP_ENEMY_Postmeister Malown|r fallen gelassen werden<<Mage
     >>Erhalte die |T132584:0|t[|cRXP_LOOT_Stiefel des Lichts|r]. Diese werden von |cRXP_ENEMY_Oberster Kreuzzügler Dathrohan|r und |cRXP_ENEMY_Balnazzar|r in |cFFfa9602Stratholme|r fallen gelassen << Paladin
-    >>Sammelt |T132539:0|t[Sandalen des Gläubigen|cRXP_LOOT_]. Diese werden von |rMaleki der Leichenblasse|cRXP_ENEMY_ in |rStratholme|cFFfa9602 fallen gelassen << Priest
+    >>Besorgt euch |T132539:0|t[|cRXP_LOOT_Sandalen des Gläubigen|r]. Diese fallen von |cRXP_ENEMY_Maleki der Leichenblasse|r in |cFFfa9602Stratholme|r << Priest
     >>Sammelt |T132542:0|t[|cRXP_LOOT_Stiefel der Schattenkunst|r]. Diese werden von |cRXP_ENEMY_Blutrippe|r in |cFFfa9602Scholomance|r fallen gelassen << Rogue
-    >>Sammelt |T132592:0|t[|cRXP_LOOT_Stiefel der Elemente|r]. Diese werden von |cRXP_ENEMY_Hochlord Omokk|r in der |cFFfa9602Unteren Schwarzfelsspitze|r fallen gelassen << Shaman
+    >>Sammelt |T132592:0|t[|cRXP_LOOT_Stiefel der Elemente|r]. Diese werden von |cRXP_ENEMY_Hochlord Omokk|r in der |cFFfa9602Unteren Blackrockspitze|r fallen gelassen << Shaman
     >>Sammelt |T132539:0|t[|cRXP_LOOT_Sandalen der Furcht|r]. Diese werden von |cRXP_ENEMY_Baroness Anastari|r in |cFFfa9602Stratholme|r fallen gelassen << Warlock
     >>Sammelt |T132584:0|t[|cRXP_LOOT_Stiefel der Ehre|r]. Diese werden von |cRXP_ENEMY_Kirtonos der Herold|r in |cFFfa9602Scholomance|r fallen gelassen << Warrior
     >>|cRXP_WARN_Alternativ kauft sie von |cRXP_FRIENDLY_Pix Xizzix|r in Booty Bay gegen|r |T133799:0|t[|cRXP_FRIENDLY_Angelaufener Real aus Undermine|r] << sod
@@ -777,15 +777,15 @@ step
     .equip 7,16732 << Warrior
     .equip 7,16668 << Shaman
 step
-    >>Erhaltet die |T135032:0|t[|cRXP_LOOT_Schiftung des Wildherzens|r]. Diese wird von |cRXP_ENEMY_Gizrul der Geifernde|r in der |cFFfa9602Untere Schwarzfelsspitze|r gedroppt << Druid
-    >>Erhaltet den |T135041:0|t[|cRXP_LOOT_Bestienjägermantel|r]. Dieser wird von |cRXP_ENEMY_Oberanführer Wyrmthalak|r in der|cFFfa9602Untere Schwarzfelsspitze|r Fallen gelassen << Hunter
+    >>Erhaltet die |T135032:0|t[|cRXP_LOOT_Schiftung des Wildherzens|r]. Diese wird von |cRXP_ENEMY_Gizrul der Geifernde|r in der |cFFfa9602Untere Blackrockspitze|r gedroppt << Druid
+    >>Erhaltet den |T135041:0|t[|cRXP_LOOT_Bestienjägermantel|r]. Dieser wird von |cRXP_ENEMY_Oberanführer Wyrmthalak|r in der|cFFfa9602Untere Blackrockspitze|r Fallen gelassen << Hunter
     >>Erhaltet den|T135054:0|t[|cRXP_LOOT_Mantel des Magisters|r]. Dieser wird von |cRXP_ENEMY_Ras Frostraunen|r in |cFFfa9602Scholomance|r Fallen gelassen << Mage
-    >>Erhaltet die|T135041:0|t[|cRXP_LOOT_Schiftung des Lichts|r]. Diese wird von |cRXP_ENEMY_Die Bestie|r in der |cFFfa9602Oberen Schwarzfelsspitze|r Fallen gelassen << Paladin
-    >>Erhaltet den|T135033:0|t[|cRXP_LOOT_Mantel des Gläubigen|r]. Dieser wird von |cRXP_ENEMY_Solakar Feuerkrone|r in der|cFFfa9602Oberen Schwarzfelsspitze|r Fallen gelassen << Priest
+    >>Erhaltet die|T135041:0|t[|cRXP_LOOT_Schiftung des Lichts|r]. Diese wird von |cRXP_ENEMY_Die Bestie|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Paladin
+    >>Erhaltet den|T135033:0|t[|cRXP_LOOT_Mantel des Gläubigen|r]. Dieser wird von |cRXP_ENEMY_Solakar Feuerkrone|r in der|cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Priest
     >>Erhaltet die|T135038:0|t[|cRXP_LOOT_Schiftung der Schattenkunst|r]. Diese wird von |cRXP_ENEMY_Kanonenmeister Willey|r in |cFFfa9602Stratholme|r Fallen gelassen << Rogue
-    >>Erhaltet die|T135060:0|t[|cRXP_LOOT_Schulterstücke der Elemente|r]. Diese werden von |cRXP_ENEMY_Gyth|r in der |cFFfa9602Oberen Schwarzfelsspitze|r Fallen gelassen << Shaman
+    >>Erhaltet die|T135060:0|t[|cRXP_LOOT_Schulterstücke der Elemente|r]. Diese werden von |cRXP_ENEMY_Gyth|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Shaman
     >>Sammelt |T133732:0|t[|cRXP_LOOT_Mantel der Furcht|r]. Diesen Gegenstand lässt |cRXP_ENEMY_Jandice Barov|r in |cFFfa9602Scholomance|r fallen << Warlock
-    >>Sammelt die|T135061:0|t[|cRXP_LOOT_Schiftung der Ehre|r]. Diese werden von |cRXP_ENEMY_Kriegshäuptling Rend Blackhand|r in der|cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Warrior
+    >>Sammelt die|T135061:0|t[|cRXP_LOOT_Schiftung der Ehre|r]. Diese werden von |cRXP_ENEMY_Kriegshäuptling Rend Blackhand|r in der|cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Warrior
     >>|cRXP_WARN_Alternativ kauft sie von |cRXP_FRIENDLY_Pix Xizzix|r in Booty Bay gegen|r |T133799:0|t[|cRXP_FRIENDLY_Angelaufener Real aus Undermine|r] << sod
     .collect 16718,1,8951,1 << Alliance Druid --Wildheart Spaulders (x1)
     .collect 16679,1,8952,1 << Alliance Hunter --Beaststalker's Mantle (x1)
@@ -847,7 +847,7 @@ step
     +|cRXP_WARN_Fangt an, nach einer soliden 5er-Gruppe zu suchen, die die Untotenseite von Stratholme in 45 Minuten abschließen kann|r
 step
     #completewith next
-    .zone Eastern Plaguelands >>Reist in die |cFFfa9602Die Östlichen Pestländer|r
+    .zone Eastern Plaguelands >>Reist in die |cFFfa9602Östlichen Pestländer|r
 step
     #label FindingAnthion
     .goto Eastern Kingdoms,55.06,17.51
@@ -936,7 +936,7 @@ step
     --VV TODO: Library skip video
 step
     >>Tötet|cRXP_ENEMY_Gordok Oger|r in|cFFfa9602Düsterbruch Nord|r. lootet sie für ihre|cRXP_LOOT_Kriegsperlen|r
-    >>|cRXP_WARN_Alternativ könnt ihr|r |cRXP_ENEMY_Felsspitzoger|r |cRXP_WARN_in der|r |cFFfa9602Unteren Schwarzfelsspitze|r töten
+    >>|cRXP_WARN_Alternativ könnt ihr|r |cRXP_ENEMY_Felsspitzoger|r |cRXP_WARN_in der|r |cFFfa9602Unteren Blackrockspitze|r töten
     .complete 8949,1 --Ogre Warbeads (x25)
     .mob Gordok Mage-Lord
     .mob Gordok Brute
@@ -984,7 +984,7 @@ step
 step
     >>|cRXP_BUY_Sammelt die folgenden Gegenstände|r:
     >>|T132873:0|t[Großer glänzender Splitter] |cRXP_WARN_Verzauberer können diese durch das entzaubern von Geegenständen erhalten|r
-    >>|T136192:0|t[|cRXP_FRIENDLY_Dunkelrune|r] |cRXP_WARN_sind Zufallsfunde in|r |cFFfa9602Scholomance|r
+    >>|T136192:0|t[|cRXP_FRIENDLY_Dunkelrunen|r] |cRXP_WARN_sind zufällige Beute in|r |cFFfa9602Scholomance|r
     >>|cRXP_WARN_Kauft sie wenn möglich aus dem Auktionshaus|r
     .collect 14344,8,8950,1 --Large Brilliant Shard (x8)
     .collect 20520,4,8950,1 --Dark Rune (x4)
@@ -1027,7 +1027,7 @@ step
     .mob Theldren
 step
     #completewith next
-    .zone Eastern Plaguelands >>Lauft in die Östlichen Pestländer
+    .zone Eastern Plaguelands >>Lauf in die Östlichen Pestländer
 step
     .goto Eastern Kingdoms,55.06,17.51
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Anthion|r
@@ -1057,7 +1057,7 @@ step << Alliance
     .goto 1455/0,-1057.83,-4847.18--c:Ironforge,43.54,52.68
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Deliana|r
     >>Ihr benötigt |T132542:0|t[|cRXP_LOOT_Stiefel des Wildherzens|r], |T134588:0|t[|cRXP_LOOT_Kilt des Wildherzens|r] und |T135032:0|t[|cRXP_LOOT_Schiftung des Wildherzens|r] um diese Quest abzugeben << Druid
-    >>Ihr benötigt |T132588:0|t[|cRXP_LOOT_Bestienjägerstiefel|r], |T134583:0|t[|cRXP_LOOT_Bestienjägerhose|r] und |T135041:0|t[|cRXP_LOOT_Bestienjägermantel|r] um diese Quest abzugeben << Hunter
+    >>Ihr werdet |T132588:0|t[|cRXP_LOOT_Bestienjägerstiefer|r], |T134583:0|t[|cRXP_LOOT_Bestienjägerhose|r] und |T135041:0|t[|cRXP_LOOT_Bestienjägermantel|r] benötigen, um diese Quest abzugeben << Hunter
     >>Ihr benötigt |T132536:0|t[|cRXP_LOOT_Stiefel des Magisters|r], |T134586:0|t[|cRXP_LOOT_Gamaschen des Magisters|r] und |T135054:0|t[|cRXP_LOOT_Mantel des Magisters|r] um diese Quest abzugeben << Mage
     >>Ihr benötigt |T132584:0|t[|cRXP_LOOT_Stiefel des Lichts|r], |T134584:0|t[|cRXP_LOOT_Beinplatten des Lichts|r] und |T135041:0|t[|cRXP_LOOT_Schiftung des Lichts|r] um diese Quest abzugeben << Paladin
     >>Ihr werdet |T132539:0|t[|cRXP_LOOT_Sandalen des Gläubigen|r], |T134588:0|t[|cRXP_LOOT_Rock des Gläubigen|r] und |T135033:0|t[|cRXP_LOOT_Mantel des Gläubigen|r] benötigen, um diese Quest abzugeben << Priest
@@ -1225,15 +1225,15 @@ step
     .equip 1,16686 << Mage
     .equip 1,16667 << Shaman
 step
-    >>Sammelt die |T132741:0|t[|cRXP_LOOT_Weste des Wildherzens|r]. Sie dropt von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r << Druid
-    >>Sammelt die |T132625:0|t[|cRXP_LOOT_Bestienjägertunika|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Hunter
-    >>Sammelt |T132738:0|t[|cRXP_LOOT_Brustplatte des Lichts|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Paladin
-    >>Sammelt |T132652:0|t[|cRXP_LOOT_Robe des Gläubigen|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Priest
-    >>Sammelt die|T132722:0|t[|cRXP_LOOT_Tunika der Schattenkunst|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Rogue
-    >>Sammelt die |T132633:0|t[|cRXP_LOOT_Weste der Elemente|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Shaman
-    >>Sammelt die |T132690:0|t[|cRXP_LOOT_Robe der Furcht|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Warlock
-    >>Sammelt die |T132738:0|t[|cRXP_LOOT_Brustplatte der Ehre|r]. Diees wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Warrior
-    >>Sammelt die |T132666:0|t[|cRXP_LOOT_Roben des Magisters|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Schwarzfelsspitze|r fallen gelassen << Mage
+    >>Sammelt die |T132741:0|t[|cRXP_LOOT_Weste des Wildherzens|r]. Sie dropt von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r << Druid
+    >>Sammelt die |T132625:0|t[|cRXP_LOOT_Bestienjägertunika|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Hunter
+    >>Sammelt |T132738:0|t[|cRXP_LOOT_Brustplatte des Lichts|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Paladin
+    >>Sammelt |T132652:0|t[|cRXP_LOOT_Robe des Gläubigen|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Priest
+    >>Sammelt die|T132722:0|t[|cRXP_LOOT_Tunika der Schattenkunst|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Rogue
+    >>Sammelt die |T132633:0|t[|cRXP_LOOT_Weste der Elemente|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Shaman
+    >>Sammelt die |T132690:0|t[|cRXP_LOOT_Robe der Furcht|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Warlock
+    >>Sammelt die |T132738:0|t[|cRXP_LOOT_Brustplatte der Ehre|r]. Diees wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Warrior
+    >>Sammelt die |T132666:0|t[|cRXP_LOOT_Roben des Magisters|r]. Diese wird von |cRXP_ENEMY_General Drakkisath|r in der |cFFfa9602Oberen Blackrockspitze|r fallen gelassen << Mage
     >>|cRXP_WARN_Alternativ kauft sie von |cRXP_FRIENDLY_Pix Xizzix|r in Booty Bay gegen|r |T133799:0|t[|cRXP_FRIENDLY_Angelaufener Real aus Undermine|r] << sod
     .collect 16726,1,9002,1 << Alliance Paladin --Lightforge Breastplate (x1)
     .collect 16706,1,8999,1 << Alliance Druid --Wildheart Vest (x1)
@@ -1318,17 +1318,17 @@ step
 step
     #completewith next
     .goto Eastern Kingdoms,48.95,63.89
-    .subzone 1583 >>Betretet die Obere Schwarzfelsspitze
-    >>|cRXP_WARN_Dies ist eine 10er-Instanz. Ihr oder jemand in der Gruppe von Euch muss das folgende haben|r |T133343:0|t[|cRXP_LOOT_Siegel des Aufstiegs|r] |cRXP_WARN_um die Obere Schwarzfelsspitze betreten zu können|r
+    .subzone 1583 >>Betretet die Obere Blackrockspitze
+    >>|cRXP_WARN_Dies ist eine 10er-Instanz. Ihr oder jemand in eurer Gruppe muss das|r |T133343:0|t[|cRXP_LOOT_Siegel des Aufstiegs|r] |cRXP_WARN_haben, um die Obere Blackrockspitze betreten zu können|r
 step
     >>Tötet |cRXP_ENEMY_Feuerwache Glutseher|r. Plündert ihn für das |cRXP_LOOT_Glutsehers Glut|r
-    >>|cRXP_WARN_Dies ist der erste Boss in der|r |cFFfa9602Oberen Schwarzfelsspitze|r
+    >>|cRXP_WARN_Dies ist der erste Boss in der|r |cFFfa9602Oberen Blackrockspitze|r
     .complete 8961,2 --Ember of Emberseer (x1)
     .mob Pyroguard Emberseer
 step
     #completewith next
     .goto Eastern Kingdoms,48.07,62.42
-    .subzone 1584,2 >>Betretet Schwarzfelstiefen
+    .subzone 1584,2 >>Schwarzfelstiefen betreten
     >>|cRXP_WARN_Stellt sicher, dass ihr eine Gruppe parat habt|r
 step
     >>Tötet|cRXP_ENEMY_Lord Incendius|r. Plündert ihn für das |cRXP_LOOT_Incendius' Pyrophor|r
@@ -1585,7 +1585,7 @@ step
 step
     #completewith next
     .goto Eastern Kingdoms,48.95,63.89
-    .subzone 1583 >>Betretet die Schwarzfelsspitze
+    .subzone 1583 >>Betretet die Blackrockspitze
     >>|cRXP_WARN_Stellt sicher, dass ihr eine Gruppe parat habt|r
     .isOnQuest 8966
 step
@@ -1616,7 +1616,7 @@ step
     .isOnQuest 8967
 step
     #completewith next
-    .zone Eastern Plaguelands >>Reist in die |cFFfa9602 Östlichen Pestländer|r
+    .zone Eastern Plaguelands >>Reist in die |cFFfa9602Östlichen Pestländer|r
     .subzoneskip 2017
     .isOnQuest 8968
 step
@@ -1923,7 +1923,7 @@ step
 step
     #completewith next
     .goto Eastern Kingdoms,48.95,63.89
-    .subzone 1583 >>Betretet die Schwarzfelsspitze
+    .subzone 1583 >>Betretet die Blackrockspitze
     >>|cRXP_WARN_Stellt sicher, dass ihr eine Gruppe parat habt|r
     .isOnQuest 8989
 step
@@ -2129,10 +2129,10 @@ step
 step
     #completewith next
     .goto Eastern Kingdoms,48.95,63.89
-    .subzone 1583 >>Betretet die Schwarzfelsspitze
+    .subzone 1583 >>Betretet die Blackrockspitze
     >>|cRXP_WARN_Stellt sicher, dass ihr eine Gruppe parat habt|r
 step
-    >>Tötet die |cRXP_ENEMY_Orcs|r in der Schwarzfelsspitze. Plündert sie für ihre |cRXP_LOOT_Blackrockarmschienen|r
+    >>Tötet die |cRXP_ENEMY_Orcs|r in der Blackrockspitze. Plündert sie für ihre |cRXP_LOOT_Blackrockarmschienen|r
     .complete 8994,1 --Blackrock Bracer (x40)
     --too many .mobs, would cause clutter
 step
@@ -2152,8 +2152,8 @@ step
 step
     #completewith next
     .goto Eastern Kingdoms,48.95,63.89
-    .subzone 1583 >>Betretet die Obere Schwarzfelsspitze
-    >>|cRXP_WARN_Dies ist eine 10er-Instanz. Ihr oder jemand in der Gruppe von Euch muss das folgende haben|r |T133343:0|t[|cRXP_LOOT_Siegel des Aufstiegs|r] |cRXP_WARN_um die Obere Schwarzfelsspitze betreten zu können|r
+    .subzone 1583 >>Betretet die Obere Blackrockspitze
+    >>|cRXP_WARN_Dies ist eine 10er-Instanz. Ihr oder jemand in eurer Gruppe muss das|r |T133343:0|t[|cRXP_LOOT_Siegel des Aufstiegs|r] |cRXP_WARN_haben, um die Obere Blackrockspitze betreten zu können|r
 step
     .use 22048 >>Tötet |cRXP_ENEMY_Lord Valthalak|r. |cRXP_WARN_dann benutzt|r |T133314:0|t[Lord Valthalaks Amulett] |cRXP_WARN_auf seiner Leiche|r
     .use 22056 >>|cRXP_WARN_Benutzt das|r |T133881:0|t[Räuchergefäß der Beschwörung] |cRXP_WARN_im Raum von|r Der Bestie|cRXP_ENEMY_ Zimmer, um|r |cRXP_WARN_Lord Valthalak|r |cRXP_ENEMY_zu beschwören|r
@@ -2197,7 +2197,7 @@ step << Alliance
     .goto 1455/0,-1057.83,-4847.18--c:Ironforge,43.54,52.68
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Deliana|r
     >>Ihr benötigt |T133129:0|t[|cRXP_LOOT_Kutte des Wildherzens|r] und |T132741:0|t[|cRXP_LOOT_Weste des Wildherzens|r], um diese Quest abzugeben << Druid
-    >>Ihr benötigt |T133126:0|t[|cRXP_LOOT_Bestienjägerkappe|r] und |T132625:0|t[|cRXP_LOOT_Bestienjägertunika|r], um diese Quest abzugeben <<  Hunter
+    >>Ihr benötigt |T133126:0|t[|cRXP_LOOT_Bestienjägerkappe|r] und |T132625:0|t[|cRXP_LOOT_Bestienjägertunika|r] um diese Quest abzugeben <<  Hunter
     >>Ihr benötigt |T132768:0|t[|cRXP_LOOT_Krone des Magisters|r] und |T132666:0|t[|cRXP_LOOT_Roben des Magisters|r], um diese Quest abzugeben << Mage
     >>Ihr braucht |T133076:0|t[|cRXP_LOOT_Helm des Lichts|r] und |T132738:0|t[|cRXP_LOOT_Brustplatte des Lichts|r], um diese Quest abzugeben << Paladin
     >>Ihr benötigt |T132767:0|t[|cRXP_LOOT_Krone des Gläubigen|r] und |T132652:0|t[|cRXP_LOOT_Robe des Gläubigen|r] um diese Quest abzugeben << Priest
@@ -2248,7 +2248,7 @@ step << Horde
 step << Horde
     .goto 1454/1,-4170.95,1915.80--c:Orgrimmar,34.96,38.28
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Mokvar|r
-    >>Ihr benötigt |T133129:0|t[|cRXP_LOOT_Kutte des Wildherzens|r] und |T132741:0|t[|cRXP_LOOT_Weste des Wildherzens|r] um diese Quest abzugeben << Druid
+    >>Ihr benötigt |T133129:0|t[|cRXP_LOOT_Kutte des Wildherzens|r] und |T132741:0|t[|cRXP_LOOT_Weste des Wildherzens|r], um diese Quest abzugeben << Druid
     >>Ihr benötigt |T133126:0|t[|cRXP_LOOT_Bestienjägerkappe|r] und |T132625:0|t[|cRXP_LOOT_Bestienjägertunika|r] um diese Quest abzugeben <<  Hunter
     >>Ihr benötigt |T132768:0|t[|cRXP_LOOT_Krone des Magisters|r] und |T132666:0|t[|cRXP_LOOT_Roben des Magisters|r], um diese Quest abzugeben << Mage
     >>Ihr benötigt |T132767:0|t[|cRXP_LOOT_Krone des Gläubigen|r] und |T132652:0|t[|cRXP_LOOT_Robe des Gläubigen|r] um diese Quest abzugeben << Priest

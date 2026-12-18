@@ -841,12 +841,12 @@ step
 step
     .goto 1433/0,-2268.54,-9279.27
 .target Foreman Oslow
->>与|cRXP_FRIENDLY_工头奥斯洛|r 对话
+>>与|cRXP_FRIENDLY_工头奥斯洛|r交谈
     .accept 125 >>接受任务 丢失的工具
 step
     .goto 1433/0,-2242.49,-9259.00
 .target Verner Osgood
->>与|cRXP_FRIENDLY_弗纳·奥斯古|r交谈
+>>与|cRXP_FRIENDLY_弗纳·奥斯古|r 对话
     .accept 118 >>接受任务 马掌
 step
     >>在议政厅内
@@ -1056,14 +1056,14 @@ step
     .turnin 20 >>交任务黑石氏族的威胁
 step
     .goto 1433/0,-2268.54,-9279.12
->>与|cRXP_FRIENDLY_工头奥斯洛|r 对话
+>>与|cRXP_FRIENDLY_工头奥斯洛|r交谈
     .turnin 125 >>交任务 丢失的工具
 .target Foreman Oslow
     .accept 89 >>接受任务 止水湖上的桥
 step
     .goto 1433/0,-2243.36,-9259.43
 .target Verner Osgood
->>与|cRXP_FRIENDLY_弗纳·奥斯古|r交谈
+>>与|cRXP_FRIENDLY_弗纳·奥斯古|r 对话
     .turnin 122 >>交任务 雏龙的鳞片
 step
     #level 20
@@ -1142,11 +1142,11 @@ step
 step
     .goto 1433/0,-2268.76,-9279.27
 .target Foreman Oslow
->>与|cRXP_FRIENDLY_工头奥斯洛|r 对话
+>>与|cRXP_FRIENDLY_工头奥斯洛|r交谈
     .turnin 89 >>交任务 止水湖上的桥
 step
     .goto 1433/0,-2243.36,-9259.57
->>与|cRXP_FRIENDLY_弗纳·奥斯古|r交谈
+>>与|cRXP_FRIENDLY_弗纳·奥斯古|r 对话
     .turnin 124 >>交任务 豺狼人的乱吠
 .target Verner Osgood
     .accept 126 >>接受任务 群山中的嚎叫

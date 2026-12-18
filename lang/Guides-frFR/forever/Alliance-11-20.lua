@@ -182,8 +182,8 @@ step
 step
     #optional
     .goto 1436/0,1707.2116,-10583.0227
-    >>Cliquez sur les |cRXP_PICK_Restes calcinés|r sur le sol
-    .accept 79008 >> Acceptez la quête... et cette note que vous avez trouvée
+    >>Cliquez sur les |cRXP_PICK_Restes brûlés|r au sol
+    .accept 79008 >> Acceptez la quête … et cette note que vous avez trouvée
     .subzoneskip 219,1 -- Alexston Farmstead
 step
     .goto 1436/0,1404.200,-10290.900
@@ -547,7 +547,7 @@ step << Skyborne
     #optional
     #label TramEnd
     >>Prenez le Tram des profondeurs pour Ironforge
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Monty|r sur la plateforme du milieu du Tram des Profondeurs du côté d'Ironforge
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Monty|r sur la plateforme du milieu du côté Ironforge dans le Tram des Profondeurs
     .accept 6661 >> Acceptez la quête Chasse au rat dans les profondeurs
     .target Monty
 step << Skyborne
@@ -597,7 +597,7 @@ step << !NightElf
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Thurman Mullby|r
     >>|cRXP_BUY_Achetez un|r [Bois simple] |cRXP_BUY_et un|r [Silex et amadou] |cRXP_BUY_ à Neal|r
     >>|cRXP_WARN_Ils sont utilisés pour fabriquer des|r |T135805:0|t[Feu de camp basique] |cRXP_WARN_sur les bateaux pour monter le niveau de votre|r |T133971:0|t[Cuisine] |cRXP_WARN_sans perdre de temps|r
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     .collect 4470,1 --Simple Wood (1)
     .collect 4471,1 --Flint and Tinder (1)
     .target Thurman Mullby
@@ -648,7 +648,7 @@ step << NightElf Hunter
     .itemStat 18,ITEM_MOD_DAMAGE_PER_SECOND_SHORT,<9.20
 step << Rogue
     .goto 1453/0,377.47,-8752.39
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
     .train 1758,1
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
@@ -742,7 +742,7 @@ step
     .target Gilbert Gray::267118
     .accept 95065 >>Acceptez la quête L'heure de la pêche
     .turnin 95065 >>Rendez la quête L'heure de la pêche
-step
+step << skip
     #optional
     #requires DockTravel
     #label DarkshoreCook1
@@ -756,7 +756,7 @@ step
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step
+step << skip
     #optional
     #requires DarkshoreCook1
     #label DarkshoreCook2
@@ -770,7 +770,7 @@ step
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step
+step << skip
     #optional
     #requires DarkshoreCook2
     #label DarkshoreCook3
@@ -784,12 +784,12 @@ step
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step
+step << skip
     #optional
     #requires DarkshoreCook3
     #label DarkshoreCook4
     #completewith DarkshoreBoat
-    +Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    +Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisiner] les objets suivants:
     >>|T133971:0|t[Cuisiner] les |cRXP_LOOT_[Morceau de viande de sanglier]|r en [Viande de sanglier rôtie]
     >>|T133971:0|t[Cuisinez] les |cRXP_LOOT_[Stringy Wolf Meat]|r en [Viande de loup grillée]
@@ -799,12 +799,12 @@ step
     .itemcount 2672,1 --Stringy Wolf Meat (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1
-step
+step << skip
     #optional
     #requires DarkshoreCook4
     #label DarkshoreCook5
     #completewith DarkshoreBoat
-    +Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    +Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisinez] les |cRXP_LOOT_[Stringy Wolf Meat]|r en [Viande de loup grillée]
     .usespell 2550
     .zoneskip Darkshore
@@ -812,12 +812,12 @@ step
     .itemcount 2672,1 --Stringy Wolf Meat (1)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1
-step
+step << skip
     #optional
     #requires DarkshoreCook5
     #label DarkshoreCook6
     #completewith DarkshoreBoat
-    +Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    +Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisiner] les |cRXP_LOOT_[Morceau de viande de sanglier]|r en [Viande de sanglier rôtie]
     .usespell 2550
     .zoneskip Darkshore
@@ -1134,7 +1134,7 @@ step
 --    .goto 1439/1,817.37,6423.18,15 >> Travel to the end of the dock, then jump into the water--c:1439,32.432,43.744
 step
     #completewith SeaT1
-    .goto 1439/1,856.08,6311.39,40 >> Nagez vers la |cRXP_PICK_Tortue de mer squelettique|r
+    .goto 1439/1,856.08,6311.39,40 >> Nagez vers le |cRXP_PICK_Squelette de tortue de mer|r
 step
     #optional
     #completewith washed1
@@ -2388,7 +2388,7 @@ step << Rogue/Warrior/Hunter
     .turnin 97222 >>Rendez la quête Livraison au corps de garde
 step << Rogue
     .goto 1453/0,377.47,-8752.39
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
 step << Hunter
@@ -2402,7 +2402,7 @@ step << Hunter
     .trainer >> Apprenez les compétences de votre familier
     .target Karrina Mekenda
 step
-    .goto StormwindClassic,51.757,12.091
+    .goto 1453/0,685.22,-8387.23--c:StormwindClassic,51.757,12.091
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Grimand Elmore|r
     .accept 353 >> Acceptez la quête Livraison pour Foudrepique
     .target Grimand Elmore
@@ -2443,6 +2443,7 @@ step
     .accept 2039 >> Acceptez la quête Trouvez Bingles
     .target Gnoarn
     .goto 1455/0,-1260.5616,-4835.9769
+    .maxlevel 14
 step
     .goto 1455/0,-1152.40,-4821.13
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gryth Thurden|r
@@ -2517,6 +2518,8 @@ step
     .goto 1432/0,-2586.74,-5735.47--c:1432,21.498,67.840
     .subzone 924 >> Traversez la porte sud pour le Loch Modan
     .zoneskip Loch Modan
+step
+    .maxlevel 15,LochEnd --Skips questing in Loch if level 16 without skipping getting the flight path
 step
     .goto 1432/0,-2602.54,-5832.73
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Mountaineer Cobbleflint|r
@@ -2842,6 +2845,7 @@ step
     .turnin 418 >> Rendez la quête Les boudins de Thelsamar
     .target Vidra Hearthstove
 step
+    .maxlevel 15
     #label FlintTinder
     .goto 1432/0,-3019.0224,-5369.3961,8,0
     .goto 1432/0,-3020.9532,-5359.0944
@@ -2861,6 +2865,8 @@ step
     >>|cRXP_FRIENDLY_Mountaineer Kadrell|r patrouille le long de la route pour Thelsamar
     .target Mountaineer Kadrell
     .turnin 416 >> Rendez la quête Chasse au rat
+step
+    .maxlevel 15,LochEnd --Skips east loch if already 16
 step
     #loop
     .goto 1432/0,-3319.800,-5217.600,20,0
@@ -3018,10 +3024,14 @@ step
     .target Thorgrum Borrelson
     .zoneskip Ironforge
 step
+    #optional
+    .abandon 2039 >>Abandonnez la quête Trouvez Bingles
+step
     .goto 1455/0,-1303.75,-4631.19
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Prospector Stormpike|r
     .turnin 301 >> Rendez la quête Rapport à Forgefer
     .target Prospector Stormpike
+    .isOnQuest 301
 step << Hunter
     .goto 1455/0,-1266.100,-5006.700
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Belia Tonnegranit|r
@@ -3569,7 +3579,7 @@ step
     .isOnQuest 97926
     .goto 1439/1,492.36,6581.08--c:1439,37.394,40.128
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Thundris Windweaver|r
-    .turnin 97926 >> Rendez la quête Making Do
+    .turnin 97926 >> Rendez la quête Faire avec les moyens du bord
     .target Thundris Windweaver
 step
     .goto 1439/1,472.32,6556.100
@@ -4609,7 +4619,7 @@ step << !NightElf !Hunter
     #softcore
     #optional
     #completewith next
-    .deathskip >> Mourez et ressuscitez au |cRXP_FRIENDLY_Gardien des âmes|r
+    .deathskip >> Mourez et ressuscitez au |cRXP_FRIENDLY_Gardien des âmes|r.
     .target Gardien des âmes
     .subzoneskip 442
 step << !NightElf
@@ -4679,7 +4689,7 @@ step << Dwarf Hunter/Human Hunter/Skyborne Hunter
     #optional
     #requires DarnDwarfHCook1
     #completewith DarnDwarfHBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisinez] |cRXP_WARN_les|r |T132832:0|t|cRXP_LOOT_[Petit Oeufs]|r |cRXP_WARN_et les|r |T134059:0|t[Epices douces] |cRXP_WARN_en|r |T132834:0|t[Oeufs aux herbes]
     .usespell 2550
     .zoneskip Teldrassil
@@ -4784,7 +4794,7 @@ step << Hunter
     .goto 1439/1,537.75,6363.01,8,0--c:1439,36.701,45.122
     .goto 1439/1,542.99,6342.31--c:1439,36.621,45.596
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Gwennyth Bly'Leggonde|r
-    .turnin 87760 >> Rendez la quête (Sacré) Diver
+    .turnin 87760 >> Rendez la quête Plongeur sacré
     .target Gwennyth Bly'Leggonde
 step
     #requires DeleteGyromast
@@ -4851,7 +4861,7 @@ step << !Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dalmond|r
     >>|cRXP_BUY_Achetez-lui un|r |T135237:0|t[Silex et amadou] |cRXP_BUY_et un|r |T135435:0|t[Simple Bois] |cRXP_BUY_|r
     >>|cRXP_WARN_Ceci sert à monter votre|r |T133971:0|t[Cuisine] |cRXP_WARN_bientôt sur le bateau|r
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     .collect 4470,1 --Simple Wood (1)
     .collect 4471,1 --Flint and Tinder (1)
     .itemcount 6889,1 -- Small Egg (1+)
@@ -4902,7 +4912,7 @@ step << !Hunter
     #optional
     #requires DarkshoreRRCook1
     #completewith MenethilRRBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisinez] |cRXP_WARN_les|r |T132832:0|t|cRXP_LOOT_[Petit Oeufs]|r |cRXP_WARN_et les|r |T134059:0|t[Epices douces] |cRXP_WARN_en|r |T132834:0|t[Oeufs aux herbes]
     .usespell 2550
     .zoneskip Loch Modan
@@ -5099,7 +5109,7 @@ step << !Shaman
     .target Wilder Thistlenettle
 step << Rogue
     .goto 1453/0,377.61,-8752.30
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
     >>|cRXP_WARN_Assurez-vous d'apprendre|r |T136058:0|t[Crochetage] |cRXP_WARN_comme vous en aurez besoin pour votre quête de classe Voleur bientôt|r
     .trainer >> Apprenez vos sorts de classe
     .train 1804 >> Apprenez [Crochetage]
@@ -5480,7 +5490,7 @@ step << Rogue
     .goto 1433/0,-2696.32,-9228.24--c:1433,51.846,45.116
     >>Vous DEVEZ le faire pour votre quête de [Poisons] plus tard
     >>|cRXP_WARN_Restez sur la location du point de repère. Positionnez votre caméra et votre curseur jusqu'à ce que vous puissiez cliquer sur 3 |cRXP_PICK_Practice Lockboxes|r en même temps et sans avoir à bouger|r
-    .skill lockpicking,80 >>|cRXP_WARN_Ouvrez les |cRXP_PICK_Practice Lockboxes|r sur le sol dans la scierie d'Alther jusqu'à ce que votre score de|r [Crochetage] soit de 80|r
+    .skill lockpicking,80 >>|cRXP_WARN_Ouvrez les |cRXP_PICK_Coffres d'entraînement|r au sol à La scierie d'Alther jusqu'à ce que votre|r |T136058:0|t[Crochetage] |cRXP_WARN_soit au niveau 80|r
 step << Rogue
 	.goto 1433/0,-2700.75,-9222.07
     >>Ouvrez les |cRXP_PICK_Lucius's Lockbox|r. Récupérez les |cRXP_LOOT_Token of Thievery|r
@@ -5848,7 +5858,7 @@ step << Priest
     .target Brother Joshua
 step << Rogue
     .goto 1453/0,377.61,-8752.30
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
 step << Rogue
@@ -5966,7 +5976,7 @@ step << !Dwarf Rogue
     #optional
     #requires AntiVenomStart
     #label AntiVenomEnd
-    .cast 7932 >>Utilisez un [Anti-venin] dans vos sacs pour retirer le debuff [Toucher de Zanzil]
+    .cast 7932 >>Utilisez l'[Anti-venin] dans vos sacs pour retirer le debuff [Toucher de Zanzil]
     .use 6452
     .aura -9991
     .itemcount 6452,1 --Anti-Venom (1)
@@ -6019,7 +6029,7 @@ step << !Dwarf Rogue
     #sticky
     #requires AntiVenomStart2
     #label AntiVenomEnd2
-    .cast 7932 >>Utilisez un [Anti-venin] dans vos sacs pour retirer le debuff [Toucher de Zanzil]
+    .cast 7932 >>Utilisez l'[Anti-venin] dans vos sacs pour retirer le debuff [Toucher de Zanzil]
     .use 6452
     .aura -9991
     .itemcount 6452,1 --Anti-Venom (1)
@@ -6875,7 +6885,7 @@ step
     .abandon 2040 >> Abandonnez la quête Assaut souterrain
     .abandon 167 >> Abandonnez la quête Adieu mon frère…
     .abandon 168 >> Abandonnez la quête À la recherche de Cartes du Syndicat des Mineurs
-    .abandon 96393 >> Abandonnez la quête Old Forgefer Incursion
+    .abandon 96393 >> Abandonnez la quête Incursion dans le Vieux Forgefer
 step
     .goto 1439/1,504.41,6402.39
     >>Cliquez sur l' |cRXP_PICK_l'Affiche de recherche|r

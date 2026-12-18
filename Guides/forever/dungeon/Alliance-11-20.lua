@@ -103,8 +103,30 @@ step
     .turnin 96390 >> Turn in Nip 'Em in the Bud
     .target Earthseer Farsen
 step
+    .maxlevel 14,LochSkip --Skips questing in Loch if level 15 without skipping getting the flight path
+step
     #include RestedXP Forever Guide (A)\14-16 Loch Modan@LochEnter-LochEnd
-step << NightElf Druid
+step
+    #label LochSkip
+step
+    #optional
+    .goto 1432/0,-2448.71,-5562.26,20,0--c:1432,16.494,58.424
+    .goto 1432/0,-2534.22,-5641.56,20,0--c:1432,19.594,62.735
+    .goto 1432/0,-2566.08,-5670.83,20,0--c:1432,20.749,64.326
+    .goto 1432/0,-2575.92,-5683.36,20,0--c:1432,21.106,65.007
+    .goto 1432/0,-2583.70,-5708.19,20,0--c:1432,21.388,66.357
+    .goto 1432/0,-2586.74,-5735.47--c:1432,21.498,67.840
+    .subzone 924 >> Travel through the South Gate Pass into Loch Modan
+    .zoneskip Loch Modan
+    .zoneeskip Ironforge
+step
+    #optional
+    .goto 1432/0,-2929.87,-5424.84
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Thorgrum Borrelson|r
+    .fp Thelsamar >> Get the Thelsamar flight path if you haven't already
+    .target Thorgrum Borrelson
+    .zoneskip Loch Modan,1
+step << Druid
     #completewith next
 	.cast 18960 >> Cast Teleport: Moonglade
 	.zoneskip Moonglade
@@ -157,10 +179,13 @@ step << Druid
     .turnin 29 >> Turn in Trial of the Lake
     .accept 272 >> Accept Trial of the Sea Lion
     .target Tajarri
-step << NightElf
+step
     .hs >>Hearthstone to Ironforge
     .zoneskip Ironforge
-step << NightElf Priest/NightElf Druid
+step
+    #optional
+    .abandon 2039 >>Abandon Find Bingles
+step << Priest/Druid
     #ah
     #label OilWandFood
     #completewith AHCheck
@@ -176,31 +201,32 @@ step << NightElf Priest/NightElf Druid
     .target Auctioneer Lympkin
     .target Auctioneer Redmuse
     .target Auctioneer Buckler
-step << NightElf Hunter
+step << Hunter
     .goto 1455/0,-1266.100,-5006.700
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Belia Thundergranite|r
     .trainer >> Train your class spells
     .target Regnus Thundergranite
-step << NightElf Priest
+step << Priest
     .goto 1455/0,-897.200,-4607.200
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_High Priest Rohan|r
     .trainer >> Train your class spells
     .target High Priest Rohan
-step << NightElf Rogue
+step << Rogue
     .goto 1455/0,-1120.72,-4650.120
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Fenthwick|r
     .trainer >> Train your class spells
     .target Fenthwick
-step << NightElf Warrior
+step << Warrior
     .goto 1455/0,-1234.65,-5035.67
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Bilban Tosslespanner|r
     .trainer >> Train your class spells
     .target Bilban Tosslespanner
-step << NightElf
+step
     .goto 1455/0,-1303.75,-4631.19
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Prospector Stormpike|r
     .turnin 301 >> Turn in Report to Ironforge
     .target Prospector Stormpike
+    .isOnQuest 301
 
 
 
@@ -1362,7 +1388,7 @@ step
     .target Gilbert Gray::267118
     .accept 95065 >>Accept Fishin' Time
     .turnin 95065 >>Turn in Fishin' Time
-step
+step << skip
     #optional
     #requires DockTravel
     #label DarkshoreCook1
@@ -1376,7 +1402,7 @@ step
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step
+step << skip
     #optional
     #requires DarkshoreCook1
     #label DarkshoreCook2
@@ -1390,7 +1416,7 @@ step
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step
+step << skip
     #optional
     #requires DarkshoreCook2
     #label DarkshoreCook3
@@ -1404,7 +1430,7 @@ step
     .itemcount 4470,1 --Simple Wood (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1 --XX Shows if cooking skill is <50
-step
+step << skip
     #optional
     #requires DarkshoreCook3
     #label DarkshoreCook4
@@ -1419,7 +1445,7 @@ step
     .itemcount 2672,1 --Stringy Wolf Meat (1+)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1
-step
+step << skip
     #optional
     #requires DarkshoreCook4
     #label DarkshoreCook5
@@ -1432,7 +1458,7 @@ step
     .itemcount 2672,1 --Stringy Wolf Meat (1)
     .itemcount 4471,1 --Flint and Tinder (1)
     .skill cooking,50,1
-step
+step << skip
     #optional
     #requires DarkshoreCook5
     #label DarkshoreCook6
@@ -3239,7 +3265,7 @@ step << Rogue
     .goto 1433/0,-2696.32,-9228.24--c:1433,51.846,45.116
     >>|cRXP_WARN_You MUST do this for your|r |T132290:0|t[Poisons] |cRXP_WARN_quest later|r
     >>|cRXP_WARN_Stand on the waypoint location. Position your camera and cursor until you can click 3 |cRXP_PICK_Practice Lockboxes|r at once without having to move anything|r
-    .skill lockpicking,80 >>|cRXP_WARN_Open the |cRXP_PICK_Practice Lockboxes|r on the ground in Alther's Mill until your|r |T136058:0|t[Lockpicking] skill is 80|r
+    .skill lockpicking,80 >>|cRXP_WARN_Open the |cRXP_PICK_Practice Lockboxes|r on the ground in Alther's Mill until your|r |T136058:0|t[Lockpicking] |cRXP_WARN_skill is 80|r
 step << Rogue
 	.goto 1433/0,-2700.75,-9222.07
     >>Open |cRXP_PICK_Lucius's Lockbox|r. Loot it for the |cRXP_LOOT_Token of Thievery|r

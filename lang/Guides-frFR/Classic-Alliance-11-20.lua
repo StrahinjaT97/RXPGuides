@@ -392,7 +392,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Quartermaster Lewis|r
     >>|cRXP_BUY_Achetez un|r [Bois simple] |cRXP_BUY_et un|r [Silex et amadou] |cRXP_BUY_ à Neal|r
     >>Ils sont utilisés pour fabriquer des [Feu de camp basique] sur les bateaux et les trams pour monter le niveau de votre [Cuisine] sans perdre de temps
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     .collect 4470,1 --Simple Wood (1)
     .collect 4471,1 --Flint and Tinder (1)
     .target Quartermaster Lewis
@@ -682,7 +682,7 @@ step
     #requires DarkshoreCook3
     #label DarkshoreCook4
     #completewith DarkshoreBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisiner] les objets suivants:
     >>|T133971:0|t[Cuisiner] les |cRXP_LOOT_[Morceau de viande de sanglier]|r en [Viande de sanglier rôtie]
     >>|T133971:0|t[Cuisinez] les |cRXP_LOOT_[Stringy Wolf Meat]|r en [Viande de loup grillée]
@@ -697,7 +697,7 @@ step
     #requires DarkshoreCook4
     #label DarkshoreCook5
     #completewith DarkshoreBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisinez] les |cRXP_LOOT_[Stringy Wolf Meat]|r en [Viande de loup grillée]
     .usespell 2550
     .zoneskip Darkshore
@@ -710,7 +710,7 @@ step
     #requires DarkshoreCook5
     #label DarkshoreCook6
     #completewith DarkshoreBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisiner] les |cRXP_LOOT_[Morceau de viande de sanglier]|r en [Viande de sanglier rôtie]
     .usespell 2550
     .zoneskip Darkshore
@@ -828,13 +828,13 @@ step
     #xprate <1.5
     .goto 1439,36.976,44.135
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Wizbang Cranktoggle|r à l'étage
-    .accept 983 >> Acceptez Buzzbox 827
+    .accept 983 >> Acceptez la quête Bigobox 827
     .target Wizbang Cranktoggle
 step
     #xprate >1.49
     .goto 1439,36.976,44.135
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Wizbang Cranktoggle|r à l'étage
-    .accept 983 >> Acceptez Buzzbox 827
+    .accept 983 >> Acceptez la quête Bigobox 827
     .target Wizbang Cranktoggle
     .xp >15,1 --XX Skip if 15+
 step
@@ -4149,7 +4149,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dalmond|r
     >>|cRXP_BUY_Achetez-lui un|r |T135237:0|t[Silex et amadou] |cRXP_BUY_et un|r |T135435:0|t[Simple Bois] |cRXP_BUY_|r
     >>|cRXP_WARN_Ceci sert à monter votre|r |T133971:0|t[Cuisine] |cRXP_WARN_bientôt sur le bateau|r
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     .collect 4470,1 --Simple Wood (1)
     .collect 4471,1 --Flint and Tinder (1)
     .itemcount 6889,1 -- Small Egg (1+)
@@ -4249,7 +4249,7 @@ step << Warrior/Paladin/Mage/Warlock/Rogue
     #optional
     #requires DarkshoreNoDMCook1
     #completewith MenethilNoDMBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisinez] |cRXP_WARN_les|r |T132832:0|t|cRXP_LOOT_[Petit Oeufs]|r |cRXP_WARN_et les|r |T134059:0|t[Epices douces] |cRXP_WARN_en|r |T132834:0|t[Oeufs aux herbes]
     .usespell 2550
     .zoneskip Wetlands
@@ -4944,7 +4944,7 @@ step << Rogue
     #xprate >1.59
     #ah
     .goto Stormwind City,53.612,59.764
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Auctioneer Jaxon|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez au |cRXP_FRIENDLY_Commissaire-priseur Jaxon|r
     >>Achetez l'|T134437:0|t[Anti-venin] pour votre quête de |T132290:0|t[Poisons] plus tard, et le reste pour rendre des quêtes plus rapidement aux Carmines très bientôt << !Dwarf
     >>Achetez les objets suivants pour rendre des quêtes plus rapidement aux Carmines très bientôt << Dwarf
     >>Ceux-ci vont feront gagner du temps comme vous n'aurez pas besoin de chercher des mobs à tuer. Passez cette étape si vous ne voulez pas les acheter
@@ -5580,7 +5580,7 @@ step << NightElf Warrior
     #label NEWarRogNoDMNoFP4
     #completewith NEWarRogNoDMIFPP
     .goto 1455,62.378,88.671
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Brenwyn Wintersteel|r en bas des escaliers
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Brenwyn Hiémacier|r en bas des escaliers
     >>|cRXP_BUY_Achetez-lui le|r |T135427:0|t[Couteau de lancer lourd] |cRXP_BUY_|r
     .collect 3108,200 --Collect Heavy Throwing Knife (200)
     .target Brenwyn Wintersteel
@@ -5814,7 +5814,7 @@ step << Dwarf Hunter
     #optional
     #requires DarnDwarfHCook1
     #completewith DarnDwarfHBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisinez] |cRXP_WARN_les|r |T132832:0|t|cRXP_LOOT_[Petit Oeufs]|r |cRXP_WARN_et les|r |T134059:0|t[Epices douces] |cRXP_WARN_en|r |T132834:0|t[Oeufs aux herbes]
     .usespell 2550
     .zoneskip Teldrassil
@@ -6028,7 +6028,7 @@ step
     #optional
     #requires DarkshoreDMCook1
     #completewith DarnDMBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisinez] |cRXP_WARN_les|r |T132832:0|t|cRXP_LOOT_[Petit Oeufs]|r |cRXP_WARN_et les|r |T134059:0|t[Epices douces] |cRXP_WARN_en|r |T132834:0|t[Oeufs aux herbes]
     .usespell 2550
     .itemcount 6889,1 --Small Egg (1+)
@@ -8087,7 +8087,7 @@ step << !Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Dalmond|r
     >>|cRXP_BUY_Achetez-lui un|r |T135237:0|t[Silex et amadou] |cRXP_BUY_et un|r |T135435:0|t[Simple Bois] |cRXP_BUY_|r
     >>|cRXP_WARN_Ceci sert à monter votre|r |T133971:0|t[Cuisine] |cRXP_WARN_bientôt sur le bateau|r
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     .collect 4470,1 --Simple Wood (1)
     .collect 4471,1 --Flint and Tinder (1)
     .itemcount 6889,1 -- Small Egg (1+)
@@ -8139,7 +8139,7 @@ step << !Hunter
     #optional
     #requires DarkshoreRRCook1
     #completewith MenethilRRBoat
-    >>Vous avez besoin de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
+    >>Vous aurez besoin d'un niveau de compétence de 50 en [Cuisine] pour une quête au Bois de la Pénombre plus tard
     >>|T133971:0|t[Cuisinez] |cRXP_WARN_les|r |T132832:0|t|cRXP_LOOT_[Petit Oeufs]|r |cRXP_WARN_et les|r |T134059:0|t[Epices douces] |cRXP_WARN_en|r |T132834:0|t[Oeufs aux herbes]
     .usespell 2550
     .zoneskip Loch Modan
@@ -8437,7 +8437,7 @@ step << Warlock
     .target Ursula Deline
 step << Rogue
     .goto StormwindClassic,74.64,52.82
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
     >>|cRXP_WARN_Assurez-vous d'apprendre|r |T136058:0|t[Crochetage] |cRXP_WARN_comme vous en aurez besoin pour votre quête de classe Voleur bientôt|r
     .trainer >> Apprenez vos sorts de classe
     .train 1804 >> Apprenez [Crochetage]
@@ -8954,7 +8954,7 @@ step
 step << Rogue
 .dungeon DM
     .goto StormwindClassic,74.64,52.82
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
 step << Rogue
@@ -9607,7 +9607,7 @@ step << Priest
 step << Rogue
 .dungeon !DM
     .goto StormwindClassic,74.64,52.82
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tParlez à |cRXP_FRIENDLY_Osborne l'homme de la nuit|r
     .trainer >> Apprenez vos sorts de classe
     .target Osborne the Night Man
 step << Rogue
@@ -10009,7 +10009,7 @@ RXPGuides.RegisterGuide([[
 #group RestedXP Alliance 1-20
 #groupid RXP-SRGCE-A1
 #name 19-21 Sombrivage/Orneval
-#next RestedXP Alliance 20-30\21-23 Ashenvale/Serres-Rocheuses
+#next RestedXP Alliance 20-30\21-23 Orneval/Serres-Rocheuses
 
 step
     #xprate >1.59
@@ -10802,7 +10802,7 @@ RXPGuides.RegisterGuide([[
 #group RestedXP Alliance 1-20
 #groupid RXP-SRGCE-A1
 #name 20-21 Sombrivage/Orneval
-#next RestedXP Alliance 20-30\21-23 Serres-Rocheuses/Orneval;RestedXP Alliance 20-30\21-22 Ashenvale SoD
+#next RestedXP Alliance 20-30\21-23 Serres-Rocheuses/Orneval; RestedXP Alliance 20-30\21-22 Orneval SoD
 
 
 step << Druid
