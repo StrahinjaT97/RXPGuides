@@ -587,7 +587,7 @@ step
     .goto 1429/0,87.87,-9456.65
 .target 铁匠阿古斯
 .target Verner Osgood
->>与|cRXP_FRIENDLY_弗纳·奥斯古|r交谈
+>>与|cRXP_FRIENDLY_弗纳·奥斯古|r 对话
 -->>Talk to |cRXP_FRIENDLY_Smith Argus|r
     .accept 1097 >> 接受任务 艾尔默的任务
 step
@@ -599,7 +599,7 @@ step
 >>与|cRXP_FRIENDLY_威廉·匹斯特|r 对话
     .accept 114 >> 接受任务 梅贝尔的隐形水
 step
-    >>跑出旅店然后往南走
+    >>跑出旅店，向南走
     .goto 1429/0,36.02,-10013.45
 .target 梅贝尔·马科伦
 >>与|cRXP_FRIENDLY_梅贝尔·马科伦|r 对话
@@ -798,7 +798,7 @@ step
     .turnin 419 >> 交任务 失踪的驾驶员
     .accept 417 >> 接受任务 驾驶员的复仇
 step
-    >>击杀癞爪。拾取它的爪子
+    >>击杀癞爪，拾取它的爪子
     .goto 1426/0,-2137.92,-5072.22
     .complete 417,1 --Collect Mangy Claw (x1)
 step
@@ -1068,7 +1068,7 @@ step
     .goto 1426/0,-632.15,-5466.540
     >>不要在途中杀熊
 .target 驾驶员贝隆·风箱
->>与|cRXP_FRIENDLY_驾驶员贝隆·风箱|r 对话
+>>与 |cRXP_FRIENDLY_驾驶员贝隆·风箱|r 对话
     .accept 317 >> 接受任务 贝尔丁的补给
 step
     .goto 1426/0,-641.80,-5473.18
@@ -1120,7 +1120,7 @@ step
     .complete 317,2 --Collect Thick Bear Fur (x2)
 step
     .goto 1426/0,-632.15,-5466.540
->>与|cRXP_FRIENDLY_驾驶员贝隆·风箱|r 对话
+>>与 |cRXP_FRIENDLY_驾驶员贝隆·风箱|r 对话
     .turnin 317 >> 交任务 贝尔丁的补给
 .target 驾驶员贝隆·风箱
     .accept 318 >> 接受任务 艾沃沙酒
@@ -1259,7 +1259,7 @@ step
 step
     .goto 1426/0,-632.15,-5466.540
 .target 驾驶员贝隆·风箱
->>与|cRXP_FRIENDLY_驾驶员贝隆·风箱|r 对话
+>>与 |cRXP_FRIENDLY_驾驶员贝隆·风箱|r 对话
     .turnin 320 >> 交任务 艾沃沙酒
 step
     #era/som
@@ -1442,7 +1442,7 @@ step
     .turnin 419 >> 交任务 失踪的驾驶员
     .accept 417 >> 接受任务 驾驶员的复仇
 step
-    >>击杀癞爪。拾取它的爪子
+    >>击杀癞爪，拾取它的爪子
     .goto 1426/0,-2137.92,-5072.22
     .complete 417,1 --Collect Mangy Claw (x1)
 step
@@ -1608,7 +1608,7 @@ step
     .goto 1432/0,-2967.44,-4892.21,12,0
     .goto 1432/0,-2997.78,-4868.29,12,0
     .goto 1432/0,-2972.96,-4853.58,12,0
-    >>收集洞里能找到的箱子。一定要多加小心因为11级做这个任务有一定难度
+    >>收集洞里能找到的箱子，一定要多加小心因为11级做这个任务有一定难度
     >>注意，地占师会在几秒后施放可以免疫火焰的火焰结界
     .complete 307,1 --Collect Miners' Gear (x4)
 step

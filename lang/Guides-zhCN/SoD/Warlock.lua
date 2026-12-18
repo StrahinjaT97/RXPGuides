@@ -497,7 +497,7 @@ RXPGuides.RegisterGuide([[
 << Horde Warlock SoD
 #group RestedXP符文与书籍指南
 #subgroup 手套
-#name 暗影箭雨 - 16 (The Barrens)
+#name 暗影箭雨 - 16 (荒芜之地)
 #title 暗影箭雨
 
 step
@@ -1270,7 +1270,7 @@ step
 step
     .train 426443,1
     .goto Arathi Highlands,29.077,63.079
-    >>杀死 |cRXP_ENEMY_虚空搜寻者|r。拾取它的 |T134419:0|t[|cRXP_LOOT_祈告符文|r]
+    >>击杀 |cRXP_ENEMY_虚空搜寻者|r。拾取 |T134419:0|t[|cRXP_LOOT_祈告符文|r]
     .collect 213098,1
     .mob Void Seeker
 step

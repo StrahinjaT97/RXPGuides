@@ -170,7 +170,7 @@ RXPGuides.RegisterGuide([[
 << Druid SoD
 #group RestedXP符文与书籍指南
 #subgroup 腿部
-#name 星涌术 - 25 (湿地)
+#name 星涌术 - 25级 (湿地)
 #title 星涌术
 
 step << Druid
@@ -212,15 +212,15 @@ RXPGuides.RegisterGuide([[
 #subgroup 手套 << Rogue
 #subgroup 护腕 << Mage
 #name 格里兹比符文
-#displayname 妙手回春 - 25 (The Barrens) << Priest
+#displayname 妙手回春 - 25 (贫瘠之地) << Priest
 #displayname 独来独往 - 25 (贫瘠之地) << Hunter
 #displayname 优胜劣汰 - 25 (贫瘠之地) << Druid
-#displayname 战神 - 25 (The Barrens) << Warrior
-#displayname 双武器专精 - 25 (The Barrens) << Shaman
-#displayname 恶魔契约 - 25 (The Barrens) << Warlock
+#displayname 战神 - 25 (贫瘠之地) << Warrior
+#displayname 双武器专精 - 25 (贫瘠之地) << Shaman
+#displayname 恶魔契约 - 25 (贫瘠之地) << Warlock
 #displayname 神圣牺牲 - 25 (贫瘠之地) << Paladin
-#displayname 时光倒转 - 25 (The Barrens) << Mage
-#displayname 左右开弓 - 25 (The Barrens) << Rogue
+#displayname 时光倒转 - 25 (贫瘠之地) << Mage
+#displayname 左右开弓 - 25 (贫瘠之地) << Rogue
 #next 十字军打击 - 4 (艾尔文森林) << Human Paladin
 #next 十字军打击 - 4 (丹莫罗) << Dwarf Paladin
 #next 熔岩爆裂 - 25级 (希尔斯布莱德丘陵) << Shaman
